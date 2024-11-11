@@ -1,0 +1,204 @@
+import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
+import 'package:desa/utils/constants/enum.dart';
+import 'package:http/http.dart' as http;
+import 'package:image_picker/image_picker.dart';
+import '../local/user_prefrence.dart';
+import '../../../utils/components/snackbar/app_snackbar.dart';
+
+import '../../exceptions/app_exception.dart';
+import '../../../utils/extensions/extensions.dart';
+
+typedef MapSS = Map<String, String>;
+typedef ResponseType = Map<String, dynamic>;
+
+class NetworkApiServices {
+  // -- Method to build the full URL with query parameters
+  Future<Uri> buildUri(
+    Uri uri,
+    Map<String, String>? queryParams,
+  ) async {
+    // final uri = Uri.parse(baseUrl + endpoint);
+    if (queryParams != null) {
+      return uri.replace(queryParameters: queryParams);
+    }
+    return uri;
+  }
+
+  // SEND HTTP REQUEST WITH HEADER
+  Future sendHttpRequest({
+    required Uri url,
+    required HttpMethod method,
+    MapSS? body,
+    Map<String, String>? queryParams,
+  }) async {
+    final uri = url;
+    if (body != null) (body).log(uri.path);
+    dynamic responseJson;
+    final getHeader = await UserPreferences().getHeader();
+    try {
+      late final http.Request request;
+      switch (method) {
+        case HttpMethod.get:
+          request = http.Request('GET', uri);
+          request.headers.addAll(getHeader);
+          break;
+        case HttpMethod.post:
+          request = http.Request('POST', uri);
+          if (body != null) {
+            request.bodyFields = body;
+          }
+          request.headers.addAll(getHeader);
+          break;
+        case HttpMethod.put:
+          request = http.Request('PUT', uri);
+          request.body = json.encode(body);
+          request.headers.addAll(getHeader);
+          break;
+        case HttpMethod.delete:
+          request = http.Request('DELETE', uri);
+          if (body != null) {
+            request.bodyFields = body;
+          }
+          request.headers.addAll(getHeader);
+          break;
+      }
+      // request.headers.log("Header");
+      http.StreamedResponse streamedResponse =
+          await request.send().timeout(const Duration(seconds: 30));
+      http.Response response = await http.Response.fromStream(streamedResponse);
+      //  response.body.log(uri.path);
+      responseJson = errorHandling(response);
+      (response.statusCode).log(response.request!.url.path.toString());
+      return responseJson;
+    } on SocketException {
+      throw FetchDataException("No Internet Connection");
+    } on TimeoutException {
+      // AppSnackBar.showError(
+      //   title: "Server Timeout",
+      //   message:
+      //       "We are unable to connect to the server. Please try again later.",
+      // );
+      throw FetchDataException("Request timed out. Please try again later.");
+    }
+  }
+
+  // SEND HTTP REQUEST WITHOUT HEADER
+  Future sendHttpRequestWithoutToken({
+    required Uri url,
+    required HttpMethod method,
+    MapSS? body,
+  }) async {
+    final uri = url;
+    if (body != null) (body).log(uri.path);
+    dynamic responseJson;
+    try {
+      late final http.Request request;
+      switch (method) {
+        case HttpMethod.get:
+          request = http.Request('GET', uri);
+          break;
+        case HttpMethod.post:
+          request = http.Request('POST', uri);
+          if (body != null) {
+            request.bodyFields = body;
+          }
+          break;
+        case HttpMethod.put:
+          request = http.Request('PUT', uri);
+          request.body = json.encode(body);
+          break;
+        case HttpMethod.delete:
+          request = http.Request('DELETE', uri);
+          if (body != null) {
+            request.bodyFields = body;
+          }
+          break;
+      }
+      request.headers.addAll({'Accept': 'application/json'});
+      http.StreamedResponse streamedResponse = await request.send();
+      http.Response response = await http.Response.fromStream(streamedResponse);
+      response.body.log();
+      (response.statusCode).log(response.request!.url.path.toString());
+      //return _handleResponse(response);
+      responseJson = errorHandling(response);
+      return responseJson;
+    } on SocketException {
+      throw FetchDataException("No Internet Connection");
+    }
+  }
+
+  // Method to send a multipart request with both data and a file
+  Future<Map<String, dynamic>> sendMultipartRequest({
+    required Uri url,
+    Map<String, XFile>? file,
+    Map<String, String>? data,
+    bool includeHeader = true,
+  }) async {
+    if (data != null) (data).toString().log(url.path);
+    final request = http.MultipartRequest("POST", url);
+
+    if (data != null) {
+      request.fields.addAll(data);
+    }
+
+    // Add headers
+    if (includeHeader) {
+      final getHeader = await UserPreferences().getHeader();
+      request.headers.addAll(getHeader);
+    }
+    //  else {
+    //   request.headers.addAll({
+    //     'Accept': 'application/json',
+    //     'Content-Type': 'multipart/form-data',
+    //   });
+    // }
+
+    if (file != null) {
+      for (var entries in file.entries) {
+        var data = entries.value;
+        final fileStream = http.ByteStream(data.openRead());
+        final fileLength = await data.length();
+        final multipartFile = http.MultipartFile(
+          entries.key,
+          fileStream,
+          fileLength,
+          filename: data.path.split('/').last,
+        );
+        request.files.add(multipartFile);
+      }
+    }
+
+    try {
+      final streamedResponse = await request.send();
+      final response = await http.Response.fromStream(streamedResponse);
+      // response.body.log();
+      final responseJson = errorHandling(response);
+      response.statusCode.log(response.request!.url.path.toString());
+      return responseJson;
+    } on SocketException {
+      throw FetchDataException("No Internet Connection");
+    }
+  }
+
+  // ERROR HANDLING
+  Map<String, dynamic> errorHandling(http.Response response) {
+    final code = response.statusCode;
+    dynamic responseJson = code != 500 ? jsonDecode(response.body) : null;
+    switch (response.statusCode) {
+      case 200:
+        return responseJson;
+      case 201:
+        return responseJson;
+      case 400:
+      case 401:
+      case 404:
+        throw ApiException(responseJson['message']);
+      case 500:
+        throw InternalSeverException("");
+      default:
+        throw Exception('Failed to load data: ${response.statusCode}');
+    }
+  }
+}

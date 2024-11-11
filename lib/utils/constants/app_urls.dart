@@ -1,0 +1,20 @@
+class AppUrls {
+  static const String _baseUrl = "";
+
+  static Uri setUrls(String uri) {
+    return Uri.parse("$_baseUrl$uri");
+  }
+
+  // -- Auth
+  static Uri auth = setUrls("/api/auth/verify-user");
+  static Uri login = setUrls("/api/auth/login");
+  static Uri register = setUrls("/api/auth/register");
+  static Uri forgotPassword = setUrls("/api/auth/forgot-password");
+  static Uri verifyOtp = setUrls("/api/auth/verify-otp");
+  static Uri resetPassword = setUrls("/api/auth/reset-password");
+  static Uri logout = setUrls("/api/auth/logout");
+
+  // -- Home
+  static Uri getBanners = setUrls("/api/get-banners");
+  static Uri getDashboardData = setUrls("/api/get-dashboard-data");
+}

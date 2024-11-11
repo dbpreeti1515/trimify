@@ -1,3 +1,4 @@
+import 'package:desa/features/bottomNavigationBar/views/bottom_navigation_bar_view.dart';
 import 'package:desa/utils/routes/app_pages.dart';
 import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/utils/components/buttons/customeElevatedButton.dart';
@@ -36,7 +37,8 @@ class LoginScreenView extends GetView<LoginScreenController> {
                 CustomeButton(
                   text: 'Login',
                   onPressed: () {
-                    Get.toNamed(Routes.BOTTOM_NAVIGATION_BAR);
+                    // Get.toNamed(Routes.BOTTOM_NAVIGATION_BAR);
+                    Get.to(BottomNavigationBarView());
                   },
                 ),
               ],

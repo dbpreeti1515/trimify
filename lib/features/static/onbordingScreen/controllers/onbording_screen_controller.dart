@@ -1,6 +1,7 @@
 import 'package:desa/utils/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 
 class OnboardingScreenController extends GetxController {
   // Varibales
@@ -19,9 +20,11 @@ class OnboardingScreenController extends GetxController {
   }
 
   // Navigate too next page
-  void nextPage() {
+  void nextPage(BuildContext context) {
     if (currentIndex.value == 2) {
-      Get.toNamed(Routes.LOGIN_SCREEN);
+      // Get.toNamed(Routes.LOGIN_SCREEN);
+      context.go(AppRoutes.LOGIN_SCREEN);
+
     } else {
       currentIndex.value = currentIndex.value + 1;
       pageController.nextPage(

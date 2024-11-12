@@ -1,16 +1,15 @@
-import 'package:desa/features/bottomNavigationBar/views/bottom_navigation_bar_view.dart';
 import 'package:desa/utils/routes/app_pages.dart';
 import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/utils/components/buttons/customeElevatedButton.dart';
 import 'package:desa/utils/components/text/app_text.dart';
 import 'package:desa/utils/components/textfields/customeTextField.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import '../../controllers/login_screen_controller.dart';
 
-class LoginScreenView extends GetView<LoginScreenController> {
-  const LoginScreenView({super.key});
-
+class LoginScreenView extends StatelessWidget {
+   LoginScreenView({super.key});
+LoginScreenController controller = LoginScreenController();
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
@@ -32,13 +31,12 @@ class LoginScreenView extends GetView<LoginScreenController> {
                 SizedBox(height: width * 0.07),
                 _buildLoginFields(),
                 SizedBox(height: width * 0.025),
-                _buildForgotPassword(width),
+                _buildForgotPassword(width,context),
                 SizedBox(height: width * 0.025),
                 CustomeButton(
                   text: 'Login',
                   onPressed: () {
-                    // Get.toNamed(Routes.BOTTOM_NAVIGATION_BAR);
-                    Get.to(BottomNavigationBarView());
+                    context.go(AppRoutes.BOTTOM_NAVIGATION_BAR);
                   },
                 ),
               ],
@@ -99,13 +97,14 @@ class LoginScreenView extends GetView<LoginScreenController> {
   }
 
   // Private method for Forgot Password text
-  Widget _buildForgotPassword(double width) {
+  Widget _buildForgotPassword(double width,BuildContext context) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.end,
       children: [
         InkWell(
           onTap: () {
-            Get.toNamed(Routes.FORGOT_PASSWORD_SCREEN);
+            // Get.toNamed(Routes.FORGOT_PASSWORD_SCREEN);
+       context.push(AppRoutes.FORGOT_PASSWORD_SCREEN);
           },
           child: MyManropeText(
             text: 'Forgot Password?',

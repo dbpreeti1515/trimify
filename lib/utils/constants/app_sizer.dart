@@ -6,8 +6,8 @@ class AppRes {
   static late double height;
   static late BuildContext appContext;
   AppRes.init(this.context) {
-    width = MediaQuery.of(context).size.width;
-    height = MediaQuery.of(context).size.height;
+    width = MediaQuery.sizeOf(context).width;
+    height = MediaQuery.sizeOf(context).height;
     appContext = context;
   }
 }
@@ -23,8 +23,11 @@ class AppSizer {
   static const double md = 16.0;
   static const double lg = 24.0;
   static const double xl = 32.0;
+
   static double horizontal20 = width * 0.05;
   static double horizontal10 = width * 0.025;
+  static double horizontal5 = width * 0.0125;
+  static double horizontal1 = width * 0.01;
 
   // Vertical spacing With height
   static double vertical30 = height * 0.075;
@@ -32,6 +35,7 @@ class AppSizer {
   static double vertical15 = height * 0.0375;
   static double vertical10 = height * 0.025;
   static double vertical5 = height * 0.0125;
+  static double vertical1 = height * 0.008;
 
   // Icon sizes
   static const double iconXs = 12.0;
@@ -41,6 +45,7 @@ class AppSizer {
 
   // Font sizes
   // Calculate scaled font sizes based on screen width
+  static double fontSize30 = width * 0.078;
   static double fontSize28 = width * 0.071;
   static double fontSize26 = width * 0.065;
   static double fontSize24 = width * 0.061;

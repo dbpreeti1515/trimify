@@ -20,6 +20,15 @@ LoginScreenController controller = LoginScreenController();
       backgroundColor: AppColor.appBackgroundColor,
       body: Stack(
         children: [
+          Align(
+            alignment: Alignment.bottomCenter,
+            child: Image.asset(
+              'assets/onbordingScreen/Login.png',
+              width: width,
+              height: height*0.42,
+              fit: BoxFit.fill,
+            ),
+          ),
           Padding(
             padding: EdgeInsets.symmetric(
               vertical: height * 0.1,
@@ -42,14 +51,7 @@ LoginScreenController controller = LoginScreenController();
               ],
             ),
           ),
-          Align(
-            alignment: Alignment.bottomCenter,
-            child: Image.asset(
-              'assets/onbordingScreen/Login.png',
-              width: width,
-              fit: BoxFit.cover,
-            ),
-          ),
+
         ],
       ),
     );

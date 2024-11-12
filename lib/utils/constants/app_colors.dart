@@ -4,15 +4,21 @@ import 'package:flutter/material.dart';
 
 class AppColor {
   static const Color primaryColor3 = Color(0xFF5AA0C1);
-  static const Color primaryColor1 = Color(0xFF002538); // H1 & Login Button Colour
+  static const Color primaryColor1 =
+      Color(0xFF002538); // H1 & Login Button Colour
   static const Color primaryColor2 = Color(0xFF007FC0); // H2 Colour
-  static const Color appBackgroundColor = Color(0xFFFAFAFA); // App Background Colour
+  static const Color appBackgroundColor =
+      Color(0xFFFAFAFA); // App Background Colour
+  static const Color darkGreyColor = Color(0xFF2B2829); // App Background Colour
+  static const Color cardOrange = Color(0xFFDC6B1B); // App Background Colour
+  static const Color cardGreen = Color(0xFF15B097); // App Background Colour
+  static const Color cardYellow = Color(0xFFEDA145); // App Background Colour
 
-  static const Color bodyTextColor = Color(0xFF5A5555); // Body Text Colour
-  static const Color baseWhiteColor = Color(0xFFFFFFFF); // Base White Colour For Cards
-  static const Color selectDateCalendarFontColor = Color(0xFF433E3F); // Select Date & Calendar No. Font
+  static const Color baseWhiteColor =
+      Color(0xFFFFFFFF); // Base White Colour For Cards
   static const Color greyTextColor = Color(0xFF5A5555); // Body Text Colour
-  static const Color cardBackGroundBlueColor = Color(0xFFE3F6FF); // App Background Colour
+  static const Color cardBackGroundBlueColor =
+      Color(0xFFE3F6FF); // App Background Colour
 
   static const white = Color(0xFFFFFFFF);
   static const transparent = Colors.transparent;

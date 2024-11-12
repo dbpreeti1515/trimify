@@ -4,10 +4,13 @@ import 'package:desa/utils/components/text/app_text.dart';
 import 'package:desa/utils/components/textfields/customeTextField.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import '../../controllers/forgot_password_screen_controller.dart';
 
-class ForgotPasswordScreenView extends GetView<ForgotPasswordScreenController> {
-  const ForgotPasswordScreenView({super.key});
+class ForgotPasswordScreenView extends StatelessWidget {
+  ForgotPasswordScreenView({super.key});
+
+  ForgotPasswordScreenController controller = ForgotPasswordScreenController();
 
   @override
   Widget build(BuildContext context) {
@@ -30,7 +33,7 @@ class ForgotPasswordScreenView extends GetView<ForgotPasswordScreenController> {
                   size: width * 0.045,
                 ),
                 onPressed: () {
-                  Get.back();
+                  context.pop();
                 },
               ),
             ),

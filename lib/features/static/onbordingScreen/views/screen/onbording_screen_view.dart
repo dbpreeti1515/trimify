@@ -6,7 +6,7 @@ import 'package:get/get.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 import '../../controllers/onbording_screen_controller.dart';
 
-class OnboardingScreenView extends GetView<OnboardingScreenController> {
+class OnboardingScreenView extends StatelessWidget {
   OnboardingScreenView({super.key});
 
   final PageController pageController = PageController();
@@ -22,6 +22,7 @@ class OnboardingScreenView extends GetView<OnboardingScreenController> {
     'Stay on track with reminders for your medicines and workouts. We’ll keep you up-to-date.',
   ];
 
+  OnboardingScreenController controller = OnboardingScreenController();
   @override
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
@@ -62,7 +63,7 @@ class OnboardingScreenView extends GetView<OnboardingScreenController> {
             alignment: Alignment.bottomRight,
             child: InkWell(
               onTap: () {
-                controller.nextPage();
+                controller.nextPage(context);
               },
               child: Container(
                 margin: EdgeInsets.symmetric(
@@ -114,7 +115,7 @@ class OnboardingScreenView extends GetView<OnboardingScreenController> {
               fontSize: screenWidth * 0.035,
             ),
             SizedBox(height: screenHeight * 0.018),
-            const OnBoradingDotNavigation(),
+             OnBoradingDotNavigation(),
           ],
         ),
       ),
@@ -122,9 +123,10 @@ class OnboardingScreenView extends GetView<OnboardingScreenController> {
   }
 }
 
-class OnBoradingDotNavigation extends GetView<OnboardingScreenController> {
-  const OnBoradingDotNavigation({super.key});
+class OnBoradingDotNavigation extends StatelessWidget {
+   OnBoradingDotNavigation({super.key});
 
+  OnboardingScreenController controller = OnboardingScreenController();
   @override
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;

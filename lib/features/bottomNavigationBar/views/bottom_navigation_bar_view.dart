@@ -6,7 +6,7 @@ import 'package:get/get.dart';
 
 import '../controllers/bottom_navigation_bar_controller.dart';
 
-class BottomNavigationBarView extends GetView<BottomNavigationBarController> {
+class BottomNavigationBarView extends StatelessWidget{
    BottomNavigationBarView({super.key});
 
   BottomNavigationBarController controller  = BottomNavigationBarController();

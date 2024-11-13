@@ -2,6 +2,8 @@ import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/utils/components/text/app_text.dart';
 import 'package:flutter/material.dart';
 
+import 'package:flutter/material.dart';
+
 class CustomeButton extends StatelessWidget {
   final String text;
   final VoidCallback onPressed;
@@ -10,6 +12,10 @@ class CustomeButton extends StatelessWidget {
   final Color colour;
   final Color textColour;
   final bool transparent;
+  final double? borderRadius;
+  final double? borderWidth;
+  final Icon? icon; // Optional icon parameter
+  final double? textSize; // Optional text size parameter
 
   const CustomeButton({
     super.key,
@@ -20,34 +26,54 @@ class CustomeButton extends StatelessWidget {
     Color? colour,
     Color? textColour,
     this.transparent = false,
+    this.borderRadius, // Optional user-defined border radius
+    this.borderWidth, // Optional user-defined border width
+    this.icon, // Optional icon
+    this.textSize, // Optional text size
   })  : colour = colour ?? AppColor.primaryColor1,
         textColour = textColour ?? Colors.white;
 
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
-    final borderRadius = size.width * 0.027;
+    final defaultBorderRadius = size.width * 0.027;
+    final defaultBorderWidth = 2.0;
+    final defaultTextSize = size.width * 0.035; // Default text size
 
     return ElevatedButton(
       onPressed: onPressed,
       style: ElevatedButton.styleFrom(
-        backgroundColor: transparent ? Colors.transparent : colour,
+        backgroundColor: colour,
         elevation: 0,
         shadowColor: Colors.transparent,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(borderRadius),
-          side: BorderSide(color: colour, width: 2.0),
+          borderRadius: BorderRadius.circular(
+            borderRadius ?? defaultBorderRadius, // Use user-defined or default
+          ),
+          side: BorderSide(
+            color: AppColor.primaryColor1,
+            width: borderWidth ?? defaultBorderWidth, // Use user-defined or default
+          ),
         ),
         padding: EdgeInsets.symmetric(
           horizontal: horizontalPadding,
           vertical: verticalPadding,
         ),
       ),
-      child: MyManropeText(
-        text: text,
-        fontSize: size.width * 0.035,
-        color: transparent ? colour : textColour,
-        fontWeight: FontWeight.w600,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          MyManropeText(
+            text: text,
+            fontSize: textSize ?? defaultTextSize, // Use user-defined or default text size
+            color: textColour,
+            fontWeight: FontWeight.w600,
+          ),
+          if (icon != null) ...[
+            SizedBox(width: 8.0), // Spacing between text and icon
+            icon!,
+          ],
+        ],
       ),
     );
   }

@@ -60,6 +60,7 @@ flutter:
     - assets/bottomBarSvgIcons/
     - assets/homePageIcons/
     - assets/imgs/
+    - assets/tempicons/
 
   #--------------- LOCAL FONTS ------------------#
 # fonts:

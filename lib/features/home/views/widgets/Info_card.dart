@@ -1,0 +1,67 @@
+import 'package:desa/features/home/views/widgets/circular_icon_container.dart';
+import 'package:desa/utils/components/text/app_text.dart';
+import 'package:desa/utils/constants/app_colors.dart';
+import 'package:desa/utils/constants/app_sizer.dart';
+import 'package:flutter/material.dart';
+
+class InfoCard extends StatelessWidget {
+  final String iconPath;
+  final String title;
+  final String description;
+
+  const InfoCard({
+    super.key,
+    required this.iconPath,
+    required this.title,
+    required this.description,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final width = MediaQuery.of(context).size.width;
+    final height = MediaQuery.of(context).size.height;
+
+    return Container(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(width * 0.025),
+        border: Border.all(
+          width: 0.5,
+          color: AppColor.primaryColor4,
+        ),
+      ),
+      child: SizedBox(
+        width: width * 0.001,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            CircularIconContainer(
+              iconPath: iconPath,
+              backgroundColor: AppColor.cardBackGroundBlueColor,
+            ),
+            SizedBox(height: height * 0.01),
+            MySofiaSansText(
+              text: title,
+              fontSize: AppSizer.fontSize15,
+              fontWeight: FontWeight.w800,
+              maxLines: 1,
+            ),
+
+            SizedBox(height: height * 0.001),
+            SizedBox(
+              width: width * 0.35,
+              child: MyManropeText(
+                text: description,
+                fontWeight: FontWeight.w600,
+                color: AppColor.greyTextColor,
+                fontSize: AppSizer.fontSize10,
+                maxLines: 3,
+                textAlign: TextAlign.center,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

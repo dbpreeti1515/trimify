@@ -86,5 +86,6 @@ class MyManropeText extends StatelessWidget {
       maxLines: maxLines ?? 5,
       overflow: TextOverflow.ellipsis,
     );
+
   }
 }

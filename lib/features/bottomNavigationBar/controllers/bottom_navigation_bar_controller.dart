@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 class BottomNavigationBarController extends GetxController {
   var selectedIndex = 0.obs;
   final List<Widget> screens = [
-    const Center(child: HomeView()),
+     Center(child: HomeView()),
     const Center(child: Text("Search Screen")),
     const Center(child: Text("Notifications Screen")),
     const Center(child: Text("Notifications Screen")),

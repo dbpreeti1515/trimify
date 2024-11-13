@@ -7,6 +7,7 @@ class AppColor {
   static const Color primaryColor1 =
       Color(0xFF002538); // H1 & Login Button Colour
   static const Color primaryColor2 = Color(0xFF007FC0); // H2 Colour
+  static const Color primaryColor4 = Color(0xFFB9E9FF); // H2 Colour
   static const Color appBackgroundColor =
       Color(0xFFFAFAFA); // App Background Colour
   static const Color darkGreyColor = Color(0xFF2B2829); // App Background Colour

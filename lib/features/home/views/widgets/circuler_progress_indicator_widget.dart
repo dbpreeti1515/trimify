@@ -27,7 +27,8 @@ class CircularProgressGauge extends StatelessWidget {
           // Start from the bottom-left (225 degrees)
           endAngle: 30,
           // End at the bottom-right (135 degrees) for 75% of a circle
-          radiusFactor: AppSizer.width*0.0035,
+          radiusFactor: AppSizer.width*0.0033,
+
           // radiusFactor: 1.2,
           showTicks: false,
           showLabels: false,

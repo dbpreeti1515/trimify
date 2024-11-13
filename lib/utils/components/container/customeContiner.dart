@@ -24,7 +24,7 @@ class CustomContainer extends StatelessWidget {
     return Container(
       width: width ?? MediaQuery.of(context).size.width * 0.95,
       // default width if not provided
-      height: height ?? MediaQuery.of(context).size.height * 0.2,
+      // height: height ?? MediaQuery.of(context).size.height * 0.2,
       // default height if not provided
       padding: padding,
       margin: margin,

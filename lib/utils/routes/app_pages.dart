@@ -1,15 +1,12 @@
 import 'package:desa/features/bottomNavigationBar/views/bottom_navigation_bar_view.dart';
 import 'package:desa/features/exericesMeditation/view/screens/fitness_categories_screen.dart';
 import 'package:desa/features/exericesMeditation/view/screens/fitness_category_screen.dart';
-import 'package:desa/features/exericesMeditation/view/screens/fitness_sessions_screen.dart';
 import 'package:desa/features/exericesMeditation/view/screens/fitness_introduction_screen.dart';
 import 'package:desa/features/exericesMeditation/view/screens/fitness_session_screen.dart';
-import 'package:get/get.dart';
+import 'package:desa/features/exericesMeditation/view/screens/fitness_sessions_screen.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../features/authentication/bindings/forgot_password_screen_binding.dart';
 import '../../features/authentication/view/screens/forgot_password_screen_view.dart';
-import '../../features/authentication/bindings/login_screen_binding.dart';
 import '../../features/authentication/view/screens/login_screen_view.dart';
 import '../../features/static/onbordingScreen/views/screen/onbording_screen_view.dart';
 import '../../features/static/splashScreen/views/splash_screen_view.dart';

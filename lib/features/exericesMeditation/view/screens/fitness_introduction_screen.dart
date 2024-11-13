@@ -1,8 +1,5 @@
 import 'package:desa/utils/components/background/custom_background_widget.dart';
-import 'package:desa/utils/components/text/app_text.dart';
 import 'package:desa/utils/constants/app_colors.dart';
-import 'package:desa/utils/constants/app_sizer.dart';
-import 'package:desa/utils/constants/app_strings.dart';
 import 'package:desa/utils/constants/app_svg.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';

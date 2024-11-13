@@ -9,6 +9,10 @@ abstract class AppRoutes {
   static const ONBORDING_SCREEN = '/onbording-screen';
   static const LOGIN_SCREEN = '/login-screen';
   static const FORGOT_PASSWORD_SCREEN = '/forgot-password-screen';
+  // -- Fitness
+  static const fitnessCategoriesScreen = "/fitnessCategoriesScreen";
+  static const fitnessCategoryScreen = "/fitnessCategoryScreen";
+  static const fitnessIntroScreen = "/fitnessIntroScreen";
+  static const fitnessSessionsScreen = "/fitnessSessionsScreen";
+  static const fitnessSessionScreen = "/fitnessSessionScreen";
 }
-
-

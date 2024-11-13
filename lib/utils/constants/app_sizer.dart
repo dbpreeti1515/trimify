@@ -24,6 +24,7 @@ class AppSizer {
   static const double lg = 24.0;
   static const double xl = 32.0;
   static double horizontal20 = width * 0.05;
+  static double horizontal15 = width * 0.037;
   static double horizontal10 = width * 0.025;
 
   // Vertical spacing With height
@@ -31,6 +32,7 @@ class AppSizer {
   static double vertical20 = height * 0.05;
   static double vertical15 = height * 0.0375;
   static double vertical10 = height * 0.025;
+  static double vertical8 = height * 0.02;
   static double vertical5 = height * 0.0125;
 
   // Icon sizes
@@ -41,12 +43,20 @@ class AppSizer {
 
   // Font sizes
   // Calculate scaled font sizes based on screen width
+  static double fontSize40 = width * 0.11;
+  static double fontSize38 = width * 0.095;
+  static double fontSize36 = width * 0.091;
+  static double fontSize34 = width * 0.085;
+  static double fontSize32 = width * 0.081;
+  static double fontSize30 = width * 0.075;
   static double fontSize28 = width * 0.071;
   static double fontSize26 = width * 0.065;
   static double fontSize24 = width * 0.061;
   static double fontSize22 = width * 0.056;
   static double fontSize20 = width * 0.051;
   static double fontSize18 = width * 0.046;
+  static double fontSize17 = width * 0.043;
+
   static double fontSize16 = width * 0.041;
   static double fontSize15 = width * 0.038;
   static double fontSize14 = width * 0.036;

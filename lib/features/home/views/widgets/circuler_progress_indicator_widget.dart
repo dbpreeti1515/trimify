@@ -11,12 +11,12 @@ class CircularProgressGauge extends StatelessWidget {
   final Color shadowColor;
 
   const CircularProgressGauge({
-    Key? key,
+    super.key,
     required this.progress, // Value from 0 to 1 (e.g., 0.86 for 86%)
     this.backgroundColor = AppColor.greyTextColor,
     this.progressColor = AppColor.cardGreen,
     this.shadowColor = AppColor.cardGreen,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

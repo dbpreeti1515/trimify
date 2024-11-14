@@ -376,10 +376,12 @@ class HomeView extends StatelessWidget {
                 ? AppColor.primaryColor1
                 : null,
             onPressed: () {},
-            horizontalPadding: width * 0.05,
+            horizontalPadding: width * 0.035,
+            verticalPadding: AppSizer.height*0.001,
             transparent: controller.selectedIndex.value != -1,
             borderRadius: width * 0.012,
             borderWidth: width * 0.002,
+            textSize: AppSizer.fontSize10,
           ),
         ],
       ),

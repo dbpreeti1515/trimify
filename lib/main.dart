@@ -7,8 +7,7 @@ import 'package:get/get.dart';
 import 'utils/routes/app_pages.dart';
 
 void main() {
-  runApp(
-   const MyApp());
+  runApp(const MyApp());
 }
 
 class MyApp extends StatelessWidget {
@@ -19,7 +18,8 @@ class MyApp extends StatelessWidget {
     // -- Initialize the network manager
     AppRes.init(context);
     Get.put(NetworkManager());
-   return MaterialApp.router(
+    return MaterialApp.router(
+      debugShowCheckedModeBanner: false,
       title: "Application",
       // initialRoute: AppPages.INITIAL,
       // getPages: AppPages.routes,
@@ -28,6 +28,5 @@ class MyApp extends StatelessWidget {
       routerDelegate: AppGoRouter.router.routerDelegate,
       // home: SearchedRidesScreen(),
     );
-
   }
 }

@@ -25,12 +25,14 @@ class AppSizer {
   static const double xl = 32.0;
 
   static double horizontal20 = width * 0.05;
+  static double horizontal15 = width * 0.04;
   static double horizontal10 = width * 0.025;
   static double horizontal5 = width * 0.0125;
   static double horizontal1 = width * 0.01;
 
   // Vertical spacing With height
   static double vertical30 = height * 0.075;
+  static double vertical25 = height * 0.06;
   static double vertical20 = height * 0.05;
   static double vertical15 = height * 0.0375;
   static double vertical10 = height * 0.025;

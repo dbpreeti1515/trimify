@@ -57,11 +57,11 @@ class ActionListTile extends StatelessWidget {
   final double iconSize;
 
   const ActionListTile({
-    Key? key,
+    super.key,
     required this.title,
     required this.onTap,
     this.iconSize = 16.0,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

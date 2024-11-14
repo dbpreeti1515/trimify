@@ -11,13 +11,13 @@ class DietSummaryContainer extends StatelessWidget {
   final Color progressColor; // Single color for border, progress, and shadow
 
   const DietSummaryContainer({
-    Key? key,
+    super.key,
     required this.title,
     required this.mainContent,
     required this.subtitle,
     required this.progress,
     this.progressColor = AppColor.cardGreen,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

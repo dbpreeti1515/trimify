@@ -9,6 +9,12 @@ abstract class AppRoutes {
   static const ONBORDING_SCREEN = '/onbording-screen';
   static const LOGIN_SCREEN = '/login-screen';
   static const FORGOT_PASSWORD_SCREEN = '/forgot-password-screen';
+  static const NUTRITION_PROGRAM_SCREEN = '/nutrition-program-screen';
+  static const APPROVE_FOOD_SCREEN = '/approve-food-screen';
+  static const NON_APPROVE_FOOD_SCREEN = '/non-approve-food-screen';
+  static const FOOD_DETAIL_SCREEN = '/food-detail-screen';
+  static const DIET_MEAL_PLAN_RECIPES_SCREEN = '/diet-meal-plan-recipes-screen';
+  static const WEAK_DIET_MEAL_PLAN__SCREEN = '/weak-diet-meal-plan-screen';
 }
 
 

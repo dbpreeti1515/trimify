@@ -1,19 +1,20 @@
 import 'package:desa/features/nutrition/controller/nutrition_controller.dart';
-import 'package:desa/features/nutrition/widget/custome_dropDown.dart';
+import 'package:desa/utils/customeDropDown/custome_dropDown.dart';
 import 'package:desa/utils/components/text/app_text.dart';
 import 'package:desa/utils/components/textfields/search_text_fielt.dart';
 import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
+import 'package:desa/utils/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 
 class NutritionScreen extends StatelessWidget {
   const NutritionScreen({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    // Initialize the controller
     final NutritionController controller = Get.put(NutritionController());
 
     return Scaffold(
@@ -40,7 +41,6 @@ class NutritionScreen extends StatelessWidget {
       //     backgroundColor: Colors.blue,
       //   ),
       // ),
-
       body: SafeArea(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -64,60 +64,69 @@ class NutritionScreen extends StatelessWidget {
               ),
             ),
 
-            Padding(
-              padding: EdgeInsets.only(
-                top: controller.isSearchFocused.value
-                    ? 1.5
-                    : AppSizer.vertical25,
-                left: AppSizer.horizontal20,
-                right: AppSizer.horizontal20,
-              ),
-              child: Obx(
-                () => controller.isSearchFocused.value
-                    ? SizedBox()
-                    : FadeTransition(
-                        opacity: controller.fadeAnimation,
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            MySofiaSansText(
-                              text: 'Eat Smart, Drink Smart',
-                              fontSize: AppSizer.fontSize30,
-                            ),
-                            SizedBox(height: AppSizer.height * 0.01),
-                            MyManropeText(
-                              text:
-                                  'Optimise your nutrition and hydration for a healthier you.',
-                              color: AppColor.greyTextColor,
-                              fontSize: AppSizer.fontSize12,
-                              fontWeight: FontWeight.w600,
-                            ),
-                            SizedBox(height: AppSizer.height * 0.02),
-                          ],
+            Obx(
+              () => Padding(
+                padding: EdgeInsets.only(
+                  top: controller.isSearchFocused.value
+                      ? 1.5
+                      : AppSizer.vertical25,
+                  left: AppSizer.horizontal20,
+                  right: AppSizer.horizontal20,
+                ),
+                child: Obx(
+                  () => controller.isSearchFocused.value
+                      ? SizedBox()
+                      : FadeTransition(
+                          opacity: controller.fadeAnimation,
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              MySofiaSansText(
+                                text: 'Eat Smart, Drink Smart',
+                                fontSize: AppSizer.fontSize30,
+                              ),
+                              SizedBox(height: AppSizer.height * 0.01),
+                              MyManropeText(
+                                text:
+                                    'Optimise your nutrition and hydration for a healthier you.',
+                                color: AppColor.greyTextColor,
+                                fontSize: AppSizer.fontSize12,
+                                fontWeight: FontWeight.w600,
+                              ),
+                              SizedBox(height: AppSizer.height * 0.02),
+
+                            ],
+                          ),
                         ),
-                      ),
+                ),
               ),
             ),
+
             // Search Field
-            Padding(
-              padding:  EdgeInsets.only(  left: AppSizer.horizontal20,
-                right: AppSizer.horizontal20,),
-              child: SizedBox(
-                height: AppSizer.height * 0.055,
+
+            Container(
+              // color: Colors.blue,
+              height: AppSizer.height * 0.065,
+              child: Padding(
+                padding: EdgeInsets.symmetric(horizontal: AppSizer.horizontal20,vertical: AppSizer.height*0.001),
+                // padding: EdgeInsets.only(
+                //   left: AppSizer.horizontal20,
+                //   right: AppSizer.horizontal20,
+                // ),
                 child: Stack(
                   children: [
                     AnimatedBuilder(
                       animation: controller.positionAnimation,
                       builder: (context, child) {
-                        return Positioned(
-                          top: controller.isSearchFocused.value
-                              ? AppSizer.height *
-                                  controller.positionAnimation.value
-                              : 0,
-                          left: 0,
-                          right: 0,
-                          child: child!,
-                        );
+                        return Obx(() => Positioned(
+                              top: controller.isSearchFocused.value
+                                  ? AppSizer.height *
+                                      controller.positionAnimation.value
+                                  : 0,
+                              left: 0,
+                              right: 0,
+                              child: child!,
+                            ));
                       },
                       child: MySearchTextFeild(
                         hintText: 'Search for food, meals, or ingredients...',
@@ -134,17 +143,15 @@ class NutritionScreen extends StatelessWidget {
                           ),
                         ),
                         suffix: Obx(
-                              () => controller.isSearchFocused.value
-                              ? Container(
-                            child: CustomDropdown(
-                              items: ['Breakfast', 'Lunch', 'Dinner'],
-                              selectedValue: controller.selectedMealType.value,
-                              onSelected: controller.updateMealType,
-                            ),
-                          )
+                          () => controller.isSearchFocused.value
+                              ? CustomDropdown(
+                                items: ['Breakfast', 'Lunch', 'Dinner'],
+                                selectedValue:
+                                    controller.selectedMealType.value,
+                                onSelected: controller.updateMealType,
+                              )
                               : SizedBox(), // Use an empty SizedBox instead of null
                         ),
-
                       ),
                     ),
                   ],
@@ -156,8 +163,11 @@ class NutritionScreen extends StatelessWidget {
               () => controller.isSearchFocused.value
                   ? Expanded(
                       child: Padding(
-                        padding:  EdgeInsets.only(  left: AppSizer.horizontal20,
-                          right: AppSizer.horizontal20,),                        child: ListView.builder(
+                        padding: EdgeInsets.only(
+                          left: AppSizer.horizontal20,
+                          right: AppSizer.horizontal20,
+                        ),
+                        child: ListView.builder(
                           itemCount: 50,
                           itemBuilder: (context, index) {
                             return Column(
@@ -169,12 +179,12 @@ class NutritionScreen extends StatelessWidget {
                                 Container(
                                   height: 50,
                                   width: AppSizer.width,
-                                  color: Colors.red,
+                                  color: Colors.white,
                                 ),
                                 Container(
                                   height: 10,
                                   width: AppSizer.width,
-                                  color: Colors.green,
+                                  color: Colors.white,
                                 ),
                               ],
                             );
@@ -190,7 +200,7 @@ class NutritionScreen extends StatelessWidget {
                             padding: EdgeInsets.symmetric(
                                 vertical: AppSizer.height * 0.015),
                             child: _buildGridInfoCards(
-                                AppSizer.width, AppSizer.height),
+                                AppSizer.width, AppSizer.height,context),
                           ),
                         ),
                       ),
@@ -220,82 +230,179 @@ class NutritionScreen extends StatelessWidget {
   //       : null;);
   // }
 
-  Widget _buildGridInfoCards(double width, double height) {
+  Widget _buildGridInfoCards(double width, double height,BuildContext context) {
     return GridView.builder(
       physics: const NeverScrollableScrollPhysics(),
       shrinkWrap: true,
       padding: EdgeInsets.all(width * 0.02),
       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 2,
-        crossAxisSpacing: width * 0.045,
-        mainAxisSpacing: height * 0.022,
-        childAspectRatio: width / (height * 0.37),
+
+        crossAxisSpacing: width * 0.04,
+        mainAxisSpacing: height * 0.015,
+
+        childAspectRatio: width / (height * 0.325),
       ),
       itemCount: 8,
       itemBuilder: (context, index) {
-        return Container(
-          decoration: BoxDecoration(
-            color: Colors.red,
-            borderRadius: BorderRadius.circular(AppSizer.width * 0.025),
-          ),
-          child: Stack(
-            children: [
-              ClipRRect(
-                borderRadius: BorderRadius.circular(AppSizer.width * 0.025),
-                child: AspectRatio(
-                  aspectRatio: width / (height * 0.37),
-                  child: Image.asset(
-                    'assets/tempicons/image.png',
-                    fit: BoxFit.cover,
-                  ),
-                ),
-              ),
-              // Gradient Overlay
-              Positioned(
-                top: 0,
-                left: 0,
-                right: 0,
-                child: Container(
-                  height: height * 0.15,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(AppSizer.width * 0.025),
-                    gradient: LinearGradient(
-                      begin: Alignment.bottomCenter,
-                      end: Alignment.topCenter,
-                      colors: [
-                        AppColor.primaryColor1.withOpacity(0.9),
-                        AppColor.primaryColor1.withOpacity(0.8),
-                        AppColor.primaryColor1.withOpacity(0.6),
-                        AppColor.primaryColor1.withOpacity(0.4),
-                        AppColor.primaryColor1.withOpacity(0.3),
-                        AppColor.primaryColor1.withOpacity(0.2),
-                        AppColor.primaryColor1.withOpacity(0.1),
-                        Colors.transparent,
-                      ],
+        return InkWell(
+          onTap: (){
+            context.push(AppRoutes.NUTRITION_PROGRAM_SCREEN);
+          },
+          child: Container(
+            decoration: BoxDecoration(
+              color: Colors.red,
+              borderRadius: BorderRadius.circular(AppSizer.width * 0.025),
+            ),
+            child: Stack(
+              children: [
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(AppSizer.width * 0.025),
+                  child: AspectRatio(
+                    aspectRatio: width / (height * 0.325),
+                    child: Image.asset(
+                      'assets/tempicons/image.png',
+                      fit: BoxFit.cover,
                     ),
                   ),
                 ),
-              ),
-              // Optional Text or Icons over the gradient
-              Positioned(
-                  left: width * 0.03,
-                  right: width * 0.03,
-                  bottom: height * 0.015,
-                  child: SizedBox(
-                    width: width * 0.4,
-                    child: MySofiaSansText(
-                      text: '8-week weight loss program',
-                      color: Colors.white,
-                      maxLines: 2,
-                      fontSize: AppSizer.fontSize16,
+                // Gradient Overlay
+                Positioned(
+                  top: 0,
+                  left: 0,
+                  right: 0,
+                  child: Container(
+                    height: height * 0.15,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(AppSizer.width * 0.025),
+                      gradient: LinearGradient(
+                        begin: Alignment.bottomCenter,
+                        end: Alignment.topCenter,
+                        colors: [
+                          AppColor.primaryColor1.withOpacity(0.9),
+                          // Darker at the top
+                          AppColor.primaryColor1.withOpacity(0.8),
+                          // Darker at the top
+                          AppColor.primaryColor1.withOpacity(0.6),
+                          // Darker at the top
+                          AppColor.primaryColor1.withOpacity(0.4),
+                          // Darker at the top
+                          AppColor.primaryColor1.withOpacity(0.3),
+                          // Darker at the top
+                          AppColor.primaryColor1.withOpacity(0.2),
+                          // Darker at the top
+                          AppColor.primaryColor1.withOpacity(0.1),
+                          // Darker at the top
+                          Colors.transparent,
+                          // Transparent at the bottom
+                        ],
+                      ),
                     ),
-                  )),
-            ],
+                  ),
+                ),
+
+                // Optional Text or Icons over the gradient
+                Positioned(
+                    left: width * 0.03,
+                    right: width * 0.03,
+                    bottom: height * 0.015,
+                    child: SizedBox(
+                      width: width * 0.4,
+                      child: MySofiaSansText(
+                        text: '8-week weight loss program',
+                        color: Colors.white,
+                        maxLines: 2,
+                        fontSize: AppSizer.fontSize16,
+                      ),
+                    )),
+              ],
+            ),
           ),
         );
       },
     );
   }
+
+
+
+
+
+  // Widget _buildGridInfoCards(double width, double height) {
+  //   return GridView.builder(
+  //     physics: const NeverScrollableScrollPhysics(),
+  //     shrinkWrap: true,
+  //     padding: EdgeInsets.all(width * 0.02),
+  //     gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+  //       crossAxisCount: 2,
+  //       crossAxisSpacing: width * 0.045,
+  //       mainAxisSpacing: height * 0.022,
+  //       childAspectRatio: width / (height * 0.37),
+  //     ),
+  //     itemCount: 8,
+  //     itemBuilder: (context, index) {
+  //       return Container(
+  //         decoration: BoxDecoration(
+  //           color: Colors.red,
+  //           borderRadius: BorderRadius.circular(AppSizer.width * 0.025),
+  //         ),
+  //         child: Stack(
+  //           children: [
+  //             ClipRRect(
+  //               borderRadius: BorderRadius.circular(AppSizer.width * 0.025),
+  //               child: AspectRatio(
+  //                 aspectRatio: width / (height * 0.37),
+  //                 child: Image.asset(
+  //                   'assets/tempicons/image.png',
+  //                   fit: BoxFit.cover,
+  //                 ),
+  //               ),
+  //             ),
+  //             // Gradient Overlay
+  //             Positioned(
+  //               top: 0,
+  //               left: 0,
+  //               right: 0,
+  //               child: Container(
+  //                 height: height * 0.15,
+  //                 decoration: BoxDecoration(
+  //                   borderRadius: BorderRadius.circular(AppSizer.width * 0.025),
+  //                   gradient: LinearGradient(
+  //                     begin: Alignment.bottomCenter,
+  //                     end: Alignment.topCenter,
+  //                     colors: [
+  //                       AppColor.primaryColor1.withOpacity(0.9),
+  //                       AppColor.primaryColor1.withOpacity(0.8),
+  //                       AppColor.primaryColor1.withOpacity(0.6),
+  //                       AppColor.primaryColor1.withOpacity(0.4),
+  //                       AppColor.primaryColor1.withOpacity(0.3),
+  //                       AppColor.primaryColor1.withOpacity(0.2),
+  //                       AppColor.primaryColor1.withOpacity(0.1),
+  //                       Colors.transparent,
+  //                     ],
+  //                   ),
+  //                 ),
+  //               ),
+  //             ),
+  //             // Optional Text or Icons over the gradient
+  //             Positioned(
+  //                 left: width * 0.03,
+  //                 right: width * 0.03,
+  //                 bottom: height * 0.015,
+  //                 child: SizedBox(
+  //                   width: width * 0.4,
+  //                   child: MySofiaSansText(
+  //                     text: '8-week weight loss program',
+  //                     color: Colors.white,
+  //                     maxLines: 2,
+  //                     fontSize: AppSizer.fontSize16,
+  //                   ),
+  //                 )),
+  //           ],
+  //         ),
+  //       );
+  //     },
+  //   );
+  // }
 }
 
 // class NutritionScreen extends StatefulWidget {

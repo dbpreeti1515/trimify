@@ -24,6 +24,8 @@ class AppSizer {
   static const double lg = 24.0;
   static const double xl = 32.0;
 
+
+  static double horizontal22 = width * 0.06;
   static double horizontal20 = width * 0.05;
   static double horizontal15 = width * 0.04;
   static double horizontal10 = width * 0.025;
@@ -36,7 +38,9 @@ class AppSizer {
   static double vertical20 = height * 0.05;
   static double vertical15 = height * 0.0375;
   static double vertical10 = height * 0.025;
+  static double vertical6 = height * 0.015;
   static double vertical5 = height * 0.0125;
+  static double vertical2 = height * 0.01;
   static double vertical1 = height * 0.008;
 
   // Icon sizes

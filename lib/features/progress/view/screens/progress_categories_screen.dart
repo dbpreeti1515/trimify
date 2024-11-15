@@ -7,8 +7,8 @@ import 'package:desa/utils/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-class FitnessCategoriesScreen extends StatelessWidget {
-  const FitnessCategoriesScreen({super.key});
+class ProgressCategoriesScreen extends StatelessWidget {
+  const ProgressCategoriesScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -19,42 +19,41 @@ class FitnessCategoriesScreen extends StatelessWidget {
       body: SafeArea(
         child: Padding(
           padding: EdgeInsets.symmetric(
-            horizontal: AppSizer.horizontal20,
+            horizontal: AppSizer.horizontal15,
             vertical: AppSizer.vertical10,
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SizedBox(height: height * 0.034),
+              SizedBox(height: height * 0.02),
               MySofiaSansText(
-                text: AppStrings.exericesMeditationHeading,
+                text: AppStrings.progressHeading,
                 fontSize: AppSizer.fontSize30,
-                height: width * 0.0027,
                 fontWeight: FontWeight.w800,
               ),
               SizedBox(height: height * 0.01),
               MyManropeText(
-                text: AppStrings.exericesMeditationSubHeading,
+                text: AppStrings.progressSubheading,
                 color: AppColor.bodyTextColor,
                 height: width * 0.004,
                 fontWeight: FontWeight.w700,
                 fontSize: AppSizer.fontSize12,
               ),
-              SizedBox(height: height * 0.034),
+              SizedBox(height: height * 0.03),
               buildSections(
                 context,
-                AppStrings.fitzone,
-                AppStrings.fitzoneHeading,
-                AppImages.fitZone,
+                AppStrings.myNutritionDiaryHeading,
+                AppStrings.myNutritionDiarySubheading,
+                AppImages.nutritionBanner,
                 () => context.push(AppRoutes.fitnessCategoryScreen),
               ),
-              SizedBox(height: height * 0.025),
+              SizedBox(height: height * 0.02),
               buildSections(
                 context,
-                AppStrings.calmCorner,
-                AppStrings.calmCornerHeading,
-                AppImages.clamCorner,
-                () {},
+                AppStrings.waterMoniter,
+                AppStrings.waterMoniterSubHeading,
+                AppImages.waterBanner,
+                () => context.push(AppRoutes.waterMonitorScreen),
               )
             ],
           ),
@@ -76,10 +75,10 @@ class FitnessCategoriesScreen extends StatelessWidget {
       onTap: onTap,
       child: Container(
         width: double.infinity,
-        height: height * 0.23,
+        height: height * 0.21,
         padding: EdgeInsets.all(AppSizer.horizontal15),
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(8),
           image: DecorationImage(
             image: AssetImage(image),
             fit: BoxFit.cover,
@@ -97,13 +96,13 @@ class FitnessCategoriesScreen extends StatelessWidget {
               fontWeight: FontWeight.bold,
               color: AppColor.white,
             ),
-            SizedBox(height: height * 0.006),
+            SizedBox(height: height * 0.005),
             MyManropeText(
               text: subHeading,
-              height: width * 0.004,
+              height: width * 0.0036,
               fontWeight: FontWeight.w500,
               fontSize: AppSizer.fontSize11,
-              color: AppColor.white,
+              color: AppColor.white.withOpacity(0.8),
             ),
           ],
         ),

@@ -21,4 +21,8 @@ class AppColor {
   static const transparent = Colors.transparent;
   static const black = Colors.black;
   static const grey = Color(0xFFB3B3B3);
+
+  static const calories = Color(0xFF15B097);
+  static const fat = Color(0xFFDC6B1B);
+  static const cabs = Color(0xFFEDA145);
 }

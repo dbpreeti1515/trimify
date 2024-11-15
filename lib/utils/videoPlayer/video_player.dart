@@ -1,5 +1,5 @@
 import 'package:chewie/chewie.dart';
-import 'package:desa/features/exericesMeditation/controllers/app_video_player_controller.dart';
+import 'package:desa/features/fitness/controllers/app_video_player_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 

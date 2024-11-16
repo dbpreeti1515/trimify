@@ -38,6 +38,7 @@ class AppSizer {
   static double vertical20 = height * 0.05;
   static double vertical15 = height * 0.0375;
   static double vertical10 = height * 0.025;
+  static double vertical8= height * 0.02;
   static double vertical6 = height * 0.015;
   static double vertical5 = height * 0.0125;
   static double vertical2 = height * 0.01;

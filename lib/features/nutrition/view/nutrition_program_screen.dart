@@ -18,6 +18,7 @@ class NutritionProgramScreen extends StatelessWidget {
           'assets/backGroundImages/nutritionProgram.png',
           width: width,
           height: height,
+          fit: BoxFit.fill,
         ),
         Scaffold(
           backgroundColor: Colors.transparent,
@@ -36,20 +37,20 @@ class NutritionProgramScreen extends StatelessWidget {
           ),
           body: Padding(
             padding: EdgeInsets.symmetric(
-                vertical: height * 0.015, horizontal: width * 0.05),
+                vertical: height * 0.015, horizontal: AppSizer.horizontal20),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 MyManropeText(
                   text: '8-week weight loss program',
-                  fontSize: AppSizer.fontSize22,
+                  fontSize: AppSizer.fontSize20,
                   fontWeight: FontWeight.w800,
                 ),
                 SizedBox(
-                  height: height * 0.02,
+                  height: height * 0.025,
                 ),
                 SizedBox(
-                  height: AppSizer.height * 0.465,
+                  height: AppSizer.height * 0.475,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.center,
                     mainAxisAlignment: MainAxisAlignment.spaceAround,

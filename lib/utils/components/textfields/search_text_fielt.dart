@@ -1,4 +1,5 @@
 import 'package:desa/utils/constants/app_colors.dart';
+import 'package:desa/utils/constants/resuable_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -40,7 +41,7 @@ class MySearchTextFeild extends StatelessWidget {
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
-    double borderRadius = width * 0.035;
+    double borderRadius = width * 0.045;
 
     OutlineInputBorder lineBorder = OutlineInputBorder(
       borderRadius: BorderRadius.circular(borderRadius),
@@ -50,13 +51,17 @@ class MySearchTextFeild extends StatelessWidget {
       ),
     );
     return Container(
+      // height: 80,
+      // decoration: ReusableDecoration.reusableBoxDecoration(
+      //     color: fillColor ?? Colors.white, context: context),
       decoration: BoxDecoration(
         color: fillColor ?? Colors.white,
         borderRadius: BorderRadius.circular(borderRadius),
         boxShadow: [
           BoxShadow(
-            color: AppColor.greyTextColor.withOpacity(0.3), // Shadow color
-            blurRadius: 1, // Spread of the shadow
+
+            color: AppColor.greyTextColor.withOpacity(0.2), // Shadow color
+            blurRadius: 0.5, // Spread of the shadow
             spreadRadius: 0.5, // Extent of the shadow in all directions
           ),
         ],

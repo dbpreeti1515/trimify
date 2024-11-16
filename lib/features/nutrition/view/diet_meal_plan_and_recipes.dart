@@ -11,15 +11,15 @@ class DietMealPlanAndRecipesScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AboutFoodWidget(
-      title: "Approved Foods",
+      title: "Diet Meal Plan / Recipes",
       items: List.generate(
         50,
         (index) => ImageTitleCardData(
           heading: "First Weak",
           svg: "assets/nutritionIcons/index_icon.svg",
-          number: (index+1).toString(),
+          number: (index + 1).toString(),
           onTap: () {
-
+            context.push(AppRoutes.WEAK_DIET_MEAL_PLAN_SCREEN);
           },
         ),
       ),

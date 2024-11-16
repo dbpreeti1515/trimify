@@ -4,7 +4,7 @@ import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 
 class BottomNavigationBarController extends GetxController {
-  var selectedIndex = 1.obs;
+  var selectedIndex = 0.obs;
   final List<Widget> screens = [
      Center(child: HomeView()),
     const Center(child: NutritionScreen()),

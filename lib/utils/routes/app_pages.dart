@@ -1,7 +1,10 @@
 import 'package:desa/features/bottomNavigationBar/views/bottom_navigation_bar_view.dart';
 import 'package:desa/features/nutrition/view/approve_food_Screen.dart';
+import 'package:desa/features/nutrition/view/day_diet_meal_plan_screen.dart';
 import 'package:desa/features/nutrition/view/diet_meal_plan_and_recipes.dart';
 import 'package:desa/features/nutrition/view/food_detail_screen.dart';
+import 'package:desa/features/nutrition/view/food_list_plan_screen.dart';
+import 'package:desa/features/nutrition/view/food_recipes_detail_screen.dart';
 import 'package:desa/features/nutrition/view/non_aprove_food.dart';
 import 'package:desa/features/nutrition/view/nutrition_program_screen.dart';
 import 'package:desa/features/nutrition/view/weak_diet_meal_plan_screen.dart';
@@ -80,8 +83,20 @@ class AppGoRouter {
         builder: (context, state) => DietMealPlanAndRecipesScreen(),
       ),
       GoRoute(
-        path: AppRoutes.WEAK_DIET_MEAL_PLAN__SCREEN,
+        path: AppRoutes.WEAK_DIET_MEAL_PLAN_SCREEN,
         builder: (context, state) => WeakDietMealPlanScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.DAY_DIET_MEAL_PLAN_SCREEN,
+        builder: (context, state) => DayDietMealPlanScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.FOOD_LIST_PLAN_SCREEN,
+        builder: (context, state) => FoodListPlanScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.FOOD_RECIPES_DETAIL_SCREEN,
+        builder: (context, state) => FoodRecipesDetailScreen(),
       ),
       // GoRoute(
       //   path: AppRouter.onBoarding,

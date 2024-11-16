@@ -8,8 +8,7 @@ class AppColor {
   static const Color primaryColor2 = Color(0xFF007FC0); // H2 Colour
   static const Color primaryColor4 = Color(0xFFB9E9FF); // H2 Colour
   static const Color primaryColor5 = Color(0xF004365F); // H2 Colour
-  static const Color appBackgroundColor =
-      Color(0xFFFAFAFA); // App Background Colour
+  static const Color appBackgroundColor = Color(0xFFFAFAFA); // App Background Colour
   static const Color darkGreyColor = Color(0xFF2B2829); // App Background Colour
   static const Color cardOrange = Color(0xFFDC6B1B); // App Background Colour
   static const Color cardGreen = Color(0xFF15B097); // App Background Colour
@@ -18,8 +17,8 @@ class AppColor {
   static const Color baseWhiteColor =
       Color(0xFFFFFFFF); // Base White Colour For Cards
   static const Color greyTextColor = Color(0xFF5A5555); // Body Text Colour
-  static const Color cardBackGroundBlueColor =
-      Color(0xFFE3F6FF); // App Background Colour
+  static const Color cardBackGroundBlueColor = Color(0xFFE3F6FF); // App Background Colour
+  static const Color cardBackGroundBlueColor2 = Color(0xFFF1FBFF); // App Background Colour
 
   static const white = Color(0xFFFFFFFF);
   static const transparent = Colors.transparent;

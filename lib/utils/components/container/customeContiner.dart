@@ -1,3 +1,4 @@
+import 'package:desa/utils/constants/resuable_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'package:desa/utils/constants/app_colors.dart';
 
@@ -28,21 +29,22 @@ class CustomContainer extends StatelessWidget {
       // default height if not provided
       padding: padding,
       margin: margin,
-      decoration: BoxDecoration(
-        color: color ?? AppColor.baseWhiteColor,
-        // default color if not provided
-        borderRadius: BorderRadius.circular(
-            (width ?? MediaQuery.of(context).size.width) * 0.025),
-        // dynamic radius
-        boxShadow: [
-          BoxShadow(
-            color: Colors.grey.withOpacity(0.4),
-            spreadRadius: 0,
-            blurRadius: 5,
-            offset: Offset(0, 0),
-          ),
-        ],
-      ),
+      decoration: ReusableDecoration.reusableBoxDecoration(color: color,context: context),
+      // decoration: BoxDecoration(
+      //   color: color ?? AppColor.baseWhiteColor,
+      //   // default color if not provided
+      //   borderRadius: BorderRadius.circular(
+      //       (width ?? MediaQuery.of(context).size.width) * 0.025),
+      //   boxShadow: [
+      //     BoxShadow(
+      //       color: Colors.grey.withOpacity(0.3),
+      //       spreadRadius: 0.5,
+      //       blurRadius: 0.5,
+      //       offset: Offset(0, 0),
+      //     ),
+      //   ],
+      //
+      // ),
       child: child,
     );
   }

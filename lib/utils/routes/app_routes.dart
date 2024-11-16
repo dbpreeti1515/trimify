@@ -14,7 +14,10 @@ abstract class AppRoutes {
   static const NON_APPROVE_FOOD_SCREEN = '/non-approve-food-screen';
   static const FOOD_DETAIL_SCREEN = '/food-detail-screen';
   static const DIET_MEAL_PLAN_RECIPES_SCREEN = '/diet-meal-plan-recipes-screen';
-  static const WEAK_DIET_MEAL_PLAN__SCREEN = '/weak-diet-meal-plan-screen';
+  static const WEAK_DIET_MEAL_PLAN_SCREEN = '/weak-diet-meal-plan-screen';
+  static const DAY_DIET_MEAL_PLAN_SCREEN = '/day-diet-meal-plan-screen';
+  static const FOOD_LIST_PLAN_SCREEN = '/food-list-plan-screen';
+  static const FOOD_RECIPES_DETAIL_SCREEN = '/food-recipes-detail-screen';
 }
 
 

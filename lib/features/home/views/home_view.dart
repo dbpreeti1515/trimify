@@ -279,13 +279,18 @@ class HomeView extends StatelessWidget {
 
                   // Display the workout session item
                   final session = workoutSessions[index];
-                  return CustomListTile(
-                    iconPath: session.iconPath,
-                    title: session.title,
-                    subtitle: '${session.time} • ${session.kcal}',
-                    onTap: () {
-                      // Define action on tap
-                    },
+                  return Column(
+                    children: [
+                      CustomListTile(
+                        iconPath: session.iconPath,
+                        title: session.title,
+                        subtitle: '${session.time} • ${session.kcal}',
+                        onTap: () {
+                          // Define action on tap
+                        },
+                      ),
+                      Divider()
+                    ],
                   );
                 },
               );

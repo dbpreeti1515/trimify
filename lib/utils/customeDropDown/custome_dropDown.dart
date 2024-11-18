@@ -1,6 +1,7 @@
 import 'package:desa/utils/components/text/app_text.dart';
 import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
+import 'package:desa/utils/constants/resuable_box_decoration.dart';
 import 'package:flutter/material.dart';
 
 class CustomDropdown extends StatefulWidget {
@@ -67,18 +68,8 @@ class _CustomDropdownState extends State<CustomDropdown> {
               horizontal: AppSizer.horizontal5,
             ),
             child: Container(
-              padding: EdgeInsets.symmetric(vertical: 10.0),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(8),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black26,
-                    blurRadius: 8.0,
-                    offset: Offset(0, 2),
-                  ),
-                ],
-              ),
+              padding: EdgeInsets.symmetric(vertical: AppSizer.vertical1),
+              decoration: ReusableDecoration.reusableBoxDecoration(context: context),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: widget.items
@@ -93,11 +84,11 @@ class _CustomDropdownState extends State<CustomDropdown> {
                   child: Container(
                     alignment: Alignment.centerLeft,
                     padding: EdgeInsets.symmetric(
-                        horizontal: 12.0, vertical: 8.0),
+                        horizontal: AppSizer.horizontal10, vertical: AppSizer.vertical6),
                     child: MyManropeText(
                       text: item,
                       color: AppColor.primaryColor2,
-                      fontSize: AppSizer.fontSize11,
+                      fontSize: AppSizer.fontSize12,
                     ),
                   ),
                 ))

@@ -26,37 +26,39 @@ class WeakDietMealPlanScreen extends StatelessWidget {
       "Sunday"
     ];
 
-    return Scaffold(
-      backgroundColor: AppColor.appBackgroundColor,
-      appBar: const TransparentAppBar(),
-      body: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Padding(
-            padding: EdgeInsets.symmetric(
-              horizontal: AppSizer.horizontal22,
-              vertical: AppSizer.vertical10,
+    return SafeArea(
+      child: Scaffold(
+        backgroundColor: AppColor.appBackgroundColor,
+        appBar: const TransparentAppBar(),
+        body: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Padding(
+              padding: EdgeInsets.symmetric(
+                horizontal: AppSizer.horizontal22,
+                vertical: AppSizer.vertical10,
+              ),
+              child: MyManropeText(
+                text: "First Week Diet Meal Plan",
+                fontSize: AppSizer.fontSize20,
+                fontWeight: FontWeight.w900,
+              ),
             ),
-            child: MyManropeText(
-              text: "First Week Diet Meal Plan",
-              fontSize: AppSizer.fontSize20,
-              fontWeight: FontWeight.w900,
+            Expanded(
+              child: ListView.builder(
+                itemCount: days.length, // Use the length of the days list
+                itemBuilder: (context, index) {
+                  return TitleCard(
+                    heading: days[index], // Pass each day as heading
+                    onTap: () {
+                      context.push(AppRoutes.DAY_DIET_MEAL_PLAN_SCREEN);
+                    },
+                  );
+                },
+              ),
             ),
-          ),
-          Expanded(
-            child: ListView.builder(
-              itemCount: days.length, // Use the length of the days list
-              itemBuilder: (context, index) {
-                return TitleCard(
-                  heading: days[index], // Pass each day as heading
-                  onTap: () {
-                    context.push(AppRoutes.DAY_DIET_MEAL_PLAN_SCREEN);
-                  },
-                );
-              },
-            ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

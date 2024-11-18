@@ -1,5 +1,6 @@
 import 'package:desa/features/home/views/home_view.dart';
 import 'package:desa/features/nutrition/view/nutrition_screen.dart';
+import 'package:desa/features/profile/view/profile_screen.dart';
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 
@@ -10,10 +11,10 @@ class BottomNavigationBarController extends GetxController {
     const Center(child: NutritionScreen()),
     const Center(child: Text("Notifications Screen")),
     const Center(child: Text("Notifications Screen")),
-    const Center(child: Text("Profile Screen")),
+    const Center(child: ProfileScreen()),
   ];
 
-  Widget get currentScreen => screens[selectedIndex.value];
+  // Widget get currentScreen => screens[selectedIndex.value];
 
   void changeTabIndex(int index) {
     selectedIndex.value = index;

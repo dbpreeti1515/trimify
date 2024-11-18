@@ -48,7 +48,8 @@ class NutritionScreen extends StatelessWidget {
           children: [
             Obx(
               () => Padding(
-                padding:  EdgeInsets.only(top: AppSizer.height*0.02,left: AppSizer.width*0.03),
+                padding: EdgeInsets.only(
+                    top: AppSizer.height * 0.02, left: AppSizer.width * 0.03),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.start,
                   children: [
@@ -67,8 +68,6 @@ class NutritionScreen extends StatelessWidget {
                 ),
               ),
             ),
-
-
             Obx(
               () => Padding(
                 padding: EdgeInsets.only(
@@ -119,44 +118,47 @@ class NutritionScreen extends StatelessWidget {
                 child: Stack(
                   children: [
                     AnimatedBuilder(
-                      animation: controller.positionAnimation,
-                      builder: (context, child) {
-                        return Obx(() => Positioned(
-                              top: controller.isSearchFocused.value
-                                  ? AppSizer.height *
-                                      controller.positionAnimation.value
-                                  : 0,
-                              left: 0,
-                              right: 0,
-                              child: child!,
-                            ));
-                      },
-                      child: MySearchTextFeild(
-                        hintText: 'Search for food, meals, or ingredients...',
-                        onTap: controller.onSearchTap,
-                        prifix: Padding(
-                          padding: EdgeInsets.symmetric(
-                            vertical: AppSizer.height * 0.009,
-                            horizontal: AppSizer.width * 0.025,
+                        animation: controller.positionAnimation,
+                        builder: (context, child) {
+                          return Obx(() => Positioned(
+                                top: controller.isSearchFocused.value
+                                    ? AppSizer.height *
+                                        controller.positionAnimation.value
+                                    : 0,
+                                left: 0,
+                                right: 0,
+                                child: child!,
+                              ));
+                        },
+                        child: Obx(
+                          () => MySearchTextFeild(
+                            hintText: controller.isSearchFocused.value
+                                ? "Search products..."
+                                : 'Search for food, meals, or ingredients...',
+                            onTap: controller.onSearchTap,
+                            prifix: Padding(
+                              padding: EdgeInsets.symmetric(
+                                vertical: AppSizer.height * 0.009,
+                                horizontal: AppSizer.width * 0.025,
+                              ),
+                              child: SvgPicture.asset(
+                                'assets/nutritionIcons/searchIcon.svg',
+                                width: AppSizer.width * 0.01,
+                                height: AppSizer.height * 0.025,
+                              ),
+                            ),
+                            suffix: Obx(
+                              () => controller.isSearchFocused.value
+                                  ? CustomDropdown(
+                                      items: ['Breakfast', 'Lunch', 'Dinner'],
+                                      selectedValue:
+                                          controller.selectedMealType.value,
+                                      onSelected: controller.updateMealType,
+                                    )
+                                  : SizedBox(), // Use an empty SizedBox instead of null
+                            ),
                           ),
-                          child: SvgPicture.asset(
-                            'assets/nutritionIcons/searchIcon.svg',
-                            width: AppSizer.width * 0.01,
-                            height: AppSizer.height * 0.025,
-                          ),
-                        ),
-                        suffix: Obx(
-                          () => controller.isSearchFocused.value
-                              ? CustomDropdown(
-                                  items: ['Breakfast', 'Lunch', 'Dinner'],
-                                  selectedValue:
-                                      controller.selectedMealType.value,
-                                  onSelected: controller.updateMealType,
-                                )
-                              : SizedBox(), // Use an empty SizedBox instead of null
-                        ),
-                      ),
-                    ),
+                        )),
                   ],
                 ),
               ),
@@ -173,7 +175,6 @@ class NutritionScreen extends StatelessWidget {
                           left: AppSizer.horizontal20,
                           right: AppSizer.horizontal20,
                         ),
-
                         child: ListView.builder(
                           itemCount: 10,
                           itemBuilder: (context, index) {
@@ -186,6 +187,9 @@ class NutritionScreen extends StatelessWidget {
                                   'dfsdfdgggdgdgdfgddsfsd dsfdsds dssdfsdfdsfds sd fsddfgdfgsz s fd bdf bdfbdfb',
                               fats: '20',
                               protein: '20',
+                              onTap: (value) {
+                                print(value);
+                              },
                               // onValueSelected: (value) {},
                             );
                           },

@@ -34,49 +34,51 @@ class DayDietMealPlanScreen extends StatelessWidget {
     var width = MediaQuery.sizeOf(context).width;
     var height = MediaQuery.sizeOf(context).height;
 
-    return Scaffold(
-      backgroundColor: AppColor.appBackgroundColor,
-      appBar: const TransparentAppBar(),
-      body: Padding(
-        padding: EdgeInsets.symmetric(
-          horizontal: AppSizer.horizontal20,
-          vertical: AppSizer.vertical10,
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            MyManropeText(
-              text: "Let’s Configure Your Diet",
-              fontSize: AppSizer.fontSize20,
-              fontWeight: FontWeight.w900,
-            ),
-            SizedBox(
-              height: height * 0.035,
-            ),
-            GridView.builder(
-              physics: const NeverScrollableScrollPhysics(),
-              shrinkWrap: true,
-              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 2,
-                crossAxisSpacing: width * 0.045,
-                mainAxisSpacing: height * 0.02,
-                childAspectRatio: width / (height * 0.32),
+    return SafeArea(
+      child: Scaffold(
+        backgroundColor: AppColor.appBackgroundColor,
+        appBar: const TransparentAppBar(),
+        body: Padding(
+          padding: EdgeInsets.symmetric(
+            horizontal: AppSizer.horizontal20,
+            vertical: AppSizer.vertical10,
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              MyManropeText(
+                text: "Let’s Configure Your Diet",
+                fontSize: AppSizer.fontSize20,
+                fontWeight: FontWeight.w900,
               ),
-              itemCount: 4,
-              itemBuilder: (context, index) {
-                final dayDiet = dayDietList[index];
-                return InkWell(
-                  onTap: () {
-                    context.push(AppRoutes.FOOD_LIST_PLAN_SCREEN);
-                  },
-                  child: DayDietCard(
-                    iconPath: dayDiet['iconPath']!,
-                    title: dayDiet['title']!,
-                  ),
-                );
-              },
-            )
-          ],
+              SizedBox(
+                height: height * 0.035,
+              ),
+              GridView.builder(
+                physics: const NeverScrollableScrollPhysics(),
+                shrinkWrap: true,
+                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 2,
+                  crossAxisSpacing: width * 0.045,
+                  mainAxisSpacing: height * 0.02,
+                  childAspectRatio: width / (height * 0.32),
+                ),
+                itemCount: 4,
+                itemBuilder: (context, index) {
+                  final dayDiet = dayDietList[index];
+                  return InkWell(
+                    onTap: () {
+                      context.push(AppRoutes.FOOD_LIST_PLAN_SCREEN);
+                    },
+                    child: DayDietCard(
+                      iconPath: dayDiet['iconPath']!,
+                      title: dayDiet['title']!,
+                    ),
+                  );
+                },
+              )
+            ],
+          ),
         ),
       ),
     );

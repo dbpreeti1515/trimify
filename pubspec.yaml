@@ -62,6 +62,7 @@ flutter:
     - assets/imgs/
     - assets/tempicons/
     - assets/nutritionIcons/
+    - assets/profileIcons/
 
   #--------------- LOCAL FONTS ------------------#
 # fonts:

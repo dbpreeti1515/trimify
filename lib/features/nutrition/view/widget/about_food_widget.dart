@@ -19,61 +19,63 @@ class AboutFoodWidget extends StatelessWidget {
     final height = MediaQuery.of(context).size.height;
     final width = MediaQuery.of(context).size.width;
 
-    return Stack(
-      children: [
-        Image.asset(
-          'assets/backGroundImages/Approved Foods.png', // Constant background image path
-          width: width,
-          height: height,
-          fit: BoxFit.cover,
-        ),
-        Scaffold(
-          backgroundColor: Colors.transparent,
-          appBar: AppBar(
+    return SafeArea(
+      child: Stack(
+        children: [
+          Image.asset(
+            'assets/backGroundImages/Approved Foods.png', // Constant background image path
+            width: width,
+            height: height,
+            fit: BoxFit.cover,
+          ),
+          Scaffold(
             backgroundColor: Colors.transparent,
-            surfaceTintColor: Colors.transparent,
-            leading: IconButton(
-              icon: Icon(
-                Icons.arrow_back_ios_new,
-                size: width * 0.04,
+            appBar: AppBar(
+              backgroundColor: Colors.transparent,
+              surfaceTintColor: Colors.transparent,
+              leading: IconButton(
+                icon: Icon(
+                  Icons.arrow_back_ios_new,
+                  size: width * 0.04,
+                ),
+                onPressed: () {
+                  Navigator.pop(context); // Constant back action
+                },
               ),
-              onPressed: () {
-                Navigator.pop(context); // Constant back action
-              },
+            ),
+            body: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Padding(
+                  padding: EdgeInsets.symmetric(
+                    vertical: AppSizer.vertical10,
+                    horizontal: AppSizer.horizontal20,
+                  ),
+                  child: MyManropeText(
+                    text: title,
+                    fontWeight: FontWeight.w900,
+                    fontSize: AppSizer.fontSize22,
+                  ),
+                ),
+                Expanded(
+                  child: ListView.builder(
+                    itemCount: items.length,
+                    itemBuilder: (context, index) {
+                      final item = items[index];
+                      return ImageTitleCard(
+                        onTap: item.onTap,
+                        heading: item.heading,
+                        svg: item.svg,
+                        number: item.number,
+                      );
+                    },
+                  ),
+                ),
+              ],
             ),
           ),
-          body: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Padding(
-                padding: EdgeInsets.symmetric(
-                  vertical: AppSizer.vertical10,
-                  horizontal: AppSizer.horizontal20,
-                ),
-                child: MyManropeText(
-                  text: title,
-                  fontWeight: FontWeight.w900,
-                  fontSize: AppSizer.fontSize22,
-                ),
-              ),
-              Expanded(
-                child: ListView.builder(
-                  itemCount: items.length,
-                  itemBuilder: (context, index) {
-                    final item = items[index];
-                    return ImageTitleCard(
-                      onTap: item.onTap,
-                      heading: item.heading,
-                      svg: item.svg,
-                      number: item.number,
-                    );
-                  },
-                ),
-              ),
-            ],
-          ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }

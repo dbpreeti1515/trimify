@@ -8,12 +8,12 @@ import '../controllers/bottom_navigation_bar_controller.dart';
 class BottomNavigationBarView extends StatelessWidget {
   BottomNavigationBarView({super.key});
 
-  BottomNavigationBarController controller = BottomNavigationBarController();
-
+  BottomNavigationBarController controller =
+      Get.put(BottomNavigationBarController());
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Obx(() => controller.currentScreen),
+      body: Obx(() => controller.screens[controller.selectedIndex.value]),
       // dynamically displays selected screen
       bottomNavigationBar: Obx(
         () => BottomNavigationBar(

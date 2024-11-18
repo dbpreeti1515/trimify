@@ -1,3 +1,4 @@
+import 'package:desa/utils/constants/app_sizer.dart';
 import 'package:desa/utils/routes/app_pages.dart';
 import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/utils/components/buttons/customeElevatedButton.dart';
@@ -8,8 +9,10 @@ import 'package:go_router/go_router.dart';
 import '../../controllers/login_screen_controller.dart';
 
 class LoginScreenView extends StatelessWidget {
-   LoginScreenView({super.key});
-LoginScreenController controller = LoginScreenController();
+  LoginScreenView({super.key});
+
+  LoginScreenController controller = LoginScreenController();
+
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
@@ -18,41 +21,43 @@ LoginScreenController controller = LoginScreenController();
 
     return Scaffold(
       backgroundColor: AppColor.appBackgroundColor,
-      body: Stack(
-        children: [
-          Align(
-            alignment: Alignment.bottomCenter,
-            child: Image.asset(
-              'assets/onbordingScreen/Login.png',
-              width: width,
-              height: height*0.42,
-              fit: BoxFit.fill,
-            ),
-          ),
-          Padding(
-            padding: EdgeInsets.symmetric(
-              vertical: height * 0.1,
-              horizontal: width * 0.05,
-            ),
-            child: Column(
-              children: [
-                _buildHeaderText(width),
-                SizedBox(height: width * 0.07),
-                _buildLoginFields(),
-                SizedBox(height: width * 0.025),
-                _buildForgotPassword(width,context),
-                SizedBox(height: width * 0.025),
-                CustomeButton(
-                  text: 'Login',
-                  onPressed: () {
-                    context.go(AppRoutes.BOTTOM_NAVIGATION_BAR);
-                  },
-                ),
-              ],
-            ),
-          ),
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            Padding(
+              padding: EdgeInsets.symmetric(
+                  vertical: AppSizer.vertical10,
 
-        ],
+                  horizontal: AppSizer.horizontal20),
+              child: Column(
+                children: [
+                  SizedBox(height: height * 0.075),
+                  _buildHeaderText(width),
+                  SizedBox(height: height * 0.04),
+                  _buildLoginFields(),
+                  SizedBox(height: height * 0.015),
+                  _buildForgotPassword(width, context),
+                  SizedBox(height: height * 0.01),
+                  CustomeButton(
+                    text: 'Login',
+                    onPressed: () {
+                      context.go(AppRoutes.BOTTOM_NAVIGATION_BAR);
+                    },
+                  ),
+                ],
+              ),
+            ),
+            Align(
+              alignment: Alignment.bottomCenter,
+              child: Image.asset(
+                'assets/onbordingScreen/Login.png',
+                width: width,
+                height: height * 0.42,
+                fit: BoxFit.fill,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -99,14 +104,14 @@ LoginScreenController controller = LoginScreenController();
   }
 
   // Private method for Forgot Password text
-  Widget _buildForgotPassword(double width,BuildContext context) {
+  Widget _buildForgotPassword(double width, BuildContext context) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.end,
       children: [
         InkWell(
           onTap: () {
             // Get.toNamed(Routes.FORGOT_PASSWORD_SCREEN);
-       context.push(AppRoutes.FORGOT_PASSWORD_SCREEN);
+            context.push(AppRoutes.FORGOT_PASSWORD_SCREEN);
           },
           child: MyManropeText(
             text: 'Forgot Password?',

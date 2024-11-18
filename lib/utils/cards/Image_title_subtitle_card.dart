@@ -24,8 +24,9 @@ class ImageTitleSubtitleCard extends StatelessWidget {
     final height = MediaQuery.of(context).size.height;
     final width = MediaQuery.of(context).size.width;
 
-    return InkWell(
+    return GestureDetector(
       onTap: onTap,
+
       child: Container(
         padding: EdgeInsets.symmetric(
           horizontal: AppSizer.horizontal15,

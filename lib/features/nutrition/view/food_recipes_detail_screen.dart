@@ -44,11 +44,11 @@ class FoodRecipesDetailScreen extends StatelessWidget {
       },
     ];
 
-    return Scaffold(
-      backgroundColor: AppColor.appBackgroundColor,
-      // appBar: TransparentAppBar(),
-      body: SafeArea(
-        child: Stack(
+    return SafeArea(
+      child: Scaffold(
+        backgroundColor: AppColor.appBackgroundColor,
+        // appBar: TransparentAppBar(),
+        body: Stack(
           children: [
             SingleChildScrollView(
               child: Column(
@@ -111,7 +111,7 @@ class FoodRecipesDetailScreen extends StatelessWidget {
                           itemBuilder: (context, index) {
                             final item = gridData[
                                 index]; // Get the data for the current grid item
-
+        
                             return Container(
                               padding: EdgeInsets.symmetric(
                                   horizontal: AppSizer.horizontal10),
@@ -213,7 +213,7 @@ class FoodRecipesDetailScreen extends StatelessWidget {
                           physics: NeverScrollableScrollPhysics(),
                           itemBuilder: (context, index) {
                             final item = instructions[index];
-
+        
                             return Padding(
                               padding: EdgeInsets.symmetric(
                                   horizontal: AppSizer.horizontal10,

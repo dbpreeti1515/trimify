@@ -1,6 +1,7 @@
 import 'package:desa/utils/components/text/app_text.dart';
 import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
+import 'package:desa/utils/customeDropDown/search_meal_drop_down.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 class SearchMealCard extends StatefulWidget {
@@ -11,6 +12,8 @@ class SearchMealCard extends StatefulWidget {
   final String fats;
   final String carbs;
   final String calories;
+  final Function(String selectedValue) onTap; // Added onTap callback
+
   const SearchMealCard({
     super.key,
     required this.title,
@@ -20,6 +23,8 @@ class SearchMealCard extends StatefulWidget {
     required this.fats,
     required this.carbs,
     required this.calories,
+   required this.onTap, // Make onTap optional
+
   });
   @override
   _SearchMealCardState createState() => _SearchMealCardState();
@@ -70,15 +75,22 @@ class _SearchMealCardState extends State<SearchMealCard> {
                   maxLines: 1,
                 ),
               ),
-              // RecipeQuantityDropDown(
-              //   items: const ['50 g', '100 g', '150 g', "200 g"],
-              //   selectedValue: selectedValue,
-              //   onSelected: (value) {
-              //     setState(() {
-              //       selectedValue = value;
-              //     });
-              //   },
-              // ),
+
+
+              SearchMealDropDown(
+                  items: const ['50 g', '100 g', '150 g', "200 g"],
+                  selectedValue: selectedValue,
+                  onSelected: (value) {
+                    setState(() {
+                      selectedValue = value;
+
+                        widget.onTap(value); // Pass the value to the parent widget
+
+                    });
+                  },
+
+              )
+
             ],
           ),
           SizedBox(height: height * 0.02),

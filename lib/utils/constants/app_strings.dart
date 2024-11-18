@@ -1,4 +1,5 @@
 class AppStrings {
+
 //Home Screen String
   static const String helloText = 'Hello Omaid';
   static const String greeting = 'Have a good day!';
@@ -18,5 +19,21 @@ class AppStrings {
   static const String discoverMoreSubtitle = 'Overview of Your Meals and Nutrients Today';
   static const String recordWaterButtonText = 'Record water';
   static const String startButtonText = 'Start';
+
+
+  // -- Exercies and Meditation
+  static const String exericesMeditationHeading = "Fitness & Mindfulness";
+  static const String exericesMeditationSubHeading =
+      "Manage your physical and mental wellness with these daily sessions.";
+
+  static const String fitzone = "FitZone";
+  static const String fitzoneHeading =
+      "Push your limits with Personalized workouts designed to build strength and endurance.";
+  static const String fitzoneTitle =
+      "Unleash your power and fuel your fitness journey.";
+
+  static const String calmCorner = "Calm Corner";
+  static const String calmCornerHeading =
+      "Unwind and recharge with soothing meditation sessions for a peaceful mind.";
 
 }

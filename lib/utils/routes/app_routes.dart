@@ -9,6 +9,7 @@ abstract class AppRoutes {
   static const ONBORDING_SCREEN = '/onbording-screen';
   static const LOGIN_SCREEN = '/login-screen';
   static const FORGOT_PASSWORD_SCREEN = '/forgot-password-screen';
+
   static const NUTRITION_PROGRAM_SCREEN = '/nutrition-program-screen';
   static const APPROVE_FOOD_SCREEN = '/approve-food-screen';
   static const NON_APPROVE_FOOD_SCREEN = '/non-approve-food-screen';
@@ -18,6 +19,12 @@ abstract class AppRoutes {
   static const DAY_DIET_MEAL_PLAN_SCREEN = '/day-diet-meal-plan-screen';
   static const FOOD_LIST_PLAN_SCREEN = '/food-list-plan-screen';
   static const FOOD_RECIPES_DETAIL_SCREEN = '/food-recipes-detail-screen';
+
+  // -- Fitness
+  static const fitnessCategoriesScreen = "/fitnessCategoriesScreen";
+  static const fitnessCategoryScreen = "/fitnessCategoryScreen";
+  static const fitnessIntroScreen = "/fitnessIntroScreen";
+  static const fitnessSessionsScreen = "/fitnessSessionsScreen";
+  static const fitnessSessionScreen = "/fitnessSessionScreen";
+
 }
-
-

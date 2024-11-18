@@ -1,5 +1,15 @@
 import 'package:desa/features/bottomNavigationBar/views/bottom_navigation_bar_view.dart';
 
+import 'package:desa/features/fitness/view/screens/fitness_categories_screen.dart';
+import 'package:desa/features/fitness/view/screens/fitness_category_screen.dart';
+import 'package:desa/features/fitness/view/screens/fitness_introduction_screen.dart';
+import 'package:desa/features/fitness/view/screens/fitness_session_screen.dart';
+import 'package:desa/features/fitness/view/screens/fitness_sessions_screen.dart';
+import 'package:desa/features/progress/view/screens/my_nutrition_diary_screen.dart';
+import 'package:desa/features/progress/view/screens/progress_categories_screen.dart';
+import 'package:desa/features/progress/view/screens/water_monitor_screen.dart';
+
+
 import 'package:desa/features/nutrition/view/approve_food_Screen.dart';
 import 'package:desa/features/nutrition/view/day_diet_meal_plan_screen.dart';
 import 'package:desa/features/nutrition/view/diet_meal_plan_and_recipes.dart';
@@ -34,25 +44,24 @@ class AppGoRouter {
         builder: (context, state) => SplashScreenView(),
       ),
       GoRoute(
-        // name: "splash",
         path: AppRoutes.ONBORDING_SCREEN,
         builder: (context, state) => OnboardingScreenView(),
       ),
       GoRoute(
-        // name: "splash",
         path: AppRoutes.LOGIN_SCREEN,
         builder: (context, state) => LoginScreenView(),
       ),
       GoRoute(
-        // name: "splash",
         path: AppRoutes.BOTTOM_NAVIGATION_BAR,
         builder: (context, state) => BottomNavigationBarView(),
       ),
       GoRoute(
-        // name: "splash",
         path: AppRoutes.FORGOT_PASSWORD_SCREEN,
         builder: (context, state) => ForgotPasswordScreenView(),
       ),
+
+      // -- Fitness
+
 
 
       GoRoute(
@@ -107,31 +116,41 @@ class AppGoRouter {
         builder: (context, state) => FoodRecipesDetailScreen(),
 
       // -- FITNESS Screens
+
       GoRoute(
         path: AppRoutes.fitnessCategoriesScreen,
-        //  path: "/",
         builder: (context, state) => const FitnessCategoriesScreen(),
       ),
       GoRoute(
-        //path: "/",
         path: AppRoutes.fitnessCategoryScreen,
         builder: (context, state) => const FitnessCategoryScreen(),
       ),
       GoRoute(
-        //path: "/",
         path: AppRoutes.fitnessIntroScreen,
         builder: (context, state) => const FitnessIntroductionScreen(),
       ),
       GoRoute(
-        //  path: "/",
         path: AppRoutes.fitnessSessionsScreen,
         builder: (context, state) => const FitnessSessionsScreen(),
       ),
       GoRoute(
-        path: "/",
-        // path: AppRoutes.fitnessSessionScreen,
+        path: AppRoutes.fitnessSessionScreen,
         builder: (context, state) => const FitnessSessionScreen(),
 
+      ),
+      // -- Progress
+      GoRoute(
+        path: AppRoutes.progressCategoriesScreen,
+        builder: (context, state) => const ProgressCategoriesScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.myNutritionDiaryScreen,
+        builder: (context, state) => const MyNutritionDiaryScreen(),
+      ),
+      GoRoute(
+        path: "/",
+        //path: AppRoutes.waterMonitorScreen,
+        builder: (context, state) => const WaterMonitorScreen(),
       ),
     ],
   );

@@ -27,4 +27,10 @@ abstract class AppRoutes {
   static const fitnessSessionsScreen = "/fitnessSessionsScreen";
   static const fitnessSessionScreen = "/fitnessSessionScreen";
 
+
+  // -- Progrress
+  static const progressCategoriesScreen = "/progressCategoriesScreen";
+  static const myNutritionDiaryScreen = "/myNutritionDiaryScreen";
+  static const waterMonitorScreen = "/waterMonitorScreen";
+
 }

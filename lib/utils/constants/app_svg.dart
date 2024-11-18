@@ -30,5 +30,11 @@ class AppSvg {
   static const String indexIcon = "assets/fitness/index_icon.svg";
   static const String clockIcon = "assets/fitness/time-line.svg";
   static const String volumeUpIcon = "assets/fitness/volume-up-fill.svg";
+
+  // -- Progress
+  static const String calenderIcon = "assets/progress/svgs/calendar.svg";
+  static const String packetFood = "assets/progress/svgs/food_packet.svg";
+  static const String glassIcon = "assets/progress/svgs/water.svg";
+  static const String drop = "assets/progress/svgs/drop.svg";
 }
 

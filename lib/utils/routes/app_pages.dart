@@ -5,6 +5,8 @@ import 'package:desa/features/fitness/view/screens/fitness_category_screen.dart'
 import 'package:desa/features/fitness/view/screens/fitness_introduction_screen.dart';
 import 'package:desa/features/fitness/view/screens/fitness_session_screen.dart';
 import 'package:desa/features/fitness/view/screens/fitness_sessions_screen.dart';
+import 'package:desa/features/profile/view/change_password_screen.dart';
+import 'package:desa/features/profile/view/notification_setting_screen.dart';
 import 'package:desa/features/progress/view/screens/my_nutrition_diary_screen.dart';
 import 'package:desa/features/progress/view/screens/progress_categories_screen.dart';
 import 'package:desa/features/progress/view/screens/water_monitor_screen.dart';
@@ -105,6 +107,15 @@ class AppGoRouter {
       GoRoute(
         path: AppRoutes.FOOD_RECIPES_DETAIL_SCREEN,
         builder: (context, state) => FoodRecipesDetailScreen(),
+      ),
+
+      GoRoute(
+        path: AppRoutes.CHANGE_PASSWORD_SCREEN,
+        builder: (context, state) => ChangePasswordScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.NOTIFICATION_SETTING_SCREEN,
+        builder: (context, state) => NotificationSettingScreen(),
       ),
       // -- FITNESS Screens
 

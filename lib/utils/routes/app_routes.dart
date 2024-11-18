@@ -19,6 +19,8 @@ abstract class AppRoutes {
   static const DAY_DIET_MEAL_PLAN_SCREEN = '/day-diet-meal-plan-screen';
   static const FOOD_LIST_PLAN_SCREEN = '/food-list-plan-screen';
   static const FOOD_RECIPES_DETAIL_SCREEN = '/food-recipes-detail-screen';
+  static const CHANGE_PASSWORD_SCREEN = '/change-password-screen';
+  static const NOTIFICATION_SETTING_SCREEN = '/notification-setting-screen';
 
   // -- Fitness
   static const fitnessCategoriesScreen = "/fitnessCategoriesScreen";

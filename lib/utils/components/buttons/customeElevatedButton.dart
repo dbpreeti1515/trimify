@@ -1,5 +1,6 @@
 import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/utils/components/text/app_text.dart';
+import 'package:desa/utils/constants/app_sizer.dart';
 import 'package:flutter/material.dart';
 
 import 'package:flutter/material.dart';
@@ -52,7 +53,8 @@ class CustomeButton extends StatelessWidget {
           ),
           side: BorderSide(
             color: AppColor.primaryColor1,
-            width: borderWidth ?? defaultBorderWidth, // Use user-defined or default
+            width: borderWidth ??
+                defaultBorderWidth, // Use user-defined or default
           ),
         ),
         padding: EdgeInsets.symmetric(
@@ -65,7 +67,8 @@ class CustomeButton extends StatelessWidget {
         children: [
           MyManropeText(
             text: text,
-            fontSize: textSize ?? defaultTextSize, // Use user-defined or default text size
+            fontSize: textSize ?? defaultTextSize,
+            // Use user-defined or default text size
             color: textColour,
             fontWeight: FontWeight.w600,
           ),
@@ -73,6 +76,85 @@ class CustomeButton extends StatelessWidget {
             SizedBox(width: 8.0), // Spacing between text and icon
             icon!,
           ],
+        ],
+      ),
+    );
+  }
+}
+
+class CustomeLogOutButton extends StatelessWidget {
+  final String text;
+  final VoidCallback onPressed;
+  final double horizontalPadding;
+  final double verticalPadding;
+  final Color colour;
+  final Color textColour;
+  final bool transparent;
+  final double? borderRadius;
+  final double? borderWidth;
+  final Widget? icon; // Optional icon parameter
+  final double? textSize; // Optional text size parameter
+
+  const CustomeLogOutButton({
+    super.key,
+    required this.text,
+    required this.onPressed,
+    this.horizontalPadding = 70.0,
+    this.verticalPadding = 12.0,
+    Color? colour,
+    Color? textColour,
+    this.transparent = false,
+    this.borderRadius, // Optional user-defined border radius
+    this.borderWidth, // Optional user-defined border width
+    this.icon, // Optional icon
+    this.textSize, // Optional text size
+  })  : colour = colour ?? AppColor.white,
+        textColour = textColour ?? AppColor.logOutRed;
+
+  @override
+  Widget build(BuildContext context) {
+    final size = MediaQuery.of(context).size;
+    final defaultBorderRadius = size.width * 0.027;
+    final defaultBorderWidth = 1.5;
+    final defaultTextSize = size.width * 0.038;
+    // Default text size
+
+    return ElevatedButton(
+      onPressed: onPressed,
+      style: ElevatedButton.styleFrom(
+        backgroundColor: colour,
+        elevation: 0,
+        shadowColor: Colors.transparent,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(
+            borderRadius ?? defaultBorderRadius, // Use user-defined or default
+          ),
+          side: BorderSide(
+            color: AppColor.logOutRed,
+
+            width: borderWidth ??
+                defaultBorderWidth, // Use user-defined or default
+          ),
+        ),
+        padding: EdgeInsets.symmetric(
+          horizontal: horizontalPadding,
+          vertical: verticalPadding,
+        ),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (icon != null) ...[
+            icon!,
+            SizedBox(width: AppSizer.width * 0.03),
+          ],
+          MySofiaSansText(
+            text: text,
+            fontSize: textSize ?? defaultTextSize,
+            // Use user-defined or default text size
+            color: textColour,
+            fontWeight: FontWeight.w800,
+          ),
         ],
       ),
     );

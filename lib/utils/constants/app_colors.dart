@@ -14,6 +14,7 @@ class AppColor {
   static const Color cardOrange = Color(0xFFDC6B1B); // App Background Colour
   static const Color cardGreen = Color(0xFF15B097); // App Background Colour
   static const Color cardYellow = Color(0xFFEDA145); // App Background Colour
+  static const Color logOutRed = Color(0xFFC03744); // App Background Colour
 
   static const Color baseWhiteColor =
       Color(0xFFFFFFFF); // Base White Colour For Cards

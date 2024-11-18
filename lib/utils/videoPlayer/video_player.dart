@@ -4,9 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class VideoPlayerScreen extends StatefulWidget {
-  const VideoPlayerScreen({
-    super.key,
-  });
+  const VideoPlayerScreen({super.key});
 
   @override
   State<VideoPlayerScreen> createState() => _VideoPlayerScreenState();
@@ -14,34 +12,40 @@ class VideoPlayerScreen extends StatefulWidget {
 
 class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
   late AppVideoPlayerController controller;
+
   @override
   void initState() {
+    super.initState();
     controller = Get.put(AppVideoPlayerController());
     controller.init();
-    super.initState();
   }
 
   @override
   Widget build(BuildContext context) {
-    return FutureBuilder(
-      future: controller.initializeVideoPlayerFuture,
-      builder: (context, snapshot) {
-        if (snapshot.connectionState == ConnectionState.done) {
-          return AspectRatio(
-            aspectRatio: 16 / 9,
-            child: Chewie(controller: controller.chewieController),
-          );
-        } else {
-          return SizedBox(
-            height: MediaQuery.of(context).size.height * 0.32,
-            child: const Center(
-              child: CircularProgressIndicator(
-                color: Colors.grey,
+    return Obx(() {
+      if (controller.videoUrl.isEmpty) {
+        return const Center(child: CircularProgressIndicator());
+      }
+      return FutureBuilder(
+        future: controller.initializeVideoPlayerFuture,
+        builder: (context, snapshot) {
+          if (snapshot.connectionState == ConnectionState.done) {
+            return AspectRatio(
+              aspectRatio: 16 / 9,
+              child: Chewie(controller: controller.chewieController),
+            );
+          } else {
+            return SizedBox(
+              height: MediaQuery.of(context).size.height * 0.32,
+              child: const Center(
+                child: CircularProgressIndicator(
+                  color: Colors.grey,
+                ),
               ),
-            ),
-          );
-        }
-      },
-    );
+            );
+          }
+        },
+      );
+    });
   }
 }

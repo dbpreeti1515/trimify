@@ -53,7 +53,7 @@ class FitnessCategoriesScreen extends StatelessWidget {
                 AppStrings.calmCorner,
                 AppStrings.calmCornerHeading,
                 AppImages.clamCorner,
-                () {},
+                () => context.push(AppRoutes.fitnessCategoryScreen),
               )
             ],
           ),

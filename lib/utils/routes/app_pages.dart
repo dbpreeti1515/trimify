@@ -9,7 +9,6 @@ import 'package:desa/features/progress/view/screens/my_nutrition_diary_screen.da
 import 'package:desa/features/progress/view/screens/progress_categories_screen.dart';
 import 'package:desa/features/progress/view/screens/water_monitor_screen.dart';
 
-
 import 'package:desa/features/nutrition/view/approve_food_Screen.dart';
 import 'package:desa/features/nutrition/view/day_diet_meal_plan_screen.dart';
 import 'package:desa/features/nutrition/view/diet_meal_plan_and_recipes.dart';
@@ -19,12 +18,6 @@ import 'package:desa/features/nutrition/view/food_recipes_detail_screen.dart';
 import 'package:desa/features/nutrition/view/non_aprove_food.dart';
 import 'package:desa/features/nutrition/view/nutrition_program_screen.dart';
 import 'package:desa/features/nutrition/view/weak_diet_meal_plan_screen.dart';
-
-import 'package:desa/features/exericesMeditation/view/screens/fitness_categories_screen.dart';
-import 'package:desa/features/exericesMeditation/view/screens/fitness_category_screen.dart';
-import 'package:desa/features/exericesMeditation/view/screens/fitness_introduction_screen.dart';
-import 'package:desa/features/exericesMeditation/view/screens/fitness_session_screen.dart';
-import 'package:desa/features/exericesMeditation/view/screens/fitness_sessions_screen.dart';
 
 import 'package:go_router/go_router.dart';
 
@@ -61,8 +54,6 @@ class AppGoRouter {
       ),
 
       // -- Fitness
-
-
 
       GoRoute(
         // name: "splash",
@@ -114,7 +105,7 @@ class AppGoRouter {
       GoRoute(
         path: AppRoutes.FOOD_RECIPES_DETAIL_SCREEN,
         builder: (context, state) => FoodRecipesDetailScreen(),
-
+      ),
       // -- FITNESS Screens
 
       GoRoute(
@@ -136,7 +127,6 @@ class AppGoRouter {
       GoRoute(
         path: AppRoutes.fitnessSessionScreen,
         builder: (context, state) => const FitnessSessionScreen(),
-
       ),
       // -- Progress
       GoRoute(
@@ -148,8 +138,7 @@ class AppGoRouter {
         builder: (context, state) => const MyNutritionDiaryScreen(),
       ),
       GoRoute(
-        path: "/",
-        //path: AppRoutes.waterMonitorScreen,
+        path: AppRoutes.waterMonitorScreen,
         builder: (context, state) => const WaterMonitorScreen(),
       ),
     ],

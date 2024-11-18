@@ -45,7 +45,7 @@ class ProgressCategoriesScreen extends StatelessWidget {
                 AppStrings.myNutritionDiaryHeading,
                 AppStrings.myNutritionDiarySubheading,
                 AppImages.nutritionBanner,
-                () => context.push(AppRoutes.fitnessCategoryScreen),
+                () => context.push(AppRoutes.myNutritionDiaryScreen),
               ),
               SizedBox(height: height * 0.02),
               buildSections(

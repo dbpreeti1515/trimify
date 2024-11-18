@@ -1,4 +1,3 @@
-
 import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/utils/constants/app_images.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
@@ -20,11 +19,9 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-
     // -- Initialize the network manager
     AppRes.init(context);
     Get.put(NetworkManager());
-
 
     return MaterialApp.router(
       title: "Application",
@@ -144,8 +141,6 @@ class _AnimateDualImageSectionState extends State<AnimateDualImageSection>
           ),
         ],
       ),
-
-
     );
   }
 }

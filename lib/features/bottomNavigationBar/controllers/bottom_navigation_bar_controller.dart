@@ -1,16 +1,18 @@
+import 'package:desa/features/fitness/view/screens/fitness_categories_screen.dart';
 import 'package:desa/features/home/views/home_view.dart';
 import 'package:desa/features/nutrition/view/nutrition_screen.dart';
 import 'package:desa/features/profile/view/profile_screen.dart';
+import 'package:desa/features/progress/view/screens/progress_categories_screen.dart';
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 
 class BottomNavigationBarController extends GetxController {
   var selectedIndex = 0.obs;
   final List<Widget> screens = [
-     Center(child: HomeView()),
+    Center(child: HomeView()),
     const Center(child: NutritionScreen()),
-    const Center(child: Text("Notifications Screen")),
-    const Center(child: Text("Notifications Screen")),
+    const Center(child: FitnessCategoriesScreen()),
+    const Center(child: ProgressCategoriesScreen()),
     const Center(child: ProfileScreen()),
   ];
 

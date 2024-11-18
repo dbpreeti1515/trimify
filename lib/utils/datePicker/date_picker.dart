@@ -168,6 +168,7 @@ Future<DateTime?> showAppDatePicker({
   initialDate = initialDate == null ? null : DateUtils.dateOnly(initialDate);
   firstDate = DateUtils.dateOnly(firstDate);
   lastDate = DateUtils.dateOnly(lastDate);
+
   assert(
     !lastDate.isBefore(firstDate),
     'lastDate $lastDate must be on or after firstDate $firstDate.',
@@ -189,7 +190,7 @@ Future<DateTime?> showAppDatePicker({
   assert(debugCheckHasMaterialLocalizations(context));
 
   Widget dialog = DatePickerDialog(
-    initialDate: initialDate,
+    initialDate: initialDate ?? currentDate ?? DateTime.now(),
     firstDate: firstDate,
     lastDate: lastDate,
     currentDate: currentDate,
@@ -209,6 +210,7 @@ Future<DateTime?> showAppDatePicker({
     switchToCalendarEntryModeIcon: switchToCalendarEntryModeIcon,
   );
 
+  // Handle `textDirection` if specified
   if (textDirection != null) {
     dialog = Directionality(
       textDirection: textDirection,
@@ -216,21 +218,13 @@ Future<DateTime?> showAppDatePicker({
     );
   }
 
+  // Handle locale override directly
   if (locale != null) {
     dialog = Localizations.override(
       context: context,
       locale: locale,
       child: dialog,
     );
-  } else {
-    final DatePickerThemeData datePickerTheme = DatePickerTheme.of(context);
-    if (datePickerTheme.locale != null) {
-      dialog = Localizations.override(
-        context: context,
-        locale: datePickerTheme.locale,
-        child: dialog,
-      );
-    }
   }
 
   return showDialog<DateTime>(

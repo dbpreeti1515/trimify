@@ -1,4 +1,5 @@
 import 'package:desa/utils/constants/app_colors.dart';
+import 'package:desa/utils/constants/app_sizer.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -11,6 +12,7 @@ class MySofiaSansText extends StatelessWidget {
   final int? maxLines;
   final TextAlign? textAlign;
   final TextDecoration? textDecoration;
+
   const MySofiaSansText({
     super.key,
     required this.text,
@@ -53,6 +55,7 @@ class MyManropeText extends StatelessWidget {
   final TextAlign? textAlign;
   final TextDecoration? textDecoration;
   final Color? decorationColor;
+
   const MyManropeText(
       {super.key,
       required this.text,
@@ -72,10 +75,10 @@ class MyManropeText extends StatelessWidget {
     return Text(
       text,
       style: GoogleFonts.manrope(
-          fontSize: fontSize ?? width * 0.035,
+          fontSize: fontSize ?? AppSizer.fontSize13,
           fontWeight: fontWeight ?? FontWeight.w700,
           fontStyle: FontStyle.normal,
-          color: color ?? AppColor.primaryColor2,
+          color: color ?? AppColor.primaryColor1,
           height: height ?? (heights > 650 ? heights / 600 : heights / 600),
           decoration: textDecoration ?? TextDecoration.none,
           decorationColor: decorationColor),
@@ -83,5 +86,6 @@ class MyManropeText extends StatelessWidget {
       maxLines: maxLines ?? 5,
       overflow: TextOverflow.ellipsis,
     );
+
   }
 }

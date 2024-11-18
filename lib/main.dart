@@ -1,3 +1,4 @@
+
 import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/utils/constants/app_images.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
@@ -19,9 +20,13 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+
+    // -- Initialize the network manager
     AppRes.init(context);
     Get.put(NetworkManager());
-    return MaterialApp(
+
+
+    return MaterialApp.router(
       title: "Application",
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFFFAFAFA)),
@@ -39,10 +44,10 @@ class MyApp extends StatelessWidget {
           selectionHandleColor: AppColor.primaryColor1,
         ),
       ),
-      home: AnimateDualImageSection(),
-      // routeInformationProvider: AppGoRouter.router.routeInformationProvider,
-      // routeInformationParser: AppGoRouter.router.routeInformationParser,
-      // routerDelegate: AppGoRouter.router.routerDelegate,
+      // home: AnimateDualImageSection(),
+      routeInformationProvider: AppGoRouter.router.routeInformationProvider,
+      routeInformationParser: AppGoRouter.router.routeInformationParser,
+      routerDelegate: AppGoRouter.router.routerDelegate,
     );
   }
 }
@@ -139,6 +144,8 @@ class _AnimateDualImageSectionState extends State<AnimateDualImageSection>
           ),
         ],
       ),
+
+
     );
   }
 }

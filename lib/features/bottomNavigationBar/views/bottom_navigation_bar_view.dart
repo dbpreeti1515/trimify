@@ -1,4 +1,3 @@
-
 import 'package:desa/utils/constants/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -6,16 +5,18 @@ import 'package:get/get.dart';
 
 import '../controllers/bottom_navigation_bar_controller.dart';
 
-class BottomNavigationBarView extends StatelessWidget{
-   BottomNavigationBarView({super.key});
+class BottomNavigationBarView extends StatelessWidget {
+  BottomNavigationBarView({super.key});
 
-  BottomNavigationBarController controller  = BottomNavigationBarController();
+  BottomNavigationBarController controller =
+      Get.put(BottomNavigationBarController());
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Obx(() => controller.currentScreen), // dynamically displays selected screen
+      body: Obx(() => controller.screens[controller.selectedIndex.value]),
+      // dynamically displays selected screen
       bottomNavigationBar: Obx(
-            () => BottomNavigationBar(
+        () => BottomNavigationBar(
           currentIndex: controller.selectedIndex.value,
           onTap: (index) {
             controller.changeTabIndex(index);
@@ -30,23 +31,26 @@ class BottomNavigationBarView extends StatelessWidget{
               label: '',
             ),
             BottomNavigationBarItem(
-              icon: _buildIcon('assets/bottomBarSvgIcons/exercise_active.svg', 2),
+              icon:
+                  _buildIcon('assets/bottomBarSvgIcons/exercise_active.svg', 2),
               label: '',
             ),
             BottomNavigationBarItem(
-              icon: _buildIcon('assets/bottomBarSvgIcons/process_active.svg', 3),
+              icon:
+                  _buildIcon('assets/bottomBarSvgIcons/process_active.svg', 3),
               label: '',
             ),
             BottomNavigationBarItem(
-              icon: _buildIcon('assets/bottomBarSvgIcons/profile_active.svg', 4),
+              icon:
+                  _buildIcon('assets/bottomBarSvgIcons/profile_active.svg', 4),
               label: '',
             ),
           ],
-
           selectedItemColor: AppColor.primaryColor1,
           unselectedItemColor: Colors.grey,
           showUnselectedLabels: false,
           type: BottomNavigationBarType.fixed,
+          backgroundColor: AppColor.appBackgroundColor,
         ),
       ),
     );
@@ -58,7 +62,9 @@ class BottomNavigationBarView extends StatelessWidget{
       children: [
         SvgPicture.asset(
           assetPath,
-          color: controller.selectedIndex.value == index ? AppColor.primaryColor1 : Colors.grey,
+          color: controller.selectedIndex.value == index
+              ? AppColor.primaryColor1
+              : Colors.grey,
         ),
         if (controller.selectedIndex.value == index)
           Container(

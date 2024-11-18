@@ -25,6 +25,8 @@ dependencies:
   connectivity_plus: ^5.0.2
   permission_handler: ^10.2.0
   go_router: ^14.2.0
+  syncfusion_flutter_gauges:
+
 
   # State Management
   get: ^4.6.6
@@ -67,9 +69,13 @@ flutter:
     - assets/bottomBarSvgIcons/
     - assets/homePageIcons/
     - assets/imgs/
+    - assets/tempicons/
+    - assets/nutritionIcons/
+    - assets/profileIcons/
     - assets/fitness/
     - assets/progress/imgs/
     - assets/progress/svgs/
+
 
   #--------------- LOCAL FONTS ------------------#
 # fonts:

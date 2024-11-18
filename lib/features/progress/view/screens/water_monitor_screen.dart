@@ -355,9 +355,28 @@ class WaterMonitorRecordWaterSection extends StatelessWidget {
             ],
           ),
           SizedBox(height: height * 0.02),
-          Image.asset(
-            AppImages.wave1,
+          // Wave section
+          Positioned.fill(
+            child: Align(
+              alignment: Alignment.bottomCenter,
+              child: ClipRect(
+                child: Transform(
+                  transform: Matrix4.identity()
+                    ..translate(-50.0, -30.0)
+                    ..scale(2.0),
+                  child: Image.asset(
+                    AppImages.wave1,
+                    fit: BoxFit.cover,
+                    width: width,
+                    height: height * 0.3,
+                  ),
+                ),
+              ),
+            ),
           ),
+          // Image.asset(
+          //   AppImages.wave1,
+          // ),
           // -- Record Water
           Positioned(
             bottom: 0,

@@ -1,4 +1,13 @@
 class AppSvg {
+
+  //Home Screen Svg
+  static const String profileIcon = 'assets/homePageIcons/profileicon.svg';
+  static const String notificationIcon = 'assets/homePageIcons/notification.svg';
+  static const String homeBanner1 = 'assets/homePageIcons/withoutbg (1).png';
+  static const String homeBanner2 = 'assets/homePageIcons/withoutbg (1).png';
+  static const String musicIcon = 'assets/homePageIcons/tuneicon.svg';
+  static const String tuneIcon = 'assets/homePageIcons/tuneicon.svg';
+
   // -- Exercies And Meditation
   static const String t = "";
   static const String book = "assets/fitness/book.svg";
@@ -22,3 +31,4 @@ class AppSvg {
   static const String clockIcon = "assets/fitness/time-line.svg";
   static const String volumeUpIcon = "assets/fitness/volume-up-fill.svg";
 }
+

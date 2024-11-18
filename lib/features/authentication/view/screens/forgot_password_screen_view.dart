@@ -3,7 +3,6 @@ import 'package:desa/utils/components/buttons/customeElevatedButton.dart';
 import 'package:desa/utils/components/text/app_text.dart';
 import 'package:desa/utils/components/textfields/customeTextField.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import '../../controllers/forgot_password_screen_controller.dart';
 

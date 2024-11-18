@@ -65,8 +65,7 @@ class _MyTextFeildState extends State<MyTextFeild> {
             controller: widget.controller,
             cursorColor: AppColor.primaryColor1,
             maxLines: widget.maxLines ?? 1,
-            obscureText:
-                widget.validator == 'Password' ? observeTextField : false,
+            obscureText: widget.validator == 'Password' ? observeTextField : false,
             decoration: InputDecoration(
               suffixIcon: widget.validator == 'Password'
                   ? IconButton(

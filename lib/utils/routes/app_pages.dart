@@ -1,9 +1,21 @@
 import 'package:desa/features/bottomNavigationBar/views/bottom_navigation_bar_view.dart';
+
+import 'package:desa/features/nutrition/view/approve_food_Screen.dart';
+import 'package:desa/features/nutrition/view/day_diet_meal_plan_screen.dart';
+import 'package:desa/features/nutrition/view/diet_meal_plan_and_recipes.dart';
+import 'package:desa/features/nutrition/view/food_detail_screen.dart';
+import 'package:desa/features/nutrition/view/food_list_plan_screen.dart';
+import 'package:desa/features/nutrition/view/food_recipes_detail_screen.dart';
+import 'package:desa/features/nutrition/view/non_aprove_food.dart';
+import 'package:desa/features/nutrition/view/nutrition_program_screen.dart';
+import 'package:desa/features/nutrition/view/weak_diet_meal_plan_screen.dart';
+
 import 'package:desa/features/exericesMeditation/view/screens/fitness_categories_screen.dart';
 import 'package:desa/features/exericesMeditation/view/screens/fitness_category_screen.dart';
 import 'package:desa/features/exericesMeditation/view/screens/fitness_introduction_screen.dart';
 import 'package:desa/features/exericesMeditation/view/screens/fitness_session_screen.dart';
 import 'package:desa/features/exericesMeditation/view/screens/fitness_sessions_screen.dart';
+
 import 'package:go_router/go_router.dart';
 
 import '../../features/authentication/view/screens/forgot_password_screen_view.dart';
@@ -18,8 +30,7 @@ class AppGoRouter {
     routes: [
       GoRoute(
         // name: "splash",
-        path: AppRoutes.SPLASH_SCREEN,
-        // path: '/',
+        path: '/',
         builder: (context, state) => SplashScreenView(),
       ),
       GoRoute(
@@ -42,6 +53,59 @@ class AppGoRouter {
         path: AppRoutes.FORGOT_PASSWORD_SCREEN,
         builder: (context, state) => ForgotPasswordScreenView(),
       ),
+
+
+      GoRoute(
+        // name: "splash",
+        path: AppRoutes.NUTRITION_PROGRAM_SCREEN,
+        builder: (context, state) => NutritionProgramScreen(),
+      ),
+
+      GoRoute(
+        // name: "splash",
+        path: AppRoutes.APPROVE_FOOD_SCREEN,
+        builder: (context, state) => ApproveFoodScreen(),
+      ),
+      GoRoute(
+        // name: "splash",
+        path: AppRoutes.NON_APPROVE_FOOD_SCREEN,
+        builder: (context, state) => NonApproveFoodScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.FOOD_DETAIL_SCREEN,
+        builder: (context, state) {
+          final extra =
+              state.extra as Map<String, dynamic>?; // Cast and check for null
+
+          final isApproved = extra?['isApproved'] as bool? ?? true;
+          final id = extra?['id'] as String? ?? 'Unknown ID';
+
+          return FoodDetailScreen(
+            isApproved: isApproved,
+            id: id,
+          );
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.DIET_MEAL_PLAN_RECIPES_SCREEN,
+        builder: (context, state) => DietMealPlanAndRecipesScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.WEAK_DIET_MEAL_PLAN_SCREEN,
+        builder: (context, state) => WeakDietMealPlanScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.DAY_DIET_MEAL_PLAN_SCREEN,
+        builder: (context, state) => DayDietMealPlanScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.FOOD_LIST_PLAN_SCREEN,
+        builder: (context, state) => FoodListPlanScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.FOOD_RECIPES_DETAIL_SCREEN,
+        builder: (context, state) => FoodRecipesDetailScreen(),
+
       // -- FITNESS Screens
       GoRoute(
         path: AppRoutes.fitnessCategoriesScreen,
@@ -67,6 +131,7 @@ class AppGoRouter {
         path: "/",
         // path: AppRoutes.fitnessSessionScreen,
         builder: (context, state) => const FitnessSessionScreen(),
+
       ),
     ],
   );

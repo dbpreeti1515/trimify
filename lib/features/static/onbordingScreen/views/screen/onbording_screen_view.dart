@@ -23,6 +23,7 @@ class OnboardingScreenView extends StatelessWidget {
   ];
 
   OnboardingScreenController controller = OnboardingScreenController();
+
   @override
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
@@ -103,19 +104,32 @@ class OnboardingScreenView extends StatelessWidget {
             MySofiaSansText(
               text: headingText.toUpperCase(),
               fontSize: screenWidth * 0.1,
-              height: screenWidth * 0.0027,
+              height: screenHeight * 0.00135,
               fontWeight: FontWeight.w800,
             ),
+
             SizedBox(height: screenHeight * 0.018),
             MyManropeText(
               text: descriptionText,
               color: AppColor.primaryColor1,
-              height: screenWidth * 0.004,
+              height: screenHeight * 0.002,
               fontWeight: FontWeight.w700,
               fontSize: screenWidth * 0.035,
             ),
             SizedBox(height: screenHeight * 0.018),
-             OnBoradingDotNavigation(),
+            SmoothPageIndicator(
+              controller: controller.pageController,
+              count: 3,
+              onDotClicked: controller.dotNavigationClick,
+              effect: ExpandingDotsEffect(
+                dotHeight: screenHeight * 0.01,
+                dotWidth: screenWidth * 0.035,
+                dotColor: AppColor.primaryColor3,
+                activeDotColor: AppColor.primaryColor1,
+                spacing: screenWidth * 0.02,
+              ),
+            )
+            // OnBoradingDotNavigation(),
           ],
         ),
       ),
@@ -124,11 +138,14 @@ class OnboardingScreenView extends StatelessWidget {
 }
 
 class OnBoradingDotNavigation extends StatelessWidget {
-   OnBoradingDotNavigation({super.key});
+  OnBoradingDotNavigation({super.key});
 
-  OnboardingScreenController controller = OnboardingScreenController();
+  OnboardingScreenController controller = Get.put(OnboardingScreenController());
+
   @override
   Widget build(BuildContext context) {
+    print("rrrrrr");
+
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
     return SmoothPageIndicator(

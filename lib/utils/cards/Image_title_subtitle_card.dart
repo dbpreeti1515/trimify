@@ -30,7 +30,7 @@ class ImageTitleSubtitleCard extends StatelessWidget {
       child: Container(
         padding: EdgeInsets.symmetric(
           horizontal: AppSizer.horizontal15,
-          vertical: AppSizer.vertical8,
+          vertical: AppSizer.vertical6,
         ),
         margin: EdgeInsets.symmetric(vertical: AppSizer.vertical1),
         decoration: ReusableDecoration.reusableBoxDecoration(context: context),

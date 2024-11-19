@@ -10,7 +10,6 @@ class FoodDetailWidget extends StatelessWidget {
   final String description;
   final List<FoodDetailModel> listOfFood;
   final bool isApproved; // Determines if the table shows both columns
-
   const FoodDetailWidget({
     super.key,
     required this.title,
@@ -18,7 +17,6 @@ class FoodDetailWidget extends StatelessWidget {
     required this.listOfFood,
     this.isApproved = true,
   });
-
   @override
   Widget build(BuildContext context) {
     return SafeArea(

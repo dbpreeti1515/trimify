@@ -187,7 +187,11 @@ class NutritionScreen extends StatelessWidget {
                                   'dfsdfdgggdgdgdfgddsfsd dsfdsds dssdfsdfdsfds sd fsddfgdfgsz s fd bdf bdfbdfb',
                               fats: '20',
                               protein: '20',
-                              onTap: (value) {
+                              onTap: () {
+                                context
+                                    .push(AppRoutes.FOOD_RECIPES_DETAIL_SCREEN);
+                              },
+                              onChange: (value) {
                                 print(value);
                               },
                               // onValueSelected: (value) {},

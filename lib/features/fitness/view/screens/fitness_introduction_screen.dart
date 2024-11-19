@@ -6,7 +6,6 @@ import 'package:flutter_svg/flutter_svg.dart';
 
 class FitnessIntroductionScreen extends StatelessWidget {
   const FitnessIntroductionScreen({super.key});
-
   @override
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;

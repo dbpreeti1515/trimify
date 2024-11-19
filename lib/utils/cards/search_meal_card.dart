@@ -3,7 +3,9 @@ import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
 import 'package:desa/utils/customeDropDown/search_meal_drop_down.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
+
 class SearchMealCard extends StatefulWidget {
   final String title;
   final String imageUrl;
@@ -12,26 +14,29 @@ class SearchMealCard extends StatefulWidget {
   final String fats;
   final String carbs;
   final String calories;
-  final Function(String selectedValue) onTap; // Added onTap callback
+  final Function(String selectedValue) onChange; // Added onTap callback
+  final Function()? onTap; // Added onTap callback
 
-  const SearchMealCard({
-    super.key,
-    required this.title,
-    required this.imageUrl,
-    required this.description,
-    required this.protein,
-    required this.fats,
-    required this.carbs,
-    required this.calories,
-   required this.onTap, // Make onTap optional
+  const SearchMealCard(
+      {super.key,
+      required this.title,
+      required this.imageUrl,
+      required this.description,
+      required this.protein,
+      required this.fats,
+      required this.carbs,
+      required this.calories,
+      required this.onChange, // Make onTap optional
+      this.onTap});
 
-  });
   @override
   _SearchMealCardState createState() => _SearchMealCardState();
 }
+
 class _SearchMealCardState extends State<SearchMealCard> {
   bool isExpanded = false;
   String? selectedValue;
+
   @override
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
@@ -55,43 +60,51 @@ class _SearchMealCardState extends State<SearchMealCard> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            children: [
-              ClipRRect(
-                borderRadius: BorderRadius.circular(8),
-                child: Container(
-                  height: width * 0.11,
-                  width: width * 0.11,
-                  color: AppColor.grey,
+          InkWell(
+            onTap: widget.onTap != null ? widget.onTap : null,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Row(
+                  children: [
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(8),
+                      child: Container(
+                        height: width * 0.11,
+                        width: width * 0.11,
+                        color: AppColor.grey,
+                      ),
+                    ),
+                    SizedBox(width: width * 0.03),
+                    MyManropeText(
+                      text: widget.title,
+                      color: AppColor.primaryColor1,
+                      fontWeight: FontWeight.w900,
+                      fontSize: AppSizer.fontSize14,
+                      maxLines: 1,
+                    ),
+                    SizedBox(width: width * 0.015),
+                    if (widget.onTap != null)
+                      SvgPicture.asset(
+                        'assets/nutritionIcons/open_reciep_Icon.svg',
+                        width: width * 0.032,
+                      ),
+                  ],
                 ),
-              ),
-              SizedBox(width: width * 0.03),
-              Expanded(
-                child: MyManropeText(
-                  text: widget.title,
-                  color: AppColor.primaryColor1,
-                  fontWeight: FontWeight.w900,
-                  fontSize: AppSizer.fontSize14,
-                  maxLines: 1,
-                ),
-              ),
-
-
-              SearchMealDropDown(
+                SearchMealDropDown(
                   items: const ['50 g', '100 g', '150 g', "200 g"],
                   selectedValue: selectedValue,
                   onSelected: (value) {
                     setState(() {
                       selectedValue = value;
 
-                        widget.onTap(value); // Pass the value to the parent widget
-
+                      widget.onChange(
+                          value); // Pass the value to the parent widget
                     });
                   },
-
-              )
-
-            ],
+                )
+              ],
+            ),
           ),
           SizedBox(height: height * 0.02),
           SizedBox(
@@ -167,6 +180,7 @@ class _SearchMealCardState extends State<SearchMealCard> {
       ),
     );
   }
+
   Widget _buildNutritionInfo(
       BuildContext context, String label, String value, Color color) {
     final height = MediaQuery.sizeOf(context).height;

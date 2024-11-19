@@ -1,3 +1,4 @@
+import 'package:desa/utils/components/widgets/forgot_password_widget.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
 import 'package:desa/utils/routes/app_pages.dart';
 import 'package:desa/utils/constants/app_colors.dart';
@@ -27,7 +28,6 @@ class LoginScreenView extends StatelessWidget {
             Padding(
               padding: EdgeInsets.symmetric(
                   vertical: AppSizer.vertical10,
-
                   horizontal: AppSizer.horizontal20),
               child: Column(
                 children: [
@@ -36,7 +36,7 @@ class LoginScreenView extends StatelessWidget {
                   SizedBox(height: height * 0.04),
                   _buildLoginFields(),
                   SizedBox(height: height * 0.015),
-                  _buildForgotPassword(width, context),
+                  _buildForgotPassword(),
                   SizedBox(height: height * 0.01),
                   CustomeButton(
                     text: 'Login',
@@ -104,23 +104,7 @@ class LoginScreenView extends StatelessWidget {
   }
 
   // Private method for Forgot Password text
-  Widget _buildForgotPassword(double width, BuildContext context) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.end,
-      children: [
-        InkWell(
-          onTap: () {
-            // Get.toNamed(Routes.FORGOT_PASSWORD_SCREEN);
-            context.push(AppRoutes.FORGOT_PASSWORD_SCREEN);
-          },
-          child: MyManropeText(
-            text: 'Forgot Password?',
-            color: AppColor.primaryColor1,
-            fontSize: width * 0.034,
-            fontWeight: FontWeight.w800,
-          ),
-        ),
-      ],
-    );
+  Widget _buildForgotPassword() {
+    return ForgotPasswordWidget();
   }
 }

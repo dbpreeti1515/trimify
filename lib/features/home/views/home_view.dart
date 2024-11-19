@@ -414,7 +414,6 @@ class HomeView extends StatelessWidget {
       ),
     );
   }
-
   Widget _buildGridInfoCards(double width, double height) {
     return GridView.builder(
       physics: const NeverScrollableScrollPhysics(),
@@ -473,7 +472,7 @@ class HomeView extends StatelessWidget {
             CustomeButton(
               text: AppStrings.startButtonText.toUpperCase(),
               onPressed: () {
-                context.push(AppStrings.calmCornerSessions);
+                context.push(AppRoutes.fitnessCategoryScreen);
               },
               icon: Icon(
                 Icons.play_circle,

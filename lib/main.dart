@@ -3,25 +3,22 @@ import 'package:desa/utils/constants/app_images.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
 import 'package:desa/utils/network/network_controller.dart';
 import 'package:flutter/material.dart';
-
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
-import 'package:google_fonts/google_fonts.dart';
-
 import 'utils/routes/app_pages.dart';
 
 void main() {
   runApp(const MyApp());
 }
-
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
-
   @override
   Widget build(BuildContext context) {
     // -- Initialize the network manager
+    SystemChrome.setPreferredOrientations([
+      DeviceOrientation.portraitUp, DeviceOrientation.portraitDown,]);
     AppRes.init(context);
     Get.put(NetworkManager());
-
     return MaterialApp.router(
       title: "Application",
       theme: ThemeData(
@@ -47,36 +44,28 @@ class MyApp extends StatelessWidget {
     );
   }
 }
-
 class AnimateDualImageSection extends StatefulWidget {
   const AnimateDualImageSection({super.key});
-
   @override
   _AnimateDualImageSectionState createState() =>
       _AnimateDualImageSectionState();
 }
-
 class _AnimateDualImageSectionState extends State<AnimateDualImageSection>
     with SingleTickerProviderStateMixin {
   late AnimationController _animationController;
-
   @override
   void initState() {
     super.initState();
-
-    // Initialize AnimationController
     _animationController = AnimationController(
       vsync: this,
       duration: const Duration(seconds: 5),
-    )..repeat(reverse: true); // Repeats the animation back and forth
+    )..repeat(reverse: true);
   }
-
   @override
   void dispose() {
-    _animationController.dispose(); // Dispose controller to free resources
+    _animationController.dispose();
     super.dispose();
   }
-
   @override
   Widget build(BuildContext context) {
     final width = MediaQuery.of(context).size.width;
@@ -86,8 +75,6 @@ class _AnimateDualImageSectionState extends State<AnimateDualImageSection>
       body: Stack(
         children: [
           Container(color: Colors.blueGrey), // Background for contrast
-
-          // First wave moving from right to left
           Positioned.fill(
             child: Align(
               alignment: Alignment.bottomCenter,
@@ -112,7 +99,6 @@ class _AnimateDualImageSectionState extends State<AnimateDualImageSection>
               ),
             ),
           ),
-
           // Second wave moving from left to right
           Positioned.fill(
             child: Align(

@@ -103,12 +103,12 @@ class ProfileScreen extends StatelessWidget {
                                   ),
                                 ),
                                 Container(
-                                  height: AppSizer.height * 0.05,
-                                  // Add height constraint for the divider
-                                  width:AppSizer.width*0.0015,
-                                  // Thickness of the divider
-                                  color: AppColor.greyTextColor.withOpacity(0.5)
-                                ),
+                                    height: AppSizer.height * 0.05,
+                                    // Add height constraint for the divider
+                                    width: AppSizer.width * 0.0015,
+                                    // Thickness of the divider
+                                    color: AppColor.greyTextColor
+                                        .withOpacity(0.5)),
                                 Padding(
                                   padding: EdgeInsets.symmetric(
                                       vertical: AppSizer.vertical8),
@@ -129,12 +129,12 @@ class ProfileScreen extends StatelessWidget {
                                   ),
                                 ),
                                 Container(
-                                  height: AppSizer.height * 0.05,
-                                  // Add height constraint for the divider
-                                    width:AppSizer.width*0.0015,
-                                  // Thickness of the divider
-                                  color: AppColor.greyTextColor.withOpacity(0.5)
-                                ),
+                                    height: AppSizer.height * 0.05,
+                                    // Add height constraint for the divider
+                                    width: AppSizer.width * 0.0015,
+                                    // Thickness of the divider
+                                    color: AppColor.greyTextColor
+                                        .withOpacity(0.5)),
                                 Padding(
                                   padding: EdgeInsets.symmetric(
                                       vertical: AppSizer.vertical8),
@@ -160,15 +160,12 @@ class ProfileScreen extends StatelessWidget {
                           SizedBox(
                             height: AppSizer.height * 0.02,
                           ),
-              
                         ],
                       ),
                     ),
                   ),
-              
                   ImageTitleCard(
                     onTap: () {
-
                       context.push(AppRoutes.CHANGE_PASSWORD_SCREEN);
                     },
                     heading: 'Change Password',
@@ -177,7 +174,6 @@ class ProfileScreen extends StatelessWidget {
                   ImageTitleCard(
                     onTap: () {
                       context.push(AppRoutes.NOTIFICATION_SETTING_SCREEN);
-
                     },
                     heading: 'Notification Setting',
                     svg: 'assets/profileIcons/notification-line.svg',

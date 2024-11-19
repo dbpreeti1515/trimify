@@ -36,46 +36,49 @@ class ForgotPasswordScreenView extends StatelessWidget {
                 },
               ),
             ),
-            body: Padding(
-              padding: EdgeInsets.symmetric(
-                  horizontal: width * 0.055, vertical: height * 0.015),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  MyManropeText(
-                    text: 'Reset Password',
-                    color: AppColor.primaryColor1,
-                    fontSize: width * 0.06,
-                    fontWeight: FontWeight.w900,
-                  ),
-                  SizedBox(
-                    height: height * 0.01,
-                  ),
-                  MyManropeText(
-                    text:
-                        'Enter your email to receive instructions for resetting your password.',
-                    color: AppColor.primaryColor1,
-                    fontWeight: FontWeight.w500,
-                  ),
-                  SizedBox(
-                    height: height * 0.03,
-                  ),
-                  MyTextFeild(
-                    controller: controller.emailController,
-                    hintText: 'Enter Email',
-                    validator: 'Email', // Consider adding validation logic
-                  ),
-                  SizedBox(
-                    height: height * 0.035,
-                  ),
-                  Center(
-                    child: CustomeButton(
-                      text: 'Send Reset Link',
-                      onPressed: () {},
-                      horizontalPadding: width * 0.1,
+
+            body: SafeArea(
+              child: Padding(
+                padding: EdgeInsets.symmetric(
+                    horizontal: width * 0.055, vertical: height * 0.015),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    MyManropeText(
+                      text: 'Reset Password',
+                      color: AppColor.primaryColor1,
+                      fontSize: width * 0.06,
+                      fontWeight: FontWeight.w900,
                     ),
-                  ),
-                ],
+                    SizedBox(
+                      height: height * 0.01,
+                    ),
+                    MyManropeText(
+                      text:
+                          'Enter your email to receive instructions for resetting your password.',
+                      color: AppColor.primaryColor1,
+                      fontWeight: FontWeight.w500,
+                    ),
+                    SizedBox(
+                      height: height * 0.03,
+                    ),
+                    MyTextFeild(
+                      controller: controller.emailController,
+                      hintText: 'Enter Email',
+                      validator: 'Email', // Consider adding validation logic
+                    ),
+                    SizedBox(
+                      height: height * 0.035,
+                    ),
+                    Center(
+                      child: CustomeButton(
+                        text: 'Send Reset Link',
+                        onPressed: () {},
+                        horizontalPadding: width * 0.1,
+                      ),
+                    ),
+                  ],
+                ),
               ),
             )),
       ],

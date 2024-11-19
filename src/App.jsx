@@ -12,6 +12,7 @@ import AccountSettings from "./pages/AccountSettings";
 import PushNotification from "./pages/PushNotification";
 import NutritionFood from "./pages/NutritionFood";
 import DietPlan from "./pages/DietPlan";
+import AddFoodCategory from "./components/AddFoodCategory";
 import ManageBlogsCategory from "./pages/ManageBlogsCategory";
 import ManageBlogs from "./pages/ManageBlogs";
 import AddCategory from "./components/AddCategory";
@@ -34,14 +35,32 @@ import FitzoneCategory from "./components/FitzoneCategory";
 import FitzoneSession from "./components/FitzoneSession";
 import AddFitezoneCategory from "./components/AddFitezoneCategory";
 import AddFitzoneSession from "./components/AddFitzoneSession";
+import axios from "axios";
+axios.defaults.baseURL = 'http://127.0.0.1:8000/';
+axios.defaults.headers.post['Accept'] = 'application/json';
+axios.defaults.headers.post['Content-Type'] = 'application/json';
+axios.defaults.headers.post['Content-Type'] = 'multipart/form-data';
+axios.defaults.withCredentials = true;
+axios.interceptors.request.use(function (config){
+
+  const token = localStorage.getItem('auth_token');
+
+  config.headers.Authorization = token ? `Bearer ${token}`: '';
+
+  
+  return config;
+  
+});
 
 function App() {
+
+
   return (
     <Router>
       <Routes>
-        <Route path="/login" element={<Login />} />
+        <Route path="/" element={<Login />} />
         <Route element={<ProtectedRoute />}>
-          <Route path="/" element={<Dashboard />} />
+          <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/sub-admin" element={<SubAdmin />} />
           <Route path="/sub-admin/add-subadmin" element={<AddSubAdmin />} />
           <Route path="/users" element={<Users />} />
@@ -49,47 +68,53 @@ function App() {
           <Route path="/manage-program" element={<ManageProgram />} />
           <Route path="/manage-program/add-program" element={<AddProgram />} />
           <Route
-            path="/manage-program/manage"
+            path="/manage-program/manage/:id"
             element={<ManageProgramSection />}
           />
           <Route
-            path="/manage-program/manage/edit-intro"
+            path="/manage-program/manage/edit-intro/:id"
             element={<EditIntro />}
           />
           <Route
-            path="/manage-program/manage/food"
+            path="/manage-program/manage/food/:id"
             element={<ApproveNonApprove />}
           />
+
           <Route
-            path="/manage-program/manage/food/add-food"
+            path="manage-program/manage/food/add-food-category"
+            element={<AddFoodCategory />}
+          />
+
+          <Route
+            path="/manage-program/manage/food/add-food/:id"
             element={<AddFood />}
           />
-          <Route path="/manage-program/manage/diet-plan" element={<Diet />} />
-          <Route
-            path="/manage-program/manage/diet-plan/add-diet"
+          <Route path="/manage-program/manage/diet-plan/:id" element={<Diet />} />
+          <Route DietMeal
+            path="/manage-program/manage/diet-plan/add-diet/:id"
             element={<DietMeal />}
           />
           <Route path="/fitzone-manage" element={<FitzoneManagement />} />
           <Route path="/fitzone-manage/add-fitzone" element={<AddFitzone />} />
-          <Route path="/fitzone-manage/manage" element={<ManageFitzone />} />
+          <Route path="/fitzone-manage/manage/:id" element={<ManageFitzone />} />
           <Route
-            path="/fitzone-manage/manage/edit-intro"
+            path="/fitzone-manage/manage/edit-intro/:id"
             element={<EditFitIntro />}
           />
           <Route
-            path="/fitzone-manage/manage/category"
+            path="/fitzone-manage/manage/category/:id"
             element={<FitzoneCategory />}
           />
           <Route
-            path="/fitzone-program/manage/catgory/add-category"
+            path="/fitzone-program/manage/catgory/add-category/:id"
             element={<AddFitezoneCategory />}
           />
           <Route
-            path="/fitzone-program/manage/catgory/add-session"
+            path="/fitzone-program/manage/catgory/add-session/:id"
             element={<AddFitzoneSession />}
           />
           <Route
-            path="/fitzone-manage/manage/session"
+            path="/fitzone-manage/manage/session/:id"
             element={<FitzoneSession />}
           />
           <Route path="/cms-manage" element={<CmsManagement />} />
@@ -104,7 +129,7 @@ function App() {
             path="/data-manage/nutrition-food/add-nutrition"
             element={<AddNutrition />}
           />
-          <Route path="/data-manage/diet-plan" element={<DietPlan />} />
+             <Route path="/data-manage/diet-plan" element={<DietPlan />} />
           <Route path="/data-manage/diet-plan/add-diet" element={<AddDiet />} />
           <Route
             path="/blogs/manage-category"

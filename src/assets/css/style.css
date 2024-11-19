@@ -270,9 +270,11 @@ td.dt-type-date {
 }
 
 .shine::before {
-  background: linear-gradient(to right,
-      rgba(255, 255, 255, 0) 0%,
-      rgba(255, 255, 255, 0.3) 100%);
+  background: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.3) 100%
+  );
   content: "";
   display: block;
   height: 100%;
@@ -361,8 +363,19 @@ td.dt-type-date {
   }
 
   .switch-item {
-    flex: 1;
+    padding: 8px 15px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 1180px) {
+  .switch-button {
     width: 100%;
+  }
+
+  .switch-item {
+    padding: 8px 15px;
+    font-size: 13px;
   }
 }
 
@@ -502,15 +515,10 @@ a {
   top: 10px;
   right: 10px;
   z-index: 10;
-  background-color: red;
+  background-color: transparent;
   border-radius: 50%;
   border: none;
   color: white;
-}
-
-.cross-button:hover {
-  color: #000;
-  background-color: rgb(216, 55, 55);
 }
 
 .autocomplete {
@@ -669,7 +677,7 @@ a {
 
 .submit-btn::before,
 .submit-btn::after {
-  content: '';
+  content: "";
   position: absolute;
   top: 0;
   bottom: 0;
@@ -685,7 +693,7 @@ a {
 .submit-btn::after {
   left: calc(100% - 3em);
   right: 3em;
-  background-image: url('https://cdn-icons-png.flaticon.com/128/109/109617.png');
+  background-image: url("https://cdn-icons-png.flaticon.com/128/109/109617.png");
   background-size: 1.5em;
   background-repeat: no-repeat;
   background-position: center;
@@ -701,4 +709,106 @@ a {
 
 .submit-btn:hover {
   padding: 0.5em 3.5em 0.5em 0.5em;
+}
+
+.btns {
+  box-sizing: border-box;
+  appearance: none;
+  border: 2px solid #002538;
+  border-radius: 0.6em;
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  background-color: #002538;
+  align-self: center;
+  font-size: 0.8rem;
+  font-weight: 400;
+  line-height: 1;
+  padding: 6px 8px;
+  text-decoration: none;
+  font-family: "Montserrat", sans-serif;
+  text-align: center;
+
+  &:hover,
+  &:focus {
+    color: black;
+    outline: 0;
+  }
+}
+
+.btns-first {
+  transition: box-shadow 300ms ease-in-out, color 300ms ease-in-out;
+  &:hover {
+    box-shadow: 0 0 40px 40px #fff inset;
+  }
+}
+
+@media (max-width: 480px) {
+  .modal-content {
+    width: 90%;
+  }
+  .responsive {
+    margin-top: 60px;
+  }
+
+  .row .text-div {
+    margin: 0px;
+  }
+}
+
+@media (max-width: 830px) {
+  .modal-content {
+    margin-top: 45px;
+    width: 95%;
+    /* height: 130vh; */
+  }
+  .responsive {
+    margin-top: 60px;
+  }
+}
+
+/* For Account Seting Responsiveness */
+
+@media (max-width: 390px) {
+  .switch-item {
+    padding: 8px 15px;
+    font-size: 13px;
+  }
+}
+
+/* For FAQ Section Responsiveness */
+
+@media (max-width: 450px) {
+  .faq-res {
+    min-width: 90%;
+  }
+}
+
+@media (max-width: 768px) {
+  .faq-res {
+    min-width: 90%;
+  }
+}
+
+/* For Blogs Category Responsiveness */
+
+@media (max-width: 768px) {
+  .blog-category {
+    min-width: 100%;
+  }
+}
+
+/* For Blogs Add Responsiveness */
+
+@media (max-width: 768px) {
+  .blogs-add {
+    /* padding: 0px 0px 0px 0px;   */
+  }
+}
+
+.blogs-form{
+  padding: 0px 0px 0px 0px;  
+}
+.blogs-add {
+  width: 75%;
 }

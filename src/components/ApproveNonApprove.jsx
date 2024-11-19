@@ -1,8 +1,14 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { format } from "date-fns";
+import ApproveNotApproveTable from "./TableFitzone/ApproveNotApproveTable";
+import { useParams } from "react-router-dom";
+import axios from "axios";
 
 const ApproveNonApprove = () => {
+  const { id } = useParams();
+  // alert(id);
+
   const DEFAULT_ITEMS_PER_PAGE = 10;
   const [itemsPerPage, setItemsPerPage] = useState(DEFAULT_ITEMS_PER_PAGE);
   const [tableData, setTableData] = useState([]);
@@ -13,11 +19,6 @@ const ApproveNonApprove = () => {
 
   const dropdownRef = useRef(null);
   const navigate = useNavigate();
-
-  const handleDropdownToggle = (index) => {
-    setOpenDropdownIndex(openDropdownIndex === index ? null : index);
-  };
-
   const visiblePages = 4;
 
   const getPaginationButtons = () => {
@@ -58,30 +59,21 @@ const ApproveNonApprove = () => {
   };
 
   const fetchData = () => {
-    setTimeout(() => {
-      const users = [
-        {
-          SNo: 1,
-          LastEdit: "2024-10-01",
-          FoodCategory: "Fruits",
-          FoodType: "Citrus",
-          Approved: "Approved",
-          Status: "Active",
-        },
-        {
-          SNo: 2,
-          LastEdit: "2024-10-02",
-          FoodCategory: "Vegetables",
-          FoodType: "Root",
-          Approved: "Non Approved",
-          Status: "Inactive",
-        },
-      ];
-
-      setTableData(users);
-      setLoading(false);
-    }, 1000);
+    axios.get('/sanctum/csrf-cookie').then(() => {
+      // Pass `id` as a query parameter
+      axios.get(`/api/admin/get-food/${id}`).then((res) => {
+        console.log(res.data); // Verify data structure here
+        if (res.data.status === 'success') {
+          setTableData(res.data.foods);
+        }
+        setLoading(false); 
+      }).catch(error => {
+        console.error("Error fetching data:", error);
+        setLoading(false);
+      });
+    });
   };
+
 
   useEffect(() => {
     fetchData();
@@ -96,7 +88,7 @@ const ApproveNonApprove = () => {
     return () => {
       document.removeEventListener("mousedown", handleClickOutside);
     };
-  }, []);
+  }, [id]);
 
   const handleItemsPerPageChange = (e) => {
     setItemsPerPage(Number(e.target.value));
@@ -113,7 +105,7 @@ const ApproveNonApprove = () => {
   };
 
   const filteredData = tableData.filter((user) =>
-    user.FoodCategory.toLowerCase().includes(searchTerm.toLowerCase())
+    user.food_name.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
   const totalPages = Math.ceil(filteredData.length / itemsPerPage);
@@ -127,16 +119,17 @@ const ApproveNonApprove = () => {
       prevData.map((item) =>
         item.SNo === sNo
           ? {
-            ...item,
-            Status: item.Status === "Active" ? "Inactive" : "Active",
-          }
+              ...item,
+              Status: item.Status === "Active" ? "Inactive" : "Active",
+            }
           : item
       )
     );
   };
 
   const handleEdit = (user) => {
-    navigate("/manage-program/manage/food/add-food", { state: { user } });
+    navigate(`/manage-program/manage/food/add-food/${id}`, { state: { user } });
+
   };
 
   return (
@@ -144,7 +137,7 @@ const ApproveNonApprove = () => {
       <div className="app-title tile p-3">
         <div>
           <h1 className="">
-            <span className="mr-4 fw-bold">&nbsp;Food Categories</span>
+            <span className="mr-4 fw-bold">&nbsp;Food Types </span>
           </h1>
         </div>
       </div>
@@ -164,12 +157,19 @@ const ApproveNonApprove = () => {
           <i className="fa-solid fa-arrow-left" style={{ color: "#fff" }}></i>{" "}
           &nbsp;Previous
         </button>
+        
         <div className="row">
           <div className="col-md-12 px-5">
             <div className="bt-ad-emp">
               <Link
                 className="add-btt btn"
-                to="/manage-program/manage/food/add-food"
+                to={`/manage-program/manage/food/add-food-category`} 
+              >
+                <i className="fa-regular fa-plus"></i> Add Food Category
+              </Link>
+              <Link
+                className="add-btt btn"
+                to={`/manage-program/manage/food/add-food/${id}`} 
               >
                 <i className="fa-regular fa-plus"></i> Add Food Item
               </Link>
@@ -241,32 +241,38 @@ const ApproveNonApprove = () => {
                         <tr>
                           <th>S.No</th>
                           <th>Last Edit</th>
+                          <th>Food Name</th>
                           <th>Food Category</th>
-                          <th>Food Type</th>
                           <th>Approved / Non approved</th>
                           <th>Status</th>
                           <th>Action</th>
                         </tr>
                       </thead>
                       <tbody>
+
                         {paginatedData.map((user, index) => (
-                          <tr key={user.SNo}>
-                            <td>{user.SNo}</td>
+                          <tr key={user.id}>
+                          <td>{index + 1 + currentPage * itemsPerPage}</td>
+                          <td>
+                            {new Date(user.created_at).toLocaleDateString("en-GB", {
+                              day: "2-digit",
+                              month: "2-digit",
+                              year: "numeric"
+                            })}
+                          </td>
+                          <td>{user.food_name}</td>
+
+                            <td>{user.category.name}</td>
+                            {/* <td>{user.FoodType}</td> */}
                             <td>
-                              {format(new Date(user.LastEdit), "dd-MM-yyyy")}
-                            </td>
-                            <td>{user.FoodCategory}</td>
-                            <td>{user.FoodType}</td>
-                            <td>
-                              <span
-                                className={`badge ${user.Approved === "Approved"
-                                    ? "badge-success"
-                                    : "badge-warning"
+                                <span
+                                  className={`badge ${
+                                    user.approval_status === "Approved" ? "badge-success" : "badge-warning"
                                   }`}
-                              >
-                                {user.Approved}
-                              </span>
-                            </td>
+                                >
+                                  {user.approval_status}
+                                </span>
+                              </td>
                             <td>
                               <div className="form-check form-switch">
                                 <input
@@ -274,36 +280,17 @@ const ApproveNonApprove = () => {
                                   type="checkbox"
                                   role="switch"
                                   checked={user.Status === "Active"}
-                                  onChange={() => handleToggleStatus(user.SNo)}
+                                  onChange={() => handleToggleStatus(user.id)}
                                 />
                               </div>
                             </td>
                             <td>
-                              <div className="dropdown text-center" ref={dropdownRef}>
-                                <button
-                                  className="dropdown-button"
-                                  onClick={() => handleDropdownToggle(index)}
-                                  aria-haspopup="true"
-                                >
-                                  <i className="fa fa-ellipsis-v"></i>
-                                </button>
-                                {openDropdownIndex === index && (
-                                  <div className="dropdown-menu show">
-                                    <button
-                                      className="dropdown-item"
-                                      onClick={() => handleEdit(user)}
-                                    >
-                                      <i className="fa fa-edit"></i> Edit
-                                    </button>
-                                    <a
-                                      className="dropdown-item"
-                                      onClick={() => handleDelete(user.SNo)}
-                                    >
-                                      <i className="fa fa-trash"></i> Delete
-                                    </a>
-                                  </div>
-                                )}
-                              </div>
+                              <ApproveNotApproveTable
+                                openDropdown={openDropdownIndex}
+                                setOpenDropdown={setOpenDropdownIndex}
+                                user={user}
+                                handleEdit={handleEdit}
+                              />
                             </td>
                           </tr>
                         ))}

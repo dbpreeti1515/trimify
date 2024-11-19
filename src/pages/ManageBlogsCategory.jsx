@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import Swal from "sweetalert2";
+import axios from "axios";
 
 const ManageBlogsCategory = () => {
   const DEFAULT_ITEMS_PER_PAGE = 10;
@@ -12,7 +13,7 @@ const ManageBlogsCategory = () => {
   const [openDropdown, setOpenDropdown] = useState(null);
   const navigate = useNavigate();
 
-  const dropdownRef = useRef(null)
+  const dropdownRef = useRef(null);
   const visiblePages = 4;
 
   const getPaginationButtons = () => {
@@ -47,18 +48,16 @@ const ManageBlogsCategory = () => {
   };
 
   const fetchData = () => {
-    setTimeout(() => {
-      const users = [
-        {
-          srNum: 1,
-          title: "Title 1",
-          description: "Description 1",
-          status: "Active",
-        },
-      ];
-      setTableData(users);
-      setLoading(false);
-    }, 1000);
+
+    axios.get('/sanctum/csrf-cookie').then(() => {
+      axios.get('/api/admin/get-blogcategories').then((res) => {
+        console.log(res.data); // Verify data structure here
+        if (res.data.status === 'success') {
+          setTableData(res.data.blogs);
+        }
+        setLoading(false); 
+      });
+    });
   };
 
   useEffect(() => {
@@ -90,45 +89,56 @@ const ManageBlogsCategory = () => {
     setCurrentPage(page);
   };
 
-  const toggleStatus = (srNum) => {
-    setTableData((prevData) =>
-      prevData.map((item) =>
-        item.srNum === srNum
-          ? {
-            ...item,
-            status: item.status === "Active" ? "Inactive" : "Active",
-          }
-          : item
-      )
-    );
-  };
 
-  const handleDelete = (srNum) => {
-    // Show SweetAlert2 confirmation dialog
+    //togglestaus
+    const toggleStatus = async (id) => {
+      const updatedblogcat = tableData.find((user) => user.id === id);
+      const newStatus = updatedblogcat.status === "Active" ? "Inactive" : "Active";
+    
+      const response = await axios.patch(`/api/admin/toggle-status-blog-category/${id}`, {
+        status: newStatus,
+      });
+    
+      if (response.data.status === 'success') {
+        setTableData((prevData) =>
+          prevData.map((user) =>
+            user.id === id ? { ...user, status: newStatus } : user
+          )
+        );
+        Swal.fire({
+          icon: 'success',
+          title: 'Status Updated',
+          text: response.data.message,
+          confirmButtonText: 'OK',
+        });
+      }
+    };
+
+  const handleDelete = (id) => {
     Swal.fire({
       title: "Are you sure?",
       text: "You won't be able to revert this!",
       icon: "warning",
       showCancelButton: true,
-      confirmButtonColor: "#3085d6",
-      cancelButtonColor: "#d33",
+      confirmButtonColor: "#d33",
+      cancelButtonColor: "#3085d6",
       confirmButtonText: "Yes, delete it!",
     }).then((result) => {
       if (result.isConfirmed) {
-        // If confirmed, delete the item
-        setTableData((prevData) =>
-          prevData.filter((item) => item.srNum !== srNum)
-        );
-
-        Swal.fire("Deleted!", "The category has been deleted.", "success");
+        axios.delete(`/api/admin/delete-blogcategories/${id}`).then((response) => {
+          if (response.data.status === "success") {
+            setTableData((prevData) => prevData.filter((user) => user.id !== id));
+            Swal.fire("Deleted!", "Your user has been deleted.", "success");
+          }
+        }).catch((error) => {
+          Swal.fire("Error!", "Something went wrong.", error);
+        });
       }
     });
   };
 
-  const filteredData = tableData.filter(
-    (user) =>
-      user.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      user.description.toLowerCase().includes(searchTerm.toLowerCase())
+  const filteredData = tableData.filter((user) =>
+    user.title.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
   const totalPages = Math.ceil(filteredData.length / itemsPerPage);
@@ -137,9 +147,17 @@ const ManageBlogsCategory = () => {
     (currentPage + 1) * itemsPerPage
   );
 
-  const handleEdit = (row) => {
-    navigate("/blog/manage-category/add-category", { state: row });
+  
+
+  // const handleEdit = (id) => {
+  //   navigate("/blog/manage-category/add-category", { state: id });
+  // };
+  const handleEdit = (id) => {
+    // Navigating to the Edit page with the row id as state
+    navigate("/blog/manage-category/add-category", { state: { rowId: id } });
   };
+  
+
 
   return (
     <main className="app-content">
@@ -234,69 +252,72 @@ const ManageBlogsCategory = () => {
                         </tr>
                       </thead>
                       <tbody>
-                        {paginatedData.map((row, index) => (
-                          <tr key={row.srNum}>
-                            <td>{index + 1 + currentPage * itemsPerPage}</td>
-                            <td>{row.title}</td>
-                            <td>{row.description}</td>
-                            <td>
-                              <div className="form-check form-switch">
-                                <input
-                                  className="form-check-input"
-                                  type="checkbox"
-                                  role="switch"
-                                  checked={row.status === "Active"}
-                                  onChange={() => toggleStatus(row.srNum)}
-                                />
-                              </div>
-                            </td>
-                            <td>
-                              <div className="dropdown text-center" ref={dropdownRef}>
-                                <button
-                                  className="dropdown-button"
-                                  onClick={() =>
-                                    setOpenDropdown(
-                                      openDropdown === row.srNum
-                                        ? null
-                                        : row.srNum
-                                    )
-                                  }
-                                  aria-haspopup="true"
-                                  aria-expanded={openDropdown === row.srNum}
-                                >
-                                  <i
-                                    className={`fa fa-ellipsis-v ${openDropdown === row.srNum
-                                        ? "rotate-icon"
-                                        : ""
+                        {paginatedData.length > 0 ? (
+                          paginatedData.map((row, index) => (
+                            <tr key={row.id}>
+                              <td>{index + 1 + currentPage * itemsPerPage}</td>
+                              <td>{row.title}</td>
+                              <td>{row.description}</td>
+                              <td>
+                                <div className="form-check form-switch">
+                                  <input
+                                    className="form-check-input"
+                                    type="checkbox"
+                                    role="switch"
+                                    checked={row.status === "Active"}
+                                    onChange={() => toggleStatus(row.id)}
+                                  />
+                                </div>
+                              </td>
+                              <td>
+                                <div className="dropdown text-center">
+                                  <button
+                                    className="dropdown-button"
+                                    onClick={() =>
+                                      setOpenDropdown(openDropdown === row.id ? null : row.id)
+                                    }
+                                    aria-haspopup="true"
+                                    aria-expanded={openDropdown === row.id}
+                                  >
+                                    <i
+                                      className={`fa fa-ellipsis-v ${
+                                        openDropdown === row.id ? "rotate-icon" : ""
                                       }`}
-                                  ></i>
-                                </button>
-                                {openDropdown === row.srNum && (
-                                  <div className="dropdown-menu show">
-                                    <a
-                                      className="dropdown-item"
-                                      onClick={() => {
-                                        handleEdit(row);
-                                        setOpenDropdown(null);
-                                      }}
-                                    >
-                                      <i className="fa fa-edit"></i> Edit
-                                    </a>
-                                    <a
-                                      className="dropdown-item"
-                                      onClick={() => {
-                                        handleDelete(row.srNum);
-                                        setOpenDropdown(null);
-                                      }}
-                                    >
-                                      <i className="fa fa-trash"></i> Delete
-                                    </a>
-                                  </div>
-                                )}
-                              </div>
+                                    ></i>
+                                  </button>
+                                  {openDropdown === row.id && (
+                                    <div className="dropdown-menu show">
+                                      <a
+                                        className="dropdown-item"
+                                        onClick={() => {
+                                          handleEdit(row.id);
+                                          setOpenDropdown(null);
+                                        }}
+                                      >
+                                        <i className="fa fa-edit"></i> Edit
+                                      </a>
+                                      <a
+                                        className="dropdown-item"
+                                        onClick={() => {
+                                          handleDelete(row.id);
+                                          setOpenDropdown(null);
+                                        }}
+                                      >
+                                        <i className="fa fa-trash"></i> Delete
+                                      </a>
+                                    </div>
+                                  )}
+                                </div>
+                              </td>
+                            </tr>
+                          ))
+                        ) : (
+                          <tr>
+                            <td colSpan="5" className="text-center">
+                              No records found
                             </td>
                           </tr>
-                        ))}
+                        )}
                       </tbody>
                     </table>
                     <div
@@ -315,7 +336,13 @@ const ManageBlogsCategory = () => {
                         )}{" "}
                         of {filteredData.length} entries
                       </span>
-                      <div>
+                      <div
+                        style={{
+                          position: "absolute",
+                          right: "12px",
+                          margin: "0px 0px 0px 0px",
+                        }}
+                      >
                         <button
                           style={{
                             padding: "7px 10px",

@@ -2,9 +2,38 @@ import React, { useEffect, useState } from "react";
 import { NavLink } from "react-router-dom";
 import profile from "../assets/images/profile.png";
 import $ from "jquery";
+import { useNavigate } from "react-router-dom";
 import BlogDropDown from "./BlogDropDown";
+import axios from "axios";
 
 const Headers = ({ isSideBarOpen, setIsSideBarOpen }) => {
+
+  const navigate = useNavigate();
+
+  //Get the auth user name
+  const [authName, setAuthName] = useState("");
+  useEffect(() => {
+    // Retrieve the name from localStorage if available
+    const name = localStorage.getItem("auth_name");
+      if (name) {
+          setAuthName(name);
+      }
+  }, []);
+
+    //Remove logout auth token
+    const logoutSubmit = async () => {
+      try {
+        await axios.get('/sanctum/csrf-cookie'); // Ensure CSRF protection is set up if required
+        await axios.post('/api/admin/logout'); // Use your actual logout endpoint
+        localStorage.removeItem('auth_token');
+        localStorage.removeItem('auth_name');
+     
+      } catch (error) {
+        console.error("Logout error:", error);
+        // Optionally, show an error to the user here
+      }
+    };
+    
   useEffect(() => {
     const treeviewMenu = $(".app-menu");
 
@@ -68,6 +97,9 @@ const Headers = ({ isSideBarOpen, setIsSideBarOpen }) => {
     setIsSideBarOpen((prev) => !prev);
   };
 
+
+  
+
   return (
     <>
       <header className="app-header d-lg-none d-sm-block d-md-none d-xl-none d-xs-block">
@@ -94,13 +126,13 @@ const Headers = ({ isSideBarOpen, setIsSideBarOpen }) => {
           <div>
             <p className="app-sidebar__user-name text-white">Fitness</p>
             <p className="app-sidebar__user-designation text-white">
-              Shabnam Ahmadi
+               {authName}
             </p>
           </div>
         </div>
         <ul className="app-menu mt-4 your_class">
           <li>
-            <NavLink className="app-menu__item" to="/">
+            <NavLink className="app-menu__item" to="/dashboard">
               <svg
                 className="app-menu__icon mx-3 new-icon"
                 xmlns="http://www.w3.org/2000/svg"
@@ -238,7 +270,7 @@ const Headers = ({ isSideBarOpen, setIsSideBarOpen }) => {
             </NavLink>
           </li>
           <li>
-            <NavLink className="app-menu__item" to="/login">
+            <NavLink className="app-menu__item" to="/" onClick={logoutSubmit}>
               <i
                 className="app-menu__icon mx-3 fa-light fa-right-from-bracket pr-1"
                 style={{ fontWeight: "700" }}
@@ -246,6 +278,7 @@ const Headers = ({ isSideBarOpen, setIsSideBarOpen }) => {
               <span className="app-menu__label">Logout</span>
             </NavLink>
           </li>
+          
         </ul>
         <div className="text-center develop mt-5">
           <p

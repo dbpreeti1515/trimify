@@ -2,8 +2,14 @@ import React, { useEffect, useRef, useState } from "react";
 import { format } from "date-fns";
 import Swal from "sweetalert2";
 import AddFitezoneCategory from "./AddFitezoneCategory";
+import FitzoneCategoryTable from "./TableFitzone/FitzoneCategoryTable";
+import { useParams } from 'react-router-dom';
+import axios from "axios";
 
 const FitzoneCategory = () => {
+  const { id } = useParams();
+  console.log(id);
+
   const DEFAULT_ITEMS_PER_PAGE = 10;
   const [itemsPerPage, setItemsPerPage] = useState(DEFAULT_ITEMS_PER_PAGE);
   const [tableData, setTableData] = useState([]);
@@ -70,18 +76,16 @@ const FitzoneCategory = () => {
   };
 
   const fetchData = () => {
-    setTimeout(() => {
-      const categories = [
-        {
-          id: 1,
-          createdAt: "2023-01-01",
-          categoryName: "Fruits",
-          status: "Active",
-        },
-      ];
-      setTableData(categories);
-      setLoading(false);
-    }, 1000);
+    axios.get('/sanctum/csrf-cookie').then(() => {
+
+        axios.get(`/api/admin/fitzone-workoutcat/${id}`).then((res) => {
+        console.log(res.data); // Verify data structure here
+        if (res.data.status === 'success') {
+          setTableData(res.data.category);
+        }
+        setLoading(false); 
+      });
+    });
   };
 
   useEffect(() => {
@@ -114,19 +118,30 @@ const FitzoneCategory = () => {
     setCurrentPage(page);
   };
 
-  const handleToggleStatus = (id) => {
-    setTableData((prevData) =>
-      prevData.map((category) =>
-        category.id === id
-          ? {
-            ...category,
-            status: category.status === "Active" ? "Inactive" : "Active",
-          }
-          : category
-      )
-    );
-  };
 
+  const handleToggleStatus = async (id) => {
+    const updatedUser = tableData.find((category) => category.id === id);
+    const newStatus = updatedUser.status === "Active" ? "Inactive" : "Active";
+
+    const response = await axios.patch(`/api/admin/toggle-status-worksession/${id}`, {
+      status: newStatus,
+    });
+
+    if (response.data.status === 'success') {
+      setTableData((prevData) =>
+        prevData.map((category) =>
+          
+          category.id === id ? { ...category, status: newStatus } : category
+        )
+      );
+      Swal.fire({
+        icon: 'success',
+        title: 'Status Updated',
+        text: response.data.message,
+        confirmButtonText: 'OK',
+      });
+    }
+  };
   const handleDelete = (id) => {
     Swal.fire({
       title: "Are you sure?",
@@ -138,12 +153,18 @@ const FitzoneCategory = () => {
       confirmButtonText: "Yes, delete it!",
     }).then((result) => {
       if (result.isConfirmed) {
-        setTableData((prevData) => prevData.filter((category) => category.id !== id));
-        Swal.fire("Deleted!", "Your category has been deleted.", "success");
+        axios.delete(`/api/admin/delete-worksession/${id}`).then((response) => {
+          if (response.data.status === "success") {
+            setTableData((prevData) => prevData.filter((category) => category.id !== id));
+            Swal.fire("Deleted!", "Work session Category has been deleted.", "success");
+          }
+        }).catch((error) => {
+          Swal.fire("Error!", "Something went wrong.", "error");
+        });
       }
     });
   };
-
+  
   const handleBack = () => {
     window.history.back();
   };
@@ -157,7 +178,7 @@ const FitzoneCategory = () => {
   };
 
   const filteredData = tableData.filter((category) =>
-    category.categoryName.toLowerCase().includes(searchTerm.toLowerCase())
+    category.title.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
   const totalPages = Math.ceil(filteredData.length / itemsPerPage);
@@ -171,11 +192,12 @@ const FitzoneCategory = () => {
       <div className="app-title tile p-3">
         <div>
           <h1 className="">
-            <span className="mr-4 fw-bold">&nbsp;Category Management</span>
+            <span className="mr-4 fw-bold">&nbsp;WorkOut Sessions Management</span>
           </h1>
         </div>
       </div>
-      <div className="flex"
+      <div
+        className="flex"
         style={{ alignItems: "center", justifyContent: "space-between" }}
       >
         <button
@@ -306,9 +328,13 @@ const FitzoneCategory = () => {
                           <tr key={category.id}>
                             <td>{index + 1 + currentPage * itemsPerPage}</td>
                             <td>
-                              {format(new Date(category.createdAt), "dd MMMM yyyy")}
+                                {new Date(category.created_at).toLocaleDateString('en-GB', {
+                                  day: 'numeric',
+                                  month: 'short',
+                                  year: 'numeric',
+                                })}
                             </td>
-                            <td>{category.categoryName}</td>
+                            <td>{category.title}</td>
                             <td>
                               <div className="form-check form-switch">
                                 <input
@@ -316,50 +342,20 @@ const FitzoneCategory = () => {
                                   type="checkbox"
                                   role="switch"
                                   checked={category.status === "Active"}
-                                  onChange={() => handleToggleStatus(category.id)}
+                                  onChange={() =>
+                                    handleToggleStatus(category.id)
+                                  }
                                 />
                               </div>
                             </td>
                             <td>
-                              <div className="dropdown text-center" ref={dropdownRef}>
-                                <button
-                                  className="dropdown-button"
-                                  onClick={() =>
-                                    setOpenDropdown(
-                                      openDropdown === category.id ? null : category.id
-                                    )
-                                  }
-                                  aria-haspopup="true"
-                                  aria-expanded={openDropdown === category.id}
-                                >
-                                  <i
-                                    className={`fa fa-ellipsis-v ${openDropdown === category.id ? "rotate-icon" : ""
-                                      }`}
-                                  ></i>
-                                </button>
-                                {openDropdown === category.id && (
-                                  <div className="dropdown-menu show">
-                                    <a
-                                      className="dropdown-item"
-                                      onClick={() => {
-                                        handleEdit(category.id);
-                                        setOpenDropdown(null);
-                                      }}
-                                    >
-                                      <i className="fa fa-edit"></i> Edit
-                                    </a>
-                                    <a
-                                      className="dropdown-item"
-                                      onClick={() => {
-                                        handleDelete(category.id);
-                                        setOpenDropdown(null);
-                                      }}
-                                    >
-                                      <i className="fa fa-trash"></i> Delete
-                                    </a>
-                                  </div>
-                                )}
-                              </div>
+                              <FitzoneCategoryTable
+                                setOpenDropdown={setOpenDropdown}
+                                user={category}
+                                openDropdown={openDropdown}
+                                handleEdit={handleEdit}
+                                handleDelete={handleDelete}
+                              />
                             </td>
                           </tr>
                         ))}

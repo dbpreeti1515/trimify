@@ -1,4 +1,6 @@
+import axios from "axios";
 import React, { useState } from "react";
+import Swal from "sweetalert2";
 
 const ChangePassword = () => {
   const [isPasswordVisible, setIsPasswordVisible] = useState(false);
@@ -16,6 +18,21 @@ const ChangePassword = () => {
   const handlePasswordVisibility = (setter) => {
     setter((prev) => !prev);
   };
+
+  const handleClear = () => {
+    // Reset form fields
+    setOldPassword("");
+    setNewPassword("");
+    setConfirmPassword("");
+    
+    // Clear any displayed errors or messages
+    setOldPasswordError("");
+    setNewPasswordError("");
+    setConfirmPasswordError("");
+    setMessage("");
+    setError("");
+  };
+  
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -50,6 +67,41 @@ const ChangePassword = () => {
     }
 
     if (hasError) return;
+
+    const data = {
+      old_password: oldPassword,
+      new_password: newPassword,
+      confirm_password: confirmPassword,
+    };
+
+
+    await axios.get('/sanctum/csrf-cookie').then(() => {
+      axios.post('/api/admin/change-password', data)
+        .then((res) => {
+          if (res.data.status === 'success') {
+            Swal.fire({
+              title: "Record Updated!",
+              text: "Password updated successfully",
+              icon: "success",
+              confirmButtonText: "OK",
+            }).then(() => {
+              window.location.reload();
+            });
+          }
+        })
+        .catch((error) => {
+          if (error.response && error.response.status === 401) {
+            // Handle unauthorized error specifically
+            setError("Old password is incorrect");
+           
+          } else {
+            
+            setError("An unexpected error occurred. Please try again later.");
+          }
+        });
+    });
+
+  
   };
 
   return (
@@ -95,6 +147,12 @@ const ChangePassword = () => {
             {oldPasswordError && (
               <div className="invalid-feedback" style={{ display: "block" }}>
                 {oldPasswordError}
+              </div>
+            )}
+
+            {error && (
+              <div className="invalid-feedback" style={{ display: "block" }}>
+                {error}
               </div>
             )}
           </div>
@@ -184,8 +242,8 @@ const ChangePassword = () => {
             )}
           </div>
           <div className="col-lg-12 mt-3">
-            <button className="btn  text-white col-lg-w-25" style={{backgroundColor:"#6c757d",color:"white"}}>
-              {" "}
+            <button className="btn custom-btn text-white col-lg-w-25" type="button" onClick={handleClear}>
+              
               Clear
             </button>
             <button

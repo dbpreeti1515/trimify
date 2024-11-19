@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from "react";
 import * as XLSX from "xlsx";
 import AddNutrition from "../components/AddNutrition";
+import axios from "axios";
+import Swal from "sweetalert2";
 
 const NutritionFood = () => {
   const DEFAULT_ITEMS_PER_PAGE = 10;
@@ -44,26 +46,24 @@ const NutritionFood = () => {
     return buttons;
   };
 
+  //Get nutrition listing data setTableData
   const fetchData = () => {
-    setTimeout(() => {
-      const users = [
-        {
-          srNum: 1,
-          title: "Title 1",
-          description: "Description 1",
-          status: "Active",
-          createdAt: new Date().toLocaleDateString("en-GB", {
-            day: "2-digit",
-            month: "long",
-            year: "numeric",
-          })
+    axios.get('/sanctum/csrf-cookie') 
+      .then(() => axios.get('/api/admin/nutrition'))
+      .then((res) => {
+        console.log(res.data);
+        if (res.data.status === 'success') {
+          setTableData(res.data.nutrition);
         }
-      ];
-      setTableData(users);
-      setLoading(false);
-    }, 1000);
+      })
+      .catch((error) => {
+        console.error('Error fetching data:', error);
+      })
+      .finally(() => {
+        setLoading(false);
+      });
   };
-
+  
   useEffect(() => {
     fetchData();
   }, []);
@@ -82,14 +82,28 @@ const NutritionFood = () => {
     setCurrentPage(page);
   };
 
-  const toggleStatus = (srNum) => {
-    setTableData((prevData) =>
-      prevData.map((item) =>
-        item.srNum === srNum
-          ? { ...item, status: item.status === "Active" ? "Inactive" : "Active" }
-          : item
-      )
-    );
+  const toggleStatus = async (id) => {
+    const updatedUser = tableData.find((user) => user.id === id);
+    const newStatus = updatedUser.status === "Active" ? "Inactive" : "Active";
+
+    const response = await axios.patch(`/api/admin/toggle-status-nutrition/${id}`, {
+      status: newStatus,
+    });
+
+    if (response.data.status === 'success') {
+      setTableData((prevData) =>
+        prevData.map((user) =>
+          
+          user.id === id ? { ...user, status: newStatus } : user
+        )
+      );
+      Swal.fire({
+        icon: 'success',
+        title: 'Status Updated',
+        text: response.data.message,
+        confirmButtonText: 'OK',
+      });
+    }
   };
 
   const handleFileUpload = (event) => {
@@ -104,19 +118,70 @@ const NutritionFood = () => {
       const sheet = workbook.Sheets[sheetName];
       const data = XLSX.utils.sheet_to_json(sheet, { header: 1 });
 
-      const newData = data.slice(1).map((row, index) => ({
-        srNum: tableData.length + index + 1,
-        title: row[0] || "No Title",
-        description: row[1] || "No Description",
-        status: row[2] || "Inactive",
-        createdAt: new Date().toLocaleDateString("en-GB", {
-          day: "2-digit",
-          month: "long",
-          year: "numeric",
-        })
-      }));
+      // const newData = data.slice(1).map((row) => ({
+      //   Nutrition_id: row[0] || 'No nutrition',
+      //   title: row[1] || 'No Title',
+      //   protien: row[2] || 0,
+      //   carbs: row[3] || 0,
+      //   calories: row[4] || 0,
+      //   fats: row[5] || 0,
+      //   description: row[6] || 'No Description',
+      // }));
 
-      setTableData((prevData) => [...prevData, ...newData]);
+      const newData = data.slice(1).map((row) => ({
+  
+        nutrition_title: row[0] || '',
+        nutri_img_url:row[1] || '',
+        nutri_description:row[2] || '',
+        protein_in_gm: row[3] || '',
+        carbs_in_gm: row[4] || '',
+        calories_in_gm: row[4] || '',
+        fats_in_gm: row[6] || '',
+       
+    }));
+
+      // setTableData((prevData) => [...prevData, ...newData]);
+
+    // upload sheet     
+    
+      axios.get('/sanctum/csrf-cookie').then(() => {
+        axios.post('api/admin/upload-nutrition', { data: newData })
+        .then(res => {
+            if (res.data.status === 'success') {
+                Swal.fire({
+                    title: "Record Added!",
+                    text: "Sheet added successfully.",
+                    icon: "success",
+                    confirmButtonText: "OK",
+                }).then(() => {
+                    window.location.reload(); // Reload the page after success
+                });
+            }
+            setLoading(false);
+        })
+        .catch(error => {
+            if (error.response && error.response.status === 422) {
+                const errorMessages = error.response.data.messages;
+                const formattedErrors = Object.values(errorMessages).flat().join("\n");
+                Swal.fire({
+                    title: "Validation Errors",
+                    text: formattedErrors,
+                    icon: "warning",
+                    confirmButtonText: "OK",
+                });
+            } else {
+                Swal.fire({
+                    title: "An Error Occurred",
+                    text: error.response?.data?.message || "Please try again later.",
+                    icon: "error",
+                    confirmButtonText: "OK",
+                });
+            }
+            setLoading(false);
+        });
+     });
+  
+
     };
 
     reader.onerror = (error) => {
@@ -131,20 +196,21 @@ const NutritionFood = () => {
     setShowModal(true);
   };
 
-  const handleFormSubmit = (data) => {
-    const newData = {
-      ...data,
-      srNum: tableData.length + 1,
-      createdAt: new Date().toLocaleString()
-    };
-    setTableData((prevData) => [...prevData, newData]);
-    setShowModal(false);
-  };
+  // const handleFormSubmit = (data) => {
+  //   const newData = {
+  //     ...data,
+  //     // srNum: tableData.length + 1,
+  //     // createdAt: new Date().toLocaleString()
+  //   };
+  //   setTableData((prevData) => [...prevData, newData]);
+  //   setShowModal(false);
+  // };
 
   const filteredData = tableData.filter(
     (user) =>
-      user.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      user.description.toLowerCase().includes(searchTerm.toLowerCase())
+      user.nutrition_title &&
+    user.nutrition_title.toLowerCase().includes(searchTerm.toLowerCase())
+      // user.nutri_description.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
   const totalPages = Math.ceil(filteredData.length / itemsPerPage);
@@ -241,25 +307,49 @@ const NutritionFood = () => {
                         </tr>
                       </thead>
                       <tbody>
-                        {paginatedData.map((row) => (
-                          <tr key={row.srNum}>
-                            <td>{currentPage * itemsPerPage + row.srNum}</td>
-                            <td>{row.createdAt}</td>
-                            <td>{row.title}</td>
-                            <td>{row.description}</td>
-                            <td>
-                              <div className="form-check form-switch">
-                                <input
-                                  className="form-check-input"
-                                  type="checkbox"
-                                  role="switch"
-                                  checked={row.status === "Active"}
-                                  onChange={() => toggleStatus(row.srNum)}
-                                />
-                              </div>
-                            </td>
+                      {paginatedData.length > 0 ? (
+                          paginatedData.map((row, index) => (
+                            <tr key={row.id}>
+                              {/* Correct SNo Calculation */}
+                              <td>{index + 1 + currentPage * itemsPerPage}</td>
+
+                              {/* Date Formatting */}
+                              <td>
+                                {new Date(row.created_at).toLocaleDateString('en-GB', {
+                                  day: 'numeric',
+                                  month: 'short',
+                                  year: 'numeric',
+                                })}
+                              </td>
+
+                              {/* Title & Description */}
+                              <td>{row.nutrition_title  || ""}</td>
+                              <td>
+                                {row.description?.length > 80
+                                  ? `${row.description.substring(0, 80)}...`
+                                  : row.nutri_description || ""}
+                              </td>
+
+                              {/* Status Toggle */}
+                              <td>
+                                <div className="form-check form-switch">
+                                  <input
+                                    className="form-check-input"
+                                    type="checkbox"
+                                    role="switch"
+                                    checked={row.status === "Active"}
+                                    onChange={() => toggleStatus(row.id)} 
+                                  />
+                                </div>
+                              </td>
+                            </tr>
+                          ))
+                        ) : (
+                          /* No Records Fallback */
+                          <tr>
+                            <td colSpan="5">No Records Found...</td>
                           </tr>
-                        ))}
+                        )}
                       </tbody>
                     </table>
                     <div className="pagination" style={{
@@ -322,7 +412,7 @@ const NutritionFood = () => {
           <div className="modal-content">
             <AddNutrition
               onClose={() => setShowModal(false)}
-              onSubmit={handleFormSubmit}
+              // onSubmit={handleFormSubmit}
             />
           </div>
         </div>

@@ -1,11 +1,17 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import dashSide from "../assets/images/dash.gif";
+import axios from "axios";
 
 const Dashboard = () => {
   const [time, setTime] = useState(new Date());
   const [userIP, setUserIP] = useState("");
-
+  const [subadmincount, setSubadmin] = useState([]);
+  const [blogcount, setBlog] = useState([]);
+  const [programcount, setProgram] = useState([]);
+  const [sessioncount, setSession] = useState([]);
+  const [loading, setLoading] = useState(true)
+  
   const formatTime = (date) => {
     let hours = date.getHours();
     let minutes = date.getMinutes();
@@ -17,6 +23,106 @@ const Dashboard = () => {
     seconds = seconds < 10 ? "0" + seconds : seconds;
     return { hours, minutes, seconds, ampm };
   };
+
+  //count of subadmin count
+  useEffect(() => {
+    axios
+      .get('/sanctum/csrf-cookie')
+      .then(() => {
+        axios
+          .get('/api/admin/dashboard')
+          .then((res) => {
+            if (res.data.status === 'success') {
+              setSubadmin(res.data.subadminCount);
+            }
+          })
+          .catch((error) => {
+            console.error("Error fetching dashboard data:", error);
+          })
+          .finally(() => {
+            setLoading(false); 
+          });
+      })
+      .catch((error) => {
+        console.error("Error during CSRF setup:", error);
+        setLoading(false); // Stop loading even if CSRF setup fails
+      });
+  }, []);
+  
+  //count of blog count
+  useEffect(() => {
+    axios
+      .get('/sanctum/csrf-cookie')
+      .then(() => {
+        axios
+          .get('/api/admin/blog')
+          .then((res) => {
+            console.log(res.data); 
+            if (res.data.status === 'success') {
+              setBlog(res.data.blogCount);
+            }
+          })
+          .catch((error) => {
+            console.error("Error fetching blog data:", error);
+          }) 
+          .finally(() => {
+            setLoading(false); 
+          });
+      })
+      .catch((error) => {
+        console.error("Error during CSRF setup:", error);
+      });
+  }, []);
+
+  //count of programs count
+  useEffect(() => {
+    axios
+      .get('/sanctum/csrf-cookie')
+      .then(() => {
+        axios
+          .get('/api/admin/manageprogram')
+          .then((res) => {
+            console.log(res.data); 
+            if (res.data.status === 'success') {
+              setProgram(res.data.programCount);
+            }
+          })
+          .catch((error) => {
+            console.error("Error fetching program data:", error);
+          })
+          .finally(() => {
+            setLoading(false); 
+          });
+      })
+      .catch((error) => {
+        console.error("Error during CSRF setup:", error);
+      });
+  }, []);
+
+  //count of session count
+  useEffect(() => {
+    axios
+      .get('/sanctum/csrf-cookie')
+      .then(() => {
+        axios
+          .get('/api/admin/fitzonesession')
+          .then((res) => {
+            console.log(res.data); 
+            if (res.data.status === 'success') {
+              setSession(res.data.sessionCount);
+            }
+          })
+          .catch((error) => {
+            console.error("Error fetching session data:", error);
+          })
+          .finally(() => {
+            setLoading(false); 
+          });
+      })
+      .catch((error) => {
+        console.error("Error during CSRF setup:", error);
+      });
+  }, []);
 
   useEffect(() => {
     const intervalId = setInterval(() => {
@@ -32,7 +138,6 @@ const Dashboard = () => {
         console.error("Error fetching the IP address:", error);
       }
     };
-
     fetchUserIP();
 
     return () => clearInterval(intervalId);
@@ -48,6 +153,7 @@ const Dashboard = () => {
           <p></p>
         </div>
         <ul className="app-breadcrumb breadcrumb"></ul>
+        
       </div>
       <div className="row">
         <div className="col-lg-8">
@@ -69,7 +175,11 @@ const Dashboard = () => {
                   <i className="icon fa-light fa-user-group"></i>
                   <div className="info">
                     <h4>Total Sub-Admin</h4>
-                    <p><b>12</b></p>
+                      {loading ? (
+                        <p><b>Loading...</b></p> 
+                      ) : (
+                        <p><b>{subadmincount}</b></p> 
+                      )}
                   </div>
                 </div>
               </Link>
@@ -80,7 +190,11 @@ const Dashboard = () => {
                   <i className="icon fa-light fa-rocket"></i>
                   <div className="info">
                     <h4>Total sessions</h4>
-                    <p><b>3</b></p>
+                      {loading ? (
+                        <p><b>Loading...</b></p> 
+                      ) : (
+                        <p><b>{sessioncount}</b></p> 
+                      )}
                   </div>
                 </div>
               </Link>
@@ -91,7 +205,11 @@ const Dashboard = () => {
                   <i className="icon fa-thin fa-file-lines"></i>
                   <div className="info">
                     <h4>Total Blogs</h4>
-                    <p><b>4</b></p>
+                      {loading ? (
+                        <p><b>Loading...</b></p> 
+                      ) : (
+                        <p><b>{blogcount}</b></p> 
+                      )}
                   </div>
                 </div>
               </Link>
@@ -102,7 +220,11 @@ const Dashboard = () => {
                   <i className="icon fa-light fa-file-chart-column"></i>
                   <div className="info">
                     <h4>Total Programs</h4>
-                    <p><b>6</b></p>
+                      {loading ? (
+                          <p><b>Loading...</b></p> 
+                        ) : (
+                          <p><b>{programcount}</b></p> 
+                      )}
                   </div>
                 </div>
               </Link>

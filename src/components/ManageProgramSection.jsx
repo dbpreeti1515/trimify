@@ -1,17 +1,34 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import { useParams } from 'react-router-dom';
 
 const ManageProgramSection = () => {
+
+  const { id } = useParams();
+
+  console.log("User ID from URL:", id); 
+
   const DEFAULT_ITEMS_PER_PAGE = 10;
   const initialData = [
-    { title: "Introduction", id: 1, url: "/manage-program/manage/edit-intro" },
+    { 
+      title: "Introduction",
+      id: 1, 
+      url: `/manage-program/manage/edit-intro/${id}`
+    },
     {
       title: "Approved / Non-Approved Foods",
       id: 2,
-      url: "/manage-program/manage/food",
+      url: `/manage-program/manage/food/${id}`,
     },
-    { title: "Diet Plan", id: 3, url: "/manage-program/manage/diet-plan" },
+    { 
+      title: "Diet Plan", 
+      id: 3, 
+      url: `/manage-program/manage/diet-plan/${id}`
+   },
   ];
+  
+
+
 
   const [itemsPerPage, setItemsPerPage] = useState(DEFAULT_ITEMS_PER_PAGE);
   const [tableData, setTableData] = useState(initialData);
@@ -180,8 +197,35 @@ const ManageProgramSection = () => {
                       <tr key={user.id}>
                         <td>{currentPage * itemsPerPage + index + 1}</td>
                         <td>{user.title}</td>
-                        <td>
+                        {/* <td>
                           <div
+                            className="dropdown text-center"
+                            ref={dropdownRef}
+                          >
+                            <button
+                              className="dropdown-button"
+                              onClick={() => handleDropdownToggle(index)}
+                              aria-haspopup="true"
+                            >
+                              <i className="fa fa-ellipsis-v"></i>
+                            </button>
+                            {openDropdownIndex === index && (
+                              <div className="dropdown-menu show">
+                                <Link to={user.url} className="dropdown-item">
+                                  <i className="fa fa-edit"></i> Manage
+                                </Link>
+                              </div>
+                            )}
+                          </div>
+                        </td> */}
+                        <td
+                          style={{
+                            display: "flex",
+                            alignItems: "center",
+                            justifyContent: "center",
+                          }}
+                        >
+                          {/* <div
                             className="dropdown text-center"
                             ref={dropdownRef}
                           >
@@ -199,7 +243,14 @@ const ManageProgramSection = () => {
                                 </Link>
                               </div>
                             )}
-                          </div>
+                          </div> */}
+                          <Link
+                            to={user.url}
+                            className="btns btns-first"
+                            style={{ padding: "5px 20px" }}
+                          >
+                            Manage
+                          </Link>
                         </td>
                       </tr>
                     ))}

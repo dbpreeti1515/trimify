@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import Swal from "sweetalert2";
 import send from "../assets/images/send.png";
+import axios from "axios";
 
 const PushNotification = () => {
   const DEFAULT_ITEMS_PER_PAGE = 10;
@@ -24,23 +25,17 @@ const PushNotification = () => {
   };
 
   const fetchData = () => {
-    setTimeout(() => {
-      const users = [
-        {
-          srNum: 1,
-          createdDate: "3 Jan 2024",
-          message: "I am Anjali Verma",
-        },
-        {
-          srNum: 2,
-          createdDate: "3 Oct 2024",
-          message: "Hello, I'm Rahul Singh",
-        },
-      ];
-      setNotifications(users);
-      setLoading(false);
-    }, 1000);
+    axios.get('/sanctum/csrf-cookie').then(() => {
+      axios.get('/api/admin/get-notification').then((res) => {
+        console.log(res.data); 
+        if (res.data.status === 'success') {
+          setNotifications(res.data.notification);
+        }
+        setLoading(false); 
+      });
+    });
   };
+
 
   useEffect(() => {
     fetchData();
@@ -56,14 +51,62 @@ const PushNotification = () => {
     setCurrentPage(0);
   };
 
+  // const handleAddNotification = (e) => {
+  //   e.preventDefault();
+  //   setLoading(true);
+
+  //   if (!pageName.trim()) {
+  //     setErrors({ pageName: "Message cannot be empty." });
+  //   } else {
+  //     setErrors({ pageName: "" });
+
+  //     Swal.fire({
+  //       title: "Are you sure?",
+  //       text: "Do you want to add this notification?",
+  //       icon: "question",
+  //       showCancelButton: true,
+  //       confirmButtonColor: "#3085d6",
+  //       cancelButtonColor: "#d33",
+  //       confirmButtonText: "Yes, add it!",
+  //     }).then((result) => {
+  //       if (result.isConfirmed) {
+  //         const selectedRecipients = [];
+  //         if (recipients.subAdmin) selectedRecipients.push("Sub-Admin");
+  //         if (recipients.user) selectedRecipients.push("User");
+  //         if (recipients.both) selectedRecipients.push("Both");
+
+  //         const newNotification = {
+  //           srNum: notifications.length + 1,
+  //           createdDate: new Date().toLocaleDateString("en-US", {
+  //             day: "numeric",
+  //             month: "short",
+  //             year: "numeric",
+  //           }),
+  //           message: pageName,
+  //           recipients: selectedRecipients.join(", "),
+  //         };
+
+  //         setNotifications([...notifications, newNotification]);
+  //         setPageName("");
+  //         setRecipients({ subAdmin: false, user: false, both: false });
+  //         Swal.fire("Success!", "Notification added!", "success");
+  //       }
+  //     });
+  //   }
+  // };
+
   const handleAddNotification = (e) => {
     e.preventDefault();
-
+    setLoading(true);
+  
+    // Validate if message is empty
     if (!pageName.trim()) {
       setErrors({ pageName: "Message cannot be empty." });
+      setLoading(false);
     } else {
       setErrors({ pageName: "" });
-
+  
+      // Show confirmation dialog
       Swal.fire({
         title: "Are you sure?",
         text: "Do you want to add this notification?",
@@ -74,33 +117,60 @@ const PushNotification = () => {
         confirmButtonText: "Yes, add it!",
       }).then((result) => {
         if (result.isConfirmed) {
+          // Prepare selected recipients list
           const selectedRecipients = [];
           if (recipients.subAdmin) selectedRecipients.push("Sub-Admin");
           if (recipients.user) selectedRecipients.push("User");
           if (recipients.both) selectedRecipients.push("Both");
-
+  
+          // Prepare the notification data
           const newNotification = {
-            srNum: notifications.length + 1,
-            createdDate: new Date().toLocaleDateString("en-US", {
-              day: "numeric",
-              month: "short",
-              year: "numeric",
-            }),
             message: pageName,
             recipients: selectedRecipients.join(", "),
           };
-
-          setNotifications([...notifications, newNotification]);
-          setPageName("");
-          setRecipients({ subAdmin: false, user: false, both: false });
-          Swal.fire("Success!", "Notification added!", "success");
+  
+          // Get CSRF cookie before making the POST request
+          axios.get('/sanctum/csrf-cookie')
+            .then(() => {
+              // Send the POST request to add the notification
+              axios.post('api/admin/add-notification', newNotification)
+                .then((res) => {
+                  setLoading(false);
+                  if (res.data.status === 'success') {
+                    // Add the new notification to the state
+                    setNotifications([...notifications, {
+                      srNum: notifications.length + 1,
+                      createdDate: new Date().toLocaleDateString("en-US", {
+                        day: "numeric",
+                        month: "short",
+                        year: "numeric",
+                      }),
+                      message: pageName,
+                      recipients: selectedRecipients.join(", "),
+                    }]);
+  
+                    // Reset form and show success alert
+                    setPageName("");
+                    setRecipients({ subAdmin: false, user: false, both: false });
+                    Swal.fire("Success!", "Notification added!", "success");
+                  }
+                  setLoading(false);
+                })
+                .catch((err) => {
+                  setLoading(false);
+                  console.error(err);
+                  Swal.fire("Error", "Failed to add notification.", "error");
+                });
+            });
+        } else {
+          setLoading(false);
         }
       });
     }
   };
-
-  const filteredData = notifications.filter((user) =>
-    user.message.toLowerCase().includes(searchTerm.toLowerCase())
+  
+  const filteredData = notifications.filter((notification) =>
+    notification.message.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
   const paginatedData = filteredData.slice(
@@ -247,7 +317,9 @@ const PushNotification = () => {
                     />
                   </div>
                 </div>
-                {loading ? (
+               
+                  <div className="table-responsive mt-2">
+                  {loading ? (
                   <div
                     style={{
                       height: "200px",
@@ -259,7 +331,6 @@ const PushNotification = () => {
                     <div className="loader"></div>
                   </div>
                 ) : (
-                  <div className="table-responsive mt-2">
                     <table className="table table-bordered table-hover mt-2">
                       <thead>
                         <tr>
@@ -270,24 +341,31 @@ const PushNotification = () => {
                       </thead>
                       <tbody>
                         {paginatedData.length > 0 ? (
-                          paginatedData.map((row, index) => (
-                            <tr key={index}>
+                          paginatedData.map((notification, index) => (
+                            <tr key={notification.id}>
                               <td>{index + 1 + currentPage * itemsPerPage}</td>
-                              <td>{row.createdDate}</td>
                               <td>
-                                {row.message.length > 10
-                                  ? row.message.substring(0, 100) + "..."
-                                  : row.message}
+                                  {new Date(notification.created_at).toLocaleDateString('en-GB', {
+                                    day: 'numeric',
+                                    month: 'short',
+                                    year: 'numeric',
+                                  })}
+                              </td>
+                              <td>
+                                {notification.message.length > 10
+                                  ? notification.message.substring(0, 100) + "..."
+                                  : notification.message}
                               </td>
                             </tr>
                           ))
                         ) : (
                           <tr>
-                            <td colSpan="5">No Data Found...</td>
+                            <td colSpan="5">No Record Found...</td>
                           </tr>
                         )}
                       </tbody>
                     </table>
+                )}
                     <div className="pagination d-flex justify-content-between">
                       <span>
                         Showing {currentPage * itemsPerPage + 1} to{" "}
@@ -356,7 +434,7 @@ const PushNotification = () => {
                       </div>
                     </div>
                   </div>
-                )}
+                
               </div>
             </div>
           </div>

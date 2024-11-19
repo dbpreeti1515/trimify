@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { format } from "date-fns";
 import Swal from "sweetalert2";
 import AddSubAdmin from "../components/AddSubAdmin";
+import axios from "axios";
 
 const SubAdmin = () => {
   const DEFAULT_ITEMS_PER_PAGE = 10;
@@ -49,22 +50,22 @@ const SubAdmin = () => {
   };
 
   const handleFormSubmit = (user) => {
-    if (user.srNum) {
-      // If srNum exists, update the existing user
+    if (user.id) {
+      // If id exists, update the existing user
       setTableData((prevData) =>
-        prevData.map((u) => (u.srNum === user.srNum ? user : u))
+        prevData.map((u) => (u.id === user.id ? user : u))
       );
     } else {
       // Otherwise, add a new user
       const newUser = {
         ...user,
-        srNum: tableData.length + 1, // Assign a new srNum for the new user
+        id: tableData.length + 1, // Assign a new id for the new user
         createdAt: new Date().toISOString().split("T")[0], // Set current date
       };
       setTableData((prevData) => [...prevData, newUser]);
     }
     Swal.fire({
-      title: user.srNum ? "Sub-Admin Updated!" : "Sub-Admin Added!",
+      title: user.id ? "Sub-Admin Updated!" : "Sub-Admin Added!",
       icon: "success",
     });
     setShowModal(false);
@@ -72,24 +73,17 @@ const SubAdmin = () => {
   };
 
   const fetchData = () => {
-    setTimeout(() => {
-      const users = [
-        {
-          srNum: 1,
-          createdAt: "2023-01-01",
-          username: "John Doe",
-          email: "john.doe@example.com",
-          hospital: "Hospital A",
-          location: "India",
-          phone: "1234567801",
-          designation: "Doctor",
-          password: "password123",
-        },
-      ];
-      setTableData(users);
-      setLoading(false);
-    }, 1000);
+    axios.get('/sanctum/csrf-cookie').then(() => {
+      axios.get('/api/admin/view-subadmin').then((res) => {
+        console.log(res.data); // Verify data structure here
+        if (res.data.status === 'success') {
+          setTableData(res.data.subAdmins);
+        }
+        setLoading(false); 
+      });
+    });
   };
+
 
   useEffect(() => {
     fetchData();
@@ -121,20 +115,31 @@ const SubAdmin = () => {
     setCurrentPage(page);
   };
 
-  const handleToggleStatus = (srNum) => {
-    setTableData((prevData) =>
-      prevData.map((user) =>
-        user.srNum === srNum
-          ? {
-              ...user,
-              status: user.status === "Active" ? "Inactive" : "Active",
-            }
-          : user
-      )
-    );
+  const handleToggleStatus = async (id) => {
+    const updatedUser = tableData.find((user) => user.id === id);
+    const newStatus = updatedUser.status === "Active" ? "Inactive" : "Active";
+
+    const response = await axios.patch(`/api/admin/toggle-status/${id}`, {
+      status: newStatus,
+    });
+
+    if (response.data.status === 'success') {
+      setTableData((prevData) =>
+        prevData.map((user) =>
+          
+          user.id === id ? { ...user, status: newStatus } : user
+        )
+      );
+      Swal.fire({
+        icon: 'success',
+        title: 'Status Updated',
+        text: response.data.message,
+        confirmButtonText: 'OK',
+      });
+    }
   };
 
-  const handleDelete = (srNum) => {
+  const handleDelete = (id) => {
     Swal.fire({
       title: "Are you sure?",
       text: "You won't be able to revert this!",
@@ -145,16 +150,21 @@ const SubAdmin = () => {
       confirmButtonText: "Yes, delete it!",
     }).then((result) => {
       if (result.isConfirmed) {
-        setTableData((prevData) =>
-          prevData.filter((user) => user.srNum !== srNum)
-        );
-        Swal.fire("Deleted!", "Your user has been deleted.", "success");
+        axios.delete(`/api/admin/delete-subadmin/${id}`).then((response) => {
+          if (response.data.status === "success") {
+            setTableData((prevData) => prevData.filter((user) => user.id !== id));
+            Swal.fire("Deleted!", "Your user has been deleted.", "success");
+          }
+        }).catch((error) => {
+          Swal.fire("Error!", "Something went wrong.", "error");
+        });
       }
     });
   };
+  
 
-  const handleEdit = (srNum) => {
-    const user = tableData.find((u) => u.srNum === srNum);
+  const handleEdit = (id) => {
+    const user = tableData.find((u) => u.id === id);
     if (user) {
       setSelectedUser(user); // Set selected user for editing
       setShowModal(true); // Open the modal
@@ -162,7 +172,7 @@ const SubAdmin = () => {
   };
 
   const filteredData = tableData.filter((user) =>
-    user.username.toLowerCase().includes(searchTerm.toLowerCase())
+    user.name.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
   const totalPages = Math.ceil(filteredData.length / itemsPerPage);
@@ -280,12 +290,12 @@ const SubAdmin = () => {
                       </thead>
                       <tbody>
                         {paginatedData.map((user, index) => (
-                          <tr key={index}>
+                          <tr key={user.id}>
                             <td>{index + 1 + currentPage * itemsPerPage}</td>
                             <td>
-                              {format(new Date(user.createdAt), "dd MMMM yyyy")}
+                            {user.name}
                             </td>
-                            <td>{user.username}</td>
+                            <td>{user.name}</td>
                             <td>{user.email}</td>
                             <td>{user.hospital}</td>
                             <td>{user.designation}</td>
@@ -296,63 +306,81 @@ const SubAdmin = () => {
                                   className="form-check-input"
                                   type="checkbox"
                                   role="switch"
-                                  id={`toggle-${user.srNum}`}
+                                  id={`toggle-${user.id}`}
                                   checked={user.status === "Active"}
                                   onChange={() =>
-                                    handleToggleStatus(user.srNum)
+                                    handleToggleStatus(user.id)
                                   }
                                 />
                               </div>
                             </td>
-                            <td>
-                              <div
-                                className="dropdown text-center"
-                                ref={dropdownRef}
-                              >
-                                <button
-                                  className="dropdown-button"
-                                  onClick={() =>
-                                    setOpenDropdown(
-                                      openDropdown === user.srNum
-                                        ? null
-                                        : user.srNum
-                                    )
-                                  }
-                                  aria-haspopup="true"
-                                  aria-expanded={openDropdown === user.srNum}
-                                >
-                                  <i
-                                    className={`fa fa-ellipsis-v ${
-                                      openDropdown === user.srNum
+                            {/* <td>
+                            <a
+                              className="dropdown-item"
+                              onClick={() => {
+                                handleEdit(user.id);
+                                setOpenDropdown(null); // Close the dropdown after clicking edit
+                              }}
+                            >
+                              <i className="fa fa-edit"></i> 
+                            </a>
+                            <a
+                              className="dropdown-item"
+                              onClick={() => {
+                                handleDelete(user.id);
+                                setOpenDropdown(null); // Close the dropdown after clicking delete
+                              }}
+                            >
+                              <i className="fa fa-trash"></i> 
+                            </a>
+                            </td> */}
+                             <td>
+                                <div className="dropdown text-center">
+                                  <button
+                                    className="dropdown-button"
+                                    onClick={() =>
+                                      setOpenDropdown(
+                                        openDropdown === user.id
+                                          ? null
+                                          : user.id
+                                      )
+                                    }
+                                    aria-haspopup="true"
+                                    aria-expanded={openDropdown === user.id}
+                                  >
+                                    <i
+                                      className={`fa fa-ellipsis-v ${openDropdown === user.id
                                         ? "rotate-icon"
                                         : ""
-                                    }`}
-                                  ></i>
-                                </button>
-                                {openDropdown === user.srNum && (
-                                  <div className="dropdown-menu show">
-                                    <a
-                                      className="dropdown-item"
-                                      onClick={() => {
-                                        handleEdit(user.srNum);
-                                        setOpenDropdown(null);
-                                      }}
-                                    >
-                                      <i className="fa fa-edit"></i> Edit
-                                    </a>
-                                    <a
-                                      className="dropdown-item"
-                                      onClick={() => {
-                                        handleDelete(user.srNum);
-                                        setOpenDropdown(null);
-                                      }}
-                                    >
-                                      <i className="fa fa-trash"></i> Delete
-                                    </a>
-                                  </div>
-                                )}
-                              </div>
-                            </td>
+                                        }`}
+                                    ></i>
+                                  </button>
+                                  {openDropdown === user.id && (
+                                    <div className="dropdown-menu show" ref={dropdownRef}>
+                                      <a
+                                        className="dropdown-item"
+                                        onClick={() => {
+                                          handleEdit(user.id);
+                                          setOpenDropdown(null);
+                                        }}
+                                      >
+                                        <i className="fa fa-edit"></i> Edit
+                                      </a>
+
+                                      <a
+                                        className="dropdown-item"
+                                        onClick={() => {
+                                          handleDelete(user.id);
+                                          setOpenDropdown(null);
+                                        }}
+                                      >
+                                        <i className="fa fa-trash"></i> Delete
+                                      </a>
+                                    </div>
+                                  )}
+                                </div>
+                              </td>
+                           
                           </tr>
                         ))}
                       </tbody>

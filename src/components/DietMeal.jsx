@@ -2,10 +2,18 @@
 // DietMeal Component
 import React, { useState, useEffect } from "react";
 import { useLocation } from "react-router-dom";
+import { useParams } from "react-router-dom";
+import axios from "axios";
+import Swal from "sweetalert2";
 
 const DietMeal = () => {
+  const { id } = useParams();
+
   const location = useLocation();
   const dietData = location.state ? location.state.diet : null;
+
+  console.log(dietData);
+  const [loading, setLoading] = useState(true);
 
   const [formData, setFormData] = useState({
     week: dietData ? dietData.week : "",
@@ -47,25 +55,77 @@ const DietMeal = () => {
     return newErrors;
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+  
+    // Validate the form
     const validationErrors = validate();
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
       return;
     }
+  
+    setLoading(true);
+  
+    // Rename FormData object to avoid conflict with formData state
+    const submitData = new FormData();
+    submitData.append("week", formData.week);
+    submitData.append("day", formData.day);
+    submitData.append("meal", formData.meal);
+    submitData.append("food", formData.food);
 
-    console.log(formData);
-    setIsAlert(true);
-    // Optionally reset the form after submission
-    setFormData({
-      week: "",
-      day: "",
-      meal: "",
-      food: "",
-    });
+    if (id) { // Assuming `id` is the program_id
+      submitData.append("id", id); // Append the program_id here
+  }
+
+
+  
+    const apiUrl = dietData
+      ? `api/admin/update-dietmeal/${dietData.id}` // Update if editing
+      : "api/admin/add-dietmeal"; // Add if creating new
+  
+    try {
+      await axios.get("/sanctum/csrf-cookie");
+      const response = await axios.post(apiUrl, submitData);
+  
+      if (response.data.status === "success") {
+        Swal.fire({
+          title: dietData ? "Diet Updated!" : "Diet Added!",
+          text: dietData ? "Diet updated successfully" : "Diet added successfully",
+          icon: "success",
+          confirmButtonText: "OK",
+        }).then(() => {
+          window.location.reload(); // Reload to reflect changes
+          // window.history.back(); // Optional: go back in history
+        });
+      }
+    } catch (error) {
+      setLoading(false);
+  
+      if (error.response && error.response.status === 422) {
+        const errorMessages = error.response.data.errors;
+        const formattedErrors = Object.values(errorMessages).flat().join("\n");
+        Swal.fire({
+          title: "Validation Errors",
+          text: formattedErrors,
+          icon: "warning",
+          confirmButtonText: "OK",
+        });
+      } else {
+        Swal.fire({
+          title: "An Error Occurred",
+          text: error.response
+            ? error.response.data.message
+            : "Please try again later.",
+          icon: "error",
+          confirmButtonText: "OK",
+        });
+      }
+    } finally {
+      setLoading(false);
+    }
   };
-
+  
   // Function to go back to the previous page
   const handleBack = () => {
     window.history.back();
@@ -75,7 +135,7 @@ const DietMeal = () => {
     <main className="app-content">
       <div className="app-title tile p-3">
         <h1>
-          <span className="mr-4 fw-bold">&nbsp; {dietData ? "Edit" : "Add"} Diet Meal Plan</span>
+          <span className="mr-4 fw-bold">&nbsp;  Diet Meal Plan</span>
         </h1>
       </div>
       <button
@@ -200,14 +260,23 @@ const DietMeal = () => {
                     {errors.food && <div className="invalid-feedback">{errors.food}</div>}
                   </div>
 
+                
+
+
                   <div className="mb-3 col-lg-12 text-center mt-3">
-                    <button
-                      className="btn custom-btn text-white w-50"
-                      type="submit"
-                    >
-                      <i className="fa-thin fa-paper-plane"></i> &nbsp; Submit
-                    </button>
-                  </div>
+                  <button className="btn custom-btn text-white w-50" type="submit">
+                  {loading ? (
+                      <>
+                        <span className="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> &nbsp; {dietData ? "Updating.." : "Adding.."}
+                      </>
+                    ) : (
+                      <>
+                        <i className="fa-thin fa-paper-plane"></i> &nbsp; {dietData ? "Update Diet" : "Add Diet"}
+                      </>
+                    )}
+                  </button>
+                </div>
+
                 </div>
               </form>
             </div>

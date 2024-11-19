@@ -1,12 +1,20 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { format } from "date-fns";
+import DietMealTable from "./TableFitzone/DietMealTable";
+import Swal from "sweetalert2";
+import { useParams } from "react-router-dom";
+import axios from "axios";
 
 const Diet = () => {
+
+  const { id } = useParams();
+console.log(id);
+
   const DEFAULT_ITEMS_PER_PAGE = 10;
   const [tableData, setTableData] = useState([]);
   const [loading, setLoading] = useState(true);
   const navigate = useNavigate();
+  const [openDropdown, setOpenDropdown] = useState(null);
   const [openDropdownIndex, setOpenDropdownIndex] = useState(null);
   const [itemsPerPage, setItemsPerPage] = useState(DEFAULT_ITEMS_PER_PAGE);
   const [currentPage, setCurrentPage] = useState(0);
@@ -14,20 +22,26 @@ const Diet = () => {
 
   const dropdownRef = useRef(null);
 
-  const handleDropdownToggle = (index) => {
-    setOpenDropdownIndex(openDropdownIndex === index ? null : index);
-  };
-
   const fetchData = () => {
-    setTimeout(() => {
-      const dietPlans = [
-        { SNo: 1, LastEdit: "2024-10-17", Status: "Active" },
-        { SNo: 2, LastEdit: "2024-10-18", Status: "Inactive" },
-      ];
-      setTableData(dietPlans);
-      setLoading(false);
-    }, 1000);
-  };
+
+     
+
+      axios.get('/sanctum/csrf-cookie').then(() => {
+        // Pass `id` as a query parameter
+        axios.get(`/api/admin/get-dietmeal/${id}`).then((res) => {
+          console.log(res.data); // Verify data structure here
+          if (res.data.status === 'success') {
+            setTableData(res.data.diet);
+          }
+          setLoading(false); 
+        }).catch(error => {
+          console.error("Error fetching data:", error);
+          setLoading(false);
+        });
+      });
+
+    };
+ 
 
   useEffect(() => {
     fetchData();
@@ -42,7 +56,7 @@ const Diet = () => {
     return () => {
       document.removeEventListener("mousedown", handleClickOutside);
     };
-  }, []);
+  }, [id]);
 
   const visiblePages = 4;
 
@@ -90,13 +104,12 @@ const Diet = () => {
     setCurrentPage(page);
   };
 
-  const filteredData = tableData.filter(
-    (diet) =>
-      diet.Status.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      format(new Date(diet.LastEdit), "dd-MM-yyyy")
-        .toLowerCase()
-        .includes(searchTerm.toLowerCase())
+
+
+  const filteredData = tableData.filter((diet) =>
+    diet.food.toLowerCase().includes(searchTerm.toLowerCase())
   );
+
 
   const totalPages = Math.ceil(filteredData.length / itemsPerPage);
   const paginatedData = filteredData.slice(
@@ -109,23 +122,45 @@ const Diet = () => {
       prevData.map((item) =>
         item.SNo === sNo
           ? {
-            ...item,
-            Status: item.Status === "Active" ? "Inactive" : "Active",
-          }
+              ...item,
+              Status: item.Status === "Active" ? "Inactive" : "Active",
+            }
           : item
       )
     );
   };
 
   const handleEdit = (diet) => {
-    setOpenDropdownIndex(null);
-    navigate("/manage-program/manage/diet-plan/add-diet", { state: { diet } });
+  
+    navigate(`/manage-program/manage/diet-plan/add-diet/${id}`, { state: { diet } });
   };
 
-  const handleDelete = (sNo) => {
-    setTableData((prevData) => prevData.filter((item) => item.SNo !== sNo));
-    setOpenDropdownIndex(null);
+ 
+  
+
+  const handleDelete = (id) => {
+    Swal.fire({
+      title: "Are you sure?",
+      text: "You won't be able to revert this!",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonColor: "#d33",
+      cancelButtonColor: "#3085d6",
+      confirmButtonText: "Yes, delete it!",
+    }).then((result) => {
+      if (result.isConfirmed) {
+        axios.delete(`/api/admin/delete-dietmeal/${id}`).then((response) => {
+          if (response.data.status === "success") {
+            setTableData((prevData) => prevData.filter((user) => user.id !== id));
+            Swal.fire("Deleted!", "Your Diet deleted.", "success");
+          }
+        }).catch((error) => {
+          Swal.fire("Error!", "Something went wrong.", "error");
+        });
+      }
+    });
   };
+  
 
   // Function to go back to the previous page
   const handleBack = () => {
@@ -160,7 +195,10 @@ const Diet = () => {
             <div className="bt-ad-emp">
               <Link
                 className="add-btt btn"
-                to="/manage-program/manage/diet-plan/add-diet"
+              
+
+                to={`/manage-program/manage/diet-plan/add-diet/${id}`} 
+                
               >
                 <i className="fa-regular fa-plus"></i> Add Diet & Meal
               </Link>
@@ -226,63 +264,82 @@ const Diet = () => {
                   </div>
                 ) : (
                   <table className="table table-bordered table-hover dt-responsive mt-2">
-                    <thead>
-                      <tr>
-                        <th>S.No</th>
-                        <th>Last Edit </th>
-                        <th>Status</th>
-                        <th>Action</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {paginatedData.map((diet, index) => (
-                        <tr key={diet.SNo}>
-                          <td>{diet.SNo}</td>
-                          <td>
-                            {format(new Date(diet.LastEdit), "dd-MM-yyyy")}
-                          </td>
-                          <td>
-                            <div className="form-check form-switch">
-                              <input
-                                className="form-check-input"
-                                type="checkbox"
-                                role="switch"
-                                checked={diet.Status === "Active"}
-                                onChange={() => handleToggleStatus(diet.SNo)}
-                              />
-                            </div>
-                          </td>
-                          <td>
-                            <div className="dropdown text-center" ref={dropdownRef}>
-                              <button
-                                className="dropdown-button"
-                                onClick={() => handleDropdownToggle(index)}
-                                aria-haspopup="true"
-                              >
-                                <i className="fa fa-ellipsis-v"></i>
-                              </button>
-                              {openDropdownIndex === index && (
-                                <div className="dropdown-menu show">
+                  <thead>
+                    <tr>
+                      <th>S.No</th>
+                      <th>Last Edit </th>
+                      <th>Status</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {paginatedData.map((diet, index) => (
+                      <tr key={diet.id}>
+                        <td>{index + 1}</td>
+                        <td>
+                          {diet.created_at}
+                        </td>
+                        <td>
+                          <div className="form-check form-switch">
+                            <input
+                              className="form-check-input"
+                              type="checkbox"
+                              role="switch"
+                              checked={diet.Status === "Active"}
+                              onChange={() => handleToggleStatus(diet.id)}
+                            />
+                          </div>
+                        </td>
+                        <td>
+                                <div className="dropdown text-center">
                                   <button
-                                    className="dropdown-item"
-                                    onClick={() => handleEdit(diet)}
+                                    className="dropdown-button"
+                                    onClick={() =>
+                                      setOpenDropdown(
+                                        openDropdown === diet.id
+                                          ? null
+                                          : diet.id
+                                      )
+                                    }
+                                    aria-haspopup="true"
+                                    aria-expanded={openDropdown === diet.id}
                                   >
-                                    <i className="fa fa-edit"></i> Edit
+                                    <i
+                                      className={`fa fa-ellipsis-v ${openDropdown === diet.id
+                                        ? "rotate-icon"
+                                        : ""
+                                        }`}
+                                    ></i>
                                   </button>
-                                  <a
-                                    className="dropdown-item"
-                                    onClick={() => handleDelete(diet.SNo)}
-                                  >
-                                    <i className="fa fa-trash"></i> Delete
-                                  </a>
+                                  {openDropdown === diet.id && (
+                                    <div className="dropdown-menu show" ref={dropdownRef}>
+                                      <a
+                                        className="dropdown-item"
+                                        onClick={() => {
+                                          handleEdit(diet);
+                                          setOpenDropdown(null);
+                                        }}
+                                      >
+                                        <i className="fa fa-edit"></i> Edit
+                                      </a>
+
+                                      <a
+                                        className="dropdown-item"
+                                        onClick={() => {
+                                          handleDelete(diet.id);
+                                          setOpenDropdown(null);
+                                        }}
+                                      >
+                                        <i className="fa fa-trash"></i> Delete
+                                      </a>
+                                    </div>
+                                  )}
                                 </div>
-                              )}
-                            </div>
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
+                              </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
                 )}
                 <div
                   className="pagination"

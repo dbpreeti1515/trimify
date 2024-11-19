@@ -1,7 +1,15 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom';
+import FitzoneSessionAddTable from './TableFitzone/FitzoneSessionAddTable';
+import { useParams } from 'react-router-dom';
+import axios from "axios";
+import Swal from "sweetalert2";
 
 const FitzoneSession = () => {
+
+  const { id } = useParams();
+  console.log(id);
+  
   const DEFAULT_ITEMS_PER_PAGE = 10;
   const [itemsPerPage, setItemsPerPage] = useState(DEFAULT_ITEMS_PER_PAGE);
   const [tableData, setTableData] = useState([]);
@@ -52,29 +60,15 @@ const FitzoneSession = () => {
   };
 
   const fetchData = () => {
-    setTimeout(() => {
-      const users = [
-        {
-          SNo: 1,
-          LastEdit: "2024-10-01",
-          FoodCategory: "Fruits",
-          FoodType: "Citrus",
-          Approved: "Approved",
-          Status: "Active",
-        },
-        {
-          SNo: 2,
-          LastEdit: "2024-10-02",
-          FoodCategory: "Vegetables",
-          FoodType: "Root",
-          Approved: "Non Approved",
-          Status: "Inactive",
-        },
-      ];
-
-      setTableData(users);
-      setLoading(false);
-    }, 1000);
+    axios.get('/sanctum/csrf-cookie').then(() => {
+      axios.get(`/api/admin/fitzone-session/${id}`).then((res) => {
+        console.log(res.data); // Verify data structure here
+        if (res.data.status === 'success') {
+          setTableData(res.data.fitzone);
+        }
+        setLoading(false); 
+      });
+    });
   };
 
   useEffect(() => {
@@ -107,7 +101,7 @@ const FitzoneSession = () => {
   };
 
   const filteredData = tableData.filter((user) =>
-    user.FoodCategory.toLowerCase().includes(searchTerm.toLowerCase())
+    user.title.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
   const totalPages = Math.ceil(filteredData.length / itemsPerPage);
@@ -116,23 +110,36 @@ const FitzoneSession = () => {
     (currentPage + 1) * itemsPerPage
   );
 
-  const handleToggleStatus = (sNo) => {
-    setTableData((prevData) =>
-      prevData.map((item) =>
-        item.SNo === sNo
-          ? {
-              ...item,
-              Status: item.Status === "Active" ? "Inactive" : "Active",
-            }
-          : item
-      )
-    );
+  const handleToggleStatus = async (id) => {
+    const updatedUser = tableData.find((user) => user.id === id);
+    const newStatus = updatedUser.status === "Active" ? "Inactive" : "Active";
+
+    const response = await axios.patch(`/api/admin/toggle-status-fitzonesession/${id}`, {
+      status: newStatus,
+    });
+
+    if (response.data.status === 'success') {
+      setTableData((prevData) =>
+        prevData.map((user) =>
+          
+          user.id === id ? { ...user, status: newStatus } : user
+        )
+      );
+      Swal.fire({
+        icon: 'success',
+        title: 'Status Updated',
+        text: response.data.message,
+        confirmButtonText: 'OK',
+      });
+    }
   };
 
+ 
+
   const handleEdit = (user) => {
-    navigate("/fitzone-program/manage/catgory/add-session", {
-      state: { user },
-    });
+    
+    navigate(`/fitzone-program/manage/catgory/add-session/${id}`, { state: { user } });
+
   };
 
   // Function to go back to the previous page
@@ -170,7 +177,7 @@ const FitzoneSession = () => {
           <div className="bt-ad-emp">
             <Link
               className="add-btt btn"
-              to="/fitzone-program/manage/catgory/add-session"
+              to={`/fitzone-program/manage/catgory/add-session/${id}`}  
             >
               <i className="fa-regular fa-plus"></i> Add Session
             </Link>
@@ -241,53 +248,34 @@ const FitzoneSession = () => {
                       <thead>
                         <tr>
                           <th>S.No</th>
-                          <th>Category Name</th>
+                          <th>Session Name</th>
                           <th>Status</th>
                           <th>Action</th>
                         </tr>
                       </thead>
                       <tbody>
                         {paginatedData.map((user, index) => (
-                          <tr key={user.SNo}>
-                            <td>{user.SNo}</td>
-                            <td>{user.category}</td>
+                          <tr key={user.id}>
+                            <td>{index + 1 + currentPage * itemsPerPage}</td>
+                            <td>{user.title}</td>
                             <td>
                               <div className="form-check form-switch">
                                 <input
                                   className="form-check-input"
                                   type="checkbox"
                                   role="switch"
-                                  checked={user.Status === "Active"}
-                                  onChange={() => handleToggleStatus(user.SNo)}
+                                  checked={user.status === "Active"}
+                                  onChange={() => handleToggleStatus(user.id)}
                                 />
                               </div>
                             </td>
                             <td>
-                              <div className="dropdown text-center" ref={dropdownRef}>
-                                <button
-                                  className="dropdown-button"
-                                  onClick={() => handleDropdownToggle(index)}
-                                  aria-haspopup="true"
-                                >
-                                  <i className="fa fa-ellipsis-v"></i>
-                                </button>
-                                {openDropdownIndex === index && (
-                                  <div className="dropdown-menu show">
-                                    <button
-                                      className="dropdown-item"
-                                      onClick={() => handleEdit(user)}
-                                    >
-                                      <i className="fa fa-edit"></i> Edit
-                                    </button>
-                                    <a
-                                      className="dropdown-item"
-                                      onClick={() => handleDelete(user.SNo)}
-                                    >
-                                      <i className="fa fa-trash"></i> Delete
-                                    </a>
-                                  </div>
-                                )}
-                              </div>
+                              <FitzoneSessionAddTable 
+                              openDropdownIndex={openDropdownIndex}
+                              setOpenDropdownIndex={setOpenDropdownIndex}
+                              user={user}
+                              handleEdit={handleEdit}
+                              />
                             </td>
                           </tr>
                         ))}

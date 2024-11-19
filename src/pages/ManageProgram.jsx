@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import Swal from "sweetalert2";
 import AddProgram from "../components/AddProgram";
+import axios from "axios";
 
 const ManageProgram = () => {
   const DEFAULT_ITEMS_PER_PAGE = 10;
@@ -11,6 +12,7 @@ const ManageProgram = () => {
   const [currentPage, setCurrentPage] = useState(0);
   const [searchTerm, setSearchTerm] = useState("");
   const [openDropdown, setOpenDropdown] = useState(null);
+  const navigate = useNavigate();
 
   const dropdownRef = useRef(null);
   const visiblePages = 4;
@@ -47,29 +49,24 @@ const ManageProgram = () => {
   };
 
   const fetchData = () => {
-    setTimeout(() => {
-      const users = [
-        {
-          srNum: 1,
-          title: "Title 1",
-          description: "Description for Title 1",
-          image:
-            "https://images.unsplash.com/photo-1576158113928-4c240eaaf360?w=500&auto=format&fit=crop&q=60",
-          duration: "2 hours",
-          status: "Active",
-        },
-      ];
-
-      setTableData(users);
-      setLoading(false);
-    }, 1000);
+    axios.get('/sanctum/csrf-cookie').then(() => {
+      axios.get('/api/admin/view-programs').then((res) => {
+        console.log(res.data); 
+        if (res.data.status === 'success') {
+          setTableData(res.data.programs);
+        }
+        setLoading(false); 
+      });
+    });
   };
 
   useEffect(() => {
     fetchData();
     const handleClickOutside = (event) => {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
-        setOpenDropdown(null);
+      
+          setOpenDropdown(null);
+        
       }
     };
 
@@ -80,10 +77,10 @@ const ManageProgram = () => {
     };
   }, []);
 
-  const handleDelete = (srNum) => {
+  const handleDelete = (id) => {
     Swal.fire({
       title: "Are you sure?",
-      text: "You will not be able to recover this program!",
+      text: "You won't be able to revert this!",
       icon: "warning",
       showCancelButton: true,
       confirmButtonColor: "#d33",
@@ -91,10 +88,20 @@ const ManageProgram = () => {
       confirmButtonText: "Yes, delete it!",
     }).then((result) => {
       if (result.isConfirmed) {
-        setTableData((prevData) =>
-          prevData.filter((item) => item.srNum !== srNum)
-        );
-        Swal.fire("Deleted!", "Your program has been deleted.", "success");
+        axios.delete(`/api/admin/delete-program/${id}`).then((response) => {
+          if (response.data.status === "success") {
+            setTableData((prevData) => prevData.filter((user) => user.id !== id));
+            Swal.fire("Deleted!", "Your Program has been deleted.", "success");
+          }
+        }).catch((error) => {
+          if (error.response && error.response.status === 404) {
+            // Check if the error is a 404
+            Swal.fire("Error!", error.response.data.message || "program not found", "error");
+          } else {
+            // For other errors
+            Swal.fire("Error!", "Something went wrong.", "error");
+          }
+        });
       }
     });
   };
@@ -113,17 +120,46 @@ const ManageProgram = () => {
     setCurrentPage(page);
   };
 
-  const toggleStatus = (srNum) => {
-    setTableData((prevData) =>
-      prevData.map((item) =>
-        item.srNum === srNum
-          ? {
-            ...item,
-            status: item.status === "Active" ? "Inactive" : "Active",
-          }
-          : item
-      )
-    );
+  const toggleStatus = async (id) => {
+    try {
+      const updatedblogcat = tableData.find((user) => user.id === id);
+      const newStatus = updatedblogcat.status === "Active" ? "Inactive" : "Active";
+  
+      const response = await axios.patch(`/api/admin/toggle-status-program/${id}`, {
+        status: newStatus,
+      });
+  
+      if (response.data.status === 'success') {
+        setTableData((prevData) =>
+          prevData.map((user) =>
+            user.id === id ? { ...user, status: newStatus } : user
+          )
+        );
+        Swal.fire({
+          icon: 'success',
+          title: 'Status Updated',
+          text: response.data.message,
+          confirmButtonText: 'OK',
+        });
+      }
+    } catch (error) {
+      if (error.response?.status === 400) {
+        Swal.fire({
+          icon: 'error',
+          title: 'Not Found',
+          text: error.data.message,
+          confirmButtonText: 'OK',
+        });
+      }  Swal.fire({
+        title: "An Error Occurred",
+        text: error.response
+            ? error.response.data.message
+            : "Please try again later.",
+        icon: "error",
+        confirmButtonText: "OK",
+    })
+      
+    }
   };
 
   const filteredData = tableData.filter((user) =>
@@ -136,8 +172,11 @@ const ManageProgram = () => {
     (currentPage + 1) * itemsPerPage
   );
 
-  const handleEdit = () => {
-    navigate("/manage-program/add-program");
+
+
+  const handleEdit = (id) => {
+    // Navigating to the Edit page with the row id as state
+    navigate("/manage-program/add-program", { state: { rowId: id } });
   };
 
   return (
@@ -224,22 +263,23 @@ const ManageProgram = () => {
                       <thead>
                         <tr>
                           <th>S.No</th>
-                          <th>Program</th>
+                          <th>Program Name</th>
                           <th>Status</th>
                           <th>Manage Program</th>
                           <th>Action</th>
                         </tr>
                       </thead>
                       <tbody>
-                        {loading ? (
-                          <tr>
-                            <td colSpan="5" className="text-center">
-                              Loading...
-                            </td>
-                          </tr>
-                        ) : (
+                      {loading ? (
+                        <tr>
+                          <td colSpan="5" className="text-center">
+                            Loading...
+                          </td>
+                        </tr>
+                      ) : (
+                        paginatedData.length > 0 ? (
                           paginatedData.map((user, index) => (
-                            <tr key={user.srNum}>
+                            <tr key={user.id}>
                               <td>{currentPage * itemsPerPage + index + 1}</td>
                               <td>{user.title}</td>
                               <td>
@@ -249,58 +289,94 @@ const ManageProgram = () => {
                                     type="checkbox"
                                     role="switch"
                                     checked={user.status === "Active"}
-                                    onChange={() => toggleStatus(user.srNum)}
+                                    onChange={() => toggleStatus(user.id)}
                                   />
                                 </div>
                               </td>
-                              <td>
+                              <td style={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
                                 <Link
-                                  className="btn"
-                                  to="/manage-program/manage"
-                                  style={{
-                                    borderBottom: "3px solid #002538",
-                                  }}
+                                  className="btns btns-first"
+                                  to={`/manage-program/manage/${user.id}`}  
                                   title="Manage Program"
                                 >
                                   Open Program
                                 </Link>
                               </td>
-                              <td>
-                                <div
-                                  ref={dropdownRef}
-                                  className="dropdown text-center"
-                                >
+                              {/* <td>
+                                <div ref={dropdownRef} className="dropdown text-center">
+                                  <button
+                                    className="dropdown-button"
+                                    onClick={() =>
+                                      setOpenDropdown(openDropdown === user.id ? null : user.id)
+                                    }
+                                    aria-haspopup="true"
+                                    aria-expanded={openDropdown === user.id}
+                                  >
+                                    <i
+                                      className={`fa fa-ellipsis-v ${openDropdown === user.id ? "rotate-icon" : ""}`}
+                                    ></i>
+                                  </button>
+                                  {openDropdown === user.id && (
+                                    <div className="dropdown-menu show">
+                                      <a
+                                        className="dropdown-item"
+                                        onClick={() => {
+                                          handleEdit(user.id);
+                                          setOpenDropdown(null);
+                                        }}
+                                      >
+                                        <i className="fa fa-edit"></i> Edit
+                                      </a>
+                                      <a
+                                        className="dropdown-item"
+                                        onClick={() => {
+                                          handleDelete(user.id);
+                                          setOpenDropdown(null);
+                                        }}
+                                      >
+                                        <i className="fa fa-trash"></i> Delete
+                                      </a>
+                                    </div>
+                                  )}
+                                </div>
+                              </td> */}
+                                    <td>
+                                <div className="dropdown text-center">
                                   <button
                                     className="dropdown-button"
                                     onClick={() =>
                                       setOpenDropdown(
-                                        openDropdown === user.srNum
+                                        openDropdown === user.id
                                           ? null
-                                          : user.srNum
+                                          : user.id
                                       )
                                     }
                                     aria-haspopup="true"
-                                    aria-expanded={openDropdown === user.srNum}
+                                    aria-expanded={openDropdown === user.id}
                                   >
                                     <i
-                                      className={`fa fa-ellipsis-v ${openDropdown === user.srNum
+                                      className={`fa fa-ellipsis-v ${openDropdown === user.id
                                         ? "rotate-icon"
                                         : ""
                                         }`}
                                     ></i>
                                   </button>
-                                  {openDropdown === user.srNum && (
-                                    <div className="dropdown-menu show">
-                                      <Link to="/manage-program/add-program"
-                                        className="dropdown-item"
-                                        onClick={handleEdit}
-                                      >
-                                        <i className="fa fa-edit"></i> Edit
-                                      </Link>
+                                  {openDropdown === user.id && (
+                                    <div className="dropdown-menu show" ref={dropdownRef}>
                                       <a
                                         className="dropdown-item"
                                         onClick={() => {
-                                          handleDelete(user.srNum);
+                                          handleEdit(user.id);
+                                          setOpenDropdown(null);
+                                        }}
+                                      >
+                                        <i className="fa fa-edit"></i> Edit
+                                      </a>
+
+                                      <a
+                                        className="dropdown-item"
+                                        onClick={() => {
+                                          handleDelete(user.id);
                                           setOpenDropdown(null);
                                         }}
                                       >
@@ -310,10 +386,11 @@ const ManageProgram = () => {
                                   )}
                                 </div>
                               </td>
-                            </tr>
-                          ))
-                        )}
-                      </tbody>
+                          </tr>
+                        ))
+                      ) : null
+                    )}
+                  </tbody>
                     </table>
                     <div
                       className="pagination"
@@ -400,7 +477,7 @@ const ManageProgram = () => {
           </div>
         </div>
       </div>
-    </main >
+    </main>
   );
 };
 

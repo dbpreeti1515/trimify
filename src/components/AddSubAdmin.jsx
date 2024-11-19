@@ -1,253 +1,138 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Swal from "sweetalert2";
+import CreatableSelect from "react-select/creatable";
+import axios from "axios";
 
 const AddSubAdmin = ({ user, onClose }) => {
+  const closRef = useRef(null);
+  const [loading, setLoading] = useState(false);
   const countries = [
-    "Afghanistan",
-    "Albania",
-    "Algeria",
-    "Andorra",
-    "Angola",
-    "Argentina",
-    "Armenia",
-    "Australia",
-    "Austria",
-    "Azerbaijan",
-    "Bahamas",
-    "Bahrain",
-    "Bangladesh",
-    "Barbados",
-    "Belarus",
-    "Belgium",
-    "Belize",
-    "Benin",
-    "Bhutan",
-    "Bolivia",
-    "Bosnia and Herzegovina",
-    "Botswana",
-    "Brazil",
-    "Brunei",
-    "Bulgaria",
-    "Burkina Faso",
-    "Burundi",
-    "Cabo Verde",
-    "Cambodia",
-    "Cameroon",
-    "Canada",
-    "Central African Republic",
-    "Chad",
-    "Chile",
-    "China",
-    "Colombia",
-    "Comoros",
-    "Congo",
-    "Costa Rica",
-    "Croatia",
-    "Cuba",
-    "Cyprus",
-    "Czech Republic",
-    "Democratic Republic of the Congo",
-    "Denmark",
-    "Djibouti",
-    "Dominica",
-    "Dominican Republic",
-    "Ecuador",
-    "Egypt",
-    "El Salvador",
-    "Equatorial Guinea",
-    "Eritrea",
-    "Estonia",
-    "Eswatini",
-    "Ethiopia",
-    "Fiji",
-    "Finland",
-    "France",
-    "Gabon",
-    "Gambia",
-    "Georgia",
-    "Germany",
-    "Ghana",
-    "Greece",
-    "Grenada",
-    "Guatemala",
-    "Guinea",
-    "Guinea-Bissau",
-    "Guyana",
-    "Haiti",
-    "Honduras",
-    "Hungary",
-    "Iceland",
-    "India",
-    "Indonesia",
-    "Iran",
-    "Iraq",
-    "Ireland",
-    "Israel",
-    "Italy",
-    "Jamaica",
-    "Japan",
-    "Jordan",
-    "Kazakhstan",
-    "Kenya",
-    "Kiribati",
-    "Kuwait",
-    "Kyrgyzstan",
-    "Laos",
-    "Latvia",
-    "Lebanon",
-    "Lesotho",
-    "Liberia",
-    "Libya",
-    "Liechtenstein",
-    "Lithuania",
-    "Luxembourg",
-    "Madagascar",
-    "Malawi",
-    "Malaysia",
-    "Maldives",
-    "Mali",
-    "Malta",
-    "Marshall Islands",
-    "Mauritania",
-    "Mauritius",
-    "Mexico",
-    "Micronesia",
-    "Moldova",
-    "Monaco",
-    "Mongolia",
-    "Montenegro",
-    "Morocco",
-    "Mozambique",
-    "Myanmar",
-    "Namibia",
-    "Nauru",
-    "Nepal",
-    "Netherlands",
-    "New Zealand",
-    "Nicaragua",
-    "Niger",
-    "Nigeria",
-    "North Macedonia",
-    "Norway",
-    "Oman",
-    "Pakistan",
-    "Palau",
-    "Palestine",
-    "Panama",
-    "Papua New Guinea",
-    "Paraguay",
-    "Peru",
-    "Philippines",
-    "Poland",
-    "Portugal",
-    "Qatar",
-    "Romania",
-    "Russia",
-    "Rwanda",
-    "Saint Kitts and Nevis",
-    "Saint Lucia",
-    "Saint Vincent and the Grenadines",
-    "Samoa",
-    "San Marino",
-    "Sao Tome and Principe",
-    "Saudi Arabia",
-    "Senegal",
-    "Serbia",
-    "Seychelles",
-    "Sierra Leone",
-    "Singapore",
-    "Slovakia",
-    "Slovenia",
-    "Solomon Islands",
-    "Somalia",
-    "South Africa",
-    "South Korea",
-    "South Sudan",
-    "Spain",
-    "Sri Lanka",
-    "Sudan",
-    "Suriname",
-    "Sweden",
-    "Switzerland",
-    "Syria",
-    "Tajikistan",
-    "Tanzania",
-    "Thailand",
-    "Togo",
-    "Tonga",
-    "Trinidad and Tobago",
-    "Tunisia",
-    "Turkey",
-    "Turkmenistan",
-    "Tuvalu",
-    "Uganda",
-    "Ukraine",
-    "United Arab Emirates",
-    "United Kingdom",
     "United States",
-    "Uruguay",
-    "Uzbekistan",
-    "Vanuatu",
-    "Vatican City",
-    "Venezuela",
-    "Vietnam",
-    "Yemen",
-    "Zambia",
-    "Zimbabwe",
+    "Canada",
+    "Mexico",
+    "United Kingdom",
+    "India",
+    "Australia",
   ];
-
-  const handleBlur = () => {
-    setSuggestions([]);
-  };
-
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     hospital: "",
-    location: "",
+    location: null,
     phone: "",
     designation: "",
     password: "",
   });
-  const [searchTerm, setSearchTerm] = useState("");
-  const [suggestions, setSuggestions] = useState([]);
+
   const [errors, setErrors] = useState({});
   const [isEditMode, setIsEditMode] = useState(false);
-  const [isPasswordVisible, setIsPasswordVisible] = useState(false);
 
-  const handlePasswordVisibility = () => {
-    setIsPasswordVisible((prev) => !prev);
-  };
+  const [locationOptions, setLocationOptions] = useState([
+    { value: "United States", label: "United States" },
+    { value: "Canada", label: "Canada" },
+    { value: "Mexico", label: "Mexico" },
+    { value: "United Kingdom", label: "United Kingdom" },
+    { value: "India", label: "India" },
+    { value: "Australia", label: "Australia" },
+  ]);
 
+  const [location, setLocation] = useState(null); 
+
+  const formRef = useRef(null);
   useEffect(() => {
     if (user) {
       setFormData({
-        name: user.username,
+        id: user.id,
+        name: user.name,
         email: user.email,
         hospital: user.hospital,
-        location: user.location,
+        location: user.location || "",
         phone: user.phone,
         designation: user.designation,
         password: user.password,
       });
       setIsEditMode(true);
     }
-  }, [user]);
+
+    const handleClickOutside = (event) => {
+      if (
+        formRef.current &&
+        !formRef.current.contains(event.target) &&
+        !closRef.current.contains(event.target)
+      ) {
+        onClose();
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, [user, onClose]);
+
+  // Handle location change in CreatableSelect
+  const handleLocationChange = (selectedOption) => {
+    setLocation(selectedOption);
+    setFormData({
+      ...formData,
+      location: selectedOption ? selectedOption.value : "", // Only save the value
+    });
+    if (selectedOption) {
+      setErrors({ ...errors, location: "" });
+    }
+  };
+
+  const customSelectStyles = {
+    control: (base, state) => ({
+      ...base,
+      borderColor: errors.location ? "red" : base.borderColor,
+      "&:hover": { borderColor: errors.location ? "red" : base.borderColor },
+    }),
+  };
+
+  // Add specific logic for clearing the country input
+  const handleClearLocation = () => {
+    setLocation(null);
+    setFormData({
+      ...formData,
+      location: "",
+    });
+  };
+
+  const handleCreateLocation = (inputValue) => {
+    const newLocation = { value: inputValue, label: inputValue };
+    setLocationOptions([...locationOptions, newLocation]);
+    setLocation(newLocation);
+    setFormData({
+      ...formData,
+      location: inputValue, // Only save the value
+    });
+  };
 
   const validateForm = () => {
     const newErrors = {};
 
-    // Existing validations...
-    if (!formData.name) newErrors.name = "Name is required.";
+    // Name validation
+    if (!formData.name) {
+      newErrors.name = "Name is required.";
+    } else {
+      const namePattern = /^[A-Za-z\s]+$/; // regex to allow only letters and spaces
+      if (!namePattern.test(formData.name)) {
+        newErrors.name = "Name should only contain letters.";
+      }
+    }
+
+    // Other validations
     if (!formData.email) newErrors.email = "Email is required.";
     if (!formData.hospital)
       newErrors.hospital = "Hospital/Clinic name is required.";
-    if (!formData.location) newErrors.location = "Location is required.";
+    if (!formData.location) {
+      newErrors.location = "Location is required.";
+    }
     if (!formData.phone) newErrors.phone = "Phone number is required.";
     if (!formData.designation)
       newErrors.designation = "Designation is required.";
 
-    // Password validation
     if (!formData.password && !isEditMode) {
       newErrors.password = "Password is required.";
     } else if (formData.password && formData.password.length < 8) {
@@ -288,52 +173,64 @@ const AddSubAdmin = ({ user, onClose }) => {
     setErrors({ ...errors, [id]: "" });
   };
 
-  const handleSubmit = (e) => {
+const handleSubmit = async (e) => {
     e.preventDefault();
-
+    setLoading(true);
+  
+    // Validate form data
     if (!validateForm()) return;
+  
+    const data = {
+        name: formData.name,
+        email: formData.email,
+        hospital: formData.hospital,
+        location: formData.location ? formData.location.value : "",
+        phone: formData.phone,
+        designation: formData.designation,
+        password: formData.password,
+    };
+    
+    // Retrieve CSRF token and send the add-subadmin request
+    axios.get('/sanctum/csrf-cookie').then(response => {
+        axios.post('api/admin/add-subadmin', data).then(res => {
+            if (res.data.status === 'success') {
+                Swal.fire({
+                    title: "Record Added!",
+                    text: "Sub-Admin Added successfully",
+                    icon: "success",
+                    confirmButtonText: "OK",
+                }).then(() => {
+                    // navigate('/sub-admin');
+                    window.location.reload();
+                });
+            } 
+            setLoading(false);
+        })
+        .catch(error => {
+            // Check if the error is a validation error (status 422)
+            if (error.response && error.response.status === 422) {
+                const errorMessages = error.response.data.errors;
+                const formattedErrors = Object.values(errorMessages).flat().join("\n");
 
-    Swal.fire({
-      title: "Sub-Admin Added!",
-      text: `Sub-Admin added successfully`,
-      icon: "success",
-      confirmButtonText: "OK",
+                Swal.fire({
+                    title: "Validation Errors",
+                    text: formattedErrors,
+                    icon: "warning",
+                    confirmButtonText: "OK",
+                });
+            } else {
+                Swal.fire({
+                    title: "An Error Occurred",
+                    text: error.response ? error.response.data.message : 'Please try again later.',
+                    icon: "error",
+                    confirmButtonText: "OK",
+                });
+            }
+            setLoading(false);
+        });
     });
+};
 
-    setFormData({
-      name: "",
-      email: "",
-      hospital: "",
-      location: "",
-      phone: "",
-      designation: "",
-      password: "",
-    });
-  };
-
-  const handleUpdate = (e) => {
-    e.preventDefault();
-
-    if (!validateForm()) return;
-
-    Swal.fire({
-      title: "Sub-Admin Updated!",
-      text: `Sub-Admin details updated successfully`,
-      icon: "success",
-      confirmButtonText: "OK",
-    });
-
-    setFormData({
-      name: "",
-      email: "",
-      hospital: "",
-      location: "",
-      phone: "",
-      designation: "",
-      password: "",
-    });
-    setIsEditMode(false);
-  };
 
   const handleClose = () => {
     setFormData({
@@ -349,9 +246,60 @@ const AddSubAdmin = ({ user, onClose }) => {
     onClose();
   };
 
+   const handleUpdate = (e) => {
+    e.preventDefault();
+    setLoading(true);
+    if (!validateForm()) return;
+  
+    const data = {
+      id: formData.id, // Add the id here
+      name: formData.name,
+      email: formData.email,
+      hospital: formData.hospital,
+      location: formData.location,
+      phone: formData.phone,
+      designation: formData.designation,
+      password: formData.password,
+    };
+  
+    axios.get('/sanctum/csrf-cookie').then(response => {
+      axios.put('api/admin/update-subadmin', data)  // Change to `put` for updating
+        .then(res => {
+          if (res.data.status === 'success') {
+            Swal.fire({
+              title: "Record Updated!",
+              text: "Sub-Admin Updated successfully",
+              icon: "success",
+              confirmButtonText: "OK",
+            }).then(() => {
+              window.location.reload();
+            });
+          }
+          setLoading(false);
+          console.log(response);
+        })
+        .catch(error => {
+          Swal.fire({
+            title: "An Error Occurred",
+            text: error.response ? error.response.data.message : 'Please try again later.',
+            icon: "error",
+            confirmButtonText: "OK",
+          });
+          console.error("An error occurred:", error);
+          setLoading(false);
+        });
+    });
+    setIsEditMode(false);
+  };
+
   return (
-    <div className="" style={{ position: "relative" }}>
-      <button className="cross-button" aria-label="Close" onClick={handleClose}>
+    <div ref={formRef} style={{ position: "relative" }}>
+      <button
+        className="cross-button"
+        aria-label="Close"
+        onClick={handleClose}
+        ref={closRef}
+      >
         <i className="fa-solid fa-times"></i>
       </button>
       <div
@@ -412,47 +360,36 @@ const AddSubAdmin = ({ user, onClose }) => {
                 <div className="invalid-feedback">{errors.hospital}</div>
               )}
             </div>
-            <div className="mb-3 col-md-6">
-              <label className="form-label">Location</label>
-              <select
-                placeholder="Enter Country"
-                id="location"
-                className={`form-control ${
-                  errors.location ? "is-invalid" : ""
-                }`}
-                value={formData.location}
-                onChange={(e) => {
-                  setFormData({ ...formData, location: e.target.value });
-                  setSearchTerm(e.target.value);
-                  setSuggestions([]);
-                }}
-                onFocus={() => setSuggestions(countries)}
-              >
-                <option value="" disabled>
-                  Select a country
-                </option>
-                {suggestions.map((country, index) => (
-                  <option key={index} value={country}>
-                    {country}
-                  </option>
-                ))}
-              </select>
-              {errors.location && (
-                <span className="text-danger">{errors.location}</span>
-              )}
-            </div>
+            <div className="mb-3 col-md-6" style={{ position: "relative" }}>
+  <label className="form-label">Country</label>
+  <CreatableSelect
+    value={locationOptions.find((option) => option.value === formData.location) || null}
+    options={locationOptions}
+    onChange={handleLocationChange}
+    onCreateOption={handleCreateLocation}
+    onClear={handleClearLocation}
+    placeholder="Enter or select Country"
+    classNamePrefix="react-select"
+    styles={customSelectStyles}
+    className={errors.location ? "is-invalid" : ""}
+  />
+  {errors.location && (
+    <div className="invalid-feedback">{errors.location}</div>
+  )}
+</div>
+
+
             <div className="mb-3 col-md-6">
               <label className="form-label">Phone Number</label>
               <input
                 className={`form-control ${errors.phone ? "is-invalid" : ""}`}
                 id="phone"
-                type="number"
+                type="tel"
                 placeholder="Enter Number"
                 value={formData.phone}
                 onChange={handleChange}
                 pattern="[0-9]*"
-                minLength="10"
-                maxLength="15"
+                maxLength="10"
                 onKeyPress={(e) => {
                   if (!/[0-9]/.test(e.key)) {
                     e.preventDefault();
@@ -486,22 +423,46 @@ const AddSubAdmin = ({ user, onClose }) => {
                   errors.password ? "is-invalid" : ""
                 }`}
                 id="password"
+                type="password"
                 placeholder="Enter Password"
                 value={formData.password}
                 onChange={handleChange}
-                minLength={8}
               />
               {errors.password && (
                 <div className="invalid-feedback">{errors.password}</div>
               )}
             </div>
           </div>
-          <div className="mb-3 col-lg-12 text-center">
-            <button className="btn custom-btn text-white w-25" type="submit">
+          {/* <div className="mb-3 col-lg-12 text-center">
+            <button
+              className={`btn custom-btn text-white ${
+                isEditMode ? "w-50" : "w-50"
+              }`}
+              type="submit"
+            >
               <i className="fa-thin fa-paper-plane"></i> &nbsp;
-              {isEditMode ? "Update Sub-Admin" : "Submit"}
+              {isEditMode ? "Update Sub-Admin" : "Add Sub-Admin"}
             </button>
-          </div>
+          </div> */}
+           <div className="mb-3 col-lg-12 text-center">
+            <button
+              className="btn custom-btn text-white w-25"
+              type="submit"
+              disabled={loading}
+            >
+              {loading ? (
+                <>
+                  <span className="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                  &nbsp; Submitting...
+                </>
+              ) : (
+                <>
+                  <i className="fa-thin fa-paper-plane"></i> &nbsp;
+                  {isEditMode ? "Update " : "Add"}
+                </>
+              )}
+            </button>
+          </div> 
         </form>
       </div>
     </div>

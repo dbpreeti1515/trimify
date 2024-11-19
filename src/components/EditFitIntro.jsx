@@ -1,50 +1,101 @@
-import React, { useRef, useState } from "react";
+import React, { useRef, useState ,useEffect } from "react";
 import { Editor } from "@tinymce/tinymce-react";
 import Swal from "sweetalert2";
+import { useParams } from 'react-router-dom';
+import axios from "axios";
 
 const EditFitIntro = () => {
+  const { id } = useParams();
+  console.log(id);
+
   const editorRef = useRef(null);
   const [editorContent, setEditorContent] = useState("");
   const [error, setError] = useState("");
   const api_key = "3e4i7xmjvw1ebtnzlwcfxtlk0tuwjfui4s1w0l2pibtj6egn";
+  const [isEdit, setIsEdit] = useState(false); 
+  const [loading, setLoading] = useState(false);
 
+  // get fitzone
+  useEffect(() => {
+    if (id) {
+      setLoading(true);
+      axios.get(`/api/admin/fitzone-intro/${id}`)
+        .then((response) => {
+          if (response.data.status === "success") {
+            setEditorContent(response.data.content || "");
+            setIsEdit(true); // Data exists, enable edit mode
+          }
+          setLoading(false);
+        })
+        .catch(() => {
+          setLoading(false);
+        });
+    }
+  }, [id]);
+
+
+  //submit
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    // Validate editor content
     if (!editorContent) {
       setError("Introduction content cannot be empty.");
       return;
     }
 
-    // Show SweetAlert2 confirmation dialog
     Swal.fire({
-      title: 'Are you sure?',
-      text: "You won't be able to revert this!",
-      icon: 'warning',
+      title: "Are you sure?",
+      text: isEdit
+        ? "You are about to update the introduction content."
+        : "You are about to add new introduction content.",
+      icon: "warning",
       showCancelButton: true,
-      confirmButtonColor: '#3085d6',
-      cancelButtonColor: '#d33',
-      confirmButtonText: 'Yes, submit it!'
+      confirmButtonColor: "#3085d6",
+      cancelButtonColor: "#d33",
+      confirmButtonText: "Yes, submit it!",
     }).then((result) => {
       if (result.isConfirmed) {
-        // Log the content to console
-        console.log("Saved Introduction Content:", editorContent);
+        setLoading(true);
 
-        // Optionally, you could send this data to an API here
+        const apiEndpoint = isEdit
+          ? `/api/admin/fitzone-intro/update/${id}` 
+          : "/api/admin/fitzone-intro"; 
 
-        // Clear the content and error message after submission
-        setEditorContent("");
-        setError("");
+        const payload = {
+          id, // Include id for updates
+          content: editorContent,
+        };
 
-        Swal.fire(
-          'Submitted!',
-          'Your introduction has been submitted.',
-          'success'
-        );
+        axios.get('/sanctum/csrf-cookie').then(() => {
+          axios.post(apiEndpoint, payload)
+            .then((response) => {
+              if (response.data.status === "success") {
+                Swal.fire({
+                  title: "Success!",
+                  text: `Introduction ${isEdit ? "updated" : "added"} successfully.`,
+                  icon: "success",
+                  confirmButtonText: "OK",
+                }).then(() => {
+                  window.location.reload();
+                });
+              }
+              setLoading(false);
+            })
+            .catch((error) => {
+              const errorMessage = error.response?.data?.message || "An error occurred. Please try again.";
+              Swal.fire({
+                title: "Error",
+                text: errorMessage,
+                icon: "error",
+                confirmButtonText: "OK",
+              });
+              setLoading(false);
+            });
+        });
       }
     });
   };
+
 
   // Function to go back to the previous page
   const handleBack = () => {
@@ -85,7 +136,7 @@ const EditFitIntro = () => {
                 width: "100%",
               }}
             >
-              <h4 style={{ marginTop: "12px" }}>Add Introduction</h4>
+              <h4 style={{ marginTop: "12px" }}>{isEdit ? "Edit Introduction" : "Add Introduction"}</h4>
             </div>
             <div className="tile-body p-3">
               <div className="bs-component">
@@ -114,7 +165,7 @@ const EditFitIntro = () => {
                         className="btn custom-btn text-white mt-2 w-20pr"
                         type="submit"
                       >
-                        Add Introduction
+                         {isEdit ? "Update Introduction" : "Add Introduction"}
                         <svg
                           xmlns="http://www.w3.org/2000/svg"
                           width={25}

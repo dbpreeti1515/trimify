@@ -1,30 +1,48 @@
 import React, { useState, useEffect } from "react";
 import Swal from "sweetalert2"; // Import SweetAlert2
 import { useLocation } from "react-router-dom";
+import axios from "axios";
+import { useParams } from "react-router-dom";
 
 const AddFood = () => {
+
+  const { id } = useParams();
+  console.log(id);
   const location = useLocation();
   const userData = location.state ? location.state.user : null;
 
   // State variables
-  const [foodName, setFoodName] = useState(userData ? userData.FoodCategory : "");
-  const [category, setCategory] = useState(userData ? userData.FoodCategory : "");
-  const [foodType, setFoodType] = useState(userData ? userData.FoodType : "");
-  const [approvalStatus, setApprovalStatus] = useState(userData ? userData.Approved : "");
-  const [image, setImage] = useState(null); // State for uploaded image
-  const [categories, setCategories] = useState(["Fruits", "Vegetables"]); // Predefined categories
-  const [newCategory, setNewCategory] = useState(""); // New category input
-  const [newCategoryImage, setNewCategoryImage] = useState(null); // State for new category image
-  const [showModal, setShowModal] = useState(false); // Track modal visibility
-  const [errors, setErrors] = useState({}); // State for storing field-specific errors
-  const [foodItems, setFoodItems] = useState([]); // State to store food items
+  const [foodName, setFoodName] = useState(userData ? userData.food_name : "");
+  const [category, setCategory] = useState(userData ? userData.food_category_id  : "");
+  // const [foodType, setFoodType] = useState(userData ? userData.FoodType : "");
+  const [approvalStatus, setApprovalStatus] = useState(userData ? userData.approval_status : "");
+  // const [image, setImage] = useState(null); // State for uploaded image
+  const [categories, setCategories] = useState([]); 
+
+
+  const [showModal, setShowModal] = useState(false); 
+  const [errors, setErrors] = useState({});
+  // const [foodItems, setFoodItems] = useState([]); 
+  const [loading, setLoading] = useState(true);
+ // get category dropdown
+  useEffect(() => {
+  axios.get('/sanctum/csrf-cookie').then(() => {
+    axios.get('/api/admin/get-foodcategoriesdrop').then((res) => {
+      console.log(res.data); // Verify data structure here
+      if (res.data.status === 'success') {
+        setCategories(res.data.foodcategories);
+      }
+      setLoading(false); 
+    });
+  });
+}, []);
 
   useEffect(() => {
     if (userData) {
-      setFoodName(userData.FoodCategory);
-      setCategory(userData.FoodCategory);
-      setFoodType(userData.FoodType || "");
-      setApprovalStatus(userData.Approved);
+      setFoodName(userData.food_name);
+      setCategory(userData.food_category_id );
+      // setFoodType(userData.FoodType || "");
+      setApprovalStatus(userData.approval_status);
     }
   }, [userData]);
 
@@ -38,9 +56,9 @@ const AddFood = () => {
     if (!category) {
       formErrors.category = "Please select a category.";
     }
-    if (!foodType.trim()) {
-      formErrors.foodType = "Food type is required.";
-    }
+    // if (!foodType.trim()) {
+    //   formErrors.foodType = "Food type is required.";
+    // }
     if (!approvalStatus) {
       formErrors.approvalStatus = "Please select an approval status.";
     }
@@ -49,116 +67,90 @@ const AddFood = () => {
     return Object.keys(formErrors).length === 0; // Return true if no errors
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
-    if (!validateForm()) {
-      return;
+    if (!validateForm()) return;
+
+    setLoading(true);
+
+    const formData = new FormData();
+    formData.append("foodName", foodName);
+    formData.append("category", category);
+    // formData.append("foodType", foodType);
+    formData.append("approvalStatus", approvalStatus);
+
+    if (id) {
+      formData.append("id", id); // Append the program_id
     }
 
-    const formData = {
-      foodName,
-      category,
-      foodType,
-      approvalStatus,
-      image,
-    };
+    const apiUrl = userData
+      ? `api/admin/update-food/${userData.id}` // Update if editing
+      : "api/admin/add-food"; // Add if creating new
 
-    if (userData) {
-      // Update existing food item
-      setFoodItems((prevItems) =>
-        prevItems.map((item) =>
-          item.foodName === userData.FoodCategory ? formData : item
-        )
-      );
-      Swal.fire({
-        icon: "success",
-        title: "Food updated successfully",
-        text: "Your food item has been updated!",
-      });
-    } else {
-      // Add new food item
-      setFoodItems((prevItems) => [...prevItems, formData]);
-      Swal.fire({
-        icon: "success",
-        title: "Food added successfully",
-        text: "Your food item has been submitted!",
-      });
-    }
+    axios
+      .get("/sanctum/csrf-cookie")
+      .then(() => {
+        axios
+          .post(apiUrl, formData)
+          .then((response) => {
+            if (response.data.status === "success") {
+              Swal.fire({
+                title: userData ? "Food Updated!" : "Food Added!",
+                text: userData ? "Food updated successfully" : "Food added successfully",
+                icon: "success",
+                confirmButtonText: "OK",
+              }).then(() => {
 
-    // Reset form
-    resetForm();
+                window.location.reload();
+                window.history.back();
+               
+              });
+            }
+            setLoading(false);
+          })
+          .catch((error) => {
+            setLoading(false);
+            if (error.response && error.response.status === 422) {
+              const errorMessages = error.response.data.errors;
+              const formattedErrors = Object.values(errorMessages)
+                .flat()
+                .join("\n");
+              Swal.fire({
+                title: "Validation Errors",
+                text: formattedErrors,
+                icon: "warning",
+                confirmButtonText: "OK",
+              });
+            } else {
+              Swal.fire({
+                title: "An Error Occurred",
+                text: error.response
+                  ? error.response.data.message
+                  : "Please try again later.",
+                icon: "error",
+                confirmButtonText: "OK",
+              });
+            }
+          });
+      })
+      .catch((error) => {
+        console.error("CSRF cookie error:", error);
+      });
   };
 
   const resetForm = () => {
     setFoodName("");
     setCategory("");
-    setFoodType("");
+    // setFoodType("");
     setApprovalStatus("");
-    setImage(null);
-    setNewCategory("");
-    setNewCategoryImage(null);
+    // setImage(null);
+    // setNewCategory("");
+    // setNewCategoryImage(null);
     setErrors({});
   };
 
-  const handleNewCategoryImageChange = (e) => {
-    const file = e.target.files[0];
-    if (file) {
-      setNewCategoryImage(URL.createObjectURL(file)); // Store new category image URL for preview
-    }
-  };
 
-  const handleEditCategory = (index) => {
-    const categoryToEdit = categories[index];
-    setNewCategory(categoryToEdit); // Set the selected category to the input for editing
-    setCategories((prev) => prev.filter((_, i) => i !== index)); // Remove the category from the list temporarily for editing
-    setShowModal(true); // Open the modal for editing
-  };
-
-  const handleDeleteCategory = (index) => {
-    Swal.fire({
-      title: 'Are you sure?',
-      text: "You won't be able to revert this!",
-      icon: 'warning',
-      showCancelButton: true,
-      confirmButtonColor: '#d33',
-      cancelButtonColor: '#3085d6',
-      confirmButtonText: 'Yes, delete it!',
-    }).then((result) => {
-      if (result.isConfirmed) {
-        setCategories((prev) => prev.filter((_, i) => i !== index)); // Remove the category
-        Swal.fire('Deleted!', 'Your category has been deleted.', 'success');
-      }
-    });
-  };
-
-  // Update the handleSaveCategory function to include editing
-  const handleSaveCategory = () => {
-    if (newCategory && !categories.includes(newCategory)) {
-      setCategories((prev) => [...prev, newCategory]); // Update the categories state
-      setCategory(newCategory); // Set the new category as selected
-      setNewCategory(""); // Clear the input after saving
-      setNewCategoryImage(null); // Reset new category image
-
-      Swal.fire({
-        icon: "success",
-        title: "Category added",
-        text: `The category "${newCategory}" has been added successfully.`,
-      });
-    } else if (newCategory) {
-      Swal.fire({
-        icon: "success",
-        title: "Category updated",
-        text: `The category has been updated to "${newCategory}".`,
-      });
-    } else {
-      Swal.fire({
-        icon: "error",
-        title: "Category is empty",
-        text: "Please enter a valid category name!",
-      });
-    }
-  };
 
   // Function to go back to the previous page
   const handleBack = () => {
@@ -216,7 +208,7 @@ const AddFood = () => {
                   <div className="mb-3 col-lg-12">
                     <label className="form-label">Category</label>
                     <div className="d-flex align-items-center">
-                      <select
+                    <select
                         className={`form-select ${errors.category ? "is-invalid" : ""}`}
                         value={category}
                         onChange={(e) => setCategory(e.target.value)}
@@ -225,25 +217,26 @@ const AddFood = () => {
                           Select a category
                         </option>
                         {categories.map((cat, index) => (
-                          <option key={index} value={cat}>
-                            {cat}
+                          <option key={index} value={cat.id}> {/* Set category ID as value */}
+                            {cat.name} {/* Display category name */}
                           </option>
                         ))}
                       </select>
-                      <button
+
+                      {/* <button
                         className="btn ms-2"
                         type="button"
                         style={{ backgroundColor: "#002538", color: "white" }}
                         onClick={() => setShowModal(true)}
                       >
                         <i className="fa fa-plus"></i>
-                      </button>
+                      </button> */}
                     </div>
                     {errors.category && (
                       <div className="invalid-feedback">{errors.category}</div>
                     )}
                   </div>
-
+{/* 
                   <div className="mb-3 col-lg-12">
                     <label className="form-label">Food Type</label>
                     <input
@@ -256,7 +249,7 @@ const AddFood = () => {
                     {errors.foodType && (
                       <div className="invalid-feedback">{errors.foodType}</div>
                     )}
-                  </div>
+                  </div> */}
 
                   <div className="mb-3 col-lg-12">
                     <label className="form-label">Approval Status</label>
@@ -293,11 +286,28 @@ const AddFood = () => {
                     )}
                   </div>
 
-                  <div className="mb-3 text-center mt-3">
+                  {/* <div className="mb-3 text-center mt-3">
                     <button className="btn custom-btn text-white w-50" type="submit">
                       Submit
                     </button>
-                  </div>
+                  </div> */}
+
+
+
+                  <div className="mb-3 text-center mt-3">
+                  <button className="btn custom-btn text-white" type="submit">
+                  {loading ? (
+                      <>
+                        <span className="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> &nbsp; {userData ? "Updating.." : "Adding.."}
+                      </>
+                    ) : (
+                      <>
+                        <i className="fa-thin fa-paper-plane"></i> &nbsp; {userData ? "Update Food" : "Add Food"}
+                      </>
+                    )}
+                  </button>
+                </div>
+
                 </div>
               </form>
             </div>

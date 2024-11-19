@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Editor } from "@tinymce/tinymce-react";
 import Swal from "sweetalert2";
+import axios from "axios";
 
 const CmsManagement = () => {
   const editorRef = useRef(null);
@@ -21,18 +22,16 @@ const CmsManagement = () => {
   const dropdownRef = useRef(null);
 
   const fetchData = () => {
-    setTimeout(() => {
-      const users = [
-        {
-          srNum: 1,
-          title: "About us",
-          content: "This is the content of the About us page.",
-          status: "Active",
-        },
-      ];
-      setTableData(users);
-      setLoading(false);
-    }, 1000);
+
+    axios.get('/sanctum/csrf-cookie').then(() => {
+      axios.get('/api/admin/get_pages').then((res) => {
+   
+        if (res.data.status === 'success') {
+          setTableData(res.data.Cms);
+        }
+        setLoading(false); 
+      });
+    });
   };
 
   useEffect(() => {
@@ -98,24 +97,35 @@ const CmsManagement = () => {
   };
 
   // Toggle status between Active and Inactive
-  const toggleStatus = (srNum) => {
-    setTableData((prevData) =>
-      prevData.map((item) =>
-        item.srNum === srNum
-          ? {
-            ...item,
-            status: item.status === "Active" ? "Inactive" : "Active",
-          }
-          : item
-      )
-    );
+  const toggleStatus = async (id) => {
+    const updatedFaq = tableData.find((Cms) => Cms.id === id);
+    const newStatus = updatedFaq.status === "Active" ? "Inactive" : "Active";
+  
+    const response = await axios.patch(`/api/admin/toggle-status-cms/${id}`, {
+      status: newStatus,
+    });
+  
+    if (response.data.status === 'success') {
+      setTableData((prevData) =>
+        prevData.map((Cms) =>
+          Cms.id === id ? { ...Cms, status: newStatus } : Cms
+        )
+      );
+      Swal.fire({
+        icon: 'success',
+        title: 'Status Updated',
+        text: response.data.message,
+        confirmButtonText: 'OK',
+      });
+    }
   };
+
 
   // Filter data based on search term
   const filteredData = tableData.filter(
-    (user) =>
-      user.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      user.content.toLowerCase().includes(searchTerm.toLowerCase())
+    (Cms) =>
+      Cms.page_name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+    Cms.description.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
   const totalPages = Math.ceil(filteredData.length / itemsPerPage);
@@ -124,65 +134,68 @@ const CmsManagement = () => {
     (currentPage + 1) * itemsPerPage
   );
 
-  // Handle form submission for adding/editing a CMS page
   const handleSubmit = (e) => {
     e.preventDefault();
-
+  
     let newErrors = { pageName: "", editorContent: "" };
-
-    if (!pageName) {
-      newErrors.pageName = "Page Name is required.";
-    }
-
+  
+    // if (!pageName) {
+    //   newErrors.pageName = "Page Name is required.";
+    // }
+  
     if (!editorContent || editorContent.trim() === "") {
       newErrors.editorContent = "Page Content is required.";
     }
-
+  
     if (newErrors.pageName || newErrors.editorContent) {
       setErrors(newErrors);
       return;
     }
-
+  
     Swal.fire({
-      title: editingItem ? "Update Item?" : "Add New Item?",
-      text: editingItem
-        ? "Are you sure you want to update this item?"
-        : "Are you sure you want to add this item?",
+      title: "Update Item?",
+      text: "Are you sure you want to update this item?",
       icon: "warning",
       showCancelButton: true,
     }).then((result) => {
       if (result.isConfirmed) {
-        if (editingItem) {
-          setTableData((prevData) =>
-            prevData.map((item) =>
-              item.srNum === editingItem.srNum
-                ? { ...item, title: pageName, content: editorContent }
-                : item
-            )
-          );
-        } else {
-          const newItem = {
-            srNum: tableData.length + 1,
-            title: pageName,
-            content: editorContent,
-            status: "Active",
-          };
-          setTableData((prevData) => [...prevData, newItem]);
-        }
-        resetForm();
-        Swal.fire("Success!", "Your item has been saved.", "success");
+        // API call to update item, with data matching the database field names
+        axios
+          .put(`api/admin/update-page-content/${editingItem.id}`, {
+            page_name: pageName,       // Using 'page_name' to match the database
+            description: editorContent // Using 'description' to match the database
+          })
+          .then((response) => {
+            setTableData((prevData) =>
+              prevData.map((Cms) =>
+                Cms.id === editingItem.id
+                  ? { ...Cms, title: pageName, content: editorContent }
+                  : Cms
+              )
+            );
+            console.log(response);
+            resetForm();
+            Swal.fire("Success!", "Your item has been updated.", "success").then(() => {
+              window.location.reload();
+            });
+            
+          })
+          .catch((error) => {
+            Swal.fire("Error!", "There was an error updating the item.", "error");
+            console.error("Error updating item:", error);
+          });
       }
     });
   };
-
+  
   const handleClose = () => {
     setIsModalOpen(false);
   };  
 
-  const handleEdit = (item) => {
-    setEditingItem(item);
-    setPageName(item.title);
-    setEditorContent(item.content);
+  const handleEdit = (Cms) => {
+    setEditingItem(Cms);
+    setPageName(Cms.page_name);
+    setEditorContent(Cms.description);
     setIsModalOpen(true);
   };
 
@@ -277,18 +290,18 @@ const CmsManagement = () => {
                       </thead>
                       <tbody>
                         {paginatedData?.length > 0 ? (
-                          paginatedData?.map((row, index) => (
-                            <tr key={index}>
+                          paginatedData?.map((Cms, index) => (
+                            <tr key={Cms.id}>
                               <td>{index + 1 + currentPage * itemsPerPage}</td>
-                              <td>{row.title}</td>
+                              <td>{Cms.page_name}</td>
                               <td>
                                 <div className="form-check form-switch">
                                   <input
                                     className="form-check-input"
                                     type="checkbox"
                                     role="switch"
-                                    checked={row.status === "Active"}
-                                    onChange={() => toggleStatus(row.srNum)}
+                                    checked={Cms.status === "Active"}
+                                    onChange={() => toggleStatus(Cms.id)}
                                   />
                                 </div>
                               </td>
@@ -298,27 +311,27 @@ const CmsManagement = () => {
                                     className="dropdown-button"
                                     onClick={() =>
                                       setOpenDropdown(
-                                        openDropdown === row.srNum
+                                        openDropdown === Cms.id
                                           ? null
-                                          : row.srNum
+                                          : Cms.id
                                       )
                                     }
                                     aria-haspopup="true"
-                                    aria-expanded={openDropdown === row.srNum}
+                                    aria-expanded={openDropdown === Cms.id}
                                   >
                                     <i
-                                      className={`fa fa-ellipsis-v ${openDropdown === row.srNum
+                                      className={`fa fa-ellipsis-v ${openDropdown === Cms.id
                                         ? "rotate-icon"
                                         : ""
                                         }`}
                                     ></i>
                                   </button>
-                                  {openDropdown === row.srNum && (
+                                  {openDropdown === Cms.id && (
                                     <div className="dropdown-menu show" ref={dropdownRef}>
                                       <a
                                         className="dropdown-item"
                                         onClick={() => {
-                                          handleEdit(row);
+                                          handleEdit(Cms);
                                           setOpenDropdown(null);
                                         }}
                                       >
@@ -468,7 +481,8 @@ const CmsManagement = () => {
                       className="btn custom-btn text-white mt-2 w-20pr"
                       type="submit"
                     >
-                      {editingItem ? "Update Page" : "Add Page"}
+                      Update Page
+                      
                     </button>
                     <button
                       className="btn btn-secondary mt-2 w-20pr"

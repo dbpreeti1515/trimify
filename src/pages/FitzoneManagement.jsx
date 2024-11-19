@@ -1,5 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import axios from "axios";
+import Swal from "sweetalert2";
 
 const FitzoneManagement = () => {
   const DEFAULT_ITEMS_PER_PAGE = 10;
@@ -46,23 +48,15 @@ const FitzoneManagement = () => {
   };
 
   const fetchData = () => {
-    setTimeout(() => {
-      const users = [
-        {
-          srNum: 1,
-          name: "John Doe",
-          email: "john.doe@example.com",
-          paymentMethod: "Credit Card",
-          invoiceNum: 1,
-          subscriptionPlan: "Premium",
-          amount: 450,
-          date: "2024-01-01",
-          billingPeriod: "01.02.23 - 01.03.24",
-        },
-      ];
-      setTableData(users);
-      setLoading(false);
-    }, 1000);
+    axios.get('/sanctum/csrf-cookie').then(() => {
+      axios.get('/api/admin/view-fitzone').then((res) => {
+        console.log(res.data); // Verify data structure here
+        if (res.data.status === 'success') {
+          setTableData(res.data.fitzones);
+        }
+        setLoading(false); 
+      });
+    });
   };
 
   useEffect(() => {
@@ -80,18 +74,59 @@ const FitzoneManagement = () => {
     };
   }, []);
 
-  const toggleStatus = (srNum) => {
-    setTableData((prevData) =>
-      prevData.map((item) =>
-        item.srNum === srNum
-          ? {
-            ...item,
-            status: item.status === "Active" ? "Inactive" : "Active",
-          }
-          : item
-      )
-    );
+ 
+// chnaged status to active/ inactive
+
+  const toggleStatus = async (id) => {
+    const updatedUser = tableData.find((user) => user.id === id);
+    const newStatus = updatedUser.status === "Active" ? "Inactive" : "Active";
+
+    const response = await axios.patch(`/api/admin/toggle-status-fitzone/${id}`, {
+      status: newStatus,
+    });
+
+    if (response.data.status === 'success') {
+      setTableData((prevData) =>
+        prevData.map((user) =>
+          
+          user.id === id ? { ...user, status: newStatus } : user
+        )
+      );
+      Swal.fire({
+        icon: 'success',
+        title: 'Status Updated',
+        text: response.data.message,
+        confirmButtonText: 'OK',
+      });
+    }
   };
+
+
+  // delete fitzone
+  const handleDelete = (id) => {
+    Swal.fire({
+      title: "Are you sure?",
+      text: "You won't be able to revert this!",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonColor: "#d33",
+      cancelButtonColor: "#3085d6",
+      confirmButtonText: "Yes, delete it!",
+    }).then((result) => {
+      if (result.isConfirmed) {
+        axios.delete(`/api/admin/delete-fitzone/${id}`).then((response) => {
+          if (response.data.status === "success") {
+            setTableData((prevData) => prevData.filter((user) => user.id !== id));
+            Swal.fire("Deleted!", "Your user has been deleted.", "success");
+          }
+        }).catch((error) => {
+          Swal.fire("Error!", "Something went wrong.", "error");
+        });
+      }
+    });
+  };
+  
+
 
   const handleItemsPerPageChange = (e) => {
     setItemsPerPage(Number(e.target.value));
@@ -108,7 +143,7 @@ const FitzoneManagement = () => {
   };
 
   const filteredData = tableData.filter((user) =>
-    user.name.toLowerCase().includes(searchTerm.toLowerCase())
+    user.title.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
   const totalPages = Math.ceil(filteredData.length / itemsPerPage);
@@ -210,9 +245,9 @@ const FitzoneManagement = () => {
                       </thead>
                       <tbody>
                         {paginatedData?.map((row, index) => (
-                          <tr key={index}>
-                            <td>{row.srNum}</td>
-                            <td>{row.name}</td>
+                          <tr key={row.id}>
+                          <td>{index + 1 + currentPage * itemsPerPage}</td>
+                            <td>{row.title}</td>
                             <td>
                               <div className="form-check form-switch">
                                 <input
@@ -220,14 +255,15 @@ const FitzoneManagement = () => {
                                   type="checkbox"
                                   role="switch"
                                   checked={row.status === "Active"}
-                                  onChange={() => toggleStatus(row.srNum)}
+                                  onChange={() => toggleStatus(row.id)}
                                 />
                               </div>
                             </td>
                             <td>
                               <Link
                                 className="btn ctb"
-                                to="/fitzone-manage/manage"
+                  
+                                to={`/fitzone-manage/manage/${row.id}`}  
                                 style={{
                                   borderBottom: "3px solid #002538",
                                 }}
@@ -236,29 +272,30 @@ const FitzoneManagement = () => {
                                 Open Program
                               </Link>
                             </td>
+                            
                             <td>
                               <div className="dropdown text-center" ref={dropdownRef}>
                                 <button
                                   className="dropdown-button"
                                   onClick={() =>
                                     setOpenDropdown(
-                                      openDropdown === row.srNum
+                                      openDropdown === row.id
                                         ? null
-                                        : row.srNum
+                                        : row.id
                                     )
                                   }
                                   aria-haspopup="true"
-                                  aria-expanded={openDropdown === row.srNum}
+                                  aria-expanded={openDropdown === row.id}
                                 >
                                   <i
-                                    className={`fa fa-ellipsis-v ${openDropdown === row.srNum
+                                    className={`fa fa-ellipsis-v ${openDropdown === row.id
                                       ? "rotate-icon"
                                       : ""
                                       }`}
                                   ></i>
                                 </button>
-                                {openDropdown === row.srNum && (
-                                  <div className="dropdown-menu show">
+                                {openDropdown === row.id && (
+                                  <div className="dropdown-menu show" ref={dropdownRef}> 
                                     <a
                                       className="dropdown-item"
                                       onClick={() => {
@@ -271,7 +308,7 @@ const FitzoneManagement = () => {
                                     <a
                                       className="dropdown-item"
                                       onClick={() => {
-                                        handleDelete(row.srNum);
+                                        handleDelete(row.id);
                                         setOpenDropdown(null);
                                       }}
                                     >

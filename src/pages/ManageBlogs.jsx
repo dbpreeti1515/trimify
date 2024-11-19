@@ -1,6 +1,9 @@
-import React, { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import React, { useEffect, useRef, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import Swal from "sweetalert2"; // Import SweetAlert2
+import ManageBlogsTable from "../components/TableFitzone/ManageBlogsTable";
+import notfound from "../assets/images/notfound.png";
+import axios  from "axios";
 
 const ManageBlogs = () => {
   const DEFAULT_ITEMS_PER_PAGE = 10;
@@ -9,7 +12,11 @@ const ManageBlogs = () => {
   const [currentPage, setCurrentPage] = useState(0);
   const [searchTerm, setSearchTerm] = useState("");
   const [loading, setLoading] = useState(true);
+  const [openDropdown, setOpenDropdown] = useState(null);
+  const [selectedUser, setSelectedUser] = useState(null);
+  const navigate = useNavigate();
 
+  const dropdownRef = useRef(null);
   const visiblePages = 4;
 
   const getPaginationButtons = () => {
@@ -44,24 +51,30 @@ const ManageBlogs = () => {
   };
 
   const fetchData = () => {
-    setTimeout(() => {
-      const users = [
-        {
-          Title: "Post Title 1",
-          Description: "Description for post 1",
-          Category: "Category A",
-          Status: "Published",
-          "Publish/Private": "Publish",
-          Image: "image1.jpg",
-        },
-      ];
-      setTableData(users);
-      setLoading(false);
-    }, 1000);
+    axios.get('/sanctum/csrf-cookie').then(() => {
+      axios.get('/api/admin/view-blog').then((res) => {
+        console.log(res.data); 
+        if (res.data.status === 'success') {
+          setTableData(res.data.blogs);
+        }
+        setLoading(false); 
+      });
+    });
   };
 
   useEffect(() => {
     fetchData();
+    const handleClickOutside = (event) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+        setOpenDropdown(null);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
   }, []);
 
   const handleItemsPerPageChange = (e) => {
@@ -78,23 +91,86 @@ const ManageBlogs = () => {
     setCurrentPage(page);
   };
 
-  const toggleStatus = (index) => {
-    setTableData((prevData) =>
-      prevData.map((item, i) =>
-        i === index
-          ? {
-              ...item,
-              Status: item.Status === "Published" ? "Draft" : "Published",
-            }
-          : item
-      )
-    );
+  const toggleStatus = async (id) => {
+    try {
+      const updatedblogcat = tableData.find((user) => user.id === id);
+      const newStatus = updatedblogcat.status === "Active" ? "Inactive" : "Active";
+  
+      const response = await axios.patch(`/api/admin/toggle-status-blog/${id}`, {
+        status: newStatus,
+      });
+  
+      if (response.data.status === 'success') {
+        setTableData((prevData) =>
+          prevData.map((user) =>
+            user.id === id ? { ...user, status: newStatus } : user
+          )
+        );
+        Swal.fire({
+          icon: 'success',
+          title: 'Status Updated',
+          text: response.data.message,
+          confirmButtonText: 'OK',
+        });
+      }
+    } catch (error) {
+      if (error.response?.status === 400) {
+        Swal.fire({
+          icon: 'error',
+          title: 'Not Found',
+          text: error.data.message,
+          confirmButtonText: 'OK',
+        });
+      }  Swal.fire({
+        title: "An Error Occurred",
+        text: error.response
+            ? error.response.data.message
+            : "Please try again later.",
+        icon: "error",
+        confirmButtonText: "OK",
+    })
+      
+    }
+  };
+  
+  const handleEdit = (id) => {
+    // Navigating to the Edit page with the row id as state
+    navigate("/blogs/manage-blogs/add-blogs", { state: { rowId: id } });
   };
 
+  const handleDelete = (id) => {
+    Swal.fire({
+      title: "Are you sure?",
+      text: "You won't be able to revert this!",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonColor: "#d33",
+      cancelButtonColor: "#3085d6",
+      confirmButtonText: "Yes, delete it!",
+    }).then((result) => {
+      if (result.isConfirmed) {
+        axios.delete(`/api/admin/delete-blog/${id}`).then((response) => {
+          if (response.data.status === "success") {
+            setTableData((prevData) => prevData.filter((user) => user.id !== id));
+            Swal.fire("Deleted!", "Your user has been deleted.", "success");
+          }
+        }).catch((error) => {
+          if (error.response && error.response.status === 404) {
+            // Check if the error is a 404
+            Swal.fire("Error!", error.response.data.message || "Blog not found", "error");
+          } else {
+            // For other errors
+            Swal.fire("Error!", "Something went wrong.", "error");
+          }
+        });
+      }
+    });
+  };
+  
   const handlePublishPrivateChange = (index, newValue) => {
     const currentItem = tableData[index];
-
-    if (currentItem["Publish/Private"] !== newValue) {
+  
+    if (currentItem["Public/Private"] !== newValue) {
       Swal.fire({
         title: "Are you sure?",
         text: `You are about to change the status to ${newValue}.`,
@@ -105,24 +181,43 @@ const ManageBlogs = () => {
         confirmButtonText: "Yes, change it!",
       }).then((result) => {
         if (result.isConfirmed) {
-          setTableData((prevData) =>
-            prevData.map((item, i) =>
-              i === index
-                ? { ...item, "Publish/Private": newValue }
-                : item
-            )
-          );
-
-          Swal.fire("Changed!", `Status changed to ${newValue}.`, "success");
+          axios
+            .patch(`/api/admin/toggle-publish-private/${currentItem.id}`, {
+              status: newValue,
+            })
+            .then((response) => {
+              if (response.data.status === "success") {
+                setTableData((prevData) =>
+                  prevData.map((item, i) =>
+                    i === index ? { ...item, "Publish/Private": newValue } : item
+                  )
+                );
+  
+                Swal.fire("Changed!", `Status changed to ${newValue}.`, "success").then(() => {
+                  window.location.reload();  
+                });
+              }
+           
+            })
+            .catch((error) => {
+              Swal.fire(
+                "Error",
+                error.response?.status === 404
+                  ? "Blog post not found."
+                  : "Failed to change status.",
+                "error"
+              );
+            });
         }
       });
     }
   };
+  
 
   const filteredData = tableData.filter(
     (user) =>
-      user.Title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      user.Description.toLowerCase().includes(searchTerm.toLowerCase())
+      user.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      user.description.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
   const totalPages = Math.ceil(filteredData.length / itemsPerPage);
@@ -131,11 +226,15 @@ const ManageBlogs = () => {
     (currentPage + 1) * itemsPerPage
   );
 
+  const handleActionButtonClick = (index) => {
+    setOpenDropdownIndex((prevIndex) => (prevIndex === index ? null : index));
+  };
+
   return (
     <main className="app-content">
       <div className="app-title tile p-3">
         <div>
-          <h1>Manage Blogs</h1>
+          <h1 className="fw-bold">Manage Blogs</h1>
         </div>
       </div>
 
@@ -217,42 +316,60 @@ const ManageBlogs = () => {
                           <th>Category</th>
                           <th>Status</th>
                           <th>Publish/Private</th>
+                          <th>Action</th>
                         </tr>
                       </thead>
                       <tbody>
-                        {paginatedData.map((row, index) => (
-                          <tr key={index}>
-                            <td>{index + 1 + currentPage * itemsPerPage}</td>
-                            <td>{row.Title}</td>
-                            <td>{row.Description}</td>
-                            <td>{row.Category}</td>
-                            <td>
-                              <div className="form-check form-switch">
-                                <input
-                                  className="form-check-input"
-                                  type="checkbox"
-                                  role="switch"
-                                  checked={row.Status === "Published"}
-                                  onChange={() => toggleStatus(index)}
-                                />
-                              </div>
-                            </td>
-                            <td>
-                              <select
-                                value={row["Publish/Private"]}
-                                onChange={(e) =>
-                                  handlePublishPrivateChange(
-                                    index,
-                                    e.target.value
-                                  )
-                                }
-                              >
-                                <option value="Publish">Publish</option>
-                                <option value="Private">Private</option>
-                              </select>
+                        {paginatedData.length === 0 ? (
+                          <tr>
+                            <td colSpan="7" className="text-center">
+                              <img src={notfound} alt="" />
                             </td>
                           </tr>
-                        ))}
+                        ) : (
+                          paginatedData.map((row, index) => (
+                            <tr key={row.id}>
+                              <td>{index + 1 + currentPage * itemsPerPage}</td>
+                              <td>{row.title}</td>
+                              <td>{row.description.replace(/<[^>]+>/g, '')}</td>
+                              <td>{row.category ? row.category.title : ''}</td>
+                              <td>
+                                <div className="form-check form-switch">
+                                  <input
+                                    className="form-check-input"
+                                    type="checkbox"
+                                    role="switch"
+                                    id={`toggle-${row.id}`}
+                                    checked={row.status === "Active"}
+                                    onChange={() =>
+                                      toggleStatus(row.id)
+                                    }
+                                  />
+                                </div>
+                              </td>
+                              <td>
+                                <select
+                                  value={row.visibility_status}  
+                                  onChange={(e) =>
+                                    handlePublishPrivateChange(index, e.target.value)
+                                  }
+                                >
+                                  <option value="Publish">Public</option>
+                                  <option value="Private">Private</option>
+                                </select>
+                              </td>
+                              <td>
+                                <ManageBlogsTable
+                                  openDropdown={openDropdown}
+                                  setOpenDropdown={setOpenDropdown}
+                                  user={row}
+                                  handleDelete={handleDelete}
+                                  handleEdit={handleEdit}
+                                />
+                              </td>
+                            </tr>
+                          ))
+                        )}
                       </tbody>
                     </table>
 
@@ -272,7 +389,13 @@ const ManageBlogs = () => {
                         )}{" "}
                         of {filteredData.length} entries
                       </span>
-                      <div>
+                      <div
+                        style={{
+                          position: "absolute",
+                          right: "12px",
+                          margin: "0px 0px 0px 0px",
+                        }}
+                      >
                         <button
                           style={{
                             padding: "7px 10px",

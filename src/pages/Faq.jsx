@@ -1,16 +1,31 @@
 import React, { useEffect, useRef, useState } from "react";
 import Swal from "sweetalert2";
+import axios  from "axios";
 
 const Faq = () => {
   const dropdownRef = useRef(null);
+  const [faqs, setFaqs] = useState([]);
+  const [loading, setLoading] = useState(true);
   const [formData, setFormData] = useState([
-    {
-      id: 3,
-      que: "How do I update my profile information?",
-      ans: "Go to your profile settings and edit your information.",
-      status: true,
-    },
+    // {
+    //   id: 3,
+    //   que: "How do I update my profile information?",
+    //   ans: "Go to your profile settings and edit your information.",
+    //   status: true,
+    // },
   ]);
+
+  useEffect(() => {
+    axios.get('/sanctum/csrf-cookie').then(() => {
+      axios.get('/api/admin/view-faqs').then((res) => {
+        console.log(res.data); 
+        if (res.data.status === 'success') {
+          setFaqs(res.data.faqs);
+        }
+        setLoading(false);
+      });
+    });
+  }, []);
 
   const DEFAULT_ITEMS_PER_PAGE = 10;
   const [newQuestion, setNewQuestion] = useState("");
@@ -88,53 +103,100 @@ const Faq = () => {
       return;
     }
 
-    const editingItem = editId !== null;
-
+  // Get CSRF Token for authentication
+  axios.get('/sanctum/csrf-cookie').then(response => {
+    
+    console.log(response);
+    
     Swal.fire({
-      title: editingItem ? "Update Item?" : "Add New Item?",
-      text: editingItem
-        ? "Are you sure you want to update this item?"
-        : "Are you sure you want to add this item?",
+      title: editId !== null ? "Update FAQ?" : "Add New FAQ?",
+      text: editId !== null 
+        ? "Are you sure you want to update this FAQ?"
+        : "Are you sure you want to add this FAQ?",
       icon: "warning",
       showCancelButton: true,
       confirmButtonColor: "#3085d6",
       cancelButtonColor: "#d33",
-      confirmButtonText: "Yes, proceed!",
+      confirmButtonText: "Yes, proceed!"
     }).then((result) => {
       if (result.isConfirmed) {
-        if (editingItem) {
-          setFormData((prevData) =>
-            prevData.map((item) =>
-              item.id === editId
-                ? { ...item, que: newQuestion, ans: newAnswer }
-                : item
-            )
-          );
-          Swal.fire("Updated!", "Your item has been updated.", "success");
+        // Preparing the data to send
+        const data = {
+          question: newQuestion,
+          answer: newAnswer,
+          // status: true, // Default status to true
+        };
+
+        if (editId !== null) {
+          // Editing existing FAQ, send PUT request
+          axios.put(`/api/admin/update-faqs/${editId}`, data)
+            .then(res => {
+              // Handle successful response
+              setFormData((prevData) =>
+                prevData.map((item) =>
+                  item.id === editId
+                    ? { ...item, que: newQuestion, ans: newAnswer }
+                    : item
+                )
+              );
+              Swal.fire("Updated!", "Your FAQ has been updated.", "success")
+              .then(() => {
+                window.location.reload(); // Reload the page
+              });
+            })
+            .catch(err => {
+              Swal.fire("Error!", "There was an error updating the FAQ.", err);
+            });
         } else {
-          const newId = Date.now();
-          setFormData((prevData) => [
-            ...prevData,
-            { id: newId, que: newQuestion, ans: newAnswer, status: true },
-          ]);
-          Swal.fire("Success!", "Your item has been added.", "success");
+          // Adding new FAQ, send POST request
+          axios.post('/api/admin/add-faqs', data)
+            .then(res => {
+              // Handle successful response
+           
+       
+              setFormData((prevData) => [
+                ...prevData,
+                {  que: newQuestion, ans: newAnswer},
+              ]);
+              Swal.fire("Success!", "Your FAQ has been added.", "success")
+              .then(() => {
+                window.location.reload(); // Reload the page
+              });
+              resetForm();
+            })
+            .catch(err => {
+              Swal.fire("Error!", "There was an error adding the FAQ.", err);
+            });
         }
-        resetForm();
       }
     });
-  };
+  });
+};
 
-  const handleEdit = (id) => {
-    const faqToEdit = formData.find((item) => item.id === id);
-    setNewQuestion(faqToEdit.que);
-    setNewAnswer(faqToEdit.ans);
-    setEditId(id);
-  };
+const handleEdit = (id) => {
+  const faqToEdit = paginatedData.find((faq) => faq.id === id);
+  setNewQuestion(faqToEdit.question);
+  setNewAnswer(faqToEdit.answer);
+  setEditId(id);
+};
+// const handleEdit = (id) => {
+//   const faqToEdit = paginatedData.find(faq => faq.id === id);
+
+//   if (faqToEdit) {
+//     setFormData({
+//       id: faqToEdit.id,
+//       question: faqToEdit.question,
+//       answer: faqToEdit.answer,
+
+//     });
+//     setEditId(true); // Optionally set an editing state if you're using modals
+//   }toggl
+// };
 
   const handleDelete = (id) => {
     Swal.fire({
       title: "Are you sure?",
-      text: "This will permanently delete the FAQ!",
+      text: "You won't be able to revert this!",
       icon: "warning",
       showCancelButton: true,
       confirmButtonColor: "#d33",
@@ -142,21 +204,43 @@ const Faq = () => {
       confirmButtonText: "Yes, delete it!",
     }).then((result) => {
       if (result.isConfirmed) {
-        setFormData((prevData) => prevData.filter((item) => item.id !== id));
-        Swal.fire("Deleted!", "Your FAQ has been deleted.", "success");
+        axios.delete(`/api/admin/delete-faq/${id}`).then((response) => {
+          if (response.data.status === "success") {
+            setFaqs((prevData) => prevData.filter((user) => user.id !== id));
+            Swal.fire("Deleted!", "Faqs has been deleted.", "success");
+          }
+        }).catch((error) => {
+          Swal.fire("Error!", "Something went wrong.", error);
+        });
       }
     });
-    setNewQuestion("");
-    setNewAnswer("");
   };
 
-  const toggleStatus = (id) => {
-    setFormData((prevData) =>
-      prevData.map((item) =>
-        item.id === id ? { ...item, status: !item.status } : item
-      )
-    );
+ 
+  //togglestaus
+  const toggleStatus = async (id) => {
+    const updatedFaq = faqs.find((faq) => faq.id === id);
+    const newStatus = updatedFaq.status === "Active" ? "Inactive" : "Active";
+  
+    const response = await axios.patch(`/api/admin/toggle-status-faq/${id}`, {
+      status: newStatus,
+    });
+  
+    if (response.data.status === 'success') {
+      setFaqs((prevData) =>
+        prevData.map((faq) =>
+          faq.id === id ? { ...faq, status: newStatus } : faq
+        )
+      );
+      Swal.fire({
+        icon: 'success',
+        title: 'Status Updated',
+        text: response.data.message,
+        confirmButtonText: 'OK',
+      });
+    }
   };
+
 
   const handleItemsPerPageChange = (e) => {
     setItemsPerPage(Number(e.target.value));
@@ -172,11 +256,11 @@ const Faq = () => {
     setCurrentPage(page);
   };
 
-  const filteredData = formData.filter(
-    (item) =>
-      item.que.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      item.ans.toLowerCase().includes(searchTerm.toLowerCase())
+  const filteredData = faqs.filter((faq) =>
+    faq.question && faq.question.toLowerCase().includes(searchTerm.toLowerCase())
   );
+  
+
 
   const totalPages = Math.ceil(filteredData.length / itemsPerPage);
   const paginatedData = filteredData.slice(
@@ -254,10 +338,11 @@ const Faq = () => {
                     )}
                   </div>
                   <div className="col-lg-12 mt-3">
-                    <button type="submit" className="btn custom-btn text-white">
-                      Submit
-                    </button>
-                  </div>
+                  <button type="submit" className="btn custom-btn text-white">
+                  {editId!==null ? "Update" : "Submit"}
+                  </button>
+                </div>
+
                 </div>
               </form>
             </div>
@@ -310,6 +395,18 @@ const Faq = () => {
                     />
                   </div>
                 </div>
+                {loading ? (
+                  <div
+                    style={{
+                      height: "200px",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                    }}
+                  >
+                    <div className="loader"></div>
+                  </div>
+                ) : (
                 <table className="table mt-2 table-bordered table-hover dt-responsive">
                   <thead>
                     <tr>
@@ -321,73 +418,77 @@ const Faq = () => {
                     </tr>
                   </thead>
                   <tbody>
-                    {paginatedData.map((data, index) => (
-                      <tr key={data.id}>
+                    {paginatedData.map((faq, index) => (
+                      <tr key={faq.id}>
                         <td>{index + 1 + currentPage * itemsPerPage}</td>
-                        <td>{data.que}</td>
-                        <td>{data.ans}</td>
+                        <td>{faq.question}</td>
+                       <td>{faq.answer}</td>
                         <td>
-                          <div className="form-check form-switch">
-                            <input
-                              className="form-check-input"
-                              type="checkbox"
-                              role="switch"
-                              checked={data.status}
-                              onChange={() => toggleStatus(data.id)}
-                            />
-                          </div>
-                        </td>
-                        <td>
-                          <div
-                            className="dropdown text-center"
-                            ref={dropdownRef}
-                          >
-                            <button
-                              className="dropdown-button"
-                              onClick={() =>
-                                setOpenDropdown(
-                                  openDropdown === data.id ? null : data.id
-                                )
-                              }
-                              aria-haspopup="true"
-                              aria-expanded={openDropdown === data.id}
-                            >
-                              <i
-                                className={`fa fa-ellipsis-v ${
-                                  openDropdown === data.id ? "rotate-icon" : ""
-                                }`}
-                              ></i>
-                            </button>
-                            {openDropdown === data.id && (
-                              <div className="dropdown-menu show">
-                                <a
-                                  className="dropdown-item"
-                                  onClick={(e) => {
-                                    e.preventDefault();
-                                    handleEdit(data.id);
-                                    setOpenDropdown(null); // Close the dropdown after edit
-                                  }}
-                                >
-                                  <i className="fa fa-edit"></i> Edit
-                                </a>
-                                <a
-                                  className="dropdown-item"
-                                  onClick={(e) => {
-                                    e.preventDefault();
-                                    handleDelete(data.id);
-                                    setOpenDropdown(null); // Close the dropdown after delete
-                                  }}
-                                >
-                                  <i className="fa fa-trash"></i> Delete
-                                </a>
+                              <div className="form-check form-switch">
+                                <input
+                                  className="form-check-input"
+                                  type="checkbox"
+                                  role="switch"
+                                  id={`toggle-${faq.id}`}
+                                  checked={faq.status === "Active"}
+                                  onChange={() =>
+                                    toggleStatus(faq.id)
+                                  }
+                                />
                               </div>
-                            )}
-                          </div>
-                        </td>
+                            </td>
+
+                             <td>
+                                <div className="dropdown text-center">
+                                  <button
+                                    className="dropdown-button"
+                                    onClick={() =>
+                                      setOpenDropdown(
+                                        openDropdown === faq.id
+                                          ? null
+                                          : faq.id
+                                      )
+                                    }
+                                    aria-haspopup="true"
+                                    aria-expanded={openDropdown === faq.id}
+                                  >
+                                    <i
+                                      className={`fa fa-ellipsis-v ${openDropdown === faq.id
+                                        ? "rotate-icon"
+                                        : ""
+                                        }`}
+                                    ></i>
+                                  </button>
+                                  {openDropdown === faq.id && (
+                                    <div className="dropdown-menu show" ref={dropdownRef}>
+                                      <a
+                                        className="dropdown-item"
+                                        onClick={() => {
+                                          handleEdit(faq.id);
+                                          setOpenDropdown(null);
+                                        }}
+                                      >
+                                        <i className="fa fa-edit"></i> Edit
+                                      </a>
+
+                                      <a
+                                        className="dropdown-item"
+                                        onClick={() => {
+                                          handleDelete(faq.id);
+                                          setOpenDropdown(null);
+                                        }}
+                                      >
+                                        <i className="fa fa-trash"></i> Delete
+                                      </a>
+                                    </div>
+                                  )}
+                                </div>
+                              </td>
                       </tr>
                     ))}
                   </tbody>
                 </table>
+                )}
                 <div
                   className="pagination"
                   style={{

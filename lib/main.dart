@@ -1,13 +1,9 @@
 import 'package:desa/utils/constants/app_colors.dart';
-import 'package:desa/utils/constants/app_images.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
 import 'package:desa/utils/network/network_controller.dart';
+import 'package:desa/utils/routes/app_pages.dart';
 import 'package:flutter/material.dart';
-
 import 'package:get/get.dart';
-import 'package:google_fonts/google_fonts.dart';
-
-import 'utils/routes/app_pages.dart';
 
 void main() {
   runApp(const MyApp());
@@ -40,106 +36,10 @@ class MyApp extends StatelessWidget {
           selectionHandleColor: AppColor.primaryColor1,
         ),
       ),
-      // home: AnimateDualImageSection(),
+      //  home: InfiniteWaveAnimation(),
       routeInformationProvider: AppGoRouter.router.routeInformationProvider,
       routeInformationParser: AppGoRouter.router.routeInformationParser,
       routerDelegate: AppGoRouter.router.routerDelegate,
-    );
-  }
-}
-
-class AnimateDualImageSection extends StatefulWidget {
-  const AnimateDualImageSection({super.key});
-
-  @override
-  _AnimateDualImageSectionState createState() =>
-      _AnimateDualImageSectionState();
-}
-
-class _AnimateDualImageSectionState extends State<AnimateDualImageSection>
-    with SingleTickerProviderStateMixin {
-  late AnimationController _animationController;
-
-  @override
-  void initState() {
-    super.initState();
-
-    // Initialize AnimationController
-    _animationController = AnimationController(
-      vsync: this,
-      duration: const Duration(seconds: 5),
-    )..repeat(reverse: true); // Repeats the animation back and forth
-  }
-
-  @override
-  void dispose() {
-    _animationController.dispose(); // Dispose controller to free resources
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final width = MediaQuery.of(context).size.width;
-    final height = MediaQuery.of(context).size.height;
-
-    return Scaffold(
-      body: Stack(
-        children: [
-          Container(color: Colors.blueGrey), // Background for contrast
-
-          // First wave moving from right to left
-          Positioned.fill(
-            child: Align(
-              alignment: Alignment.bottomCenter,
-              child: AnimatedBuilder(
-                animation: _animationController,
-                builder: (context, child) {
-                  final offset1 = _animationController.value * width;
-                  return ClipRect(
-                    child: Transform(
-                      transform: Matrix4.identity()
-                        ..translate(-offset1, 0) // Move right to left
-                        ..scale(1.6), // Keep zoom level constant
-                      child: Image.asset(
-                        AppImages.wave1, // Replace with your first image asset
-                        fit: BoxFit.cover,
-                        width: width,
-                        height: height * 0.3,
-                      ),
-                    ),
-                  );
-                },
-              ),
-            ),
-          ),
-
-          // Second wave moving from left to right
-          Positioned.fill(
-            child: Align(
-              alignment: Alignment.bottomCenter,
-              child: AnimatedBuilder(
-                animation: _animationController,
-                builder: (context, child) {
-                  final offset2 = (1 - _animationController.value) * width;
-                  return ClipRect(
-                    child: Transform(
-                      transform: Matrix4.identity()
-                        ..translate(-offset2, 0) // Move left to right
-                        ..scale(2.0), // Keep zoom level constant
-                      child: Image.asset(
-                        AppImages.wave2, // Replace with your second image asset
-                        fit: BoxFit.cover,
-                        width: width,
-                        height: height * 0.3,
-                      ),
-                    ),
-                  );
-                },
-              ),
-            ),
-          ),
-        ],
-      ),
     );
   }
 }

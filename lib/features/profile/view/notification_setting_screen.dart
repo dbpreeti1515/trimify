@@ -1,4 +1,5 @@
 import 'package:desa/utils/components/text/app_text.dart';
+import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
 import 'package:desa/utils/resuableScreenStructure/resuable_screen_structure.dart';
 import 'package:flutter/material.dart';
@@ -14,11 +15,21 @@ class NotificationSettingScreen extends StatelessWidget {
             'Customise your alerts to stay on track with your fitness goals.',
         bodyContent: Padding(
           padding:  EdgeInsets.symmetric(horizontal: AppSizer.horizontal20),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          child: Column(
             children: [
-              MyManropeText(text: 'Push Notifications'),
-              Switch(value: true, onChanged: (value) {})
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  MyManropeText(text: 'Push Notifications',fontSize: AppSizer.width*0.04,),
+                  Switch(value: true,
+                      activeColor:  AppColor.primaryColor1,
+
+                      onChanged: (value) {
+
+                  })
+                ],
+              ),
             ],
           ),
         ));

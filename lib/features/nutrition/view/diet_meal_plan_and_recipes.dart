@@ -8,6 +8,7 @@ import 'widget/about_food_widget.dart';
 class DietMealPlanAndRecipesScreen extends StatelessWidget {
   const DietMealPlanAndRecipesScreen({super.key});
 
+
   @override
   Widget build(BuildContext context) {
     return AboutFoodWidget(

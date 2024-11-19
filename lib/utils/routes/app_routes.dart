@@ -21,6 +21,12 @@ abstract class AppRoutes {
   static const FOOD_RECIPES_DETAIL_SCREEN = '/food-recipes-detail-screen';
   static const CHANGE_PASSWORD_SCREEN = '/change-password-screen';
   static const NOTIFICATION_SETTING_SCREEN = '/notification-setting-screen';
+  static const HELP_AND_SUPPORT_SCREEN = '/help-and-support-screen';
+  static const FAQ_SCREEN = '/faq-screen';
+  static const PRIVACY_POLICY_SCREEN = '/privacy-policy-screen';
+  static const TERMS_AND_CONDITION_SCREEN = '/terms-and-condition-screen';
+  static const DISCOVER_MORE_SCREEN = '/discover-more-screen';
+  static const NUTRITION_INSIGHTS_DETAIL_SCREEN = '/nutrition-insights-detail-screen';
 
   // -- Fitness
   static const fitnessCategoriesScreen = "/fitnessCategoriesScreen";

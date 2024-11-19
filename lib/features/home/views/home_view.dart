@@ -10,9 +10,11 @@ import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
 import 'package:desa/utils/constants/app_strings.dart';
 import 'package:desa/utils/constants/app_svg.dart';
+import 'package:desa/utils/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'widgets/LinearProgressIndicator.dart';
 
@@ -32,18 +34,18 @@ class HomeView extends StatelessWidget {
       appBar: _buildAppBar(width, height),
       body: ListView(
         padding: EdgeInsets.symmetric(
-            vertical: height * 0.015, horizontal: width * 0.04),
+            vertical: height * 0.03, horizontal: AppSizer.horizontal20),
         children: [
           _buildMotivationCard(width, height),
-          SizedBox(height: height * 0.025),
-          _buildDietSummaryCard(width, height),
-          SizedBox(height: height * 0.02),
-          _buildWaterMonitorCard(width, height),
-          SizedBox(height: height * 0.02),
+          SizedBox(height: height * 0.03),
+          _buildDietSummaryCard(width, height, context),
+          SizedBox(height: height * 0.03),
+          _buildWaterMonitorCard(width, height, context),
+          SizedBox(height: height * 0.03),
           _buildExerciseRoutineCard(width, height),
-          SizedBox(height: height * 0.02),
-          _buildCalmCornerCard(width, height),
-          SizedBox(height: height * 0.02),
+          SizedBox(height: height * 0.03),
+          _buildCalmCornerCard(width, height, context),
+          SizedBox(height: height * 0.03),
           _buildDiscoverMoreCard(width, height),
           SizedBox(height: height * 0.05),
         ],
@@ -101,7 +103,7 @@ class HomeView extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             SizedBox(
-              width: width * 0.6,
+              width: width * 0.55,
               child: Stack(
                 children: [
                   Padding(
@@ -152,7 +154,8 @@ class HomeView extends StatelessWidget {
     );
   }
 
-  Widget _buildDietSummaryCard(double width, double height) {
+  Widget _buildDietSummaryCard(
+      double width, double height, BuildContext context) {
     return CustomContainer(
       child: Padding(
         padding: EdgeInsets.symmetric(
@@ -161,7 +164,13 @@ class HomeView extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             _buildSectionHeader(
-                AppStrings.dietSummaryTitle, AppStrings.viewReport, width),
+              AppStrings.dietSummaryTitle,
+              AppStrings.viewReport,
+              width,
+              () {
+                context.push(AppRoutes.myNutritionDiaryScreen);
+              },
+            ),
             SizedBox(height: height * 0.01),
             MyManropeText(
               text: AppStrings.dietSummarySubtitle,
@@ -176,7 +185,8 @@ class HomeView extends StatelessWidget {
     );
   }
 
-  Widget _buildWaterMonitorCard(double width, double height) {
+  Widget _buildWaterMonitorCard(
+      double width, double height, BuildContext context) {
     return CustomContainer(
       color: AppColor.cardBackGroundBlueColor,
       child: Padding(
@@ -186,7 +196,13 @@ class HomeView extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             _buildSectionHeader(
-                AppStrings.waterMonitorTitle, AppStrings.viewReport, width),
+              AppStrings.waterMonitorTitle,
+              AppStrings.viewReport,
+              width,
+              () {
+                context.push(AppRoutes.waterMonitorScreen);
+              },
+            ),
             SizedBox(height: height * 0.01),
             MyManropeText(
               text: AppStrings.waterMonitorSubtitle,
@@ -286,6 +302,7 @@ class HomeView extends StatelessWidget {
                         title: session.title,
                         subtitle: '${session.time} • ${session.kcal}',
                         onTap: () {
+                          context.push(AppRoutes.fitnessSessionScreen);
                           // Define action on tap
                         },
                       ),
@@ -301,7 +318,8 @@ class HomeView extends StatelessWidget {
     );
   }
 
-  Widget _buildCalmCornerCard(double width, double height) {
+  Widget _buildCalmCornerCard(
+      double width, double height, BuildContext context) {
     return Center(
       child: CustomContainer(
         color: AppColor.cardBackGroundBlueColor,
@@ -309,10 +327,10 @@ class HomeView extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            _buildCalmCornerDetails(width, height),
+            _buildCalmCornerDetails(width, height, context),
             Image.asset(
               AppSvg.homeBanner2,
-              height: height * 0.21,
+              height: height * 0.19,
               fit: BoxFit.fill,
             ),
           ],
@@ -334,7 +352,7 @@ class HomeView extends StatelessWidget {
               fontWeight: FontWeight.w800,
               fontSize: AppSizer.fontSize18,
             ),
-            SizedBox(height: height * 0.01),
+            SizedBox(height: height * 0.005),
             MyManropeText(
               text: AppStrings.discoverMoreSubtitle,
               color: AppColor.greyTextColor,
@@ -348,7 +366,8 @@ class HomeView extends StatelessWidget {
     );
   }
 
-  Widget _buildSectionHeader(String title, String actionText, double width) {
+  Widget _buildSectionHeader(
+      String title, String actionText, double width, VoidCallback ontap) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -357,11 +376,14 @@ class HomeView extends StatelessWidget {
           fontWeight: FontWeight.w800,
           fontSize: AppSizer.fontSize18,
         ),
-        MyManropeText(
-          text: actionText,
-          fontWeight: FontWeight.w800,
-          fontSize: AppSizer.fontSize11,
-          color: AppColor.primaryColor2,
+        InkWell(
+          onTap: ontap,
+          child: MyManropeText(
+            text: actionText,
+            fontWeight: FontWeight.w800,
+            fontSize: AppSizer.fontSize11,
+            color: AppColor.primaryColor2,
+          ),
         ),
       ],
     );
@@ -382,7 +404,7 @@ class HomeView extends StatelessWidget {
                 : null,
             onPressed: () {},
             horizontalPadding: width * 0.035,
-            verticalPadding: AppSizer.height*0.001,
+            verticalPadding: AppSizer.height * 0.001,
             transparent: controller.selectedIndex.value != -1,
             borderRadius: width * 0.012,
             borderWidth: width * 0.002,
@@ -407,21 +429,27 @@ class HomeView extends StatelessWidget {
       itemCount: 4,
       itemBuilder: (context, index) {
         final cardData = controller.infoCardData[index];
-        return InfoCard(
-          iconPath: cardData['iconPath']!,
-          title: cardData['title']!,
-          description: cardData['description']!,
+        return InkWell(
+          onTap: () {
+            context.push(AppRoutes.DISCOVER_MORE_SCREEN);
+          },
+          child: InfoCard(
+            iconPath: cardData['iconPath']!,
+            title: cardData['title']!,
+            description: cardData['description']!,
+          ),
         );
       },
     );
   }
 
-  Widget _buildCalmCornerDetails(double width, double height) {
+  Widget _buildCalmCornerDetails(
+      double width, double height, BuildContext context) {
     return Padding(
       padding: EdgeInsets.symmetric(
-          horizontal: width * 0.035, vertical: height * 0.02),
+          horizontal: width * 0.035, vertical: height * 0.015),
       child: SizedBox(
-        width: width * 0.4,
+        width: width * 0.35,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -430,21 +458,23 @@ class HomeView extends StatelessWidget {
               fontWeight: FontWeight.w900,
               fontSize: AppSizer.fontSize16,
             ),
-            SizedBox(height: height * 0.012),
+            SizedBox(height: height * 0.005),
             const MyManropeText(
               text: AppStrings.calmCornerSubtitle,
               fontWeight: FontWeight.w600,
               color: AppColor.greyTextColor,
             ),
-            SizedBox(height: height * 0.012),
+            SizedBox(height: height * 0.005),
             const MyManropeText(
               text: AppStrings.calmCornerSessions,
               color: AppColor.primaryColor2,
             ),
-            SizedBox(height: height * 0.01),
+            SizedBox(height: height * 0.005),
             CustomeButton(
               text: AppStrings.startButtonText.toUpperCase(),
-              onPressed: () {},
+              onPressed: () {
+                context.push(AppStrings.calmCornerSessions);
+              },
               icon: Icon(
                 Icons.play_circle,
                 color: Colors.white,

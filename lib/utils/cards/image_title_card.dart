@@ -33,6 +33,7 @@ class ImageTitleCard extends StatelessWidget {
           horizontal: AppSizer.horizontal20,
           vertical: AppSizer.vertical2,
         ),
+
         decoration: ReusableDecoration.reusableBoxDecoration(context: context),
 
         // decoration: BoxDecoration(

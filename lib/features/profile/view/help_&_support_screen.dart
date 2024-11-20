@@ -1,7 +1,5 @@
 import 'package:desa/utils/cards/image_title_card.dart';
-import 'package:desa/utils/components/text/app_text.dart';
-import 'package:desa/utils/constants/app_colors.dart';
-import 'package:desa/utils/constants/app_sizer.dart';
+
 import 'package:desa/utils/resuableScreenStructure/resuable_screen_structure.dart';
 import 'package:desa/utils/routes/app_pages.dart';
 import 'package:flutter/material.dart';

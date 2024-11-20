@@ -34,11 +34,11 @@ class DayDietMealPlanScreen extends StatelessWidget {
     var width = MediaQuery.sizeOf(context).width;
     var height = MediaQuery.sizeOf(context).height;
 
-    return SafeArea(
-      child: Scaffold(
-        backgroundColor: AppColor.appBackgroundColor,
-        appBar: const TransparentAppBar(),
-        body: Padding(
+    return Scaffold(
+      backgroundColor: AppColor.appBackgroundColor,
+      appBar: const TransparentAppBar(),
+      body: SafeArea(
+        child: Padding(
           padding: EdgeInsets.symmetric(
             horizontal: AppSizer.horizontal20,
             vertical: AppSizer.vertical10,

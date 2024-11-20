@@ -21,7 +21,6 @@ class ReusableScreenStructure extends StatelessWidget {
     this.appBar,
     this.backgroundImage = 'assets/backGroundImages/forgotPassword.png',
   });
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -77,7 +76,7 @@ class ReusableScreenStructure extends StatelessWidget {
                       ),
                     if (description != null)
                       SizedBox(height: AppSizer.height * 0.025),
-
+        
                     // Custom Content
                   ],
                 ),

@@ -1,4 +1,3 @@
-import 'package:desa/features/bottomNavigationBar/views/bottom_navigation_bar_view.dart';
 
 import 'package:desa/features/fitness/view/screens/fitness_categories_screen.dart';
 import 'package:desa/features/fitness/view/screens/fitness_category_screen.dart';
@@ -6,6 +5,7 @@ import 'package:desa/features/fitness/view/screens/fitness_introduction_screen.d
 import 'package:desa/features/fitness/view/screens/fitness_session_screen.dart';
 import 'package:desa/features/fitness/view/screens/fitness_sessions_screen.dart';
 import 'package:desa/features/home/views/discover_more_screen.dart';
+import 'package:desa/features/home/views/notification_screen.dart';
 import 'package:desa/features/home/views/nutrition_insights_detail_screen.dart';
 import 'package:desa/features/profile/view/FAQ_screen.dart';
 import 'package:desa/features/profile/view/change_password_screen.dart';
@@ -26,6 +26,7 @@ import 'package:desa/features/nutrition/view/food_recipes_detail_screen.dart';
 import 'package:desa/features/nutrition/view/non_aprove_food.dart';
 import 'package:desa/features/nutrition/view/nutrition_program_screen.dart';
 import 'package:desa/features/nutrition/view/weak_diet_meal_plan_screen.dart';
+import 'package:desa/features/static/bottomNavigationBar/views/bottom_navigation_bar_view.dart';
 import 'package:flutter/material.dart';
 
 import 'package:go_router/go_router.dart';
@@ -73,6 +74,7 @@ class AppGoRouter {
       _createRoute(AppRoutes.TERMS_AND_CONDITION_SCREEN, TermsAndConditionScreen()),
       _createRoute(AppRoutes.DISCOVER_MORE_SCREEN, DiscoverMoreScreen()),
       _createRoute(AppRoutes.NUTRITION_INSIGHTS_DETAIL_SCREEN, NutritionInsightsDetailScreen()),
+      _createRoute(AppRoutes.NOTIFICATION_SCREEN, NotificationScreen()),
       _createRoute(AppRoutes.fitnessCategoriesScreen, const FitnessCategoriesScreen()),
       _createRoute(AppRoutes.fitnessCategoryScreen, const FitnessCategoryScreen()),
       _createRoute(AppRoutes.fitnessIntroScreen, const FitnessIntroductionScreen()),

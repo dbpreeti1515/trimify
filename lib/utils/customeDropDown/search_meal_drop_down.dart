@@ -15,7 +15,6 @@ class SearchMealDropDown extends StatefulWidget {
     required this.onSelected,
   });
 
-
   @override
   _SearchMealDropDownState createState() => _SearchMealDropDownState();
 }
@@ -88,26 +87,26 @@ class _SearchMealDropDownState extends State<SearchMealDropDown> {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: widget.items
-                  .map((item) => GestureDetector(
-                onTap: () {
-                  setState(() {
-                    selectedValue = item;
-                    widget.onSelected(item);
-                  });
-                  _closeDropdown();
-                },
-                child: Container(
-                  alignment: Alignment.centerLeft,
-                  padding: const EdgeInsets.symmetric(vertical: 6.0),
-                  child: Center(
-                    child: MyManropeText(
-                      text: item,
-                      color: const Color(0xFF006193),
-                      fontSize: AppSizer.fontSize12,
-                    ),
-                  ),
-                ),
-              ))
+                  .map((item) => InkWell(
+                        onTap: () {
+                          setState(() {
+                            selectedValue = item;
+                            widget.onSelected(item);
+                          });
+                          _closeDropdown();
+                        },
+                        child: Container(
+                          alignment: Alignment.centerLeft,
+                          padding: const EdgeInsets.symmetric(vertical: 6.0),
+                          child: Center(
+                            child: MyManropeText(
+                              text: item,
+                              color: const Color(0xFF006193),
+                              fontSize: AppSizer.fontSize12,
+                            ),
+                          ),
+                        ),
+                      ))
                   .toList(),
             ),
           ),
@@ -147,13 +146,13 @@ class _SearchMealDropDownState extends State<SearchMealDropDown> {
               : null,
           borderRadius: isDropdownOpen
               ? const BorderRadius.only(
-            topLeft: Radius.circular(8),
-            topRight: Radius.circular(8),
-          )
+                  topLeft: Radius.circular(8),
+                  topRight: Radius.circular(8),
+                )
               : BorderRadius.circular(8.0),
           color: isValueSelected
               ? AppColor
-              .primaryColor1 // Change this to the desired color for selected
+                  .primaryColor1 // Change this to the desired color for selected
               : AppColor.cardBackGroundBlueColor,
         ),
         child: Center(

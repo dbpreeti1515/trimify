@@ -26,37 +26,39 @@ class DietSummaryList extends StatelessWidget {
 
     return Column(
       children: [
-        SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          child: SizedBox(
-            width: width * 0.9,
-            height: height * 0.13,
-            child: PageView.builder(
-              controller: _pageController,
-              scrollDirection: Axis.horizontal,
-              itemCount: controller.dietSummaries.length,
-              itemBuilder: (context, index) {
-                final summary = controller.dietSummaries[index];
-                return Align(
-                  alignment: Alignment.centerLeft,
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      DietSummaryContainer(
-                        title: summary.title,
-                        mainContent: summary.mainContent,
-                        subtitle: summary.subtitle,
-                        progress: summary.progress,
-                        progressColor: progressColors[index],
-                      ),
-                      SizedBox(width: width * 0.02),
-                      VerticalDivider(),
-                    ],
-                  ),
-                );
-              },
-            ),
+        SizedBox(
+          width: width,
+          height: height * 0.13,
+          child: PageView.builder(
+            controller: _pageController,
+            padEnds: false,
+            scrollDirection: Axis.horizontal,
+            physics: const BouncingScrollPhysics(),
+            itemCount: controller.dietSummaries.length,
+            itemBuilder: (context, index) {
+              final summary = controller.dietSummaries[index];
+              return Align(
+                alignment: Alignment.centerLeft,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    DietSummaryContainer(
+                      title: summary.title,
+                      mainContent: summary.mainContent,
+                      subtitle: summary.subtitle,
+                      progress: summary.progress,
+                      progressColor: progressColors[index],
+                    ),
+                    SizedBox(width: width * 0.012),
+                    VerticalDivider(
+                      indent: height * 0.016,
+                      endIndent: height * 0.016,
+                    ),
+                  ],
+                ),
+              );
+            },
           ),
         ),
         SizedBox(height: height * 0.02),

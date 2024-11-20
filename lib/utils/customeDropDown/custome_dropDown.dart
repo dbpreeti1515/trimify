@@ -35,7 +35,8 @@ class _CustomDropdownState extends State<CustomDropdown> {
   void dispose() {
     if (isDropdownOpen) {
       _overlayEntry.remove();
-      isDropdownOpen = false; // Update the state directly without calling setState
+      isDropdownOpen =
+          false; // Update the state directly without calling setState
     }
     super.dispose();
   }
@@ -50,7 +51,6 @@ class _CustomDropdownState extends State<CustomDropdown> {
     }
   }
 
-
   OverlayEntry _createOverlayEntry() {
     RenderBox renderBox = context.findRenderObject() as RenderBox;
     var size = renderBox.size;
@@ -63,37 +63,36 @@ class _CustomDropdownState extends State<CustomDropdown> {
         width: size.width,
         child: Material(
           color: Colors.transparent,
-          child: Padding(
-            padding: EdgeInsets.symmetric(
-              horizontal: AppSizer.horizontal5,
-            ),
-            child: Container(
-              padding: EdgeInsets.symmetric(vertical: AppSizer.vertical1),
-              decoration: ReusableDecoration.reusableBoxDecoration(context: context),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: widget.items
-                    .map((item) => GestureDetector(
-                  onTap: () {
-                    setState(() {
-                      selectedValue = item;
-                      widget.onSelected(item);
-                    });
-                    _closeDropdown();
-                  },
-                  child: Container(
-                    alignment: Alignment.centerLeft,
-                    padding: EdgeInsets.symmetric(
-                        horizontal: AppSizer.horizontal10, vertical: AppSizer.vertical6),
-                    child: MyManropeText(
-                      text: item,
-                      color: AppColor.primaryColor2,
-                      fontSize: AppSizer.fontSize12,
-                    ),
-                  ),
-                ))
-                    .toList(),
-              ),
+          child: Container(
+            padding: EdgeInsets.symmetric(vertical: AppSizer.vertical1),
+            margin: EdgeInsets.symmetric(horizontal: AppSizer.horizontal5),
+            decoration:
+                ReusableDecoration.reusableBoxDecoration(context: context),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: widget.items
+                  .map((item) => GestureDetector(
+                        onTap: () {
+                          setState(() {
+                            selectedValue = item;
+                            widget.onSelected(item);
+                          });
+                          _closeDropdown();
+                        },
+                        child: Container(
+                          alignment: Alignment.centerLeft,
+                          padding: EdgeInsets.symmetric(
+                            horizontal: AppSizer.horizontal10,
+                            vertical: AppSizer.vertical6,
+                          ),
+                          child: MyManropeText(
+                            text: item,
+                            color: AppColor.primaryColor2,
+                            fontSize: AppSizer.fontSize12,
+                          ),
+                        ),
+                      ))
+                  .toList(),
             ),
           ),
         ),
@@ -117,42 +116,38 @@ class _CustomDropdownState extends State<CustomDropdown> {
     });
   }
 
-
-
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: _toggleDropdown,
-      child: Padding(
-        padding: EdgeInsets.symmetric(
-          horizontal: AppSizer.horizontal5,
+      child: Container(
+        width: AppSizer.width * 0.22,
+        height: AppSizer.height * 0.002,
+        padding: EdgeInsets.symmetric(horizontal: AppSizer.vertical1),
+        margin: EdgeInsets.symmetric(
+          horizontal: AppSizer.horizontal10,
           vertical: AppSizer.height * 0.008,
         ),
-        child: Container(
-          width: AppSizer.width * 0.22,
-          height: AppSizer.height * 0.002,
-          padding: EdgeInsets.symmetric(horizontal: AppSizer.vertical1),
-          decoration: BoxDecoration(
-            border: Border.all(color: Colors.blue),
-            borderRadius: BorderRadius.circular(8.0),
-            color: Colors.white,
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-            children: [
-              MyManropeText(
-                text: selectedValue,
-                color: AppColor.primaryColor2,
-                fontSize: AppSizer.fontSize10,
-              ),
-              Icon(
-                Icons.keyboard_arrow_down,
-                color: AppColor.primaryColor2,
-                size: AppSizer.width * 0.05,
-              ),
-            ],
-          ),
+        decoration: BoxDecoration(
+          border: Border.all(color: Colors.blue),
+          borderRadius: BorderRadius.circular(8.0),
+          color: Colors.white,
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+          children: [
+            MyManropeText(
+              text: selectedValue,
+              color: AppColor.primaryColor2,
+              fontSize: AppSizer.fontSize10,
+            ),
+            Icon(
+              Icons.keyboard_arrow_down,
+              color: AppColor.primaryColor2,
+              size: AppSizer.width * 0.05,
+            ),
+          ],
         ),
       ),
     );

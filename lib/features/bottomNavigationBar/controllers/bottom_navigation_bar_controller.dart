@@ -9,13 +9,20 @@ import 'package:flutter/material.dart';
 class BottomNavigationBarController extends GetxController {
   var selectedIndex = 0.obs;
   final List<Widget> screens = [
-    Center(child: HomeView()),
-    const Center(child: NutritionScreen()),
-    const Center(child: FitnessCategoriesScreen()),
-    const Center(child: ProgressCategoriesScreen()),
-    const Center(child: ProfileScreen()),
+    KeyedSubtree(
+        key: const ValueKey("HomeView"), child: Center(child: HomeView())),
+    const KeyedSubtree(
+        key: ValueKey("NutritionScreen"),
+        child: Center(child: NutritionScreen())),
+    const KeyedSubtree(
+        key: ValueKey("FitnessCategoriesScreen"),
+        child: Center(child: FitnessCategoriesScreen())),
+    const KeyedSubtree(
+        key: ValueKey("ProgressCategoriesScreen"),
+        child: Center(child: ProgressCategoriesScreen())),
+    const KeyedSubtree(
+        key: ValueKey("ProfileScreen"), child: Center(child: ProfileScreen())),
   ];
-
   // Widget get currentScreen => screens[selectedIndex.value];
 
   void changeTabIndex(int index) {

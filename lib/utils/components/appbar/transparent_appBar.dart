@@ -13,7 +13,7 @@ class TransparentAppBar extends StatelessWidget implements PreferredSizeWidget {
       leading: IconButton(
         icon: Icon(
           Icons.arrow_back_ios_new,
-          size: width * 0.04,
+          size: width * 0.045,
         ),
         onPressed: () {
           Navigator.pop(context); // Fixed back action

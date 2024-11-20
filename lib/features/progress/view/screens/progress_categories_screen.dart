@@ -1,3 +1,4 @@
+import 'package:desa/utils/components/headings/heading_subheading_widget.dart';
 import 'package:desa/utils/components/text/app_text.dart';
 import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/utils/constants/app_images.dart';
@@ -26,18 +27,9 @@ class ProgressCategoriesScreen extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               SizedBox(height: height * 0.02),
-              MySofiaSansText(
-                text: AppStrings.progressHeading,
-                fontSize: AppSizer.fontSize30,
-                fontWeight: FontWeight.w800,
-              ),
-              SizedBox(height: height * 0.01),
-              MyManropeText(
-                text: AppStrings.progressSubheading,
-                color: AppColor.bodyTextColor,
-                height: width * 0.004,
-                fontWeight: FontWeight.w700,
-                fontSize: AppSizer.fontSize12,
+              const HeadingSubheadingWidget(
+                heading: AppStrings.progressHeading,
+                subHeading: AppStrings.progressSubheading,
               ),
               SizedBox(height: height * 0.03),
               buildSections(

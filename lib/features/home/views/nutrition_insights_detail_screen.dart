@@ -11,20 +11,26 @@ class NutritionInsightsDetailScreen extends StatelessWidget {
     final size = MediaQuery.of(context).size;
     final height = size.height;
     final width = size.width;
-    return    SafeArea(
-      child: Scaffold(
-        backgroundColor: AppColor.appBackgroundColor,
-        body: Stack(
+    return Scaffold(
+      backgroundColor: AppColor.appBackgroundColor,
+      body: SafeArea(
+        child: Stack(
           children: [
             SingleChildScrollView(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Image.asset(
-                    'assets/tempicons/Frame 427323274.png',
-                    height: AppSizer.height * 0.3,
-                    width: AppSizer.width,
-                    fit: BoxFit.fill,
+                  ClipRRect(
+                    borderRadius: BorderRadius.only(
+                      topLeft: Radius.circular(width * 0.025),
+                      topRight: Radius.circular(width * 0.025),
+                    ),
+                    child: Image.asset(
+                      'assets/tempicons/Frame 427323274.png',
+                      height: AppSizer.height * 0.3,
+                      width: AppSizer.width,
+                      fit: BoxFit.cover,
+                    ),
                   ),
                   // Padding(
                   //   padding: EdgeInsets.symmetric(

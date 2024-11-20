@@ -29,25 +29,31 @@ class HomeView extends StatelessWidget {
     final height = size.height;
     final width = size.width;
 
+    final spacer = SizedBox(height: height * 0.03);
+
     return Scaffold(
       backgroundColor: AppColor.appBackgroundColor,
       appBar: _buildAppBar(width, height),
       body: ListView(
         padding: EdgeInsets.symmetric(
-            vertical: height * 0.03, horizontal: AppSizer.horizontal20),
+          vertical: height * 0.02,
+          horizontal: AppSizer.horizontal15,
+        ),
+        physics: const BouncingScrollPhysics(),
         children: [
+          SizedBox(height: height * 0.01),
           _buildMotivationCard(width, height),
-          SizedBox(height: height * 0.03),
+          spacer,
           _buildDietSummaryCard(width, height, context),
-          SizedBox(height: height * 0.03),
+          spacer,
           _buildWaterMonitorCard(width, height, context),
-          SizedBox(height: height * 0.03),
+          spacer,
           _buildExerciseRoutineCard(width, height),
-          SizedBox(height: height * 0.03),
+          spacer,
           _buildCalmCornerCard(width, height, context),
-          SizedBox(height: height * 0.03),
+          spacer,
           _buildDiscoverMoreCard(width, height),
-          SizedBox(height: height * 0.05),
+          spacer,
         ],
       ),
     );
@@ -55,7 +61,7 @@ class HomeView extends StatelessWidget {
 
   AppBar _buildAppBar(double width, double height) {
     return AppBar(
-      elevation: 2,
+      elevation: 3,
       backgroundColor: Colors.white,
       surfaceTintColor: AppColor.appBackgroundColor,
       shadowColor: Colors.grey.withOpacity(0.2),
@@ -65,20 +71,23 @@ class HomeView extends StatelessWidget {
         children: [
           MySofiaSansText(
             text: AppStrings.helloText.toUpperCase(),
-            fontSize: width * 0.05,
+            fontSize: AppSizer.fontSize17,
             height: height * 0.001,
+            fontWeight: FontWeight.w800,
           ),
+          SizedBox(height: AppSizer.height * 0.005),
           MyManropeText(
             text: AppStrings.greeting,
             color: AppColor.greyTextColor,
-            fontSize: width * 0.038,
+            fontWeight: FontWeight.w600,
+            fontSize: AppSizer.fontSize12,
           ),
         ],
       ),
-      leadingWidth: width * 0.172,
-      toolbarHeight: height * 0.09,
+      leadingWidth: width * 0.155,
+      toolbarHeight: AppSizer.appBarHeight,
       leading: Padding(
-        padding: EdgeInsets.only(left: width * 0.035),
+        padding: EdgeInsets.only(left: width * 0.045),
         child: SvgPicture.asset(
           AppSvg.profileIcon,
           fit: BoxFit.contain,
@@ -123,13 +132,11 @@ class HomeView extends StatelessWidget {
                           textAlign: TextAlign.start,
                           overflow: TextOverflow.ellipsis,
                         ),
-                        SizedBox(
-                          height: height * 0.01,
-                        ),
+                        SizedBox(height: height * 0.015),
                         MyManropeText(
                           text: AppStrings.motivationText,
                           color: AppColor.darkGreyColor,
-                          fontSize: width * 0.04,
+                          fontSize: AppSizer.fontSize15,
                           fontWeight: FontWeight.w600,
                         )
                       ],
@@ -137,7 +144,9 @@ class HomeView extends StatelessWidget {
                   ),
                   Padding(
                     padding: EdgeInsets.symmetric(
-                        vertical: height * 0.03, horizontal: width * 0.02),
+                      vertical: height * 0.03,
+                      horizontal: width * 0.02,
+                    ),
                     child: SvgPicture.asset(AppSvg.tuneIcon),
                   ),
                 ],
@@ -159,7 +168,9 @@ class HomeView extends StatelessWidget {
     return CustomContainer(
       child: Padding(
         padding: EdgeInsets.symmetric(
-            horizontal: width * 0.03, vertical: height * 0.02),
+          horizontal: width * 0.04,
+          vertical: height * 0.02,
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -171,7 +182,7 @@ class HomeView extends StatelessWidget {
                 context.push(AppRoutes.myNutritionDiaryScreen);
               },
             ),
-            SizedBox(height: height * 0.01),
+            SizedBox(height: height * 0.007),
             MyManropeText(
               text: AppStrings.dietSummarySubtitle,
               color: AppColor.greyTextColor,
@@ -191,7 +202,9 @@ class HomeView extends StatelessWidget {
       color: AppColor.cardBackGroundBlueColor,
       child: Padding(
         padding: EdgeInsets.symmetric(
-            horizontal: width * 0.03, vertical: height * 0.02),
+          horizontal: width * 0.04,
+          vertical: height * 0.02,
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -203,11 +216,14 @@ class HomeView extends StatelessWidget {
                 context.push(AppRoutes.waterMonitorScreen);
               },
             ),
-            SizedBox(height: height * 0.01),
-            MyManropeText(
-              text: AppStrings.waterMonitorSubtitle,
-              color: AppColor.greyTextColor,
-              fontSize: AppSizer.fontSize13,
+            SizedBox(height: height * 0.007),
+            SizedBox(
+              width: width * 0.8,
+              child: MyManropeText(
+                text: AppStrings.waterMonitorSubtitle,
+                color: AppColor.greyTextColor,
+                fontSize: AppSizer.fontSize13,
+              ),
             ),
             SizedBox(height: height * 0.03),
             Obx(() => Row(
@@ -237,7 +253,9 @@ class HomeView extends StatelessWidget {
     return CustomContainer(
       child: Padding(
         padding: EdgeInsets.symmetric(
-            horizontal: width * 0.03, vertical: height * 0.02),
+          horizontal: width * 0.04,
+          vertical: height * 0.02,
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -246,13 +264,13 @@ class HomeView extends StatelessWidget {
               fontWeight: FontWeight.w800,
               fontSize: AppSizer.fontSize18,
             ),
-            SizedBox(height: height * 0.01),
+            SizedBox(height: height * 0.007),
             MyManropeText(
               text: AppStrings.exerciseRoutineSubtitle,
               color: AppColor.greyTextColor,
               fontSize: AppSizer.fontSize13,
             ),
-            SizedBox(height: height * 0.03),
+            SizedBox(height: height * 0.02),
             Obx(() {
               final workoutSessions = controller.workoutSessions;
               final isExpanded = controller.isExpanded.value;
@@ -275,6 +293,7 @@ class HomeView extends StatelessWidget {
                 physics: const NeverScrollableScrollPhysics(),
                 shrinkWrap: true,
                 itemCount: calculateItemCount(),
+                padding: EdgeInsets.zero,
                 itemBuilder: (context, index) {
                   // Display the "View More" button
                   if (shouldShowViewMoreButton(index)) {
@@ -343,7 +362,7 @@ class HomeView extends StatelessWidget {
     return CustomContainer(
       child: Padding(
         padding: EdgeInsets.symmetric(
-            horizontal: width * 0.03, vertical: height * 0.02),
+            horizontal: width * 0.04, vertical: height * 0.02),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -375,14 +394,18 @@ class HomeView extends StatelessWidget {
           text: title,
           fontWeight: FontWeight.w800,
           fontSize: AppSizer.fontSize18,
+          height: 0,
         ),
         InkWell(
           onTap: ontap,
-          child: MyManropeText(
-            text: actionText,
-            fontWeight: FontWeight.w800,
-            fontSize: AppSizer.fontSize11,
-            color: AppColor.primaryColor2,
+          child: Padding(
+            padding: const EdgeInsets.all(4),
+            child: MyManropeText(
+              text: actionText,
+              fontWeight: FontWeight.w800,
+              fontSize: AppSizer.fontSize11,
+              color: AppColor.primaryColor2,
+            ),
           ),
         ),
       ],
@@ -414,6 +437,7 @@ class HomeView extends StatelessWidget {
       ),
     );
   }
+
   Widget _buildGridInfoCards(double width, double height) {
     return GridView.builder(
       physics: const NeverScrollableScrollPhysics(),
@@ -446,7 +470,9 @@ class HomeView extends StatelessWidget {
       double width, double height, BuildContext context) {
     return Padding(
       padding: EdgeInsets.symmetric(
-          horizontal: width * 0.035, vertical: height * 0.015),
+        horizontal: width * 0.045,
+        vertical: height * 0.015,
+      ),
       child: SizedBox(
         width: width * 0.35,
         child: Column(
@@ -457,32 +483,35 @@ class HomeView extends StatelessWidget {
               fontWeight: FontWeight.w900,
               fontSize: AppSizer.fontSize16,
             ),
-            SizedBox(height: height * 0.005),
+            SizedBox(height: height * 0.007),
             const MyManropeText(
               text: AppStrings.calmCornerSubtitle,
               fontWeight: FontWeight.w600,
               color: AppColor.greyTextColor,
             ),
-            SizedBox(height: height * 0.005),
+            SizedBox(height: height * 0.014),
             const MyManropeText(
               text: AppStrings.calmCornerSessions,
               color: AppColor.primaryColor2,
             ),
-            SizedBox(height: height * 0.005),
-            CustomeButton(
-              text: AppStrings.startButtonText.toUpperCase(),
-              onPressed: () {
-                context.push(AppRoutes.fitnessCategoryScreen);
-              },
-              icon: Icon(
-                Icons.play_circle,
-                color: Colors.white,
-                size: width * 0.04,
+            SizedBox(height: height * 0.007),
+            SizedBox(
+              height: height * 0.04,
+              child: CustomeButton(
+                text: AppStrings.startButtonText.toUpperCase(),
+                onPressed: () {
+                  context.push(AppRoutes.fitnessCategoryScreen);
+                },
+                icon: Icon(
+                  Icons.play_circle,
+                  color: Colors.white,
+                  size: width * 0.04,
+                ),
+                horizontalPadding: width * 0.04,
+                verticalPadding: height * 0.00,
+                borderRadius: width * 0.015,
+                textSize: width * 0.032,
               ),
-              horizontalPadding: width * 0.04,
-              verticalPadding: height * 0.01,
-              borderRadius: width * 0.015,
-              textSize: width * 0.032,
             ),
           ],
         ),

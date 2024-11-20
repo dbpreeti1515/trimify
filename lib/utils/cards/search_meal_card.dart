@@ -61,7 +61,8 @@ class _SearchMealCardState extends State<SearchMealCard> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           InkWell(
-            onTap: widget.onTap != null ? widget.onTap : null,
+            onTap: widget.onTap,
+            //   onTap: widget.onTap != null ? widget.onTap : null,
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -97,9 +98,7 @@ class _SearchMealCardState extends State<SearchMealCard> {
                   onSelected: (value) {
                     setState(() {
                       selectedValue = value;
-
-                      widget.onChange(
-                          value); // Pass the value to the parent widget
+                      widget.onChange(value);
                     });
                   },
                 )
@@ -121,10 +120,10 @@ class _SearchMealCardState extends State<SearchMealCard> {
                     //     ? widget.description
                     //     : '${widget.description.substring(0, 120)}...', // Adjust for your desired cutoff length
                     style: GoogleFonts.manrope(
-                      color: AppColor.greyTextColor,
+                      color: AppColor.greyTextColor.withOpacity(0.6),
                       height: width * 0.0042,
-                      fontWeight: FontWeight.w500,
-                      fontSize: AppSizer.fontSize14,
+                      fontWeight: FontWeight.w600,
+                      fontSize: AppSizer.fontSize13,
                     ),
                   ),
                   WidgetSpan(

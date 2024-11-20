@@ -7,6 +7,7 @@ import 'package:desa/utils/resuableScreenStructure/resuable_screen_structure.dar
 import 'package:desa/utils/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+
 class NutritionProgramScreen extends StatelessWidget {
   const NutritionProgramScreen({super.key});
   @override
@@ -15,27 +16,23 @@ class NutritionProgramScreen extends StatelessWidget {
       height: AppSizer.height * 0.002,
     );
     return ReusableScreenStructure(
-
       title: AppStrings.nutritionProgramTitle,
       backgroundImage: AppSvg.leftRightGreenBackGround,
-      bodyContent: Padding(
-        padding: EdgeInsets.symmetric(horizontal: AppSizer.horizontal15),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            _buildIntroductionSection(context),
-            space,
-            _buildApprovedFoodsSection(context),
-            space,
-            _buildNonApprovedFoodsSection(context),
-            space,
-            _buildDietMealPlanSection(context),
-          ],
-        ),
-
+      bodyContent: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          _buildIntroductionSection(context),
+          space,
+          _buildApprovedFoodsSection(context),
+          space,
+          _buildNonApprovedFoodsSection(context),
+          space,
+          _buildDietMealPlanSection(context),
+        ],
       ),
     );
   }
+
   Widget _buildIntroductionSection(BuildContext context) {
     return ImageTitleSubtitleCard(
       svg: AppSvg.introductionIcon,
@@ -44,6 +41,7 @@ class NutritionProgramScreen extends StatelessWidget {
       onTap: () => context.push(AppRoutes.fitnessIntroScreen),
     );
   }
+
   Widget _buildApprovedFoodsSection(BuildContext context) {
     return ImageTitleSubtitleCard(
       svg: AppSvg.approvedFoodIcon,
@@ -52,6 +50,7 @@ class NutritionProgramScreen extends StatelessWidget {
       onTap: () => context.push(AppRoutes.APPROVE_FOOD_SCREEN),
     );
   }
+
   Widget _buildNonApprovedFoodsSection(BuildContext context) {
     return ImageTitleSubtitleCard(
       svg: AppSvg.nonApprovedFoodIcon,
@@ -60,6 +59,7 @@ class NutritionProgramScreen extends StatelessWidget {
       onTap: () => context.push(AppRoutes.NON_APPROVE_FOOD_SCREEN),
     );
   }
+
   Widget _buildDietMealPlanSection(BuildContext context) {
     return ImageTitleSubtitleCard(
       svg: AppSvg.dietMealPlanIcon,

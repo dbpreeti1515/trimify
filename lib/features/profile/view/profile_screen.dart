@@ -169,7 +169,6 @@ class ProfileScreen extends StatelessWidget {
                       ],
                     ),
                   ),
-
                 ),
                 Padding(
                   padding:
@@ -217,8 +216,8 @@ class ProfileScreen extends StatelessWidget {
                         height: AppSizer.height * 0.05,
                       ),
                     ],
-
-                ),
+                  ),
+                )
               ],
             )
           ],

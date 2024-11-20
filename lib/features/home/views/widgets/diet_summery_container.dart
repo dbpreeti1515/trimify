@@ -3,6 +3,7 @@ import 'package:desa/utils/components/text/app_text.dart';
 import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
 import 'package:flutter/material.dart';
+
 class DietSummaryContainer extends StatelessWidget {
   final String title;
   final String mainContent;
@@ -26,14 +27,14 @@ class DietSummaryContainer extends StatelessWidget {
     final height = size.height;
 
     return Container(
-      width: width * 0.72,
-      height: height * 0.13,
+      width: width * 0.68,
+      height: height * 0.12,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(width * 0.025),
         border: Border(
           left: BorderSide(
             color: progressColor,
-            width: width * 0.01, // Thicker left border
+            width: width * 0.015, // Thicker left border
           ),
           top: BorderSide(
             color: progressColor,
@@ -53,10 +54,7 @@ class DietSummaryContainer extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.spaceAround,
         children: [
           Padding(
-            padding: EdgeInsets.symmetric(
-              vertical: AppSizer.vertical5,
-              horizontal: AppSizer.horizontal1,
-            ),
+            padding: EdgeInsets.symmetric(vertical: AppSizer.vertical5),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -64,25 +62,25 @@ class DietSummaryContainer extends StatelessWidget {
                 MyManropeText(
                   text: title,
                   color: AppColor.greyTextColor,
-                  fontSize: AppSizer.fontSize14,
+                  fontSize: AppSizer.fontSize13,
                 ),
                 MySofiaSansText(
                   text: mainContent,
                   color: AppColor.primaryColor1,
                   fontWeight: FontWeight.w800,
-                  fontSize: AppSizer.fontSize28,
+                  fontSize: AppSizer.fontSize26,
                 ),
                 MyManropeText(
                   text: "Goals: $subtitle",
                   color: AppColor.primaryColor2,
-                  fontWeight: FontWeight.w600,
+                  fontWeight: FontWeight.w700,
                   fontSize: AppSizer.fontSize11,
                 ),
               ],
             ),
           ),
           Container(
-            width: width * 0.26,
+            width: width * 0.18,
             margin: EdgeInsets.only(top: height * 0.027),
             child: CircularProgressGauge(
               progress: progress, // Pass the progress as a decimal (0.0 to 1.0)

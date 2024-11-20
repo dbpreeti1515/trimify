@@ -27,14 +27,14 @@ class CircularProgressGauge extends StatelessWidget {
           // Start from the bottom-left (225 degrees)
           endAngle: 30,
           // End at the bottom-right (135 degrees) for 75% of a circle
-          radiusFactor: AppSizer.width*0.0033,
+          radiusFactor: AppSizer.width * 0.0033,
 
           // radiusFactor: 1.2,
           showTicks: false,
           showLabels: false,
           axisLineStyle: AxisLineStyle(
             // thickness: 0.02,
-            thickness: AppSizer.width* 0.00012,
+            thickness: AppSizer.width * 0.00012,
 
             color: backgroundColor.withOpacity(0.4),
             thicknessUnit: GaugeSizeUnit.factor,
@@ -44,7 +44,7 @@ class CircularProgressGauge extends StatelessWidget {
               value: progress * 100,
               // `progress` as percentage (0-100)
               // width: 0.07,
-              width: AppSizer.width* 0.00016,
+              width: AppSizer.width * 0.00016,
 
               sizeUnit: GaugeSizeUnit.factor,
               color: progressColor,
@@ -68,10 +68,10 @@ class CircularProgressGauge extends StatelessWidget {
                   ),
                   Center(
                       child: MyManropeText(
-                        text: "${(progress * 100).toInt()}%",
-                        color: AppColor.primaryColor1,
-                        fontSize: AppSizer.fontSize30,
-                      )),
+                    text: "${(progress * 100).toInt()}%",
+                    color: AppColor.primaryColor1,
+                    fontSize: AppSizer.fontSize26,
+                  )),
                 ],
               ),
               positionFactor: 0.02,

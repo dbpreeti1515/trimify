@@ -41,7 +41,7 @@ class MySearchTextFeild extends StatelessWidget {
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
-    double borderRadius = width * 0.045;
+    double borderRadius = width * 0.03;
 
     OutlineInputBorder lineBorder = OutlineInputBorder(
       borderRadius: BorderRadius.circular(borderRadius),
@@ -59,7 +59,6 @@ class MySearchTextFeild extends StatelessWidget {
         borderRadius: BorderRadius.circular(borderRadius),
         boxShadow: [
           BoxShadow(
-
             color: AppColor.greyTextColor.withOpacity(0.2), // Shadow color
             blurRadius: 0.5, // Spread of the shadow
             spreadRadius: 0.5, // Extent of the shadow in all directions
@@ -105,12 +104,15 @@ class MySearchTextFeild extends StatelessWidget {
           filled: true,
           focusedBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(borderRadius),
-            borderSide: BorderSide(color: Colors.white, width: width * 0.003),
+            borderSide: BorderSide(
+              color: AppColor.primaryColor4,
+              width: width * 0.003,
+            ),
           ),
           enabledBorder: lineBorder,
           errorBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(borderRadius),
-            borderSide: BorderSide(color: Colors.red),
+            borderSide: const BorderSide(color: Colors.red),
           ),
           focusColor: Colors.white,
         ),

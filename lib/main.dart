@@ -10,13 +10,16 @@ import 'utils/routes/app_pages.dart';
 void main() {
   runApp(const MyApp());
 }
+
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
   @override
   Widget build(BuildContext context) {
     // -- Initialize the network manager
     SystemChrome.setPreferredOrientations([
-      DeviceOrientation.portraitUp, DeviceOrientation.portraitDown,]);
+      DeviceOrientation.portraitUp,
+      DeviceOrientation.portraitDown,
+    ]);
     AppRes.init(context);
     Get.put(NetworkManager());
     return MaterialApp.router(
@@ -25,6 +28,10 @@ class MyApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFFFAFAFA)),
         scaffoldBackgroundColor: AppColor.white,
         useMaterial3: true,
+        appBarTheme: const AppBarTheme(
+          backgroundColor: AppColor.white,
+          //   surfaceTintColor: Colors.transparent,
+        ),
         scrollbarTheme: ScrollbarThemeData(
           thickness: WidgetStateProperty.all(4.0),
           radius: const Radius.circular(12.0),
@@ -44,12 +51,14 @@ class MyApp extends StatelessWidget {
     );
   }
 }
+
 class AnimateDualImageSection extends StatefulWidget {
   const AnimateDualImageSection({super.key});
   @override
   _AnimateDualImageSectionState createState() =>
       _AnimateDualImageSectionState();
 }
+
 class _AnimateDualImageSectionState extends State<AnimateDualImageSection>
     with SingleTickerProviderStateMixin {
   late AnimationController _animationController;
@@ -61,11 +70,13 @@ class _AnimateDualImageSectionState extends State<AnimateDualImageSection>
       duration: const Duration(seconds: 5),
     )..repeat(reverse: true);
   }
+
   @override
   void dispose() {
     _animationController.dispose();
     super.dispose();
   }
+
   @override
   Widget build(BuildContext context) {
     final width = MediaQuery.of(context).size.width;

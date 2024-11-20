@@ -1,5 +1,6 @@
 import 'package:desa/features/nutrition/controller/nutrition_controller.dart';
 import 'package:desa/utils/cards/search_meal_card.dart';
+import 'package:desa/utils/components/headings/heading_subheading_widget.dart';
 import 'package:desa/utils/customeDropDown/custome_dropDown.dart';
 import 'package:desa/utils/components/text/app_text.dart';
 import 'package:desa/utils/components/textfields/search_text_fielt.dart';
@@ -12,109 +13,77 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 
 class NutritionScreen extends StatelessWidget {
-  const NutritionScreen({Key? key}) : super(key: key);
+  const NutritionScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final NutritionController controller = Get.put(NutritionController());
+    final controller = Get.put(NutritionController());
+    final width = MediaQuery.sizeOf(context).width;
 
     return Scaffold(
-      backgroundColor: AppColor.appBackgroundColor,
-      // appBar:Obx(
-      //       () => controller.isSearchFocused.value
-      //       ? AppBar(
-      //     backgroundColor: AppColor.appBackgroundColor,
-      //     elevation: 0,
-      //     shadowColor: Colors.transparent,
-      //     surfaceTintColor: AppColor.appBackgroundColor,
-      //     leading: IconButton(
-      //       icon: Icon(
-      //         Icons.arrow_back_ios_new_rounded,
-      //         size: AppSizer.width * 0.04,
-      //       ),
-      //       onPressed: () {
-      //         controller.toggleSearchFocus(false);
-      //       },
-      //     ),
-      //   )
-      //       : AppBar(
-      //     title: Text("Default App Bar Title"),
-      //     backgroundColor: Colors.blue,
-      //   ),
-      // ),
       body: SafeArea(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            // Back
             Obx(
               () => Padding(
-                padding: EdgeInsets.only(
-                    top: AppSizer.height * 0.02, left: AppSizer.width * 0.03),
+                padding: EdgeInsets.only(top: AppSizer.height * 0.02),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.start,
                   children: [
                     controller.isSearchFocused.value
                         ? IconButton(
                             icon: Icon(
-                              Icons.arrow_back_ios_new_rounded,
-                              size: AppSizer.width * 0.04,
+                              Icons.arrow_back_ios_new,
+                              size: width * 0.045,
                             ),
                             onPressed: () {
                               controller.onSearchFocusLost();
                             },
                           )
-                        : SizedBox(),
+                        : const SizedBox(),
                   ],
                 ),
               ),
             ),
+            // -- Heading
             Obx(
               () => Padding(
                 padding: EdgeInsets.only(
                   top: controller.isSearchFocused.value
                       ? 1.5
-                      : AppSizer.vertical15,
-                  left: AppSizer.horizontal20,
-                  right: AppSizer.horizontal20,
+                      : AppSizer.vertical10,
+                  left: AppSizer.horizontal15,
+                  right: AppSizer.horizontal15,
                 ),
                 child: Obx(
                   () => controller.isSearchFocused.value
-                      ? SizedBox()
+                      ? const SizedBox()
                       : FadeTransition(
                           opacity: controller.fadeAnimation,
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              MySofiaSansText(
-                                text: 'Eat Smart, Drink Smart',
-                                fontSize: AppSizer.fontSize30,
-                              ),
-                              SizedBox(height: AppSizer.height * 0.01),
-                              MyManropeText(
-                                text:
+                              const HeadingSubheadingWidget(
+                                heading: 'Eat Smart, Drink Smart',
+                                subHeading:
                                     'Optimise your nutrition and hydration for a healthier you.',
-                                color: AppColor.greyTextColor,
-                                fontSize: AppSizer.fontSize12,
-                                fontWeight: FontWeight.w600,
                               ),
-                              SizedBox(height: AppSizer.height * 0.02),
+                              SizedBox(height: AppSizer.height * 0.03),
                             ],
                           ),
                         ),
                 ),
               ),
             ),
-            SizedBox(
-              height: AppSizer.height * 0.01,
-            ),
 
-            Container(
-              color: Colors.transparent,
+            // -- TextField to seach
+            SizedBox(
               height: AppSizer.height * 0.066,
               child: Padding(
-                padding: EdgeInsets.symmetric(
-                  horizontal: AppSizer.horizontal20,
-                ),
+                padding:
+                    EdgeInsets.symmetric(horizontal: AppSizer.horizontal15),
                 child: Stack(
                   children: [
                     AnimatedBuilder(
@@ -138,7 +107,6 @@ class NutritionScreen extends StatelessWidget {
                             onTap: controller.onSearchTap,
                             prifix: Padding(
                               padding: EdgeInsets.symmetric(
-                                vertical: AppSizer.height * 0.009,
                                 horizontal: AppSizer.width * 0.025,
                               ),
                               child: SvgPicture.asset(
@@ -147,6 +115,7 @@ class NutritionScreen extends StatelessWidget {
                                 height: AppSizer.height * 0.025,
                               ),
                             ),
+                            onChange: (value) {},
                             suffix: Obx(
                               () => controller.isSearchFocused.value
                                   ? CustomDropdown(
@@ -155,7 +124,7 @@ class NutritionScreen extends StatelessWidget {
                                           controller.selectedMealType.value,
                                       onSelected: controller.updateMealType,
                                     )
-                                  : SizedBox(), // Use an empty SizedBox instead of null
+                                  : const SizedBox(), // Use an empty SizedBox instead of null
                             ),
                           ),
                         )),
@@ -163,17 +132,16 @@ class NutritionScreen extends StatelessWidget {
                 ),
               ),
             ),
-            // Scrollable content
-            SizedBox(
-              height: AppSizer.height * 0.01,
-            ),
+
+            SizedBox(height: AppSizer.height * 0.01),
+            // -- Main Content
             Obx(
               () => controller.isSearchFocused.value
                   ? Expanded(
                       child: Padding(
                         padding: EdgeInsets.only(
-                          left: AppSizer.horizontal20,
-                          right: AppSizer.horizontal20,
+                          left: AppSizer.horizontal15,
+                          right: AppSizer.horizontal15,
                         ),
                         child: ListView.builder(
                           itemCount: 10,
@@ -207,7 +175,7 @@ class NutritionScreen extends StatelessWidget {
                           child: Padding(
                             padding: EdgeInsets.symmetric(
                                 vertical: AppSizer.height * 0.018,
-                                horizontal: AppSizer.horizontal20),
+                                horizontal: AppSizer.horizontal15),
                             child: _buildGridInfoCards(
                                 AppSizer.width, AppSizer.height, context),
                           ),
@@ -552,7 +520,7 @@ class NutritionScreen extends StatelessWidget {
 //         child: Padding(
 //           padding: EdgeInsets.symmetric(
 //             vertical: isSearchFocused ? 5 : AppSizer.vertical25,
-//             horizontal: AppSizer.horizontal20,
+//             horizontal: AppSizer.horizontal15,
 //           ),
 //           child: Column(
 //             crossAxisAlignment: CrossAxisAlignment.start,
@@ -839,7 +807,7 @@ class NutritionScreen extends StatelessWidget {
 //           child: Padding(
 //             padding: EdgeInsets.symmetric(
 //               vertical: isSearchFocused ? 5 : AppSizer.vertical25,
-//               horizontal: AppSizer.horizontal20,
+//               horizontal: AppSizer.horizontal15,
 //             ),
 //             child: Stack(
 //               children: [
@@ -1178,7 +1146,7 @@ class NutritionScreen extends StatelessWidget {
 //         child: Padding(
 //           padding: EdgeInsets.symmetric(
 //               vertical: isSearchFocused ? 5 : AppSizer.vertical25,
-//               horizontal: AppSizer.horizontal20),
+//               horizontal: AppSizer.horizontal15),
 //           child: Stack(
 //             children: [
 //               // Main content that disappears when search is focused

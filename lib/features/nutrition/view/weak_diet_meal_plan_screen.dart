@@ -26,11 +26,10 @@ class WeakDietMealPlanScreen extends StatelessWidget {
       "Sunday"
     ];
 
-    return SafeArea(
-      child: Scaffold(
-        backgroundColor: AppColor.appBackgroundColor,
-        appBar: const TransparentAppBar(),
-        body: Column(
+    return Scaffold(
+      appBar: const TransparentAppBar(),
+      body: SafeArea(
+        child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Padding(

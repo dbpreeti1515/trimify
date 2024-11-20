@@ -19,11 +19,11 @@ class FoodDetailWidget extends StatelessWidget {
   });
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      child: Scaffold(
-        backgroundColor: AppColor.appBackgroundColor,
-        appBar: const TransparentAppBar(),
-        body: Padding(
+    return Scaffold(
+      backgroundColor: AppColor.appBackgroundColor,
+      appBar: const TransparentAppBar(),
+      body: SafeArea(
+        child: Padding(
           padding: EdgeInsets.symmetric(
             vertical: AppSizer.vertical6,
             horizontal: AppSizer.horizontal20,
@@ -44,7 +44,7 @@ class FoodDetailWidget extends StatelessWidget {
                 fontWeight: FontWeight.w600,
               ),
               SizedBox(height: AppSizer.height * 0.025),
-      
+            
               // Custom Table with Borders
               Table(
                 border: TableBorder(
@@ -80,7 +80,7 @@ class FoodDetailWidget extends StatelessWidget {
                             color: Colors.white,
                             fontWeight: FontWeight.w700,
                             fontSize: AppSizer.fontSize14,
-      
+            
                           ),
                         ): Align(
                           alignment: Alignment.centerLeft,

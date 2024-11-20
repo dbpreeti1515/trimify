@@ -42,7 +42,7 @@ class ChangePasswordScreen extends StatelessWidget {
               SizedBox(
                 height: AppSizer.height * 0.01,
               ),
-              ForgotPasswordWidget(),
+              const ForgotPasswordWidget(),
               SizedBox(
                 height: AppSizer.height * 0.02,
               ),

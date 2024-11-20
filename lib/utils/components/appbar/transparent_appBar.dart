@@ -1,23 +1,25 @@
+import 'package:desa/utils/constants/app_colors.dart';
 import 'package:flutter/material.dart';
 
 class TransparentAppBar extends StatelessWidget implements PreferredSizeWidget {
-  const TransparentAppBar({Key? key}) : super(key: key);
+  final VoidCallback? onTap;
+  const TransparentAppBar({super.key, this.onTap});
 
   @override
   Widget build(BuildContext context) {
     final width = MediaQuery.sizeOf(context).width;
-
     return AppBar(
-      backgroundColor: Colors.transparent,
+      backgroundColor: AppColor.appBackgroundColor,
       surfaceTintColor: Colors.transparent,
       leading: IconButton(
         icon: Icon(
           Icons.arrow_back_ios_new,
           size: width * 0.045,
         ),
-        onPressed: () {
-          Navigator.pop(context); // Fixed back action
-        },
+        onPressed: onTap ??
+            () {
+              Navigator.pop(context); // Fixed back action
+            },
       ),
     );
   }

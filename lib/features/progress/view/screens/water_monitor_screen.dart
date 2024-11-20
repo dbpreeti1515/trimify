@@ -1,5 +1,6 @@
 import 'package:desa/features/progress/view/widgets/water_monitor_record_water_section.dart';
 import 'package:desa/features/progress/view/widgets/water_summary_chart.dart';
+import 'package:desa/utils/components/appbar/transparent_appBar.dart';
 import 'package:desa/utils/components/text/app_text.dart';
 import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
@@ -56,16 +57,7 @@ class WaterMonitorScreen extends StatelessWidget {
     }
 
     return Scaffold(
-      appBar: AppBar(
-        backgroundColor: Colors.transparent,
-        leading: IconButton(
-          icon: Icon(
-            Icons.arrow_back_ios_new,
-            size: width * 0.045,
-          ),
-          onPressed: () => context.pop(),
-        ),
-      ),
+      appBar: const TransparentAppBar(),
       body: SingleChildScrollView(
         physics: const BouncingScrollPhysics(),
         child: Column(

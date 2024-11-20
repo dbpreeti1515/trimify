@@ -40,7 +40,7 @@ class DayDietMealPlanScreen extends StatelessWidget {
       body: SafeArea(
         child: Padding(
           padding: EdgeInsets.symmetric(
-            horizontal: AppSizer.horizontal20,
+            horizontal: AppSizer.horizontal15,
             vertical: AppSizer.vertical10,
           ),
           child: Column(
@@ -48,7 +48,7 @@ class DayDietMealPlanScreen extends StatelessWidget {
             children: [
               MyManropeText(
                 text: "Let’s Configure Your Diet",
-                fontSize: AppSizer.fontSize20,
+                fontSize: AppSizer.fontSize22,
                 fontWeight: FontWeight.w900,
               ),
               SizedBox(

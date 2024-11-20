@@ -17,38 +17,41 @@ class ProgressCategoriesScreen extends StatelessWidget {
     final width = MediaQuery.sizeOf(context).width;
 
     return Scaffold(
-      body: SafeArea(
-        child: Padding(
-          padding: EdgeInsets.symmetric(
-            horizontal: AppSizer.horizontal15,
-            vertical: AppSizer.vertical10,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              SizedBox(height: height * 0.02),
-              const HeadingSubheadingWidget(
-                heading: AppStrings.progressHeading,
-                subHeading: AppStrings.progressSubheading,
-              ),
-              SizedBox(height: height * 0.03),
-              buildSections(
-                context,
-                AppStrings.myNutritionDiaryHeading,
-                AppStrings.myNutritionDiarySubheading,
-                AppImages.nutritionBanner,
-                () => context.push(AppRoutes.myNutritionDiaryScreen),
-              ),
-              SizedBox(height: height * 0.02),
-              buildSections(
-                context,
-                AppStrings.waterMoniter,
-                AppStrings.waterMoniterSubHeading,
-                AppImages.waterBanner,
-                () => context.push(AppRoutes.waterMonitorScreen),
-              )
-            ],
-          ),
+      appBar: AppBar(
+        toolbarHeight: 0,
+        backgroundColor: AppColor.appBackgroundColor,
+        surfaceTintColor: AppColor.appBackgroundColor,
+      ),
+      body: Padding(
+        padding: EdgeInsets.symmetric(
+          horizontal: AppSizer.horizontal15,
+          vertical: AppSizer.vertical10,
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            SizedBox(height: height * 0.02),
+            const HeadingSubheadingWidget(
+              heading: AppStrings.progressHeading,
+              subHeading: AppStrings.progressSubheading,
+            ),
+            SizedBox(height: height * 0.03),
+            buildSections(
+              context,
+              AppStrings.myNutritionDiaryHeading,
+              AppStrings.myNutritionDiarySubheading,
+              AppImages.nutritionBanner,
+              () => context.push(AppRoutes.myNutritionDiaryScreen),
+            ),
+            SizedBox(height: height * 0.02),
+            buildSections(
+              context,
+              AppStrings.waterMoniter,
+              AppStrings.waterMoniterSubHeading,
+              AppImages.waterBanner,
+              () => context.push(AppRoutes.waterMonitorScreen),
+            )
+          ],
         ),
       ),
     );

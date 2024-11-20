@@ -27,37 +27,38 @@ class WeakDietMealPlanScreen extends StatelessWidget {
     ];
 
     return Scaffold(
+
       appBar: const TransparentAppBar(),
-      body: SafeArea(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Padding(
-              padding: EdgeInsets.symmetric(
-                horizontal: AppSizer.horizontal22,
-                vertical: AppSizer.vertical10,
-              ),
-              child: MyManropeText(
-                text: "First Week Diet Meal Plan",
-                fontSize: AppSizer.fontSize20,
-                fontWeight: FontWeight.w900,
-              ),
+      body: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: EdgeInsets.symmetric(
+              horizontal: AppSizer.horizontal22,
+              vertical: AppSizer.vertical10,
+
             ),
-            Expanded(
-              child: ListView.builder(
-                itemCount: days.length, // Use the length of the days list
-                itemBuilder: (context, index) {
-                  return TitleCard(
-                    heading: days[index], // Pass each day as heading
-                    onTap: () {
-                      context.push(AppRoutes.DAY_DIET_MEAL_PLAN_SCREEN);
-                    },
-                  );
-                },
-              ),
+            child: MyManropeText(
+              text: "First Week Diet Meal Plan",
+              fontSize: AppSizer.fontSize22,
+              fontWeight: FontWeight.w900,
             ),
-          ],
-        ),
+          ),
+          Expanded(
+            child: ListView.builder(
+              physics: const NeverScrollableScrollPhysics(),
+              itemCount: days.length, // Use the length of the days list
+              itemBuilder: (context, index) {
+                return TitleCard(
+                  heading: days[index], // Pass each day as heading
+                  onTap: () {
+                    context.push(AppRoutes.DAY_DIET_MEAL_PLAN_SCREEN);
+                  },
+                );
+              },
+            ),
+          ),
+        ],
       ),
     );
   }

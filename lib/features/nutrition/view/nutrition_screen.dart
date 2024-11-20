@@ -22,6 +22,11 @@ import 'package:go_router/go_router.dart';
       final controller = Get.put(NutritionController());
       final width = MediaQuery.sizeOf(context).width;
       return Scaffold(
+         appBar: AppBar(
+        toolbarHeight: 0,
+        backgroundColor: AppColor.appBackgroundColor,
+        surfaceTintColor: AppColor.appBackgroundColor,
+      ),
         body: SafeArea(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -137,6 +142,7 @@ import 'package:go_router/go_router.dart';
         ),
       );
     }
+
 
     Widget _buildMainContent(
       NutritionController controller,

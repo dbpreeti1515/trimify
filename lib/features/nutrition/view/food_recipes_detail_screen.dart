@@ -45,6 +45,7 @@ class FoodRecipesDetailScreen extends StatelessWidget {
     ];
 
     return Scaffold(
+
       body: SafeArea(
         child: Stack(
           children: [

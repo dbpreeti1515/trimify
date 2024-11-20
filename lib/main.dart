@@ -20,17 +20,22 @@ class MyApp extends StatelessWidget {
       DeviceOrientation.portraitUp,
       DeviceOrientation.portraitDown,
     ]);
+
+    // SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
+    //   statusBarColor: AppColor.black,
+    //   statusBarIconBrightness: Brightness.light,
+    // ));
     AppRes.init(context);
     Get.put(NetworkManager());
     return MaterialApp.router(
       title: "Application",
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFFFAFAFA)),
-        scaffoldBackgroundColor: AppColor.white,
+        scaffoldBackgroundColor: AppColor.appBackgroundColor,
         useMaterial3: true,
         appBarTheme: const AppBarTheme(
-          backgroundColor: AppColor.white,
-          //   surfaceTintColor: Colors.transparent,
+          backgroundColor: AppColor.appBackgroundColor,
+          surfaceTintColor: Colors.transparent,
         ),
         scrollbarTheme: ScrollbarThemeData(
           thickness: WidgetStateProperty.all(4.0),

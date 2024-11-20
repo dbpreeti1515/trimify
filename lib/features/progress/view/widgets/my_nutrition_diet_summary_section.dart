@@ -109,6 +109,11 @@ class MyNutritionDietSummarySection extends StatelessWidget {
           value: 75,
           color: AppColor.fat,
         ),
+        const DietCard(
+          heading: "Protein Consumed:",
+          value: 75,
+          color: AppColor.primaryColor2,
+        ),
       ],
     );
   }

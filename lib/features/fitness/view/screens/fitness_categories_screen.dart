@@ -6,6 +6,7 @@ import 'package:desa/utils/constants/app_sizer.dart';
 import 'package:desa/utils/constants/app_strings.dart';
 import 'package:desa/utils/routes/app_pages.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 
 class FitnessCategoriesScreen extends StatelessWidget {
@@ -17,38 +18,41 @@ class FitnessCategoriesScreen extends StatelessWidget {
     final width = MediaQuery.sizeOf(context).width;
 
     return Scaffold(
-      body: SafeArea(
-        child: Padding(
-          padding: EdgeInsets.symmetric(
-            horizontal: AppSizer.horizontal15,
-            vertical: AppSizer.vertical10,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              SizedBox(height: height * 0.02),
-              const HeadingSubheadingWidget(
-                heading: AppStrings.exericesMeditationHeading,
-                subHeading: AppStrings.exericesMeditationSubHeading,
-              ),
-              SizedBox(height: height * 0.03),
-              buildSections(
-                context,
-                AppStrings.fitzone,
-                AppStrings.fitzoneHeading,
-                AppImages.fitZone,
-                () => context.push(AppRoutes.fitnessCategoryScreen),
-              ),
-              SizedBox(height: height * 0.02),
-              buildSections(
-                context,
-                AppStrings.calmCorner,
-                AppStrings.calmCornerHeading,
-                AppImages.clamCorner,
-                () => context.push(AppRoutes.fitnessCategoryScreen),
-              )
-            ],
-          ),
+      appBar: AppBar(
+        toolbarHeight: 0,
+        backgroundColor: AppColor.appBackgroundColor,
+        surfaceTintColor: AppColor.appBackgroundColor,
+      ),
+      body: Padding(
+        padding: EdgeInsets.symmetric(
+          horizontal: AppSizer.horizontal15,
+          vertical: AppSizer.vertical10,
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            SizedBox(height: height * 0.02),
+            const HeadingSubheadingWidget(
+              heading: AppStrings.exericesMeditationHeading,
+              subHeading: AppStrings.exericesMeditationSubHeading,
+            ),
+            SizedBox(height: height * 0.03),
+            buildSections(
+              context,
+              AppStrings.fitzone,
+              AppStrings.fitzoneHeading,
+              AppImages.fitZone,
+              () => context.push(AppRoutes.fitnessCategoryScreen),
+            ),
+            SizedBox(height: height * 0.02),
+            buildSections(
+              context,
+              AppStrings.calmCorner,
+              AppStrings.calmCornerHeading,
+              AppImages.clamCorner,
+              () => context.push(AppRoutes.fitnessCategoryScreen),
+            )
+          ],
         ),
       ),
     );

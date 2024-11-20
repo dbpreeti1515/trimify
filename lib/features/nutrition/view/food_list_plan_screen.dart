@@ -17,6 +17,7 @@ class FoodListPlanScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: AppColor.appBackgroundColor,
       appBar: const TransparentAppBar(),
+
       body: SafeArea(
         child: Padding(
           padding: EdgeInsets.symmetric(
@@ -58,7 +59,7 @@ class FoodListPlanScreen extends StatelessWidget {
                 },
               )
             ],
-          ),
+
         ),
       ),
     );

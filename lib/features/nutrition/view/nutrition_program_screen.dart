@@ -15,6 +15,7 @@ class NutritionProgramScreen extends StatelessWidget {
       height: AppSizer.height * 0.002,
     );
     return ReusableScreenStructure(
+
       title: AppStrings.nutritionProgramTitle,
       backgroundImage: AppSvg.leftRightGreenBackGround,
       bodyContent: Padding(
@@ -31,6 +32,7 @@ class NutritionProgramScreen extends StatelessWidget {
             _buildDietMealPlanSection(context),
           ],
         ),
+
       ),
     );
   }

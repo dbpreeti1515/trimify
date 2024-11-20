@@ -33,8 +33,9 @@ class HomeView extends StatelessWidget {
 
 
     return Scaffold(
-      backgroundColor: AppColor.white,
-      appBar: _buildAppBar(width, height, context),
+
+      appBar: _buildAppBar(width, height),
+
       body: ListView(
         padding: EdgeInsets.symmetric(
           vertical: height * 0.02,

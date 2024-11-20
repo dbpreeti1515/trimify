@@ -13,25 +13,23 @@ class NotificationSettingScreen extends StatelessWidget {
         title: 'Notification Settings',
         description:
             'Customise your alerts to stay on track with your fitness goals.',
-        bodyContent: Padding(
-          padding:  EdgeInsets.symmetric(horizontal: AppSizer.horizontal20),
-          child: Column(
-            children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  MyManropeText(text: 'Push Notifications',fontSize: AppSizer.width*0.04,),
-                  Switch(value: true,
-                      activeColor:  AppColor.primaryColor1,
-
-                      onChanged: (value) {
-
-                  })
-                ],
-              ),
-            ],
-          ),
+        bodyContent: Column(
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                MyManropeText(
+                  text: 'Push Notifications',
+                  fontSize: AppSizer.width * 0.04,
+                ),
+                Switch(
+                    value: true,
+                    activeColor: AppColor.primaryColor1,
+                    onChanged: (value) {})
+              ],
+            ),
+          ],
         ));
   }
 }

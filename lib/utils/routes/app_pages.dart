@@ -1,4 +1,8 @@
 
+import 'package:desa/features/static/bottomNavigationBar/views/bottom_navigation_bar_view.dart';
+
+
+
 import 'package:desa/features/fitness/view/screens/fitness_categories_screen.dart';
 import 'package:desa/features/fitness/view/screens/fitness_category_screen.dart';
 import 'package:desa/features/fitness/view/screens/fitness_introduction_screen.dart';
@@ -37,6 +41,7 @@ import '../../features/static/onbordingScreen/views/screen/onbording_screen_view
 import '../../features/static/splashScreen/views/splash_screen_view.dart';
 
 part 'app_routes.dart';
+
 class AppGoRouter {
   static GoRouter router = GoRouter(
     routes: [
@@ -44,8 +49,10 @@ class AppGoRouter {
       _createRoute(AppRoutes.ONBORDING_SCREEN, OnboardingScreenView()),
       _createRoute(AppRoutes.LOGIN_SCREEN, LoginScreenView()),
       _createRoute(AppRoutes.BOTTOM_NAVIGATION_BAR, BottomNavigationBarView()),
-      _createRoute(AppRoutes.FORGOT_PASSWORD_SCREEN, ForgotPasswordScreenView()),
-      _createRoute(AppRoutes.NUTRITION_PROGRAM_SCREEN, NutritionProgramScreen()),
+      _createRoute(
+          AppRoutes.FORGOT_PASSWORD_SCREEN, ForgotPasswordScreenView()),
+      _createRoute(
+          AppRoutes.NUTRITION_PROGRAM_SCREEN, NutritionProgramScreen()),
       _createRoute(AppRoutes.APPROVE_FOOD_SCREEN, ApproveFoodScreen()),
       _createRoute(AppRoutes.NON_APPROVE_FOOD_SCREEN, NonApproveFoodScreen()),
       GoRoute(
@@ -61,18 +68,25 @@ class AppGoRouter {
           );
         },
       ),
-      _createRoute(AppRoutes.DIET_MEAL_PLAN_RECIPES_SCREEN, DietMealPlanAndRecipesScreen()),
-      _createRoute(AppRoutes.WEAK_DIET_MEAL_PLAN_SCREEN, WeakDietMealPlanScreen()),
-      _createRoute(AppRoutes.DAY_DIET_MEAL_PLAN_SCREEN, DayDietMealPlanScreen()),
+      _createRoute(AppRoutes.DIET_MEAL_PLAN_RECIPES_SCREEN,
+          DietMealPlanAndRecipesScreen()),
+      _createRoute(
+          AppRoutes.WEAK_DIET_MEAL_PLAN_SCREEN, WeakDietMealPlanScreen()),
+      _createRoute(
+          AppRoutes.DAY_DIET_MEAL_PLAN_SCREEN, DayDietMealPlanScreen()),
       _createRoute(AppRoutes.FOOD_LIST_PLAN_SCREEN, FoodListPlanScreen()),
-      _createRoute(AppRoutes.FOOD_RECIPES_DETAIL_SCREEN, FoodRecipesDetailScreen()),
+      _createRoute(
+          AppRoutes.FOOD_RECIPES_DETAIL_SCREEN, FoodRecipesDetailScreen()),
       _createRoute(AppRoutes.CHANGE_PASSWORD_SCREEN, ChangePasswordScreen()),
-      _createRoute(AppRoutes.NOTIFICATION_SETTING_SCREEN, NotificationSettingScreen()),
+      _createRoute(
+          AppRoutes.NOTIFICATION_SETTING_SCREEN, NotificationSettingScreen()),
       _createRoute(AppRoutes.HELP_AND_SUPPORT_SCREEN, HelpAndSupportScreen()),
       _createRoute(AppRoutes.FAQ_SCREEN, FaqScreen()),
       _createRoute(AppRoutes.PRIVACY_POLICY_SCREEN, PrivacyPolicyScreen()),
-      _createRoute(AppRoutes.TERMS_AND_CONDITION_SCREEN, TermsAndConditionScreen()),
+      _createRoute(
+          AppRoutes.TERMS_AND_CONDITION_SCREEN, TermsAndConditionScreen()),
       _createRoute(AppRoutes.DISCOVER_MORE_SCREEN, DiscoverMoreScreen()),
+
       _createRoute(AppRoutes.NUTRITION_INSIGHTS_DETAIL_SCREEN, NutritionInsightsDetailScreen()),
       _createRoute(AppRoutes.NOTIFICATION_SCREEN, NotificationScreen()),
       _createRoute(AppRoutes.fitnessCategoriesScreen, const FitnessCategoriesScreen()),
@@ -82,6 +96,7 @@ class AppGoRouter {
       _createRoute(AppRoutes.fitnessSessionScreen, const FitnessSessionScreen()),
       _createRoute(AppRoutes.progressCategoriesScreen, const ProgressCategoriesScreen()),
       _createRoute(AppRoutes.myNutritionDiaryScreen, const MyNutritionDiaryScreen()),
+
       _createRoute(AppRoutes.waterMonitorScreen, const WaterMonitorScreen()),
     ],
   );
@@ -89,11 +104,13 @@ class AppGoRouter {
   static GoRoute _createRoute(String path, Widget child) {
     return GoRoute(
       path: path,
-      pageBuilder: (context, state) => _buildTransitionPage(context, state, child),
+      pageBuilder: (context, state) =>
+          _buildTransitionPage(context, state, child),
     );
   }
 
-  static Page _buildTransitionPage(BuildContext context, GoRouterState state, Widget child) {
+  static Page _buildTransitionPage(
+      BuildContext context, GoRouterState state, Widget child) {
     return CustomTransitionPage(
       key: state.pageKey,
       child: child,

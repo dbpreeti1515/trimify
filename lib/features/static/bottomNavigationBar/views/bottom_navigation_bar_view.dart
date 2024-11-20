@@ -1,8 +1,15 @@
 import 'package:desa/utils/constants/app_colors.dart';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:get/get.dart';
+
+
 import 'package:desa/utils/constants/app_sizer.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
+
 import '../controllers/bottom_navigation_bar_controller.dart';
 
 class BottomNavigationBarView extends StatelessWidget {
@@ -27,6 +34,7 @@ class BottomNavigationBarView extends StatelessWidget {
         ),
       ),
       bottomNavigationBar: Obx(
+
         () => Container(
           decoration: BoxDecoration(boxShadow: [
             BoxShadow(
@@ -77,6 +85,7 @@ class BottomNavigationBarView extends StatelessWidget {
               backgroundColor: AppColor.appBackgroundColor,
             ),
           ),
+
         ),
       ),
     );
@@ -93,6 +102,7 @@ class BottomNavigationBarView extends StatelessWidget {
               : Colors.grey,
         ),
         if (controller.selectedIndex.value == index)
+
           Column(
             children: [
               SizedBox(height: AppRes.height*0.005,),
@@ -124,6 +134,7 @@ class BottomNavigationBarView extends StatelessWidget {
         //     shape: BoxShape.circle,
         //   ),
         // ),
+
       ],
     );
   }

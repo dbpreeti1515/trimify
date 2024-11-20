@@ -26,13 +26,12 @@ class ImageTitleSubtitleCard extends StatelessWidget {
 
     return GestureDetector(
       onTap: onTap,
-
       child: Container(
         padding: EdgeInsets.symmetric(
           horizontal: AppSizer.horizontal15,
           vertical: AppSizer.vertical6,
         ),
-        margin: EdgeInsets.symmetric(vertical: AppSizer.vertical1),
+        margin: EdgeInsets.symmetric(vertical: AppSizer.vertical5),
         decoration: ReusableDecoration.reusableBoxDecoration(context: context),
         // decoration: BoxDecoration(
         //   color: AppColor.white,
@@ -66,26 +65,26 @@ class ImageTitleSubtitleCard extends StatelessWidget {
                 SizedBox(height: height * 0.0025),
                 svg == null
                     ? Row(
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      children: [
-                        SvgPicture.asset(
-                          'assets/nutritionIcons/fire-line.svg',
-                          height: height * 0.02,
-                          width: width * 0.02,
-                        ),
-                        SizedBox(
-                          width: width * 0.005,
-                        ),
-                        MyManropeText(
-                          text: subHeading,
-                          color: AppColor.greyTextColor,
-                          height: width * 0.004,
-                          fontWeight: FontWeight.w700,
-                          fontSize: AppSizer.fontSize10,
-                          maxLines: 2,
-                        ),
-                      ],
-                    )
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        children: [
+                          SvgPicture.asset(
+                            'assets/nutritionIcons/fire-line.svg',
+                            height: height * 0.02,
+                            width: width * 0.02,
+                          ),
+                          SizedBox(
+                            width: width * 0.005,
+                          ),
+                          MyManropeText(
+                            text: subHeading,
+                            color: AppColor.greyTextColor,
+                            height: width * 0.004,
+                            fontWeight: FontWeight.w700,
+                            fontSize: AppSizer.fontSize10,
+                            maxLines: 2,
+                          ),
+                        ],
+                      )
                     : SizedBox(
                         width: width * 0.6,
                         child: MyManropeText(

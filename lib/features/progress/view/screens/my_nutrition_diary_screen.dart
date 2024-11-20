@@ -10,6 +10,7 @@ import 'package:desa/utils/constants/app_strings.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 
 class MyNutritionDiaryScreen extends StatelessWidget {
   const MyNutritionDiaryScreen({super.key});
@@ -32,24 +33,19 @@ class MyNutritionDiaryScreen extends StatelessWidget {
             // -- Back Button
             Obx(
               () => Padding(
-                padding: EdgeInsets.only(
-                  top: AppSizer.height * 0.02,
-                  left: AppSizer.width * 0.03,
-                ),
+                padding: EdgeInsets.only(top: AppSizer.vertical15),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.start,
                   children: [
-                    controller.isSearchFocused.value
-                        ? IconButton(
-                            icon: Icon(
-                              Icons.arrow_back_ios_new_rounded,
-                              size: AppSizer.width * 0.04,
-                            ),
-                            onPressed: () {
-                              controller.onSearchFocusLost();
-                            },
-                          )
-                        : const SizedBox(),
+                    IconButton(
+                      icon: Icon(
+                        Icons.arrow_back_ios_new,
+                        size: width * 0.045,
+                      ),
+                      onPressed: () => controller.isSearchFocused.value
+                          ? controller.onSearchFocusLost()
+                          : context.pop(),
+                    ),
                   ],
                 ),
               ),
@@ -57,13 +53,8 @@ class MyNutritionDiaryScreen extends StatelessWidget {
             // -- Heading
             Obx(
               () => Padding(
-                padding: EdgeInsets.only(
-                  top: controller.isSearchFocused.value
-                      ? 1.5
-                      : AppSizer.vertical15,
-                  left: AppSizer.horizontal20,
-                  right: AppSizer.horizontal20,
-                ),
+                padding:
+                    EdgeInsets.symmetric(horizontal: AppSizer.horizontal20),
                 child: controller.isSearchFocused.value
                     ? const SizedBox()
                     : FadeTransition(

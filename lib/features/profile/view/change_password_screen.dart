@@ -14,45 +14,40 @@ class ChangePasswordScreen extends StatelessWidget {
     return ReusableScreenStructure(
         title: 'Change Password',
         description: 'Secure your account by updating your password regularly.',
-        bodyContent: Padding(
-          padding: EdgeInsets.symmetric(
-            horizontal: AppSizer.horizontal20,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              MyTextFeild(
-                hintText: 'Enter Old Password',
-                controller: controller,
-              ),
-              SizedBox(
-                height: AppSizer.height * 0.02,
-              ),
-              MyTextFeild(
-                hintText: 'Enter New Password',
-                controller: controller,
-              ),
-              SizedBox(
-                height: AppSizer.height * 0.02,
-              ),
-              MyTextFeild(
-                hintText: 'Confirm New Password',
-                controller: controller,
-              ),
-              SizedBox(
-                height: AppSizer.height * 0.01,
-              ),
-              ForgotPasswordWidget(),
-              SizedBox(
-                height: AppSizer.height * 0.02,
-              ),
-              CustomeButton(
-                text: 'Update Password',
-                onPressed: () {},
-                horizontalPadding: AppSizer.width * 0.08,
-              )
-            ],
-          ),
+        bodyContent: Column(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            MyTextFeild(
+              hintText: 'Enter Old Password',
+              controller: controller,
+            ),
+            SizedBox(
+              height: AppSizer.height * 0.02,
+            ),
+            MyTextFeild(
+              hintText: 'Enter New Password',
+              controller: controller,
+            ),
+            SizedBox(
+              height: AppSizer.height * 0.02,
+            ),
+            MyTextFeild(
+              hintText: 'Confirm New Password',
+              controller: controller,
+            ),
+            SizedBox(
+              height: AppSizer.height * 0.01,
+            ),
+            ForgotPasswordWidget(),
+            SizedBox(
+              height: AppSizer.height * 0.02,
+            ),
+            CustomeButton(
+              text: 'Update Password',
+              onPressed: () {},
+              horizontalPadding: AppSizer.width * 0.08,
+            )
+          ],
         ));
 
     //   Stack(

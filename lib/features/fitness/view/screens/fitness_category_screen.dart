@@ -97,9 +97,6 @@ class FitnessCategoryScreen extends StatelessWidget {
                   text: heading,
                   fontSize: AppSizer.fontSize15,
                   fontWeight: FontWeight.w900,
-                  // fontSize: width * 0.035,
-                  // height: width * 0.0027,
-                  // fontWeight: FontWeight.w800,
                 ),
                 SizedBox(height: height * 0.004),
                 SizedBox(

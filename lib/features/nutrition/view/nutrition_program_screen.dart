@@ -16,46 +16,44 @@ class NutritionProgramScreen extends StatelessWidget {
     return ReusableScreenStructure(
       title: '8-week weight loss program',
       backgroundImage: 'assets/backGroundImages/8-week weight loss program.png',
-      bodyContent: Padding(
-        padding: EdgeInsets.symmetric(horizontal: AppSizer.horizontal20),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          // mainAxisAlignment: MainAxisAlignment.spaceAround,
-          children: [
-            ImageTitleSubtitleCard(
-                svg: 'assets/nutritionIcons/introductionIcon.svg',
-                heading: "Introduction",
-                subHeading:
-                    "Increase your energy, and become a healthier version of yourself.",
-                onTap: () {
-                  context.push(AppRoutes.fitnessIntroScreen);
-                }),
-            ImageTitleSubtitleCard(
-                svg: 'assets/nutritionIcons/aproveFoodIconP.svg',
-                heading: "Approved Foods",
-                subHeading:
-                    "Discover nutrient-dense foods that power your weight loss.",
-                onTap: () {
-                  context.push(AppRoutes.APPROVE_FOOD_SCREEN);
-                }),
-            ImageTitleSubtitleCard(
-                svg: 'assets/nutritionIcons/nonAproveFoodP.svg',
-                heading: "Non-Approved Foods",
-                subHeading:
-                    "Cut out the factors that are blocking your nutrition progress.",
-                onTap: () {
-                  context.push(AppRoutes.NON_APPROVE_FOOD_SCREEN);
-                }),
-            ImageTitleSubtitleCard(
-                svg: 'assets/nutritionIcons/dietMealPlanReacipyP.svg',
-                heading: "Diet Meal Plan / Recipes",
-                subHeading:
-                    "Balanced meals and easy-to-follow recipes for lasting results.",
-                onTap: () {
-                  context.push(AppRoutes.DIET_MEAL_PLAN_RECIPES_SCREEN);
-                }),
-          ],
-        ),
+      bodyContent: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        // mainAxisAlignment: MainAxisAlignment.spaceAround,
+        children: [
+          SizedBox(height: height * 0.02),
+          ImageTitleSubtitleCard(
+              svg: 'assets/nutritionIcons/introductionIcon.svg',
+              heading: "Introduction",
+              subHeading:
+                  "Increase your energy, and become a healthier version of yourself.",
+              onTap: () {
+                context.push(AppRoutes.fitnessIntroScreen);
+              }),
+          ImageTitleSubtitleCard(
+              svg: 'assets/nutritionIcons/aproveFoodIconP.svg',
+              heading: "Approved Foods",
+              subHeading:
+                  "Discover nutrient-dense foods that power your weight loss.",
+              onTap: () {
+                context.push(AppRoutes.APPROVE_FOOD_SCREEN);
+              }),
+          ImageTitleSubtitleCard(
+              svg: 'assets/nutritionIcons/nonAproveFoodP.svg',
+              heading: "Non-Approved Foods",
+              subHeading:
+                  "Cut out the factors that are blocking your nutrition progress.",
+              onTap: () {
+                context.push(AppRoutes.NON_APPROVE_FOOD_SCREEN);
+              }),
+          ImageTitleSubtitleCard(
+              svg: 'assets/nutritionIcons/dietMealPlanReacipyP.svg',
+              heading: "Diet Meal Plan / Recipes",
+              subHeading:
+                  "Balanced meals and easy-to-follow recipes for lasting results.",
+              onTap: () {
+                context.push(AppRoutes.DIET_MEAL_PLAN_RECIPES_SCREEN);
+              }),
+        ],
       ),
     );
   }

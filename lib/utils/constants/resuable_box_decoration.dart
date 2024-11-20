@@ -12,7 +12,7 @@ class ReusableDecoration {
       borderRadius: BorderRadius.circular(defaultWidth * 0.025),
       boxShadow: [
         BoxShadow(
-          color: Colors.black.withOpacity(0.2),
+          color: Colors.black.withOpacity(0.16),
           blurRadius: 8,
         ),
       ],

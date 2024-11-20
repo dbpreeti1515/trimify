@@ -19,27 +19,24 @@ class ForgotPasswordScreenView extends StatelessWidget {
         title: "Reset Password",
         description:
             'Enter your email to receive instructions for resetting your password.',
-        bodyContent: Padding(
-          padding: EdgeInsets.symmetric(horizontal: AppSizer.horizontal20),
-          child: Column(
-            children: [
-              MyTextFeild(
-                controller: controller.emailController,
-                hintText: 'Enter Email',
-                validator: 'Email', // Consider adding validation logic
+        bodyContent: Column(
+          children: [
+            MyTextFeild(
+              controller: controller.emailController,
+              hintText: 'Enter Email',
+              validator: 'Email', // Consider adding validation logic
+            ),
+            SizedBox(
+              height: height * 0.035,
+            ),
+            Center(
+              child: CustomeButton(
+                text: 'Send Reset Link',
+                onPressed: () {},
+                horizontalPadding: width * 0.1,
               ),
-              SizedBox(
-                height: height * 0.035,
-              ),
-              Center(
-                child: CustomeButton(
-                  text: 'Send Reset Link',
-                  onPressed: () {},
-                  horizontalPadding: width * 0.1,
-                ),
-              ),
-            ],
-          ),
+            ),
+          ],
         ));
   }
 }

@@ -24,6 +24,7 @@ class AboutFoodWidget extends StatelessWidget {
       title: title,
       backgroundImage: 'assets/backGroundImages/Approved Foods.png',
       bodyContent: ListView.builder(
+        physics: const NeverScrollableScrollPhysics(),
         padding: EdgeInsets.zero,
         itemCount: items.length,
         shrinkWrap: true,

@@ -8,6 +8,7 @@ import 'package:chewie/src/cupertino/cupertino_progress_bar.dart';
 import 'package:chewie/src/cupertino/widgets/cupertino_options_dialog.dart';
 import 'package:chewie/src/helpers/utils.dart';
 import 'package:chewie/src/notifiers/index.dart';
+import 'package:desa/features/fitness/controllers/app_video_player_controller.dart';
 import 'package:desa/utils/videoPlayer/draggable_volume_bar.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -257,7 +258,7 @@ class _CustomControllerState extends State<CustomController>
         child: Container(
           color: Colors.transparent,
           alignment: Alignment.bottomCenter,
-          margin: EdgeInsets.all(marginSize),
+          margin: EdgeInsets.only(bottom: marginSize, left: 12, right: 12),
           child: ClipRRect(
             borderRadius: BorderRadius.circular(10.0),
             child: BackdropFilter(
@@ -519,11 +520,11 @@ class _CustomControllerState extends State<CustomController>
         if (orientation == Orientation.landscape) {
           _onExpandCollapse();
         } else {
-          // if (Get.isRegistered<AppVideoPlayerController>()) {
-          //   Navigator.pop(context);
-          //   AppVideoPlayerController.instance.pauseVideo();
-          //   Get.delete<AppVideoPlayerController>();
-          // }
+          if (Get.isRegistered<AppVideoPlayerController>()) {
+            Navigator.pop(context);
+            AppVideoPlayerController.instance.pauseVideo();
+            Get.delete<AppVideoPlayerController>();
+          }
           Navigator.pop(context);
         }
       },
@@ -771,11 +772,7 @@ class _CustomControllerState extends State<CustomController>
   ) {
     return Container(
       height: barHeight,
-      margin: EdgeInsets.only(
-        top: marginSize,
-        right: marginSize,
-        left: marginSize,
-      ),
+      margin: const EdgeInsets.symmetric(horizontal: 12),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.end,
         children: <Widget>[

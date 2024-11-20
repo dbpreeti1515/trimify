@@ -1,10 +1,12 @@
-import 'package:desa/utils/videoPlayer/video_player.dart';
+import 'package:desa/features/fitness/controllers/app_video_player_controller.dart';
 import 'package:desa/utils/components/text/app_text.dart';
 import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
 import 'package:desa/utils/constants/app_svg.dart';
+import 'package:desa/utils/videoPlayer/video_player.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:get/get.dart';
 
 class FitnessSessionScreen extends StatelessWidget {
   const FitnessSessionScreen({super.key});
@@ -17,17 +19,53 @@ class FitnessSessionScreen extends StatelessWidget {
       body: SafeArea(
         child: Column(
           children: [
-            // -- VIDEO PLAYER
-            // Container(
-            //   color: AppColor.grey,
-            //   width: width,
-            //   height: height * 0.3,
-            // ),
-
-            const VideoPlayerScreen(),
-
+            Stack(
+              children: [
+                // -- Dummy Video Player
+                AspectRatio(
+                  aspectRatio: 16 / 9,
+                  child: Container(
+                    color: AppColor.grey.withOpacity(0.4),
+                    width: width,
+                  ),
+                ),
+                // -- Back Button
+                Align(
+                  alignment: Alignment.topLeft,
+                  child: InkWell(
+                    onTap: () {
+                      if (Get.isRegistered<AppVideoPlayerController>()) {
+                        Navigator.pop(context);
+                        AppVideoPlayerController.instance.pauseVideo();
+                        Get.delete<AppVideoPlayerController>();
+                        Navigator.pop(context);
+                      }
+                    },
+                    child: Container(
+                      height: height * 0.035,
+                      margin: EdgeInsets.only(
+                        left: width * 0.03,
+                        top: height * 0.025,
+                      ),
+                      decoration: BoxDecoration(
+                        color: AppColor.black.withOpacity(0.2),
+                        borderRadius: BorderRadius.circular(10.0),
+                      ),
+                      padding: EdgeInsets.symmetric(horizontal: width * 0.04),
+                      child: Icon(
+                        Icons.arrow_back_ios,
+                        color: AppColor.white,
+                        size: width * 0.045,
+                      ),
+                    ),
+                  ),
+                ),
+                const VideoPlayerScreen(),
+              ],
+            ),
             Expanded(
               child: SingleChildScrollView(
+                physics: const BouncingScrollPhysics(),
                 child: Padding(
                   padding: EdgeInsets.symmetric(
                     horizontal: AppSizer.horizontal20,
@@ -88,7 +126,7 @@ class FitnessSessionScreen extends StatelessWidget {
                       ),
                       SizedBox(height: height * 0.03),
                       ListView.builder(
-                        itemCount: 2,
+                        itemCount: 5,
                         shrinkWrap: true,
                         physics: const NeverScrollableScrollPhysics(),
                         itemBuilder: (context, index) {
@@ -191,10 +229,15 @@ class FitnessSessionScreen extends StatelessWidget {
             ),
             const Spacer(),
             isSelected
-                ? SvgPicture.asset(
-                    AppSvg.volumeUpIcon,
-                    width: width * 0.055,
+                ? Icon(
+                    Icons.play_arrow,
+                    color: AppColor.primaryColor1,
+                    size: width * 0.05,
                   )
+                // SvgPicture.asset(
+                //     AppSvg.volumeUpIcon,
+                //     width: width * 0.055,
+                //   )
                 : SvgPicture.asset(AppSvg.arrow)
           ],
         ),

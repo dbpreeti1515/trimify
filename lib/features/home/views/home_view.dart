@@ -32,7 +32,6 @@ class HomeView extends StatelessWidget {
     final spacer = SizedBox(height: height * 0.03);
 
     return Scaffold(
-      backgroundColor: AppColor.appBackgroundColor,
       appBar: _buildAppBar(width, height),
       body: ListView(
         padding: EdgeInsets.symmetric(

@@ -30,7 +30,6 @@ class ImageTitleCard extends StatelessWidget {
           vertical: AppSizer.vertical8,
         ),
         margin: EdgeInsets.symmetric(
-          horizontal: AppSizer.horizontal20,
           vertical: AppSizer.vertical2,
         ),
 
@@ -52,31 +51,28 @@ class ImageTitleCard extends StatelessWidget {
           children: [
             number != null
                 ? Container(
-
-              // color: Colors.red,
-              //     width: width*0.069,
-              //     height: AppSizer.height*0.032,
-                  child: Stack(
+                    // color: Colors.red,
+                    //     width: width*0.069,
+                    //     height: AppSizer.height*0.032,
+                    child: Stack(
                       children: [
                         SvgPicture.asset(
                           svg,
                           width: width * 0.05,
                           height: AppSizer.height * 0.032,
                         ),
-
                         Positioned(
-                          top: AppSizer.height*0.006,
-                          left: width*.01,
+                          top: AppSizer.height * 0.006,
+                          left: width * .01,
                           child: MyManropeText(
                             text: number!,
                             color: Colors.white,
                             fontSize: AppSizer.fontSize12,
                           ),
                         ),
-                        
                       ],
                     ),
-                )
+                  )
                 : SvgPicture.asset(
                     svg,
                     width: width * 0.05,

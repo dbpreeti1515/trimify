@@ -24,7 +24,7 @@ class FitnessSessionScreen extends StatelessWidget {
             //   height: height * 0.3,
             // ),
 
-            // const VideoPlayerScreen(),
+            const VideoPlayerScreen(),
 
             Expanded(
               child: SingleChildScrollView(

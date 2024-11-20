@@ -23,7 +23,6 @@ import 'package:desa/utils/datePicker/calender_date_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter/widgets.dart';
 import 'package:google_fonts/google_fonts.dart';
 // The M3 sizes are coming from the tokens, but are hand coded,
 // as the current token DB does not contain landscape versions.
@@ -1018,23 +1017,18 @@ class _DatePickerHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final height = MediaQuery
-        .sizeOf(context)
-        .height;
-    final width = MediaQuery
-        .sizeOf(context)
-        .width;
+    // final height = MediaQuery.sizeOf(context).height;
+    // final width = MediaQuery.sizeOf(context).width;
     final ThemeData theme = Theme.of(context);
     final DatePickerThemeData datePickerTheme = DatePickerTheme.of(context);
     final DatePickerThemeData defaults = DatePickerTheme.defaults(context);
     final Color? backgroundColor =
         datePickerTheme.headerBackgroundColor ?? defaults.headerBackgroundColor;
-    final Color? foregroundColor =
-        datePickerTheme.headerForegroundColor ?? defaults.headerForegroundColor;
-    final TextStyle? helpStyle =
-    (datePickerTheme.headerHelpStyle ?? defaults.headerHelpStyle)
-        ?.copyWith(color: Color(0xFFFFFFFF), fontFamily: "Roboto");
-
+    // final Color? foregroundColor =
+    //     datePickerTheme.headerForegroundColor ?? defaults.headerForegroundColor;
+    // final TextStyle? helpStyle =
+    //     (datePickerTheme.headerHelpStyle ?? defaults.headerHelpStyle)
+    //         ?.copyWith(color: Color(0xFFFFFFFF), fontFamily: "Roboto");
     final Text help = Text(
       "SELECT DATE",
       style: GoogleFonts.roboto(

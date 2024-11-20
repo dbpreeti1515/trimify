@@ -45,7 +45,7 @@ class FoodRecipesDetailScreen extends StatelessWidget {
     ];
 
     return Scaffold(
-      backgroundColor: AppColor.appBackgroundColor,
+
       body: SafeArea(
         child: Stack(
           children: [

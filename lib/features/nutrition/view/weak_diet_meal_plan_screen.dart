@@ -27,7 +27,7 @@ class WeakDietMealPlanScreen extends StatelessWidget {
     ];
 
     return Scaffold(
-      backgroundColor: AppColor.appBackgroundColor,
+
       appBar: const TransparentAppBar(),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -36,6 +36,7 @@ class WeakDietMealPlanScreen extends StatelessWidget {
             padding: EdgeInsets.symmetric(
               horizontal: AppSizer.horizontal22,
               vertical: AppSizer.vertical10,
+
             ),
             child: MyManropeText(
               text: "First Week Diet Meal Plan",

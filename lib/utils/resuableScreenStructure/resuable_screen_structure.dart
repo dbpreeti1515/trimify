@@ -22,7 +22,6 @@ class ReusableScreenStructure extends StatelessWidget {
     this.appBar,
     this.backgroundImage = 'assets/backGroundImages/forgotPassword.png',
   });
-
   @override
   Widget build(BuildContext context) {
     // SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
@@ -37,6 +36,7 @@ class ReusableScreenStructure extends StatelessWidget {
             backgroundImage!,
             fit: BoxFit.cover,
           ),
+
         ),
         Scaffold(
           backgroundColor: Colors.transparent,

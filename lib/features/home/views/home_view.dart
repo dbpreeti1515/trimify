@@ -3,6 +3,7 @@ import 'package:desa/features/home/views/widgets/Info_card.dart';
 import 'package:desa/features/home/views/widgets/custome_listTile.dart';
 import 'package:desa/features/home/views/widgets/dietSummeryList.dart';
 import 'package:desa/features/home/views/widgets/water_intake_circle.dart';
+import 'package:desa/features/static/bottomNavigationBar/controllers/bottom_navigation_bar_controller.dart';
 import 'package:desa/utils/components/buttons/customeElevatedButton.dart';
 import 'package:desa/utils/components/container/customeContiner.dart';
 import 'package:desa/utils/components/text/app_text.dart';
@@ -28,11 +29,13 @@ class HomeView extends StatelessWidget {
     final size = MediaQuery.of(context).size;
     final height = size.height;
     final width = size.width;
-
     final spacer = SizedBox(height: height * 0.03);
 
+
     return Scaffold(
+
       appBar: _buildAppBar(width, height),
+
       body: ListView(
         padding: EdgeInsets.symmetric(
           vertical: height * 0.02,
@@ -40,7 +43,6 @@ class HomeView extends StatelessWidget {
         ),
         physics: const BouncingScrollPhysics(),
         children: [
-          SizedBox(height: height * 0.01),
           _buildMotivationCard(width, height),
           spacer,
           _buildDietSummaryCard(width, height, context),
@@ -58,43 +60,55 @@ class HomeView extends StatelessWidget {
     );
   }
 
-  AppBar _buildAppBar(double width, double height) {
+  AppBar _buildAppBar(double width, double height, BuildContext context) {
     return AppBar(
       elevation: 3,
       backgroundColor: Colors.white,
       surfaceTintColor: AppColor.appBackgroundColor,
       shadowColor: Colors.grey.withOpacity(0.2),
       automaticallyImplyLeading: false,
-      title: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          MySofiaSansText(
-            text: AppStrings.helloText.toUpperCase(),
-            fontSize: AppSizer.fontSize17,
-            height: height * 0.001,
-            fontWeight: FontWeight.w800,
-          ),
-          SizedBox(height: AppSizer.height * 0.005),
-          MyManropeText(
-            text: AppStrings.greeting,
-            color: AppColor.greyTextColor,
-            fontWeight: FontWeight.w600,
-            fontSize: AppSizer.fontSize12,
-          ),
-        ],
+      title: InkWell(
+        onTap: () {
+          Get.find<BottomNavigationBarController>().selectedIndex.value = 4;
+        },
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            MySofiaSansText(
+              text: AppStrings.helloText.toUpperCase(),
+              fontSize: AppSizer.fontSize17,
+              height: height * 0.001,
+              fontWeight: FontWeight.w800,
+            ),
+            SizedBox(height: AppSizer.height * 0.005),
+            MyManropeText(
+              text: AppStrings.greeting,
+              color: AppColor.greyTextColor,
+              fontWeight: FontWeight.w600,
+              fontSize: AppSizer.fontSize12,
+            ),
+          ],
+        ),
       ),
       leadingWidth: width * 0.155,
       toolbarHeight: AppSizer.appBarHeight,
-      leading: Padding(
-        padding: EdgeInsets.only(left: width * 0.045),
-        child: SvgPicture.asset(
-          AppSvg.profileIcon,
-          fit: BoxFit.contain,
+      leading: InkWell(
+        onTap: () {
+          Get.find<BottomNavigationBarController>().selectedIndex.value = 4;
+        },
+        child: Padding(
+          padding: EdgeInsets.only(left: width * 0.045),
+          child: SvgPicture.asset(
+            AppSvg.profileIcon,
+            fit: BoxFit.contain,
+          ),
         ),
       ),
       actions: [
         IconButton(
-          onPressed: () {},
+          onPressed: () {
+            context.push(AppRoutes.NOTIFICATION_SCREEN);
+          },
           icon: SvgPicture.asset(AppSvg.notificationIcon),
         ),
         SizedBox(width: width * 0.015),
@@ -348,8 +362,9 @@ class HomeView extends StatelessWidget {
             _buildCalmCornerDetails(width, height, context),
             Image.asset(
               AppSvg.homeBanner2,
-              height: height * 0.19,
-              fit: BoxFit.fill,
+              width: width * 0.48,
+              // height: height * 0.185,
+              fit: BoxFit.cover,
             ),
           ],
         ),

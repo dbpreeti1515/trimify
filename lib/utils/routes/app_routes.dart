@@ -27,6 +27,7 @@ abstract class AppRoutes {
   static const TERMS_AND_CONDITION_SCREEN = '/terms-and-condition-screen';
   static const DISCOVER_MORE_SCREEN = '/discover-more-screen';
   static const NUTRITION_INSIGHTS_DETAIL_SCREEN = '/nutrition-insights-detail-screen';
+  static const NOTIFICATION_SCREEN = '/notification-screen';
 
   // -- Fitness
   static const fitnessCategoriesScreen = "/fitnessCategoriesScreen";

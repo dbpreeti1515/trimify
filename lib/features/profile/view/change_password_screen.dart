@@ -14,6 +14,7 @@ class ChangePasswordScreen extends StatelessWidget {
     return ReusableScreenStructure(
         title: 'Change Password',
         description: 'Secure your account by updating your password regularly.',
+
         bodyContent: Column(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
@@ -48,6 +49,7 @@ class ChangePasswordScreen extends StatelessWidget {
               horizontalPadding: AppSizer.width * 0.08,
             )
           ],
+
         ));
 
     //   Stack(

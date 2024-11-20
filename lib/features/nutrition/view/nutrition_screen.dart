@@ -1,6 +1,8 @@
 import 'package:desa/features/nutrition/controller/nutrition_controller.dart';
 import 'package:desa/utils/cards/search_meal_card.dart';
 import 'package:desa/utils/components/headings/heading_subheading_widget.dart';
+import 'package:desa/utils/constants/app_strings.dart';
+import 'package:desa/utils/constants/app_svg.dart';
 import 'package:desa/utils/customeDropDown/custome_dropDown.dart';
 import 'package:desa/utils/components/text/app_text.dart';
 import 'package:desa/utils/components/textfields/search_text_fielt.dart';
@@ -12,271 +14,536 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 
-class NutritionScreen extends StatelessWidget {
-  const NutritionScreen({super.key});
+  class NutritionScreen extends StatelessWidget {
+    const NutritionScreen({super.key});
 
-  @override
-  Widget build(BuildContext context) {
-    final controller = Get.put(NutritionController());
-    final width = MediaQuery.sizeOf(context).width;
-
-    return Scaffold(
-      appBar: AppBar(
+    @override
+    Widget build(BuildContext context) {
+      final controller = Get.put(NutritionController());
+      final width = MediaQuery.sizeOf(context).width;
+      return Scaffold(
+         appBar: AppBar(
         toolbarHeight: 0,
         backgroundColor: AppColor.appBackgroundColor,
         surfaceTintColor: AppColor.appBackgroundColor,
       ),
-      body: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          // Back
-          Obx(
-            () => Padding(
-              padding: EdgeInsets.only(top: AppSizer.height * 0.02),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.start,
-                children: [
-                  controller.isSearchFocused.value
-                      ? IconButton(
-                          icon: Icon(
-                            Icons.arrow_back_ios_new,
-                            size: width * 0.045,
-                          ),
-                          onPressed: () {
-                            controller.onSearchFocusLost();
-                          },
-                        )
-                      : const SizedBox(),
-                ],
+        body: SafeArea(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              _buildBackButton(controller, width),
+              _buildHeadingSection(controller),
+              _buildSearchField(controller),
+              SizedBox(height: AppSizer.height * 0.01),
+              _buildMainContent(controller, width, context),
+            ],
+          ),
+        ),
+      );
+    }
+
+    Widget _buildBackButton(NutritionController controller, double width) {
+      return Obx(
+        () => Padding(
+          padding: EdgeInsets.only(top: AppSizer.height * 0.02),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.start,
+            children: [
+              if (controller.isSearchFocused.value)
+                IconButton(
+                  icon: Icon(
+                    Icons.arrow_back_ios_new,
+                    size: width * 0.045,
+                  ),
+                  onPressed: controller.onSearchFocusLost,
+                ),
+            ],
+          ),
+        ),
+      );
+    }
+
+    Widget _buildHeadingSection(NutritionController controller) {
+      return Obx(
+        () => Padding(
+          padding: EdgeInsets.only(
+            top: controller.isSearchFocused.value ? 1.5 : AppSizer.vertical10,
+            left: AppSizer.horizontal15,
+            right: AppSizer.horizontal15,
+          ),
+          child: controller.isSearchFocused.value
+              ? const SizedBox()
+              : FadeTransition(
+                  opacity: controller.fadeAnimation,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const HeadingSubheadingWidget(
+                        heading: AppStrings.nutritionHeading,
+                        subHeading:
+                            AppStrings.nutritionSubHeading
+                      ),
+                      SizedBox(height: AppSizer.height * 0.03),
+                    ],
+                  ),
+                ),
+        ),
+      );
+    }
+
+    Widget _buildSearchField(NutritionController controller) {
+      return SizedBox(
+        height: AppSizer.height * 0.066,
+        child: Padding(
+          padding: EdgeInsets.symmetric(horizontal: AppSizer.horizontal15),
+          child: Stack(
+            children: [
+              AnimatedBuilder(
+                animation: controller.positionAnimation,
+                builder: (context, child) {
+                  return Obx(() => Positioned(
+                        top: controller.isSearchFocused.value
+                            ? AppSizer.height * controller.positionAnimation.value
+                            : 0,
+                        left: 0,
+                        right: 0,
+                        child: child!,
+                      ));
+                },
+                child: Obx(
+                  () => MySearchTextFeild(
+                    hintText: controller.isSearchFocused.value
+                        ? AppStrings.searchHintFocused
+                        : AppStrings.searchHintDefault,
+                    onTap: controller.onSearchTap,
+                    prifix: Padding(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: AppSizer.width * 0.025,
+                      ),
+                      child: SvgPicture.asset(
+                       AppSvg.searchIcon,
+                        width: AppSizer.width * 0.01,
+                        height: AppSizer.height * 0.025,
+                      ),
+                    ),
+                    onChange: (value) {},
+                    suffix: controller.isSearchFocused.value
+                        ? CustomDropdown(
+                            items: const [AppStrings.mealBreakfast, AppStrings.mealLunch, AppStrings.mealDinner],
+                            selectedValue: controller.selectedMealType.value,
+                            onSelected: controller.updateMealType,
+                          )
+                        : const SizedBox(),
+                  ),
+                ),
               ),
+            ],
+          ),
+        ),
+      );
+    }
+
+
+    Widget _buildMainContent(
+      NutritionController controller,
+      double width,
+      BuildContext context,
+    ) {
+      return Obx(
+        () => controller.isSearchFocused.value
+            ? _buildSearchResults(controller)
+            : _buildGridContent(controller, width, context),
+      );
+    }
+
+    Widget _buildSearchResults(NutritionController controller) {
+      return Expanded(
+        child: Padding(
+          padding: EdgeInsets.symmetric(
+            horizontal: AppSizer.horizontal15,
+          ),
+          child: ListView.builder(
+            itemCount: 10,
+            itemBuilder: (context, index) {
+              return SearchMealCard(
+                title: 'trilok',
+                imageUrl: '',
+                calories: '20',
+                carbs: '20',
+                description:
+                    'dfsdfdgggdgdgdfgddsfsd dsfdsds dssdfsdfdsfds sd fsddfgdfgsz s fd bdf bdfbdfb',
+                fats: '20',
+                protein: '20',
+                onTap: () {
+                  context.push(AppRoutes.FOOD_RECIPES_DETAIL_SCREEN);
+                },
+                onChange: (value) {
+                  print(value);
+                },
+              );
+            },
+          ),
+        ),
+      );
+    }
+
+    Widget _buildGridContent(
+      NutritionController controller,
+      double width,
+      BuildContext context,
+    ) {
+      return Expanded(
+        child: FadeTransition(
+          opacity: controller.fadeAnimation,
+          child: SingleChildScrollView(
+            child: Padding(
+              padding: EdgeInsets.symmetric(
+                vertical: AppSizer.height * 0.018,
+                horizontal: AppSizer.horizontal15,
+              ),
+              child: _buildGridInfoCards(width, AppSizer.height, context),
             ),
           ),
-          // -- Heading
-          Obx(
-            () => Padding(
-              padding: EdgeInsets.only(
-                top: controller.isSearchFocused.value
-                    ? 1.5
-                    : AppSizer.vertical10,
-                left: AppSizer.horizontal15,
-                right: AppSizer.horizontal15,
+        ),
+      );
+    }
+
+    Widget _buildGridInfoCards(
+      double width,
+      double height,
+      BuildContext context,
+    ) {
+      return GridView.builder(
+        physics: const NeverScrollableScrollPhysics(),
+        shrinkWrap: true,
+        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+          crossAxisCount: 2,
+          crossAxisSpacing: width * 0.05,
+          mainAxisSpacing: height * 0.022,
+          childAspectRatio: width / (height * 0.32),
+        ),
+        itemCount: 16,
+        itemBuilder: (context, index) {
+          return InkWell(
+            onTap: () {
+              context.push(AppRoutes.NUTRITION_PROGRAM_SCREEN);
+            },
+            child: Container(
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(AppSizer.width * 0.025),
               ),
-              child: Obx(
-                () => controller.isSearchFocused.value
-                    ? const SizedBox()
-                    : FadeTransition(
-                        opacity: controller.fadeAnimation,
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            const HeadingSubheadingWidget(
-                              heading: 'Eat Smart, Drink Smart',
-                              subHeading:
-                                  'Optimise your nutrition and hydration for a healthier you.',
-                            ),
-                            SizedBox(height: AppSizer.height * 0.03),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(AppSizer.width * 0.025),
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    Image.asset(
+                      'assets/tempicons/image.png',
+                      fit: BoxFit.cover,
+                    ),
+                    Container(
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.bottomCenter,
+                          end: Alignment.topCenter,
+                          colors: [
+                            AppColor.primaryColor1.withOpacity(0.9),
+                            AppColor.primaryColor1.withOpacity(0.5),
+                            Colors.transparent,
                           ],
                         ),
                       ),
-              ),
-            ),
-          ),
-
-          // -- TextField to seach
-          SizedBox(
-            height: AppSizer.height * 0.066,
-            child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: AppSizer.horizontal15),
-              child: Stack(
-                children: [
-                  AnimatedBuilder(
-                      animation: controller.positionAnimation,
-                      builder: (context, child) {
-                        return Obx(() => Positioned(
-                              top: controller.isSearchFocused.value
-                                  ? AppSizer.height *
-                                      controller.positionAnimation.value
-                                  : 0,
-                              left: 0,
-                              right: 0,
-                              child: child!,
-                            ));
-                      },
-                      child: Obx(
-                        () => MySearchTextFeild(
-                          hintText: controller.isSearchFocused.value
-                              ? "Search products..."
-                              : 'Search for food, meals, or ingredients...',
-                          onTap: controller.onSearchTap,
-                          prifix: Padding(
-                            padding: EdgeInsets.symmetric(
-                              horizontal: AppSizer.width * 0.025,
-                            ),
-                            child: SvgPicture.asset(
-                              'assets/nutritionIcons/searchIcon.svg',
-                              width: AppSizer.width * 0.01,
-                              height: AppSizer.height * 0.025,
-                            ),
-                          ),
-                          onChange: (value) {},
-                          suffix: Obx(
-                            () => controller.isSearchFocused.value
-                                ? CustomDropdown(
-                                    items: ['Breakfast', 'Lunch', 'Dinner'],
-                                    selectedValue:
-                                        controller.selectedMealType.value,
-                                    onSelected: controller.updateMealType,
-                                  )
-                                : const SizedBox(), // Use an empty SizedBox instead of null
-                          ),
-                        ),
-                      )),
-                ],
-              ),
-            ),
-          ),
-
-          SizedBox(height: AppSizer.height * 0.01),
-          // -- Main Content
-          Obx(
-            () => controller.isSearchFocused.value
-                ? Expanded(
-                    child: Padding(
-                      padding: EdgeInsets.only(
-                        left: AppSizer.horizontal15,
-                        right: AppSizer.horizontal15,
-                      ),
-                      child: ListView.builder(
-                        itemCount: 10,
-                        itemBuilder: (context, index) {
-                          return SearchMealCard(
-                            title: 'trilok',
-                            imageUrl: '',
-                            calories: '20',
-                            carbs: '20',
-                            description:
-                                'dfsdfdgggdgdgdfgddsfsd dsfdsds dssdfsdfdsfds sd fsddfgdfgsz s fd bdf bdfbdfb',
-                            fats: '20',
-                            protein: '20',
-                            onTap: () {
-                              context
-                                  .push(AppRoutes.FOOD_RECIPES_DETAIL_SCREEN);
-                            },
-                            onChange: (value) {
-                              print(value);
-                            },
-                            // onValueSelected: (value) {},
-                          );
-                        },
-                      ),
                     ),
-                  )
-                : Expanded(
-                    child: FadeTransition(
-                      opacity: controller.fadeAnimation,
-                      child: SingleChildScrollView(
-                        child: Padding(
-                          padding: EdgeInsets.symmetric(
-                              vertical: AppSizer.height * 0.018,
-                              horizontal: AppSizer.horizontal15),
-                          child: _buildGridInfoCards(
-                              AppSizer.width, AppSizer.height, context),
+
+                    Positioned(
+                      left: width * 0.03,
+                      right: width * 0.03,
+                      bottom: height * 0.015,
+                      child: SizedBox(
+                        width: width * 0.4,
+                        child: MySofiaSansText(
+                          text: '8-week weight loss program',
+                          color: Colors.white,
+                          maxLines: 2,
+                          fontSize: AppSizer.fontSize16,
                         ),
                       ),
                     ),
-                  ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  // PreferredSizeWidget? _buildAppBar(NutritionController controller) {
-  //   return Obx(()=>controller.isSearchFocused.value
-  //       ? AppBar(
-  //     backgroundColor: AppColor.appBackgroundColor,
-  //     elevation: 0,
-  //     shadowColor: Colors.transparent,
-  //     surfaceTintColor: AppColor.appBackgroundColor,
-  //     leading: IconButton(
-  //       icon: Icon(
-  //         Icons.arrow_back_ios_new_rounded,
-  //         size: AppSizer.width * 0.04,
-  //       ),
-  //       onPressed: controller.onSearchFocusLost,
-  //     ),
-  //   )
-  //       : null;);
-  // }
-
-  Widget _buildGridInfoCards(
-      double width, double height, BuildContext context) {
-    return GridView.builder(
-      physics: const NeverScrollableScrollPhysics(),
-      shrinkWrap: true,
-      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 2,
-        crossAxisSpacing: width * 0.05,
-        mainAxisSpacing: height * 0.022,
-        childAspectRatio: width / (height * 0.32),
-      ),
-      itemCount: 16,
-      itemBuilder: (context, index) {
-        return InkWell(
-          onTap: () {
-            context.push(AppRoutes.NUTRITION_PROGRAM_SCREEN);
-          },
-          child: Container(
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(AppSizer.width * 0.025),
-            ),
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(AppSizer.width * 0.025),
-              child: Stack(
-                fit: StackFit.expand,
-                children: [
-                  // Background Image
-                  Image.asset(
-                    'assets/tempicons/image.png',
-                    fit: BoxFit.cover,
-                  ),
-                  // Gradient Overlay
-                  Container(
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        begin: Alignment.bottomCenter,
-                        end: Alignment.topCenter,
-                        colors: [
-                          AppColor.primaryColor1.withOpacity(0.9),
-                          AppColor.primaryColor1.withOpacity(0.5),
-                          Colors.transparent,
-                        ],
-                      ),
-                    ),
-                  ),
-                  // Text or Icons on Top
-                  Positioned(
-                    left: width * 0.03,
-                    right: width * 0.03,
-                    bottom: height * 0.015,
-                    child: SizedBox(
-                      width: width * 0.4,
-                      child: MySofiaSansText(
-                        text: '8-week weight loss program',
-                        color: Colors.white,
-                        maxLines: 2,
-                        fontSize: AppSizer.fontSize16,
-                      ),
-                    ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
-          ),
-        );
-      },
-    );
+          );
+        },
+      );
+    }
   }
+
+// class NutritionScreen extends StatelessWidget {
+//   const NutritionScreen({super.key});
+//
+//   @override
+//   Widget build(BuildContext context) {
+//     final controller = Get.put(NutritionController());
+//     final width = MediaQuery.sizeOf(context).width;
+//
+//     return Scaffold(
+//       body: SafeArea(
+//         child: Column(
+//           crossAxisAlignment: CrossAxisAlignment.start,
+//           children: [
+//             // Back
+//             Obx(
+//               () => Padding(
+//                 padding: EdgeInsets.only(top: AppSizer.height * 0.02),
+//                 child: Row(
+//                   mainAxisAlignment: MainAxisAlignment.start,
+//                   children: [
+//                     controller.isSearchFocused.value
+//                         ? IconButton(
+//                             icon: Icon(
+//                               Icons.arrow_back_ios_new,
+//                               size: width * 0.045,
+//                             ),
+//                             onPressed: () {
+//                               controller.onSearchFocusLost();
+//                             },
+//                           )
+//                         : const SizedBox(),
+//                   ],
+//                 ),
+//               ),
+//             ),
+//             // -- Heading
+//             Obx(
+//               () => Padding(
+//                 padding: EdgeInsets.only(
+//                   top: controller.isSearchFocused.value
+//                       ? 1.5
+//                       : AppSizer.vertical10,
+//                   left: AppSizer.horizontal15,
+//                   right: AppSizer.horizontal15,
+//                 ),
+//                 child: Obx(
+//                   () => controller.isSearchFocused.value
+//                       ? const SizedBox()
+//                       : FadeTransition(
+//                           opacity: controller.fadeAnimation,
+//                           child: Column(
+//                             crossAxisAlignment: CrossAxisAlignment.start,
+//                             children: [
+//                               const HeadingSubheadingWidget(
+//                                 heading: 'Eat Smart, Drink Smart',
+//                                 subHeading:
+//                                     'Optimise your nutrition and hydration for a healthier you.',
+//                               ),
+//                               SizedBox(height: AppSizer.height * 0.03),
+//                             ],
+//                           ),
+//                         ),
+//                 ),
+//               ),
+//             ),
+//
+//             // -- TextField to seach
+//             SizedBox(
+//               height: AppSizer.height * 0.066,
+//               child: Padding(
+//                 padding:
+//                     EdgeInsets.symmetric(horizontal: AppSizer.horizontal15),
+//                 child: Stack(
+//                   children: [
+//                     AnimatedBuilder(
+//                         animation: controller.positionAnimation,
+//                         builder: (context, child) {
+//                           return Obx(() => Positioned(
+//                                 top: controller.isSearchFocused.value
+//                                     ? AppSizer.height *
+//                                         controller.positionAnimation.value
+//                                     : 0,
+//                                 left: 0,
+//                                 right: 0,
+//                                 child: child!,
+//                               ));
+//                         },
+//                         child: Obx(
+//                           () => MySearchTextFeild(
+//                             hintText: controller.isSearchFocused.value
+//                                 ? "Search products..."
+//                                 : 'Search for food, meals, or ingredients...',
+//                             onTap: controller.onSearchTap,
+//                             prifix: Padding(
+//                               padding: EdgeInsets.symmetric(
+//                                 horizontal: AppSizer.width * 0.025,
+//                               ),
+//                               child: SvgPicture.asset(
+//                                 'assets/nutritionIcons/searchIcon.svg',
+//                                 width: AppSizer.width * 0.01,
+//                                 height: AppSizer.height * 0.025,
+//                               ),
+//                             ),
+//                             onChange: (value) {},
+//                             suffix: Obx(
+//                               () => controller.isSearchFocused.value
+//                                   ? CustomDropdown(
+//                                       items: ['Breakfast', 'Lunch', 'Dinner'],
+//                                       selectedValue:
+//                                           controller.selectedMealType.value,
+//                                       onSelected: controller.updateMealType,
+//                                     )
+//                                   : const SizedBox(), // Use an empty SizedBox instead of null
+//                             ),
+//                           ),
+//                         )),
+//                   ],
+//                 ),
+//               ),
+//             ),
+//
+//             SizedBox(height: AppSizer.height * 0.01),
+//             // -- Main Content
+//             Obx(
+//               () => controller.isSearchFocused.value
+//                   ? Expanded(
+//                       child: Padding(
+//                         padding: EdgeInsets.only(
+//                           left: AppSizer.horizontal15,
+//                           right: AppSizer.horizontal15,
+//                         ),
+//                         child: ListView.builder(
+//                           itemCount: 10,
+//                           itemBuilder: (context, index) {
+//                             return SearchMealCard(
+//                               title: 'trilok',
+//                               imageUrl: '',
+//                               calories: '20',
+//                               carbs: '20',
+//                               description:
+//                                   'dfsdfdgggdgdgdfgddsfsd dsfdsds dssdfsdfdsfds sd fsddfgdfgsz s fd bdf bdfbdfb',
+//                               fats: '20',
+//                               protein: '20',
+//                               onTap: () {
+//                                 context
+//                                     .push(AppRoutes.FOOD_RECIPES_DETAIL_SCREEN);
+//                               },
+//                               onChange: (value) {
+//                                 print(value);
+//                               },
+//                               // onValueSelected: (value) {},
+//                             );
+//                           },
+//                         ),
+//                       ),
+//                     )
+//                   : Expanded(
+//                       child: FadeTransition(
+//                         opacity: controller.fadeAnimation,
+//                         child: SingleChildScrollView(
+//                           child: Padding(
+//                             padding: EdgeInsets.symmetric(
+//                                 vertical: AppSizer.height * 0.018,
+//                                 horizontal: AppSizer.horizontal15),
+//                             child: _buildGridInfoCards(
+//                                 AppSizer.width, AppSizer.height, context),
+//                           ),
+//                         ),
+//                       ),
+//                     ),
+//             ),
+//           ],
+//         ),
+//       ),
+//     );
+//   }
+//
+//
+//   Widget _buildGridInfoCards(
+//       double width, double height, BuildContext context) {
+//     return GridView.builder(
+//       physics: const NeverScrollableScrollPhysics(),
+//       shrinkWrap: true,
+//       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+//         crossAxisCount: 2,
+//         crossAxisSpacing: width * 0.05,
+//         mainAxisSpacing: height * 0.022,
+//         childAspectRatio: width / (height * 0.32),
+//       ),
+//       itemCount: 16,
+//       itemBuilder: (context, index) {
+//         return InkWell(
+//           onTap: () {
+//             context.push(AppRoutes.NUTRITION_PROGRAM_SCREEN);
+//           },
+//           child: Container(
+//             decoration: BoxDecoration(
+//               borderRadius: BorderRadius.circular(AppSizer.width * 0.025),
+//             ),
+//             child: ClipRRect(
+//               borderRadius: BorderRadius.circular(AppSizer.width * 0.025),
+//               child: Stack(
+//                 fit: StackFit.expand,
+//                 children: [
+//                   // Background Image
+//                   Image.asset(
+//                     'assets/tempicons/image.png',
+//                     fit: BoxFit.cover,
+//                   ),
+//                   // Gradient Overlay
+//                   Container(
+//                     decoration: BoxDecoration(
+//                       gradient: LinearGradient(
+//                         begin: Alignment.bottomCenter,
+//                         end: Alignment.topCenter,
+//                         colors: [
+//                           AppColor.primaryColor1.withOpacity(0.9),
+//                           AppColor.primaryColor1.withOpacity(0.5),
+//                           Colors.transparent,
+//                         ],
+//                       ),
+//                     ),
+//                   ),
+//                   // Text or Icons on Top
+//                   Positioned(
+//                     left: width * 0.03,
+//                     right: width * 0.03,
+//                     bottom: height * 0.015,
+//                     child: SizedBox(
+//                       width: width * 0.4,
+//                       child: MySofiaSansText(
+//                         text: '8-week weight loss program',
+//                         color: Colors.white,
+//                         maxLines: 2,
+//                         fontSize: AppSizer.fontSize16,
+//                       ),
+//                     ),
+//                   ),
+//                 ],
+//               ),
+//             ),
+//           ),
+//         );
+//       },
+//     );
+//   }
+//
+// }
+// PreferredSizeWidget? _buildAppBar(NutritionController controller) {
+//   return Obx(()=>controller.isSearchFocused.value
+//       ? AppBar(
+//     backgroundColor: AppColor.appBackgroundColor,
+//     elevation: 0,
+//     shadowColor: Colors.transparent,
+//     surfaceTintColor: AppColor.appBackgroundColor,
+//     leading: IconButton(
+//       icon: Icon(
+//         Icons.arrow_back_ios_new_rounded,
+//         size: AppSizer.width * 0.04,
+//       ),
+//       onPressed: controller.onSearchFocusLost,
+//     ),
+//   )
+//       : null;);
+// }
 
 // Widget _buildGridInfoCards(
 //     double width, double height, BuildContext context) {
@@ -448,8 +715,6 @@ class NutritionScreen extends StatelessWidget {
 //     },
 //   );
 // }
-}
-
 // class NutritionScreen extends StatefulWidget {
 //   const NutritionScreen({super.key});
 //

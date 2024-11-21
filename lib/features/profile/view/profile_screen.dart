@@ -206,7 +206,7 @@ class ProfileScreen extends StatelessWidget {
                       ),
                       CustomeLogOutButton(
                           text: 'LogOut',
-                          onPressed: () {},
+                          onPressed: () => context.go(AppRoutes.LOGIN_SCREEN),
                           transparent: true,
                           icon: SvgPicture.asset(
                             'assets/profileIcons/logout-box-line.svg',

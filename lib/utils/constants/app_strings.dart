@@ -3,20 +3,25 @@ class AppStrings {
   static const String helloText = 'Hello Omaid';
   static const String greeting = 'Have a good day!';
   static const String motivationTitle = "Today's Motivation";
-  static const String motivationText = 'Stay strong, because you are stronger than you think.';
+  static const String motivationText =
+      'Stay strong, because you are stronger than you think.';
   static const String dietSummaryTitle = "Today's Diet Summary";
-  static const String dietSummarySubtitle = 'Overview of Your Meals and Nutrients Today';
+  static const String dietSummarySubtitle =
+      'Overview of Your Meals and Nutrients Today';
   static const String viewReport = 'View Report';
   static const String waterMonitorTitle = 'Water Monitor';
   static const String waterMonitorSubtitle =
       'Monitor your water intake throughout the day and reach your hydration goals.';
   static const String exerciseRoutineTitle = 'Your Exercise Routine';
-  static const String exerciseRoutineSubtitle = 'Explore all your assigned exercises';
+  static const String exerciseRoutineSubtitle =
+      'Explore all your assigned exercises';
   static const String calmCornerTitle = 'Calm Corner';
-  static const String calmCornerSubtitle = 'A 10-mins Sessions for today’s mood';
+  static const String calmCornerSubtitle =
+      'A 10-mins Sessions for today’s mood';
   static const String calmCornerSessions = '6 Sessions';
   static const String discoverMoreTitle = 'Discover More';
-  static const String discoverMoreSubtitle = 'Overview of Your Meals and Nutrients Today';
+  static const String discoverMoreSubtitle =
+      'Overview of Your Meals and Nutrients Today';
   static const String recordWaterButtonText = 'Record water';
   static const String startButtonText = 'Start';
 
@@ -27,7 +32,8 @@ class AppStrings {
   static const String fitzone = "FitZone";
   static const String fitzoneHeading =
       "Push your limits with Personalized workouts designed to build strength and endurance.";
-  static const String fitzoneTitle = "Unleash your power and fuel your fitness journey.";
+  static const String fitzoneTitle =
+      "Unleash your power and fuel your fitness journey.";
   static const String calmCorner = "Calm Corner";
   static const String calmCornerHeading =
       "Unwind and recharge with soothing meditation sessions for a peaceful mind.";
@@ -58,7 +64,6 @@ class AppStrings {
   static const String dietMealPlanSubheading =
       "Balanced meals and easy-to-follow recipes for lasting results.";
 
-
   // Nutrition Screen Strings
   static const String nutritionHeading = 'Eat Smart, Drink Smart';
   static const String nutritionSubHeading =
@@ -69,6 +74,13 @@ class AppStrings {
   static const String mealBreakfast = 'Breakfast';
   static const String mealLunch = 'Lunch';
   static const String mealDinner = 'Dinner';
+
+  // -- Internet
+  static const String noInternetMessage =
+      "You are currently offline. Please check your internet connection and try again.";
+  static const String noInternetTitle = "No Internet Connection";
+  static const String noInternetSubTitle =
+      "You are currently offline. Please check your internet connection and try again.";
 }
 
 // class AppStrings {

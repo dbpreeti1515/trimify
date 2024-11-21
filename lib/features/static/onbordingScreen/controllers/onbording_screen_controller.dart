@@ -1,3 +1,4 @@
+import 'package:desa/data/datasources/local/user_prefrence.dart';
 import 'package:desa/utils/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -22,13 +23,15 @@ class OnboardingScreenController extends GetxController {
   // Navigate too next page
   void nextPage(BuildContext context) {
     if (currentIndex.value == 2) {
-      // Get.toNamed(Routes.LOGIN_SCREEN);
+      final prefs = UserPreferences();
+      prefs.setIsFirstTime(false);
       context.go(AppRoutes.LOGIN_SCREEN);
-
     } else {
       currentIndex.value = currentIndex.value + 1;
       pageController.nextPage(
-          duration: const Duration(milliseconds: 450), curve: Curves.ease);
+        duration: const Duration(milliseconds: 450),
+        curve: Curves.ease,
+      );
     }
   }
 

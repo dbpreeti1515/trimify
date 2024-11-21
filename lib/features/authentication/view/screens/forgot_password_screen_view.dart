@@ -1,7 +1,7 @@
 import 'package:desa/utils/components/buttons/customeElevatedButton.dart';
 import 'package:desa/utils/components/textfields/customeTextField.dart';
-import 'package:desa/utils/constants/app_sizer.dart';
 import 'package:desa/utils/resuableScreenStructure/resuable_screen_structure.dart';
+import 'package:desa/utils/validators/validators.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -14,25 +14,26 @@ class ForgotPasswordScreenView extends StatelessWidget {
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
-    final controller = Get.put(ForgotPasswordScreenController());
+    final controller = Get.put(ForgotPasswordController());
     return ReusableScreenStructure(
         title: "Reset Password",
         description:
             'Enter your email to receive instructions for resetting your password.',
         bodyContent: Column(
           children: [
-            MyTextFeild(
-              controller: controller.emailController,
-              hintText: 'Enter Email',
-              validator: 'Email', // Consider adding validation logic
+            Form(
+              key: controller.formKey,
+              child: NewMyTextFeild(
+                controller: controller.email,
+                hintText: 'Enter Email',
+                validator: Validator.validateEmail,
+              ),
             ),
-            SizedBox(
-              height: height * 0.035,
-            ),
+            SizedBox(height: height * 0.035),
             Center(
               child: CustomeButton(
                 text: 'Send Reset Link',
-                onPressed: () {},
+                onPressed: () => controller.resetPassword(context),
                 horizontalPadding: width * 0.1,
               ),
             ),

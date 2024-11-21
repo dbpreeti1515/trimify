@@ -6,16 +6,16 @@ import 'package:desa/utils/components/buttons/customeElevatedButton.dart';
 import 'package:desa/utils/components/text/app_text.dart';
 import 'package:desa/utils/components/textfields/customeTextField.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
 import 'package:go_router/go_router.dart';
-import '../../controllers/login_screen_controller.dart';
+import '../../controllers/auth_controller.dart';
 
 class LoginScreenView extends StatelessWidget {
-  LoginScreenView({super.key});
-
-  LoginScreenController controller = LoginScreenController();
+  const LoginScreenView({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final controller = AuthController();
     final size = MediaQuery.of(context).size;
     final height = size.height;
     final width = size.width;
@@ -27,22 +27,38 @@ class LoginScreenView extends StatelessWidget {
           children: [
             Padding(
               padding: EdgeInsets.symmetric(
-                  vertical: AppSizer.vertical10,
-                  horizontal: AppSizer.horizontal20),
+                vertical: AppSizer.vertical10,
+                horizontal: AppSizer.horizontal20,
+              ),
               child: Column(
                 children: [
                   SizedBox(height: height * 0.075),
                   _buildHeaderText(width),
                   SizedBox(height: height * 0.04),
-                  _buildLoginFields(),
+                  Form(
+                    key: controller.formkey,
+                    child: Column(
+                      children: [
+                        MyTextFeild(
+                          controller: controller.emailController,
+                          hintText: 'Enter Email',
+                          validator: 'Email',
+                        ),
+                        const SizedBox(height: 20),
+                        MyTextFeild(
+                          controller: controller.passwordController,
+                          hintText: 'Enter Password',
+                          validator: 'Password',
+                        ),
+                      ],
+                    ),
+                  ),
                   SizedBox(height: height * 0.015),
-                  _buildForgotPassword(),
+                  const ForgotPasswordWidget(),
                   SizedBox(height: height * 0.01),
                   CustomeButton(
                     text: 'Login',
-                    onPressed: () {
-                      context.go(AppRoutes.BOTTOM_NAVIGATION_BAR);
-                    },
+                    onPressed: () => controller.signIn(context),
                   ),
                 ],
               ),
@@ -82,29 +98,5 @@ class LoginScreenView extends StatelessWidget {
         ),
       ],
     );
-  }
-
-  // Private method for login fields to improve code modularity
-  Widget _buildLoginFields() {
-    return Column(
-      children: [
-        MyTextFeild(
-          controller: controller.emailController,
-          hintText: 'Enter Email',
-          validator: 'Email', // Consider adding validation logic
-        ),
-        const SizedBox(height: 20),
-        MyTextFeild(
-          controller: controller.passwordController,
-          hintText: 'Enter Password',
-          validator: 'Password', // Consider adding validation logic
-        ),
-      ],
-    );
-  }
-
-  // Private method for Forgot Password text
-  Widget _buildForgotPassword() {
-    return ForgotPasswordWidget();
   }
 }

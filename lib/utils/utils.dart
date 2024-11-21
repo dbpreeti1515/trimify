@@ -1,3 +1,5 @@
+import 'package:intl/intl.dart';
+
 class Utils {
   // Create a function named parseDuration which returns Duration by parsing the duration
   static Duration parseDuration(String duration) {
@@ -31,5 +33,21 @@ class Utils {
       result = "${twoDigitHours}h ${twoDigitMinutes}m";
     }
     return result;
+  }
+
+  static String formatDob(String apiDate) {
+    try {
+      // Parse the API date string into a DateTime object
+      DateTime parsedDate = DateTime.parse(apiDate);
+
+      // Format the date as "Month Day, Year"
+      String formattedDate = DateFormat('MMMM d, y').format(parsedDate);
+
+      return formattedDate;
+    } catch (e) {
+      // Handle any parsing errors
+      print("Error formatting date: $e");
+      return apiDate; // Return the original date if formatting fails
+    }
   }
 }

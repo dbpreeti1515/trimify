@@ -1,0 +1,183 @@
+import 'package:desa/data/datasources/local/user_prefrence.dart';
+import 'package:desa/features/authentication/models/user_model.dart';
+import 'package:desa/features/authentication/repositories/auth_repo.dart';
+import 'package:desa/features/static/bottomNavigationBar/controllers/bottom_navigation_bar_controller.dart';
+import 'package:desa/utils/extensions/extensions.dart';
+import 'package:desa/utils/routes/app_pages.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:get/get.dart';
+import 'package:get_storage/get_storage.dart';
+import 'package:go_router/go_router.dart';
+import 'package:loader_overlay/loader_overlay.dart';
+
+import '../../../utils/components/snackbar/app_snackbar.dart';
+
+class AuthController extends GetxController {
+  static AuthController get instance => Get.find();
+
+  // -- Variables
+  final deviceStorage = GetStorage();
+  final prefs = UserPreferences();
+  final _authRepo = AuthRepo();
+  final _user = User.empty().obs;
+
+  final emailController =
+      TextEditingController(text: "dbradhikaraghuvanshi@gmail.com");
+  final passwordController = TextEditingController(text: "Rajat@12345");
+  final formkey = GlobalKey<FormState>();
+
+  RxBool isSignInLoading = false.obs;
+  RxBool isLogoutLoading = false.obs;
+
+  RxBool isTNCAccepted = false.obs;
+
+  // -- Getters
+  User get user => _user.value;
+
+  // --------------------- Helper Functions ----------------------
+  void toggleTNCAccepted() {
+    isTNCAccepted.value = !isTNCAccepted.value;
+  }
+
+  void setUser(User u) {
+    _user.value = u;
+    _user.refresh();
+  }
+
+  void setSignInLoading(bool value) {
+    isSignInLoading.value = value;
+    isSignInLoading.refresh();
+  }
+
+  void setLogoutLoading(bool value) {
+    isLogoutLoading.value = value;
+    isLogoutLoading.refresh();
+  }
+
+  void onErrorHandler(Object? error, StackTrace stackTrace) {
+    ("$error $stackTrace").log("Auth Controller");
+  }
+
+  // --------------------- Screen Redirect ------------------------------
+  Future<void> screenRedirect(BuildContext context) async {
+    final isAuth = await authentication();
+    final isFirstTime = await prefs.getIsFirstTime();
+    if (isAuth) {
+      if (context.mounted) {
+        context.pushReplacement(AppRoutes.BOTTOM_NAVIGATION_BAR);
+      }
+    } else {
+      if (isFirstTime) {
+        if (context.mounted) {
+          context.pushReplacement(AppRoutes.ONBORDING_SCREEN);
+        }
+      } else {
+        if (context.mounted) context.pushReplacement(AppRoutes.LOGIN_SCREEN);
+      }
+    }
+  }
+
+  // --------------------- Authentication ------------------------------
+  Future<bool> authentication() async {
+    try {
+      final token = await prefs.getToken();
+      if (token == null || token.isEmpty) return false;
+      // -- Calling API for Sign Up
+      return await _authRepo.auth().then((value) {
+        ("Token Verified 🔥🔥🔥🔥🔥").log("Auth-Auth_Controller");
+        ("User: $value").log("User Data"); // Print User Data
+        prefs.printToken();
+        setUser(User.fromJson(value['data'])); // Set User Data
+        return true;
+      }).onError((error, stackTrace) {
+        onErrorHandler(error, stackTrace);
+        return false;
+      });
+    } catch (e) {
+      printError(info: "Catch Error: $e");
+      return false;
+    }
+  }
+
+  // --------------------- Sign In ------------------------------
+  Future<void> signIn(BuildContext context) async {
+    try {
+      // -- Form Validation
+      if (!formkey.currentState!.validate()) {
+        return;
+      }
+
+      context.loaderOverlay.show();
+
+      // -- Prepare Body
+      final body = {
+        "email": emailController.text,
+        "password": passwordController.text,
+        "device_token": "test1",
+      };
+
+      // -- Calling API for Sign In
+      await _authRepo.login(body).then((value) async {
+        setUser(User.fromJson(value['data'])); // Set User Data
+        print('==============================');
+        print(user.name);
+        await prefs.setToken(value['token']); // Save Token
+        await prefs.setUserId(value['data']['id'].toString());
+        if (context.mounted) {
+          context.pushReplacement(AppRoutes.BOTTOM_NAVIGATION_BAR);
+        }
+      });
+      // if (context.mounted) {
+      //   AppSnackBar.showSuccess(
+      //     context: context,
+      //     title: "Welcome Back!",
+      //     message: user.name ?? "Guest",
+      //   );
+      // }
+      emailController.clear();
+      passwordController.clear();
+    } catch (error, stackTrace) {
+      if (context.mounted) {
+        AppSnackBar.showError(
+          context: context,
+          title: "Oh Snap!",
+          message: error.toString(),
+        );
+      }
+      onErrorHandler(error, stackTrace);
+    } finally {
+      if (context.mounted) context.loaderOverlay.hide();
+    }
+  }
+
+  // ----------------- Logout ---------------------
+  Future<void> logout(BuildContext context) async {
+    try {
+      final body = {"device_token": "test"};
+      context.loaderOverlay.show();
+      await _authRepo.logout(body).then((value) async {
+        await prefs.clearAll(); // Clear All Data
+        if (context.mounted) {
+          AppSnackBar.showSuccess(
+            context: context,
+            title: "Success",
+            message: "User Logged Out Successfully",
+          );
+        }
+        // -- Remove the Navigation Menu Controller
+        // -- Bcause after logout if we again sign it was not having initial values
+        if (Get.isRegistered<BottomNavigationBarController>()) {
+          Get.delete<BottomNavigationBarController>();
+        }
+        if (context.mounted) context.pushReplacement(AppRoutes.LOGIN_SCREEN);
+      });
+    } catch (error, stackTrace) {
+      printError(info: "Catch Error: $error");
+      onErrorHandler(error, stackTrace);
+    } finally {
+      if (context.mounted) context.loaderOverlay.hide();
+    }
+  }
+}

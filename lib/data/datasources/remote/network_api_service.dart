@@ -5,7 +5,6 @@ import 'package:desa/utils/constants/enum.dart';
 import 'package:http/http.dart' as http;
 import 'package:image_picker/image_picker.dart';
 import '../local/user_prefrence.dart';
-import '../../../utils/components/snackbar/app_snackbar.dart';
 
 import '../../exceptions/app_exception.dart';
 import '../../../utils/extensions/extensions.dart';
@@ -34,6 +33,8 @@ class NetworkApiServices {
     Map<String, String>? queryParams,
   }) async {
     final uri = url;
+    print(uri);
+
     if (body != null) (body).log(uri.path);
     dynamic responseJson;
     final getHeader = await UserPreferences().getHeader();
@@ -69,8 +70,10 @@ class NetworkApiServices {
           await request.send().timeout(const Duration(seconds: 30));
       http.Response response = await http.Response.fromStream(streamedResponse);
       //  response.body.log(uri.path);
+      print(response.statusCode);
       responseJson = errorHandling(response);
       (response.statusCode).log(response.request!.url.path.toString());
+      print(responseJson);
       return responseJson;
     } on SocketException {
       throw FetchDataException("No Internet Connection");

@@ -11,8 +11,6 @@ class SplashScreenController extends GetxController {
       // Get.offAllNamed(Routes
       //     .ONBORDING_SCREEN); // Replace '/home' with the route to your home screen
       context.go(AppRoutes.ONBORDING_SCREEN);
-
     });
   }
-
 }

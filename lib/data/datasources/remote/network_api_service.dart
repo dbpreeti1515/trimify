@@ -78,11 +78,6 @@ class NetworkApiServices {
     } on SocketException {
       throw FetchDataException("No Internet Connection");
     } on TimeoutException {
-      // AppSnackBar.showError(
-      //   title: "Server Timeout",
-      //   message:
-      //       "We are unable to connect to the server. Please try again later.",
-      // );
       throw FetchDataException("Request timed out. Please try again later.");
     }
   }
@@ -151,12 +146,6 @@ class NetworkApiServices {
       final getHeader = await UserPreferences().getHeader();
       request.headers.addAll(getHeader);
     }
-    //  else {
-    //   request.headers.addAll({
-    //     'Accept': 'application/json',
-    //     'Content-Type': 'multipart/form-data',
-    //   });
-    // }
 
     if (file != null) {
       for (var entries in file.entries) {

@@ -1,5 +1,5 @@
 class AppUrls {
-  static const String _baseUrl = "";
+  static const String _baseUrl = "https://pragya.dbtechserver.online/desaconsulting/";
 
   static Uri setUrls(String uri) {
     return Uri.parse("$_baseUrl$uri");
@@ -17,4 +17,15 @@ class AppUrls {
   // -- Home
   static Uri getBanners = setUrls("/api/get-banners");
   static Uri getDashboardData = setUrls("/api/get-dashboard-data");
+  static Uri getBlogCategory = setUrls("api/blog-categories");
+
+
+
+  //Profile
+  static Uri getFAQ = setUrls("api/faqs");
+  static Uri getPages = setUrls("api/pages");
+
+
+
+
 }

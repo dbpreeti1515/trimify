@@ -1,7 +1,5 @@
-
+import 'package:desa/features/profile/view/about_app.dart';
 import 'package:desa/features/static/bottomNavigationBar/views/bottom_navigation_bar_view.dart';
-
-
 
 import 'package:desa/features/fitness/view/screens/fitness_categories_screen.dart';
 import 'package:desa/features/fitness/view/screens/fitness_category_screen.dart';
@@ -50,11 +48,11 @@ class AppGoRouter {
       _createRoute(AppRoutes.LOGIN_SCREEN, LoginScreenView()),
       _createRoute(AppRoutes.BOTTOM_NAVIGATION_BAR, BottomNavigationBarView()),
       _createRoute(
-          AppRoutes.FORGOT_PASSWORD_SCREEN, ForgotPasswordScreenView()),
+          AppRoutes.FORGOT_PASSWORD_SCREEN, const ForgotPasswordScreenView()),
       _createRoute(
-          AppRoutes.NUTRITION_PROGRAM_SCREEN, NutritionProgramScreen()),
-      _createRoute(AppRoutes.APPROVE_FOOD_SCREEN, ApproveFoodScreen()),
-      _createRoute(AppRoutes.NON_APPROVE_FOOD_SCREEN, NonApproveFoodScreen()),
+          AppRoutes.NUTRITION_PROGRAM_SCREEN, const NutritionProgramScreen()),
+      _createRoute(AppRoutes.APPROVE_FOOD_SCREEN, const ApproveFoodScreen()),
+      _createRoute(AppRoutes.NON_APPROVE_FOOD_SCREEN, const NonApproveFoodScreen()),
       GoRoute(
         path: AppRoutes.FOOD_DETAIL_SCREEN,
         pageBuilder: (context, state) {
@@ -69,34 +67,41 @@ class AppGoRouter {
         },
       ),
       _createRoute(AppRoutes.DIET_MEAL_PLAN_RECIPES_SCREEN,
-          DietMealPlanAndRecipesScreen()),
+          const DietMealPlanAndRecipesScreen()),
       _createRoute(
-          AppRoutes.WEAK_DIET_MEAL_PLAN_SCREEN, WeakDietMealPlanScreen()),
+          AppRoutes.WEAK_DIET_MEAL_PLAN_SCREEN, const WeakDietMealPlanScreen()),
       _createRoute(
           AppRoutes.DAY_DIET_MEAL_PLAN_SCREEN, DayDietMealPlanScreen()),
-      _createRoute(AppRoutes.FOOD_LIST_PLAN_SCREEN, FoodListPlanScreen()),
+      _createRoute(AppRoutes.FOOD_LIST_PLAN_SCREEN, const FoodListPlanScreen()),
       _createRoute(
-          AppRoutes.FOOD_RECIPES_DETAIL_SCREEN, FoodRecipesDetailScreen()),
-      _createRoute(AppRoutes.CHANGE_PASSWORD_SCREEN, ChangePasswordScreen()),
+          AppRoutes.FOOD_RECIPES_DETAIL_SCREEN, const FoodRecipesDetailScreen()),
+      _createRoute(AppRoutes.CHANGE_PASSWORD_SCREEN, const ChangePasswordScreen()),
       _createRoute(
-          AppRoutes.NOTIFICATION_SETTING_SCREEN, NotificationSettingScreen()),
-      _createRoute(AppRoutes.HELP_AND_SUPPORT_SCREEN, HelpAndSupportScreen()),
-      _createRoute(AppRoutes.FAQ_SCREEN, FaqScreen()),
-      _createRoute(AppRoutes.PRIVACY_POLICY_SCREEN, PrivacyPolicyScreen()),
+          AppRoutes.NOTIFICATION_SETTING_SCREEN, const NotificationSettingScreen()),
+      _createRoute(AppRoutes.HELP_AND_SUPPORT_SCREEN, const HelpAndSupportScreen()),
+      _createRoute(AppRoutes.FAQ_SCREEN, const FaqScreen()),
+      _createRoute(AppRoutes.PRIVACY_POLICY_SCREEN, const PrivacyPolicyScreen()),
       _createRoute(
-          AppRoutes.TERMS_AND_CONDITION_SCREEN, TermsAndConditionScreen()),
-      _createRoute(AppRoutes.DISCOVER_MORE_SCREEN, DiscoverMoreScreen()),
-
-      _createRoute(AppRoutes.NUTRITION_INSIGHTS_DETAIL_SCREEN, NutritionInsightsDetailScreen()),
-      _createRoute(AppRoutes.NOTIFICATION_SCREEN, NotificationScreen()),
-      _createRoute(AppRoutes.fitnessCategoriesScreen, const FitnessCategoriesScreen()),
-      _createRoute(AppRoutes.fitnessCategoryScreen, const FitnessCategoryScreen()),
-      _createRoute(AppRoutes.fitnessIntroScreen, const FitnessIntroductionScreen()),
-      _createRoute(AppRoutes.fitnessSessionsScreen, const FitnessSessionsScreen()),
-      _createRoute(AppRoutes.fitnessSessionScreen, const FitnessSessionScreen()),
-      _createRoute(AppRoutes.progressCategoriesScreen, const ProgressCategoriesScreen()),
-      _createRoute(AppRoutes.myNutritionDiaryScreen, const MyNutritionDiaryScreen()),
-
+          AppRoutes.TERMS_AND_CONDITION_SCREEN, const TermsAndConditionScreen()),
+      _createRoute(AppRoutes.DISCOVER_MORE_SCREEN, const DiscoverMoreScreen()),
+      _createRoute(AppRoutes.NUTRITION_INSIGHTS_DETAIL_SCREEN,
+          const NutritionInsightsDetailScreen()),
+      _createRoute(AppRoutes.NOTIFICATION_SCREEN, const NotificationScreen()),
+      _createRoute(AppRoutes.ABOUT_APP_SCREEN, const AboutAppScreen()),
+      _createRoute(
+          AppRoutes.fitnessCategoriesScreen, const FitnessCategoriesScreen()),
+      _createRoute(
+          AppRoutes.fitnessCategoryScreen, const FitnessCategoryScreen()),
+      _createRoute(
+          AppRoutes.fitnessIntroScreen, const FitnessIntroductionScreen()),
+      _createRoute(
+          AppRoutes.fitnessSessionsScreen, const FitnessSessionsScreen()),
+      _createRoute(
+          AppRoutes.fitnessSessionScreen, const FitnessSessionScreen()),
+      _createRoute(
+          AppRoutes.progressCategoriesScreen, const ProgressCategoriesScreen()),
+      _createRoute(
+          AppRoutes.myNutritionDiaryScreen, const MyNutritionDiaryScreen()),
       _createRoute(AppRoutes.waterMonitorScreen, const WaterMonitorScreen()),
     ],
   );

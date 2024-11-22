@@ -50,11 +50,13 @@ class DietSummaryList extends StatelessWidget {
                       progress: summary.progress,
                       progressColor: progressColors[index],
                     ),
-                    SizedBox(width: width * 0.012),
-                    VerticalDivider(
-                      indent: height * 0.016,
-                      endIndent: height * 0.016,
-                    ),
+                    if (index != 3) ...[
+                      SizedBox(width: width * 0.012),
+                      VerticalDivider(
+                        indent: height * 0.016,
+                        endIndent: height * 0.016,
+                      ),
+                    ],
                   ],
                 ),
               );

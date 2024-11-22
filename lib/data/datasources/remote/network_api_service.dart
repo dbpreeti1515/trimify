@@ -15,14 +15,32 @@ class NetworkApiServices {
   // -- Method to build the full URL with query parameters
   Future<Uri> buildUri(
     Uri uri,
-    Map<String, String>? queryParams,
-  ) async {
-    // final uri = Uri.parse(baseUrl + endpoint);
-    if (queryParams != null) {
+    Map<String, String>? queryParams, {
+    String? id, // Optional ID to append to the path
+  }) async {
+    // Append the ID to the path if provided
+    if (id != null && id.isNotEmpty) {
+      final pathWithId = '${uri.path}/$id';
+      uri = uri.replace(path: pathWithId);
+    }
+
+    // Add query parameters if provided
+    if (queryParams != null && queryParams.isNotEmpty) {
       return uri.replace(queryParameters: queryParams);
     }
+
     return uri;
   }
+  // Future<Uri> buildUri(
+  //   Uri uri,
+  //   Map<String, String>? queryParams,
+  // ) async {
+  //   // final uri = Uri.parse(baseUrl + endpoint);
+  //   if (queryParams != null) {
+  //     return uri.replace(queryParameters: queryParams);
+  //   }
+  //   return uri;
+  // }
 
   // SEND HTTP REQUEST WITH HEADER
   Future sendHttpRequest({
@@ -66,7 +84,7 @@ class NetworkApiServices {
       http.StreamedResponse streamedResponse =
           await request.send().timeout(const Duration(seconds: 30));
       http.Response response = await http.Response.fromStream(streamedResponse);
-      //  response.body.log(uri.path);
+      // response.body.log(uri.path);
       responseJson = errorHandling(response);
       (response.statusCode).log(response.request!.url.path.toString());
       return responseJson;

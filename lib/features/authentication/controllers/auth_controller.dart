@@ -7,7 +7,6 @@ import 'package:desa/utils/routes/app_pages.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:go_router/go_router.dart';
 import 'package:loader_overlay/loader_overlay.dart';
@@ -60,6 +59,11 @@ class AuthController extends GetxController {
     ("$error $stackTrace").log("Auth Controller");
   }
 
+  void clearControllers() {
+    emailController.clear();
+    passwordController.clear();
+  }
+
   // --------------------- Screen Redirect ------------------------------
   Future<void> screenRedirect(BuildContext context) async {
     final isAuth = await authentication();
@@ -109,6 +113,7 @@ class AuthController extends GetxController {
         return;
       }
 
+      // -- Start Overlay Loading
       context.loaderOverlay.show();
 
       // -- Prepare Body
@@ -121,23 +126,21 @@ class AuthController extends GetxController {
       // -- Calling API for Sign In
       await _authRepo.login(body).then((value) async {
         setUser(User.fromJson(value['data'])); // Set User Data
-        print('==============================');
-        print(user.name);
         await prefs.setToken(value['token']); // Save Token
         await prefs.setUserId(value['data']['id'].toString());
-        if (context.mounted) {
-          context.pushReplacement(AppRoutes.BOTTOM_NAVIGATION_BAR);
-        }
       });
-      // if (context.mounted) {
-      //   AppSnackBar.showSuccess(
-      //     context: context,
-      //     title: "Welcome Back!",
-      //     message: user.name ?? "Guest",
-      //   );
-      // }
-      emailController.clear();
-      passwordController.clear();
+
+      if (context.mounted) {
+        context.pushReplacement(AppRoutes.BOTTOM_NAVIGATION_BAR);
+      }
+      if (context.mounted) {
+        AppSnackBar.showSuccess(
+          context: context,
+          title: "Welcome Back!",
+          message: user.name ?? "Guest",
+        );
+      }
+      clearControllers();
     } catch (error, stackTrace) {
       if (context.mounted) {
         AppSnackBar.showError(
@@ -157,26 +160,29 @@ class AuthController extends GetxController {
     try {
       final body = {"device_token": "test"};
       context.loaderOverlay.show();
-      await _authRepo.logout(body).then((value) async {
-        await prefs.clearAll(); // Clear All Data
-        if (context.mounted) {
-          AppSnackBar.showSuccess(
-            context: context,
-            title: "Success",
-            message: "User Logged Out Successfully",
-          );
-        }
-        // -- Remove the Navigation Menu Controller
-        // -- Bcause after logout if we again sign it was not having initial values
-        if (Get.isRegistered<BottomNavigationBarController>()) {
-          Get.delete<BottomNavigationBarController>();
-        }
-        if (context.mounted) context.pushReplacement(AppRoutes.LOGIN_SCREEN);
-      });
+      await _authRepo.logout(body);
+      await prefs.clearAll().then((val) {
+        print("Local Cleared");
+      }); // Clear All Local Data
+      // -- Remove the Navigation Menu Controller
+      // -- Bcause after logout if we again sign it was not having initial values
+      if (Get.isRegistered<BottomNavigationBarController>()) {
+        Get.delete<BottomNavigationBarController>();
+      }
+
+      if (context.mounted) context.pushReplacement(AppRoutes.LOGIN_SCREEN);
+      if (context.mounted) {
+        AppSnackBar.showSuccess(
+          context: context,
+          title: "Success",
+          message: "User Logged Out Successfully",
+        );
+      }
     } catch (error, stackTrace) {
       printError(info: "Catch Error: $error");
       onErrorHandler(error, stackTrace);
     } finally {
+      // -- Stop Overlay Loading
       if (context.mounted) context.loaderOverlay.hide();
     }
   }

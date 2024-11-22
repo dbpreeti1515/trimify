@@ -1,13 +1,11 @@
-import 'package:desa/utils/components/widgets/forgot_password_widget.dart';
-import 'package:desa/utils/constants/app_sizer.dart';
-import 'package:desa/utils/routes/app_pages.dart';
-import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/utils/components/buttons/customeElevatedButton.dart';
 import 'package:desa/utils/components/text/app_text.dart';
 import 'package:desa/utils/components/textfields/customeTextField.dart';
+import 'package:desa/utils/components/widgets/forgot_password_widget.dart';
+import 'package:desa/utils/constants/app_colors.dart';
+import 'package:desa/utils/constants/app_sizer.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
-import 'package:go_router/go_router.dart';
+
 import '../../controllers/auth_controller.dart';
 
 class LoginScreenView extends StatelessWidget {
@@ -15,7 +13,7 @@ class LoginScreenView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final controller = AuthController();
+    final controller = AuthController.instance;
     final size = MediaQuery.of(context).size;
     final height = size.height;
     final width = size.width;

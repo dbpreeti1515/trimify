@@ -1,5 +1,6 @@
 import 'package:desa/features/authentication/repositories/auth_repo.dart';
 import 'package:desa/utils/components/snackbar/app_snackbar.dart';
+import 'package:desa/utils/constants/enum.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:loader_overlay/loader_overlay.dart';
@@ -31,15 +32,16 @@ class ChangePasswordController extends GetxController {
 
       // Verify Password is Changed or not
       if (oldPassword.text.trim() == newPassword.text.trim()) {
-        // AppSnackBar.showError(
-        //   context: context,
-        //   title: "Same Password",
-        //   message: "New Password should be different from the old password",
-        // );
-        AppSnackBar.customToast(
-          context,
+        AppSnackBar.showSnackbar(
+          context: context,
+          type: SnackbarType.error,
+          title: "Same Password",
           message: "New Password should be different from the old password",
         );
+        // AppSnackBar.customToast(
+        //   context,
+        //   message: "New Password should be different from the old password",
+        // );
         return;
       }
 
@@ -61,7 +63,6 @@ class ChangePasswordController extends GetxController {
               "Your password has been changed successfully. Please login with your new password.",
         );
       }
-
       clearAll();
     } catch (e) {
       if (context.mounted) {

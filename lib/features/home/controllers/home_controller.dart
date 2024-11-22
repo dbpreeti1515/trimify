@@ -3,6 +3,7 @@ import 'package:desa/features/home/model/workOut_session_modal.dart';
 import 'package:get/get.dart';
 
 class HomeController extends GetxController {
+  static HomeController get instance => Get.find();
   final List<String> waterAmounts = [
     '150 ml',
     '250 ml',
@@ -81,7 +82,6 @@ class HomeController extends GetxController {
     ),
   ].obs;
 
-
   final List<Map<String, String>> infoCardData = [
     {
       'iconPath': 'assets/homePageIcons/nutritioninsights.svg',
@@ -104,7 +104,6 @@ class HomeController extends GetxController {
       'description': 'Delicious dishes for every lifestyle.',
     },
   ];
-
 
   final List<DietSummary> dietSummaries = [
     DietSummary(

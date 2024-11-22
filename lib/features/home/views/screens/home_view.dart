@@ -3,6 +3,7 @@ import 'package:desa/features/home/controllers/home_controller.dart';
 import 'package:desa/features/home/views/widgets/Info_card.dart';
 import 'package:desa/features/home/views/widgets/custome_listTile.dart';
 import 'package:desa/features/home/views/widgets/dietSummeryList.dart';
+import 'package:desa/features/home/views/widgets/home_appbar.dart';
 import 'package:desa/features/home/views/widgets/water_intake_circle.dart';
 import 'package:desa/features/static/bottomNavigationBar/controllers/bottom_navigation_bar_controller.dart';
 import 'package:desa/utils/components/buttons/customeElevatedButton.dart';
@@ -19,21 +20,18 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'widgets/LinearProgressIndicator.dart';
+import '../widgets/LinearProgressIndicator.dart';
 
 class HomeView extends StatelessWidget {
   HomeView({super.key});
 
-  final HomeController controller = Get.put(HomeController());
-
   @override
   Widget build(BuildContext context) {
+    final controller = Get.put(HomeController());
     final size = MediaQuery.of(context).size;
     final height = size.height;
     final width = size.width;
     final spacer = SizedBox(height: height * 0.03);
-    print("---------------");
-    print(AuthController.instance.user.name);
 
     return Scaffold(
       appBar: PreferredSize(
@@ -64,72 +62,69 @@ class HomeView extends StatelessWidget {
     );
   }
 
-  AppBar _buildAppBar(double width, double height, BuildContext context) {
-    final authController = AuthController.instance;
-    final userFirstName = authController.user.name?.split(" ")[0].toUpperCase();
-    return AppBar(
-      elevation: 3,
-      backgroundColor: Colors.white,
-      surfaceTintColor: AppColor.appBackgroundColor,
-      shadowColor: Colors.grey.withOpacity(0.2),
-      automaticallyImplyLeading: false,
-      title: InkWell(
-        onTap: () {
-          Get.find<BottomNavigationBarController>().selectedIndex.value = 4;
-        },
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Obx(
-              () => MySofiaSansText(
-                text:
-                    "HELLO  ${authController.user.name?.split(" ")[0].toUpperCase() ?? ""}",
-                fontSize: AppSizer.fontSize17,
-                height: height * 0.001,
-                fontWeight: FontWeight.w800,
-              ),
-            ),
-            SizedBox(height: AppSizer.height * 0.005),
-            MyManropeText(
-              text: AppStrings.greeting,
-              color: AppColor.greyTextColor,
-              fontWeight: FontWeight.w600,
-              fontSize: AppSizer.fontSize12,
-            ),
-          ],
-        ),
-      ),
-      //   leadingWidth: width * 0.155,
-      toolbarHeight: AppSizer.appBarHeight,
-      leading: InkWell(
-        onTap: () {
-          Get.find<BottomNavigationBarController>().selectedIndex.value = 4;
-        },
-        child: Padding(
-          padding: const EdgeInsets.only(left: 10, top: 10, bottom: 10),
-          child: Center(
-              child: AppCacheImage(
-            image: authController.user.profileImage ?? "",
-            isCircular: true,
-            isNetworkImage: true,
-            errorWidget: SvgPicture.asset(
-              AppSvg.profileIcon,
-              fit: BoxFit.contain,
-            ),
-          )),
-        ),
-      ),
-      actions: [
-        IconButton(
-          onPressed: () {
-            context.push(AppRoutes.NOTIFICATION_SCREEN);
-          },
-          icon: SvgPicture.asset(AppSvg.notificationIcon),
-        ),
-        SizedBox(width: width * 0.015),
-      ],
-    );
-  }
+  // AppBar _buildAppBar(double width, double height, BuildContext context) {
+  //   final authController = AuthController.instance;
+  //   final userFirstName = authController.user.name?.split(" ")[0].toUpperCase();
+  //   return AppBar(
+  //     elevation: 3,
+  //     backgroundColor: Colors.white,
+  //     surfaceTintColor: AppColor.appBackgroundColor,
+  //     shadowColor: Colors.grey.withOpacity(0.2),
+  //     automaticallyImplyLeading: false,
+  //     title: InkWell(
+  //       onTap: () {
+  //         Get.find<BottomNavigationBarController>().selectedIndex.value = 4;
+  //       },
+  //       child: Column(
+  //         crossAxisAlignment: CrossAxisAlignment.start,
+  //         children: [
+  //           MySofiaSansText(
+  //             text: "HELLO  ${userFirstName ?? ""}",
+  //             fontSize: AppSizer.fontSize17,
+  //             height: height * 0.001,
+  //             fontWeight: FontWeight.w800,
+  //           ),
+  //           SizedBox(height: AppSizer.height * 0.005),
+  //           MyManropeText(
+  //             text: AppStrings.greeting,
+  //             color: AppColor.greyTextColor,
+  //             fontWeight: FontWeight.w600,
+  //             fontSize: AppSizer.fontSize12,
+  //           ),
+  //         ],
+  //       ),
+  //     ),
+  //     //   leadingWidth: width * 0.155,
+  //     toolbarHeight: AppSizer.appBarHeight,
+  //     leading: InkWell(
+  //       onTap: () {
+  //         Get.find<BottomNavigationBarController>().selectedIndex.value = 4;
+  //       },
+  //       child: Padding(
+  //         padding: const EdgeInsets.only(left: 10, top: 10, bottom: 10),
+  //         child: Center(
+  //             child: AppCacheImage(
+  //           image: authController.user.profileImage ?? "",
+  //           isCircular: true,
+  //           isNetworkImage: true,
+  //           errorWidget: SvgPicture.asset(
+  //             AppSvg.profileIcon,
+  //             fit: BoxFit.contain,
+  //           ),
+  //         )),
+  //       ),
+  //     ),
+  //     actions: [
+  //       IconButton(
+  //         onPressed: () {
+  //           context.push(AppRoutes.NOTIFICATION_SCREEN);
+  //         },
+  //         icon: SvgPicture.asset(AppSvg.notificationIcon),
+  //       ),
+  //       SizedBox(width: width * 0.015),
+  //     ],
+  //   );
+  // }
 
   Widget _buildMotivationCard(double width, double height) {
     return Center(
@@ -225,7 +220,11 @@ class HomeView extends StatelessWidget {
   }
 
   Widget _buildWaterMonitorCard(
-      double width, double height, BuildContext context) {
+    double width,
+    double height,
+    BuildContext context,
+  ) {
+    final controller = HomeController.instance;
     return CustomContainer(
       color: AppColor.cardBackGroundBlueColor,
       child: Padding(
@@ -278,6 +277,7 @@ class HomeView extends StatelessWidget {
   }
 
   Widget _buildExerciseRoutineCard(double width, double height) {
+    final controller = HomeController.instance;
     return CustomContainer(
       child: Padding(
         padding: EdgeInsets.symmetric(
@@ -442,6 +442,7 @@ class HomeView extends StatelessWidget {
   }
 
   Widget _buildRecordWaterButton(double width) {
+    final controller = HomeController.instance;
     return Obx(
       () => Row(
         mainAxisAlignment: MainAxisAlignment.end,
@@ -468,6 +469,7 @@ class HomeView extends StatelessWidget {
   }
 
   Widget _buildGridInfoCards(double width, double height) {
+    final controller = HomeController.instance;
     return GridView.builder(
       physics: const NeverScrollableScrollPhysics(),
       shrinkWrap: true,
@@ -545,81 +547,6 @@ class HomeView extends StatelessWidget {
           ],
         ),
       ),
-    );
-  }
-}
-
-class HomeAppBar extends StatelessWidget {
-  const HomeAppBar({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    final size = MediaQuery.of(context).size;
-    final height = size.height;
-    final width = size.width;
-    final authController = AuthController.instance;
-    final userFirstName = authController.user.name?.split(" ")[0].toUpperCase();
-    return AppBar(
-      elevation: 3,
-      backgroundColor: Colors.white,
-      surfaceTintColor: AppColor.appBackgroundColor,
-      shadowColor: Colors.grey.withOpacity(0.2),
-      automaticallyImplyLeading: false,
-      title: InkWell(
-        onTap: () {
-          Get.find<BottomNavigationBarController>().selectedIndex.value = 4;
-        },
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Obx(
-              () => MySofiaSansText(
-                text:
-                    "HELLO  ${authController.user.name?.split(" ")[0].toUpperCase() ?? ""}",
-                fontSize: AppSizer.fontSize17,
-                height: height * 0.001,
-                fontWeight: FontWeight.w800,
-              ),
-            ),
-            SizedBox(height: AppSizer.height * 0.005),
-            MyManropeText(
-              text: AppStrings.greeting,
-              color: AppColor.greyTextColor,
-              fontWeight: FontWeight.w600,
-              fontSize: AppSizer.fontSize12,
-            ),
-          ],
-        ),
-      ),
-      //   leadingWidth: width * 0.155,
-      toolbarHeight: AppSizer.appBarHeight,
-      leading: InkWell(
-        onTap: () {
-          Get.find<BottomNavigationBarController>().selectedIndex.value = 4;
-        },
-        child: Padding(
-          padding: const EdgeInsets.only(left: 10, top: 10, bottom: 10),
-          child: Center(
-              child: AppCacheImage(
-            image: authController.user.profileImage ?? "",
-            isCircular: true,
-            isNetworkImage: true,
-            errorWidget: SvgPicture.asset(
-              AppSvg.profileIcon,
-              fit: BoxFit.contain,
-            ),
-          )),
-        ),
-      ),
-      actions: [
-        IconButton(
-          onPressed: () {
-            context.push(AppRoutes.NOTIFICATION_SCREEN);
-          },
-          icon: SvgPicture.asset(AppSvg.notificationIcon),
-        ),
-        SizedBox(width: width * 0.015),
-      ],
     );
   }
 }

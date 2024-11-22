@@ -1,11 +1,11 @@
 import 'package:desa/utils/components/text/app_text.dart';
 import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
+import 'package:desa/utils/constants/enum.dart';
 import 'package:desa/utils/helper/debouncing.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:iconsax_flutter/iconsax_flutter.dart';
 
 final AppDebouncer _debouncer = AppDebouncer(milliseconds: 500);
 
@@ -234,47 +234,189 @@ class AppSnackBar {
     });
   }
 
-  // static void showError({
-  //   required BuildContext context,
-  //   required String title,
-  //   String message = '',
-  // }) {
-  //   final snackBar = SnackBar(
-  //     content: Row(
-  //       children: [
-  //         const Icon(
-  //           Iconsax.warning_2,
-  //           color: AppColor.white,
-  //         ),
-  //         const SizedBox(width: 8),
-  //         Expanded(
-  //           child: Column(
-  //             mainAxisSize: MainAxisSize.min,
-  //             crossAxisAlignment: CrossAxisAlignment.start,
-  //             children: [
-  //               Text(
-  //                 title,
-  //                 style: const TextStyle(
-  //                   color: Colors.white,
-  //                   fontWeight: FontWeight.bold,
-  //                 ),
-  //               ),
-  //               if (message.isNotEmpty)
-  //                 Text(
-  //                   message,
-  //                   style: const TextStyle(color: Colors.white),
-  //                 ),
-  //             ],
-  //           ),
-  //         ),
-  //       ],
-  //     ),
-  //     backgroundColor: Colors.red,
-  //     duration: const Duration(seconds: 3),
-  //     behavior: SnackBarBehavior.floating,
-  //     margin: const EdgeInsets.all(20),
-  //   );
+  static void showWarning({
+    required BuildContext context,
+    required String title,
+    String message = '',
+  }) {
+    final width = MediaQuery.sizeOf(context).width;
 
-  //   ScaffoldMessenger.of(context).showSnackBar(snackBar);
-  // }
+    final snackBar = SnackBar(
+      content: IntrinsicHeight(
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // Leading Colored Bar
+            Container(
+              width: width * 0.022, // Fixed width
+              decoration: const BoxDecoration(
+                borderRadius: BorderRadius.only(
+                  bottomLeft: Radius.circular(16),
+                  topLeft: Radius.circular(16),
+                ),
+                color: Colors.orange,
+              ),
+            ),
+            SizedBox(width: width * 0.03),
+            // Info Icon
+            Center(
+              child: Icon(
+                CupertinoIcons.info, // Info icon
+                color: Colors.orange,
+              ),
+            ),
+            SizedBox(width: width * 0.03),
+            // Title and Message
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 12),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    // Title
+                    MyManropeText(
+                      text: title,
+                      fontSize: AppSizer.fontSize14,
+                      fontWeight: FontWeight.w800,
+                    ),
+                    // Message (conditionally rendered)
+                    if (message.isNotEmpty) ...[
+                      const SizedBox(height: 4), // Small gap
+                      MyManropeText(
+                        text: message,
+                        fontSize: AppSizer.fontSize12,
+                        fontWeight: FontWeight.w600,
+                        color: Colors.black54, // Subtle gray for the message
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+      backgroundColor: Colors.white,
+      duration: const Duration(seconds: 3),
+      behavior: SnackBarBehavior.floating,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(12.0), // Rounded corners
+      ),
+      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      padding: EdgeInsets.zero,
+      elevation: 6, // Shadow for depth
+    );
+
+    _debouncer.run(() {
+      ScaffoldMessenger.of(context).showSnackBar(snackBar);
+    });
+  }
+
+  static void showSnackbar({
+    required BuildContext context,
+    required String title,
+    String message = '',
+    SnackbarType type = SnackbarType.success, // Default type is success
+  }) {
+    final width = MediaQuery.sizeOf(context).width;
+
+    // Determine the color and icon based on the type
+    Color getColor(SnackbarType type) {
+      switch (type) {
+        case SnackbarType.error:
+          return Colors.red;
+        case SnackbarType.warning:
+          return Colors.orange;
+        case SnackbarType.info:
+          return Colors.blue;
+        default: // Success
+          return Colors.green;
+      }
+    }
+
+    IconData getIcon(SnackbarType type) {
+      switch (type) {
+        case SnackbarType.error:
+          return CupertinoIcons.xmark_circle;
+        case SnackbarType.warning:
+          return CupertinoIcons.exclamationmark_triangle;
+        case SnackbarType.info:
+          return CupertinoIcons.info;
+        default: // Success
+          return CupertinoIcons.checkmark_circle;
+      }
+    }
+
+    final snackBar = SnackBar(
+      content: IntrinsicHeight(
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // Leading Colored Bar
+            Container(
+              width: width * 0.028,
+              decoration: BoxDecoration(
+                borderRadius: const BorderRadius.only(
+                  bottomLeft: Radius.circular(16),
+                  topLeft: Radius.circular(16),
+                ),
+                color: getColor(type),
+              ),
+            ),
+            SizedBox(width: width * 0.03),
+            // Icon
+            Center(
+              child: Icon(
+                getIcon(type),
+                color: getColor(type),
+              ),
+            ),
+            SizedBox(width: width * 0.03),
+            // Title and Message
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 12),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    // Title
+                    MyManropeText(
+                      text: title,
+                      fontSize: AppSizer.fontSize14,
+                      fontWeight: FontWeight.w800,
+                    ),
+                    // Message (conditionally rendered)
+                    if (message.isNotEmpty) ...[
+                      const SizedBox(height: 4), // Small gap
+                      MyManropeText(
+                        text: message,
+                        fontSize: AppSizer.fontSize12,
+                        fontWeight: FontWeight.w600,
+                        color: Colors.black54,
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+      backgroundColor: Colors.white,
+      duration: const Duration(seconds: 3),
+      behavior: SnackBarBehavior.floating,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(12.0),
+      ),
+      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      padding: EdgeInsets.zero,
+      elevation: 6,
+    );
+
+    _debouncer.run(() {
+      ScaffoldMessenger.of(context).showSnackBar(snackBar);
+    });
+  }
 }

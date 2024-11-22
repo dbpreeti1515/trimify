@@ -1,16 +1,13 @@
-
 import 'package:desa/features/static/bottomNavigationBar/views/bottom_navigation_bar_view.dart';
-
-
 
 import 'package:desa/features/fitness/view/screens/fitness_categories_screen.dart';
 import 'package:desa/features/fitness/view/screens/fitness_category_screen.dart';
 import 'package:desa/features/fitness/view/screens/fitness_introduction_screen.dart';
 import 'package:desa/features/fitness/view/screens/fitness_session_screen.dart';
 import 'package:desa/features/fitness/view/screens/fitness_sessions_screen.dart';
-import 'package:desa/features/home/views/discover_more_screen.dart';
-import 'package:desa/features/home/views/notification_screen.dart';
-import 'package:desa/features/home/views/nutrition_insights_detail_screen.dart';
+import 'package:desa/features/home/views/screens/discover_more_screen.dart';
+import 'package:desa/features/home/views/screens/notification_screen.dart';
+import 'package:desa/features/home/views/screens/nutrition_insights_detail_screen.dart';
 import 'package:desa/features/profile/view/FAQ_screen.dart';
 import 'package:desa/features/profile/view/change_password_screen.dart';
 import 'package:desa/features/profile/view/help_&_support_screen.dart';
@@ -86,17 +83,23 @@ class AppGoRouter {
       _createRoute(
           AppRoutes.TERMS_AND_CONDITION_SCREEN, TermsAndConditionScreen()),
       _createRoute(AppRoutes.DISCOVER_MORE_SCREEN, DiscoverMoreScreen()),
-
-      _createRoute(AppRoutes.NUTRITION_INSIGHTS_DETAIL_SCREEN, NutritionInsightsDetailScreen()),
+      _createRoute(AppRoutes.NUTRITION_INSIGHTS_DETAIL_SCREEN,
+          NutritionInsightsDetailScreen()),
       _createRoute(AppRoutes.NOTIFICATION_SCREEN, NotificationScreen()),
-      _createRoute(AppRoutes.fitnessCategoriesScreen, const FitnessCategoriesScreen()),
-      _createRoute(AppRoutes.fitnessCategoryScreen, const FitnessCategoryScreen()),
-      _createRoute(AppRoutes.fitnessIntroScreen, const FitnessIntroductionScreen()),
-      _createRoute(AppRoutes.fitnessSessionsScreen, const FitnessSessionsScreen()),
-      _createRoute(AppRoutes.fitnessSessionScreen, const FitnessSessionScreen()),
-      _createRoute(AppRoutes.progressCategoriesScreen, const ProgressCategoriesScreen()),
-      _createRoute(AppRoutes.myNutritionDiaryScreen, const MyNutritionDiaryScreen()),
-
+      _createRoute(
+          AppRoutes.fitnessCategoriesScreen, const FitnessCategoriesScreen()),
+      _createRoute(
+          AppRoutes.fitnessCategoryScreen, const FitnessCategoryScreen()),
+      _createRoute(
+          AppRoutes.fitnessIntroScreen, const FitnessIntroductionScreen()),
+      _createRoute(
+          AppRoutes.fitnessSessionsScreen, const FitnessSessionsScreen()),
+      _createRoute(
+          AppRoutes.fitnessSessionScreen, const FitnessSessionScreen()),
+      _createRoute(
+          AppRoutes.progressCategoriesScreen, const ProgressCategoriesScreen()),
+      _createRoute(
+          AppRoutes.myNutritionDiaryScreen, const MyNutritionDiaryScreen()),
       _createRoute(AppRoutes.waterMonitorScreen, const WaterMonitorScreen()),
     ],
   );
@@ -123,6 +126,8 @@ class AppGoRouter {
     );
   }
 }
+
+
 // class AppGoRouter {
 //   static GoRouter router = GoRouter(
 //     routes: [

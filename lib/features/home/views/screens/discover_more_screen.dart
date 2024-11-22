@@ -7,7 +7,7 @@ import 'package:desa/utils/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../utils/components/appbar/transparent_appBar.dart';
+import '../../../../utils/components/appbar/transparent_appBar.dart';
 
 class DiscoverMoreScreen extends StatelessWidget {
   const DiscoverMoreScreen({super.key});

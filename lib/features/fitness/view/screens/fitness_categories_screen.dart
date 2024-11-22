@@ -1,3 +1,4 @@
+import 'package:desa/features/fitness/controllers/fitness_controller.dart';
 import 'package:desa/utils/components/headings/heading_subheading_widget.dart';
 import 'package:desa/utils/components/text/app_text.dart';
 import 'package:desa/utils/constants/app_colors.dart';
@@ -7,6 +8,7 @@ import 'package:desa/utils/constants/app_strings.dart';
 import 'package:desa/utils/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 
 class FitnessCategoriesScreen extends StatelessWidget {
@@ -16,6 +18,10 @@ class FitnessCategoriesScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
+    final controller = Get.put(FitnessController());
+    controller.fetchCategories(context);
+    controller.fetchCategory(context, "5");
+    controller.fetchSession(context, "1");
 
     return Scaffold(
       appBar: AppBar(

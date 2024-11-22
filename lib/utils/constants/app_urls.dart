@@ -6,6 +6,10 @@ class AppUrls {
     return Uri.parse("$_baseUrl$uri");
   }
 
+  static String setBaseUrl(String uri) {
+    return "$_baseUrl$uri";
+  }
+
   // -- Auth
   static Uri auth = setUrls("/api/authenticate");
   static Uri login = setUrls("/api/login");
@@ -18,4 +22,9 @@ class AppUrls {
   // -- Home
   static Uri getBanners = setUrls("/api/get-banners");
   static Uri getDashboardData = setUrls("/api/get-dashboard-data");
+
+  // -- Fitness
+  static Uri fitnessCategories = setUrls("/api/fitzone-categories");
+  static Uri fitnessCategory = setUrls("/api/fitzone-category-details");
+  static Uri fitnessSession = setUrls("/api/fitzone-session-details");
 }

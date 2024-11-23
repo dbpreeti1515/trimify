@@ -14,12 +14,88 @@ typedef ResponseType = Map<String, dynamic>;
 
 class NetworkApiServices {
   // -- Method to build the full URL with query parameters
+
+
+
+
+
+
+  Future sendHttpRequestTrilok({
+    required Uri url,
+    required HttpMethod method,
+    MapSS? body,
+    Map<String, String>? queryParams,
+    String? id,
+
+  }) async {
+    // final uri = url;
+    // print(uri);
+    if (id != null) {
+      print(id);
+      // url = url.replace(path: url.path + id);
+      url = Uri.parse(url.toString() + id);
+      print(url);
+    }
+
+    if (body != null) (body).log(url.path);
+    dynamic responseJson;
+    final getHeader = await UserPreferences().getHeader();
+    try {
+      late final http.Request request;
+      switch (method) {
+        case HttpMethod.get:
+          request = http.Request('GET', url);
+          request.headers.addAll(getHeader);
+          break;
+        case HttpMethod.post:
+          request = http.Request('POST', url);
+          if (body != null) {
+            request.bodyFields = body;
+          }
+          request.headers.addAll(getHeader);
+          break;
+        case HttpMethod.put:
+          request = http.Request('PUT', url);
+          request.body = json.encode(body);
+          request.headers.addAll(getHeader);
+          break;
+        case HttpMethod.delete:
+          request = http.Request('DELETE', url);
+          if (body != null) {
+            request.bodyFields = body;
+          }
+          request.headers.addAll(getHeader);
+          break;
+      }
+// request.headers.log("Header");
+      http.StreamedResponse streamedResponse =
+      await request.send().timeout(const Duration(seconds: 30));
+      http.Response response = await http.Response.fromStream(streamedResponse);
+//  response.body.log(uri.path);
+      print(response.statusCode);
+      responseJson = errorHandling(response);
+      (response.statusCode).log(response.request!.url.path.toString());
+      print(responseJson);
+      return responseJson;
+    } on SocketException {
+      throw FetchDataException("No Internet Connection");
+    } on TimeoutException {
+      throw FetchDataException("Request timed out. Please try again later.");
+    }
+  }
+
   Future<Uri> buildUri(
     Uri uri,
-    Map<String, String>? queryParams,
-  ) async {
-    // final uri = Uri.parse(baseUrl + endpoint);
-    if (queryParams != null) {
+    Map<String, String>? queryParams, {
+    String? id, // Optional ID to append to the path
+  }) async {
+    // Append the ID to the path if provided
+    if (id != null && id.isNotEmpty) {
+      final pathWithId = '${uri.path}/$id';
+      uri = uri.replace(path: pathWithId);
+    }
+    // Add query parameters if provided
+    if (queryParams != null && queryParams.isNotEmpty) {
       return uri.replace(queryParameters: queryParams);
     }
     return uri;
@@ -34,7 +110,6 @@ class NetworkApiServices {
   }) async {
     final uri = url;
     print(uri);
-
     if (body != null) (body).log(uri.path);
     dynamic responseJson;
     final getHeader = await UserPreferences().getHeader();
@@ -65,11 +140,11 @@ class NetworkApiServices {
           request.headers.addAll(getHeader);
           break;
       }
-      // request.headers.log("Header");
+// request.headers.log("Header");
       http.StreamedResponse streamedResponse =
           await request.send().timeout(const Duration(seconds: 30));
       http.Response response = await http.Response.fromStream(streamedResponse);
-      //  response.body.log(uri.path);
+//  response.body.log(uri.path);
       print(response.statusCode);
       responseJson = errorHandling(response);
       (response.statusCode).log(response.request!.url.path.toString());
@@ -82,7 +157,7 @@ class NetworkApiServices {
     }
   }
 
-  // SEND HTTP REQUEST WITHOUT HEADER
+// SEND HTTP REQUEST WITHOUT HEADER
   Future sendHttpRequestWithoutToken({
     required Uri url,
     required HttpMethod method,

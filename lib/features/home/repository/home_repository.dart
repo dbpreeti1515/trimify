@@ -5,7 +5,7 @@ import 'package:desa/utils/constants/enum.dart';
 class HomeRepository {
   NetworkApiServices services = NetworkApiServices();
 
-  Future<ResponseType> getBlogsList(MapSS body) async {
+  Future<ResponseType> getBlogsList() async {
     try {
       return await services.sendHttpRequest(
         url: AppUrls.getBlogCategory,
@@ -15,8 +15,32 @@ class HomeRepository {
       throw e;
     }
   }
+  Future<ResponseType> getBlogsListByID(String id) async {
+    try {
+      return await services.sendHttpRequestTrilok(
+        url: AppUrls.getBlogCategoryListByID,
+        method: HttpMethod.get,
+        id: id
+      );
+    } catch (e) {
+      throw e;
+    }
+  }
+  Future<ResponseType> getSingleBlogsByID(String id) async {
+    try {
+      return await services.sendHttpRequestTrilok(
+          url: AppUrls.getSingleBlogById,
+          method: HttpMethod.get,
+          id: id
+      );
+    } catch (e) {
+      throw e;
+    }
+  }
 
-  // Future<ResponseType> getPages(MapSS body) async {
+
+
+// Future<ResponseType> getPages(MapSS body) async {
   //   try {
   //     return await services.sendHttpRequest(
   //       url: AppUrls.getPages,

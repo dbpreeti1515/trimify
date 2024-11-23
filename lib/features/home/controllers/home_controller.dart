@@ -144,7 +144,7 @@ class HomeController extends GetxController {
     try {
       isLoading.value = true;
 
-      final ResponseType response = await HomeRepository().getBlogsList({});
+      final ResponseType response = await HomeRepository().getBlogsList();
       if (response.isNotEmpty) {
         blogCategoryList.value = BlogCategoryListModel.fromJson(response);
       }

@@ -27,8 +27,8 @@ abstract class AppRoutes {
   static const PRIVACY_POLICY_SCREEN = '/privacy-policy-screen';
   static const TERMS_AND_CONDITION_SCREEN = '/terms-and-condition-screen';
   static const DISCOVER_MORE_SCREEN = '/discover-more-screen';
-  static const NUTRITION_INSIGHTS_DETAIL_SCREEN =
-      '/nutrition-insights-detail-screen';
+  static const SINGLE_BLOG_BY_ID_SCREEN =
+      '/single-blog-by-id-screen';
   static const NOTIFICATION_SCREEN = '/notification-screen';
   static const ABOUT_APP_SCREEN = '/about-app-screen';
 

@@ -6,7 +6,9 @@ import 'package:desa/features/home/views/widgets/water_intake_circle.dart';
 import 'package:desa/features/static/bottomNavigationBar/controllers/bottom_navigation_bar_controller.dart';
 import 'package:desa/utils/components/buttons/customeElevatedButton.dart';
 import 'package:desa/utils/components/container/customeContiner.dart';
+import 'package:desa/utils/components/error_display/erroe_dispaly.dart';
 import 'package:desa/utils/components/text/app_text.dart';
+import 'package:desa/utils/components/warning_dispaly.dart';
 import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
 import 'package:desa/utils/constants/app_strings.dart';
@@ -66,6 +68,8 @@ class HomeView extends StatelessWidget {
       surfaceTintColor: AppColor.appBackgroundColor,
       shadowColor: Colors.grey.withOpacity(0.2),
       automaticallyImplyLeading: false,
+
+
       title: InkWell(
         onTap: () {
           Get.find<BottomNavigationBarController>().selectedIndex.value = 4;
@@ -452,10 +456,7 @@ class HomeView extends StatelessWidget {
     );
   }
 
-
-  Widget _buildGridInfoCards(
-
-      double width, double height, HomeController controller) {
+  Widget _buildGridInfoCards(double width, double height, HomeController controller) {
     return Obx(() {
       if (controller.isLoading.value) {
         // Show shimmer effect while loading
@@ -484,18 +485,13 @@ class HomeView extends StatelessWidget {
             );
           },
         );
+      } else if (controller.errorMessage.isNotEmpty) {
+        // Show error message if there's an error
+        return ErrorDisplay(onTap: controller.fetchBlogsCategoryList, errorMessage: controller.errorMessage.value,boxHeight: height*0.25);
       } else if (controller.blogCategoryList.value?.data == null ||
           controller.blogCategoryList.value!.data!.isEmpty) {
         // Show "No Data" message when the list is empty
-        return Center(
-          child: Text(
-            "No Categories Found",
-            style: TextStyle(
-              fontSize: width * 0.04,
-              color: Colors.grey,
-            ),
-          ),
-        );
+        return WarningDisplay(boxHeight: height*0.2,);
       } else {
         // Show actual grid when data is loaded
         return GridView.builder(
@@ -510,15 +506,18 @@ class HomeView extends StatelessWidget {
           ),
           itemCount: controller.blogCategoryList.value!.data!.length,
           itemBuilder: (context, index) {
+            final category = controller.blogCategoryList.value!.data![index];
             return InkWell(
               onTap: () {
-                context.push(AppRoutes.DISCOVER_MORE_SCREEN);
+                context.push(
+                  AppRoutes.DISCOVER_MORE_SCREEN,
+                  extra: {'id': category.id.toString()}, // Pass the id as an extra argument
+                );
               },
               child: InfoCard(
-                iconPath: controller.blogCategoryList.value!.data![index].image!,
-                title: controller.blogCategoryList.value!.data![index].title!,
-                description:
-                controller.blogCategoryList.value!.data![index].description!,
+                iconPath: category.image!,
+                title: category.title!,
+                description: category.description!,
               ),
             );
           },
@@ -527,37 +526,86 @@ class HomeView extends StatelessWidget {
     });
   }
 
+  //
+    // Widget _buildGridInfoCards(
+    //
+    //     double width, double height, HomeController controller) {
+    //   return Obx(() {
+    //     if (controller.isLoading.value) {
+    //       // Show shimmer effect while loading
+    //       return GridView.builder(
+    //         physics: const NeverScrollableScrollPhysics(),
+    //         shrinkWrap: true,
+    //         padding: EdgeInsets.all(width * 0.02),
+    //         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+    //           crossAxisCount: 2,
+    //           crossAxisSpacing: width * 0.045,
+    //           mainAxisSpacing: height * 0.02,
+    //           childAspectRatio: width / (height * 0.445),
+    //         ),
+    //         itemCount: 4, // Number of shimmer placeholders
+    //         itemBuilder: (context, index) {
+    //           return Shimmer.fromColors(
+    //             baseColor: Colors.grey[300]!,
+    //             highlightColor: Colors.grey[100]!,
+    //             child: Container(
+    //               decoration: BoxDecoration(
+    //                 color: Colors.grey[300],
+    //                 borderRadius: BorderRadius.circular(8),
+    //               ),
+    //               margin: EdgeInsets.symmetric(horizontal: width * 0.01),
+    //             ),
+    //           );
+    //         },
+    //       );
+    //     } else if (controller.blogCategoryList.value?.data == null ||
+    //         controller.blogCategoryList.value!.data!.isEmpty) {
+    //       // Show "No Data" message when the list is empty
+    //       return Center(
+    //         child: Text(
+    //           "No Categories Found",
+    //           style: TextStyle(
+    //             fontSize: width * 0.04,
+    //             color: Colors.grey,
+    //           ),
+    //         ),
+    //       );
+    //     } else {
+    //       // Show actual grid when data is loaded
+    //       return GridView.builder(
+    //         physics: const NeverScrollableScrollPhysics(),
+    //         shrinkWrap: true,
+    //         padding: EdgeInsets.all(width * 0.02),
+    //         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+    //           crossAxisCount: 2,
+    //           crossAxisSpacing: width * 0.045,
+    //           mainAxisSpacing: height * 0.02,
+    //           childAspectRatio: width / (height * 0.445),
+    //         ),
+    //         itemCount: controller.blogCategoryList.value!.data!.length,
+    //         itemBuilder: (context, index) {
+    //           return InkWell(
+    //             onTap: () {
+    //               // context.push(AppRoutes.DISCOVER_MORE_SCREEN);
+    //               context.push(
+    //                 AppRoutes.DISCOVER_MORE_SCREEN,
+    //                 extra: {'id': controller.blogCategoryList.value!.data![index].id.toString()},  // Pass the id as an extra argument
+    //               );
+    //             },
+    //             child: InfoCard(
+    //               iconPath: controller.blogCategoryList.value!.data![index].image!,
+    //               title: controller.blogCategoryList.value!.data![index].title!,
+    //               description:
+    //               controller.blogCategoryList.value!.data![index].description!,
+    //             ),
+    //           );
+    //         },
+    //       );
+    //     }
+    //   });
+    // }
 
-  // Widget _buildGridInfoCards(
-  //     double width, double height, HomeController controller) {
-  //   return Obx(() => GridView.builder(
-  //         physics: const NeverScrollableScrollPhysics(),
-  //         shrinkWrap: true,
-  //         padding: EdgeInsets.all(width * 0.02),
-  //         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-  //           crossAxisCount: 2,
-  //           crossAxisSpacing: width * 0.045,
-  //           mainAxisSpacing: height * 0.02,
-  //           childAspectRatio: width / (height * 0.445),
-  //         ),
-  //         itemCount: controller.blogCategoryList.value!.data!.length,
-  //         itemBuilder: (context, index) {
-  //           return InkWell(
-  //             onTap: () {
-  //               context.push(AppRoutes.DISCOVER_MORE_SCREEN);
-  //             },
-  //             child: InfoCard(
-  //               iconPath:
-  //                   //'https://pragya.dbtechserver.online/desaconsulting-admin/public/images/blogcategory/icon_image_1732182823_673f0327819f7.jpg',
-  //                   controller.blogCategoryList.value!.data![index].image!,
-  //               title: controller.blogCategoryList.value!.data![index].title!,
-  //               description: controller
-  //                   .blogCategoryList.value!.data![index].description!,
-  //             ),
-  //           );
-  //         },
-  //       ));
-  // }
+
 
   Widget _buildCalmCornerDetails(
       double width, double height, BuildContext context) {

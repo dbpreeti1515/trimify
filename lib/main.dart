@@ -10,7 +10,6 @@ import 'utils/routes/app_pages.dart';
 void main() {
   runApp(const MyApp());
 }
-
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
   @override
@@ -63,7 +62,6 @@ class AnimateDualImageSection extends StatefulWidget {
   _AnimateDualImageSectionState createState() =>
       _AnimateDualImageSectionState();
 }
-
 class _AnimateDualImageSectionState extends State<AnimateDualImageSection>
     with SingleTickerProviderStateMixin {
   late AnimationController _animationController;
@@ -75,18 +73,15 @@ class _AnimateDualImageSectionState extends State<AnimateDualImageSection>
       duration: const Duration(seconds: 5),
     )..repeat(reverse: true);
   }
-
   @override
   void dispose() {
     _animationController.dispose();
     super.dispose();
   }
-
   @override
   Widget build(BuildContext context) {
     final width = MediaQuery.of(context).size.width;
     final height = MediaQuery.of(context).size.height;
-
     return Scaffold(
       body: Stack(
         children: [

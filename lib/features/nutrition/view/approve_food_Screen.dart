@@ -7,7 +7,9 @@ import 'package:go_router/go_router.dart';
 import 'widget/about_food_widget.dart';
 
 class ApproveFoodScreen extends StatelessWidget {
-  const ApproveFoodScreen({super.key});
+  final String id;
+
+  const ApproveFoodScreen({super.key, required this.id});
   @override
   Widget build(BuildContext context) {
     return AboutFoodWidget(

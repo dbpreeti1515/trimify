@@ -4,6 +4,8 @@ class AppSvg {
 
   static const String leftRightGreenBackGround = 'assets/backGroundImages/8-week weight loss program.png';
 
+// warningSvg
+  static const String warningIcon = "assets/homePageIcons/wraningIcon.svg";
 
 
 

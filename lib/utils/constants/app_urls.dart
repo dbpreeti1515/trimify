@@ -18,12 +18,21 @@ class AppUrls {
   static Uri getBanners = setUrls("/api/get-banners");
   static Uri getDashboardData = setUrls("/api/get-dashboard-data");
   static Uri getBlogCategory = setUrls("api/blog-categories");
+  static Uri getBlogCategoryListByID = setUrls("api/blog/");
+  static Uri getSingleBlogById = setUrls("api/single-blog/");
+
+
+//nutrition
+  static Uri getNutationAllPrograms = setUrls("api/programs");
+  static Uri getNutritionProgram = setUrls("api/program-details/");
 
 
 
   //Profile
   static Uri getFAQ = setUrls("api/faqs");
   static Uri getPages = setUrls("api/pages");
+
+
 
 
 

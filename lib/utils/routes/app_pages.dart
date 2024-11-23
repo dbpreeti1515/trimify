@@ -8,7 +8,7 @@ import 'package:desa/features/fitness/view/screens/fitness_session_screen.dart';
 import 'package:desa/features/fitness/view/screens/fitness_sessions_screen.dart';
 import 'package:desa/features/home/views/discover_more_screen.dart';
 import 'package:desa/features/home/views/notification_screen.dart';
-import 'package:desa/features/home/views/nutrition_insights_detail_screen.dart';
+import 'package:desa/features/home/views/single_blog_by_id_screen.dart';
 import 'package:desa/features/profile/view/FAQ_screen.dart';
 import 'package:desa/features/profile/view/change_password_screen.dart';
 import 'package:desa/features/profile/view/help_&_support_screen.dart';
@@ -49,9 +49,33 @@ class AppGoRouter {
       _createRoute(AppRoutes.BOTTOM_NAVIGATION_BAR, BottomNavigationBarView()),
       _createRoute(
           AppRoutes.FORGOT_PASSWORD_SCREEN, const ForgotPasswordScreenView()),
-      _createRoute(
-          AppRoutes.NUTRITION_PROGRAM_SCREEN, const NutritionProgramScreen()),
-      _createRoute(AppRoutes.APPROVE_FOOD_SCREEN, const ApproveFoodScreen()),
+      GoRoute(
+        path: AppRoutes.NUTRITION_PROGRAM_SCREEN,
+        pageBuilder: (context, state) {
+          final extra = state.extra as Map<String, dynamic>? ?? {};
+          final id = extra['id'] as String? ?? 'Unknown ID';
+          return _buildTransitionPage(
+            context,
+            state,
+            NutritionProgramScreen( id: id),
+          );
+        },
+      ),
+      // _createRoute(
+      //     AppRoutes.NUTRITION_PROGRAM_SCREEN, const NutritionProgramScreen()),
+      // _createRoute(AppRoutes.APPROVE_FOOD_SCREEN, const ApproveFoodScreen()),
+      GoRoute(
+        path: AppRoutes.APPROVE_FOOD_SCREEN,
+        pageBuilder: (context, state) {
+          final extra = state.extra as Map<String, dynamic>? ?? {};
+          final id = extra['id'] as String? ?? 'Unknown ID';  // Retrieve the id
+          return _buildTransitionPage(
+            context,
+            state,
+            ApproveFoodScreen(id: id),  // Pass the id to DiscoverMoreScreen
+          );
+        },
+      ),
       _createRoute(AppRoutes.NON_APPROVE_FOOD_SCREEN, const NonApproveFoodScreen()),
       GoRoute(
         path: AppRoutes.FOOD_DETAIL_SCREEN,
@@ -83,9 +107,36 @@ class AppGoRouter {
       _createRoute(AppRoutes.PRIVACY_POLICY_SCREEN, const PrivacyPolicyScreen()),
       _createRoute(
           AppRoutes.TERMS_AND_CONDITION_SCREEN, const TermsAndConditionScreen()),
-      _createRoute(AppRoutes.DISCOVER_MORE_SCREEN, const DiscoverMoreScreen()),
-      _createRoute(AppRoutes.NUTRITION_INSIGHTS_DETAIL_SCREEN,
-          const NutritionInsightsDetailScreen()),
+      GoRoute(
+        path: AppRoutes.DISCOVER_MORE_SCREEN,
+        pageBuilder: (context, state) {
+          final extra = state.extra as Map<String, dynamic>? ?? {};
+          final id = extra['id'] as String? ?? 'Unknown ID';  // Retrieve the id
+          return _buildTransitionPage(
+            context,
+            state,
+            DiscoverMoreScreen(id: id),  // Pass the id to DiscoverMoreScreen
+          );
+        },
+      ),
+
+      GoRoute(
+        path: AppRoutes.SINGLE_BLOG_BY_ID_SCREEN,
+        pageBuilder: (context, state) {
+          final extra = state.extra as Map<String, dynamic>? ?? {};
+          final id = extra['id'] as String? ?? 'Unknown ID';  // Retrieve the id
+          return _buildTransitionPage(
+            context,
+            state,
+            SingleBlogByIdScreen(id: id),  // Pass the id to DiscoverMoreScreen
+          );
+        },
+      ),
+
+
+      // _createRoute(AppRoutes.DISCOVER_MORE_SCREEN, const DiscoverMoreScreen()),
+      // _createRoute(AppRoutes.SINGLE_BLOG_BY_ID_SCREEN,
+      //     const SingleBlogByIdScreen()),
       _createRoute(AppRoutes.NOTIFICATION_SCREEN, const NotificationScreen()),
       _createRoute(AppRoutes.ABOUT_APP_SCREEN, const AboutAppScreen()),
       _createRoute(

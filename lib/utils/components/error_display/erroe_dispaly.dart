@@ -8,11 +8,13 @@ import 'package:flutter_svg/flutter_svg.dart';
 class ErrorDisplay extends StatelessWidget {
   final VoidCallback onTap;
   final String errorMessage;
+  final double? boxHeight;
 
   const ErrorDisplay({
     super.key,
     required this.onTap,
     required this.errorMessage,
+    this.boxHeight
   });
 
   @override
@@ -22,7 +24,7 @@ class ErrorDisplay extends StatelessWidget {
 
     return SizedBox(
       width: width,
-      height: height * 0.6,
+      height: boxHeight?? height * 0.6,
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         crossAxisAlignment: CrossAxisAlignment.center,
@@ -50,6 +52,7 @@ class ErrorDisplay extends StatelessWidget {
               fontSize: AppSizer.fontSize11,
               fontWeight: FontWeight.w600,
               color: AppColor.greyTextColor,
+              maxLines: 3,
             ),
           ),
           SizedBox(

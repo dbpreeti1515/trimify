@@ -11,7 +11,6 @@ class AppRes {
     appContext = context;
   }
 }
-
 class AppSizer {
   static final width = AppRes.width;
   static final height = AppRes.height;

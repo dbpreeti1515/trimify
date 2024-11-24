@@ -84,7 +84,7 @@ class NetworkApiServices {
       http.StreamedResponse streamedResponse =
           await request.send().timeout(const Duration(seconds: 30));
       http.Response response = await http.Response.fromStream(streamedResponse);
-      // response.body.log(uri.path);
+      response.body.log(uri.path);
       responseJson = errorHandling(response);
       (response.statusCode).log(response.request!.url.path.toString());
       return responseJson;
@@ -178,7 +178,7 @@ class NetworkApiServices {
     try {
       final streamedResponse = await request.send();
       final response = await http.Response.fromStream(streamedResponse);
-      // response.body.log();
+      //response.body.log();
       final responseJson = errorHandling(response);
       response.statusCode.log(response.request!.url.path.toString());
       return responseJson;

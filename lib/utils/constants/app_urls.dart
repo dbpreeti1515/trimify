@@ -26,5 +26,9 @@ class AppUrls {
   // -- Fitness
   static Uri fitnessCategories = setUrls("/api/fitzone-categories");
   static Uri fitnessCategory = setUrls("/api/fitzone-category-details");
+  static Uri fitnessSessions = setUrls("/api/fitzone-sessions");
   static Uri fitnessSession = setUrls("/api/fitzone-session-details");
+
+  // -- Introduction
+  static Uri introduction = setUrls("/api/fitzone-introduction");
 }

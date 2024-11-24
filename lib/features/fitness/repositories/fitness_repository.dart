@@ -32,6 +32,20 @@ class FitnessRepository {
     }
   }
 
+  // Get Sessions
+  Future<ResponseType> sessions(String id) async {
+    try {
+      final url =
+          await services.buildUri(AppUrls.fitnessSessions, null, id: id);
+      return await services.sendHttpRequest(
+        url: url,
+        method: HttpMethod.get,
+      );
+    } catch (e) {
+      rethrow;
+    }
+  }
+
   // Get Session
   Future<ResponseType> session(String id) async {
     try {

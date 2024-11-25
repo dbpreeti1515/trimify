@@ -86,16 +86,61 @@ class AppGoRouter {
       _createRoute(AppRoutes.NUTRITION_INSIGHTS_DETAIL_SCREEN,
           NutritionInsightsDetailScreen()),
       _createRoute(AppRoutes.NOTIFICATION_SCREEN, NotificationScreen()),
+      // -- Fitness
       _createRoute(
           AppRoutes.fitnessCategoriesScreen, const FitnessCategoriesScreen()),
-      _createRoute(
-          AppRoutes.fitnessCategoryScreen, const FitnessCategoryScreen()),
-      _createRoute(
-          AppRoutes.fitnessIntroScreen, const FitnessIntroductionScreen()),
-      _createRoute(
-          AppRoutes.fitnessSessionsScreen, const FitnessSessionsScreen()),
-      _createRoute(
-          AppRoutes.fitnessSessionScreen, const FitnessSessionScreen()),
+      GoRoute(
+        path: AppRoutes.fitnessCategoryScreen,
+        pageBuilder: (context, state) {
+          final id = state.extra as String;
+          return _buildTransitionPage(
+            context,
+            state,
+            FitnessCategoryScreen(id: id),
+          );
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.fitnessIntroScreen,
+        pageBuilder: (context, state) {
+          final id = state.extra as String;
+          return _buildTransitionPage(
+            context,
+            state,
+            FitnessIntroductionScreen(id: id),
+          );
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.fitnessSessionsScreen,
+        pageBuilder: (context, state) {
+          final id = state.extra as String;
+          return _buildTransitionPage(
+            context,
+            state,
+            FitnessSessionsScreen(id: id),
+          );
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.fitnessSessionScreen,
+        pageBuilder: (context, state) {
+          final id = state.extra as String;
+          return _buildTransitionPage(
+            context,
+            state,
+            FitnessSessionScreen(id: id),
+          );
+        },
+      ),
+      // _createRoute(
+      //     AppRoutes.fitnessCategoryScreen, const FitnessCategoryScreen()),
+      // _createRoute(
+      //     AppRoutes.fitnessIntroScreen, const FitnessIntroductionScreen()),
+      // _createRoute(
+      //     AppRoutes.fitnessSessionsScreen, const FitnessSessionsScreen()),
+      // _createRoute(
+      //     AppRoutes.fitnessSessionScreen, const FitnessSessionScreen()),
       _createRoute(
           AppRoutes.progressCategoriesScreen, const ProgressCategoriesScreen()),
       _createRoute(

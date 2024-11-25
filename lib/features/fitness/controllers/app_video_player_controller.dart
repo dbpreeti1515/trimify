@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:chewie/chewie.dart';
+import 'package:desa/features/fitness/controllers/fitness_session_controller.dart';
 import 'package:desa/utils/videoPlayer/custom_video_player_controller.dart';
 import 'package:desa/utils/utils.dart';
 import 'package:flutter/material.dart';
@@ -11,39 +12,48 @@ import '../../../../utils/extensions/extensions.dart';
 class AppVideoPlayerController extends GetxController {
   static AppVideoPlayerController get instance => Get.find();
 
-  // Timer? _continueWatchingTimer;
+  // -- Variables
   bool _hasVideoCompleted = false;
+  RxString errorMessage = "".obs;
+  Rx<Future<void>> initializeVideoPlayerFuture = Future.value().obs;
 
   @override
   void onClose() {
-    // _stopContinueWatchingTimer();
     _videoPlayerController.removeListener(_videoPlayerListener);
     _videoPlayerController.dispose();
     _chewieController.dispose();
-    // videoController.setResumeVideo(false);
     super.onClose();
   }
 
-  void init(
-      //String url,
-      // String? resumeTime,
-      ) {
-    // videoUrl.value = url;
-    videoUrl.value =
-        "http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4";
-    // TODO ==  setLastPosition(resumeTime!);
+  void init(String url) {
+    print("Init --- $url");
+    videoUrl.value = url;
+    // videoUrl.value =
+    //     "http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4";
+    initializeVideoPlayer();
+  }
+
+  void play(String url) {
+    errorMessage.value = "";
+    videoUrl.value = url;
+
+    // Dispose of the previous controller if initialized
+    if (_videoPlayerController.value.isInitialized) {
+      _videoPlayerController.dispose();
+    }
+
+    // Show loading state
     initializeVideoPlayer();
   }
 
   // -- Variables
   late VideoPlayerController _videoPlayerController;
   late ChewieController _chewieController;
-  late Future<void> _initializeVideoPlayerFuture;
+  // late Future<void> _initializeVideoPlayerFuture;
   RxString videoUrl = ''.obs;
   final Rx<Duration> lastPosition = Duration.zero.obs;
 
   // -- Getters
-  Future<void> get initializeVideoPlayerFuture => _initializeVideoPlayerFuture;
   ChewieController get chewieController => _chewieController;
 
   // ---- Helper Functions ----
@@ -57,9 +67,8 @@ class AppVideoPlayerController extends GetxController {
   void initializeVideoPlayer() {
     _videoPlayerController =
         VideoPlayerController.networkUrl(Uri.parse(videoUrl.value));
-    _initializeVideoPlayerFuture =
+    initializeVideoPlayerFuture.value =
         _videoPlayerController.initialize().then((_) {
-      // resumeFromLastPosition(lastPosition.value);
       _chewieController = ChewieController(
         videoPlayerController: _videoPlayerController,
         allowedScreenSleep: false,
@@ -83,6 +92,7 @@ class AppVideoPlayerController extends GetxController {
       _videoPlayerController.addListener(_videoPlayerListener);
       update();
     }).onError((error, stackTrace) {
+      errorMessage.value = error.toString();
       // MySnackBar.showError(title: error, message: stackTrace.toString());
       ("$error $stackTrace").log("Video Player Controller");
     });
@@ -91,20 +101,17 @@ class AppVideoPlayerController extends GetxController {
   void _videoPlayerListener() {
     if (_videoPlayerController.value.isPlaying) {
       print("Video is playing");
-      // _startContinueWatchingTimer();
     } else if (_videoPlayerController.value.isCompleted) {
       if (!_hasVideoCompleted) {
         _hasVideoCompleted = true;
         print("Video has ended");
-        // _stopContinueWatchingTimer();
+        FitnessSessionController.instance.playNextVideo();
         completeWatching();
       }
     } else if (_videoPlayerController.value.isBuffering) {
       //  print("Video is buffering");
     } else {
       //  print("Video is paused");
-      addContinueWatching();
-      // _stopContinueWatchingTimer();
     }
   }
 
@@ -120,44 +127,8 @@ class AppVideoPlayerController extends GetxController {
   }
 
   // --------------------- Add Continue Watching ---------------------
-  Future<void> addContinueWatching() async {
-    // final body = {
-    //   'video_id': videoController.selectedVideoId.value.toString(),
-    //   'resume_time': _videoPlayerController.value.position
-    //       .toString()
-    //       .split('.')[0]
-    //       .toString(),
-    //   "status": "watching",
-    // };
-    // if (body['resume_time'] == "0:00:00") return;
-    // await _continueWatchingController.addContinueWatching(body);
-  }
+  Future<void> addContinueWatching() async {}
 
   // --------------------- Complete Watching ---------------------
-  Future<void> completeWatching() async {
-    // final body = {
-    //   'video_id': videoController.selectedVideoId.value.toString(),
-    //   'resume_time': _videoPlayerController.value.position.toString(),
-    //   "status": "finish",
-    // };
-    // await _continueWatchingController.addContinueWatching(body);
-  }
-
-  // --------------------- Continue Watching Timer ---------------------
-  // void _startContinueWatchingTimer() {
-  //   if (_continueWatchingTimer == null || !_continueWatchingTimer!.isActive) {
-  //     _continueWatchingTimer =
-  //         Timer.periodic(const Duration(seconds: 3), (timer) {
-  //       addContinueWatching();
-  //     });
-  //   }
-  // }
-
-  // --------------------- Stop Continue Watching Timer ---------------------
-  void _stopContinueWatchingTimer() {
-    // if (_continueWatchingTimer != null) {
-    //   _continueWatchingTimer!.cancel();
-    //   _continueWatchingTimer = null;
-    // }
-  }
+  Future<void> completeWatching() async {}
 }

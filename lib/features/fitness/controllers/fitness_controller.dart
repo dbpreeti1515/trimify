@@ -13,6 +13,7 @@ class FitnessController extends GetxController {
   // -- Variables
   final apiCallHandler = ApiCallHandler();
   final _repo = FitnessRepository();
+
   final _categories = <FitnessCategories>[].obs;
   final _category = FitnessCategory.empty().obs;
   final _sessions = FitnessSessions().obs;
@@ -44,35 +45,51 @@ class FitnessController extends GetxController {
   bool get isSessionsLoading => _isSessionsLoading.value;
   bool get isSessionLoading => _isSessionLoading.value;
 
-  // -- Functions
+  // -- Reset Methods
+  void resetCategories() {
+    _categories.clear();
+    _categoriesErrorMessage.value = "";
+  }
 
-  // Set Categories
+  void resetCategory() {
+    _category.value = FitnessCategory.empty();
+    _categoryErrorMessage.value = "";
+  }
+
+  void resetSessions() {
+    _sessions.value = FitnessSessions();
+    _sessionsErrorMessage.value = "";
+  }
+
+  void resetSession() {
+    _session.value = FitnessSession.empty();
+    _sessionErrorMessage.value = "";
+  }
+
+  // -- Set Methods
   void setCategories(Map<String, dynamic> result) {
     final categories = FitnessCategoriesModel.fromJson(result);
     _categories.assignAll(categories.fitnessCategories ?? []);
   }
 
-  // Set Category
   void setCategory(Map<String, dynamic> data) {
     final category = FitnessCategory.fromJson(data['data']);
     _category.value = category;
   }
 
-  // Set Sessions
   void setSessions(Map<String, dynamic> data) {
     final sessions = FitnessSessions.fromJson(data['data']);
     _sessions.value = sessions;
   }
 
-  // Set Session
   void setSession(Map<String, dynamic> data) {
     final session = FitnessSession.fromJson(data['data']);
     _session.value = session;
   }
 
-  // -- API
-  // Fetch Categories
+  // -- API Calls
   Future<void> fetchCategories(BuildContext context) async {
+    resetCategories();
     await apiCallHandler.apiHandler(
       context: context,
       apiCall: () => _repo.categories(),
@@ -82,8 +99,12 @@ class FitnessController extends GetxController {
     );
   }
 
-  // Fetch Category By Id
   Future<void> fetchCategory(BuildContext context, String id) async {
+    if (id.isEmpty) {
+      _categoryErrorMessage.value = "Invalid Category ID.";
+      return;
+    }
+    resetCategory();
     await apiCallHandler.apiHandler(
       context: context,
       apiCall: () => _repo.category(id),
@@ -94,17 +115,26 @@ class FitnessController extends GetxController {
   }
 
   Future<void> fetchSessions(BuildContext context, String id) async {
+    if (id.isEmpty) {
+      _sessionsErrorMessage.value = "Invalid Sessions ID.";
+      return;
+    }
+    resetSessions();
     await apiCallHandler.apiHandler(
       context: context,
       apiCall: () => _repo.sessions(id),
       onSuccess: (result) => setSessions(result),
       errorMessage: _sessionsErrorMessage,
-      isLoading: _isCategoriesLoading,
+      isLoading: _isSessionsLoading,
     );
   }
 
-  // Fetch Session By Id
   Future<void> fetchSession(BuildContext context, String id) async {
+    if (id.isEmpty) {
+      _sessionErrorMessage.value = "Invalid Session ID.";
+      return;
+    }
+    resetSession();
     await apiCallHandler.apiHandler(
       context: context,
       apiCall: () => _repo.session(id),
@@ -114,7 +144,6 @@ class FitnessController extends GetxController {
     );
   }
 }
-
 
 // class FitnessController extends GetxController {
 //   static FitnessController get instance => Get.find();

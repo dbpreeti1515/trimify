@@ -28,8 +28,18 @@ class IntroductionController extends GetxController {
     _introduction.value = intro;
   }
 
+  void resetIntroduction() {
+    _introduction.value = IntroductionModel.empty();
+    errorMessage.value = "";
+  }
+
   // -- API
   Future<void> fetchIntroduction(BuildContext context, String id) async {
+    if (id.isEmpty) {
+      errorMessage.value = "Invalid Introduction ID.";
+      return;
+    }
+    resetIntroduction();
     await apiCallHandler.apiHandler(
       context: context,
       apiCall: () => _repo.introduction(id),

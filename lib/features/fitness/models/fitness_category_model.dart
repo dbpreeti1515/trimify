@@ -1,28 +1,27 @@
-// class FitnessCategoryModel {
-//   String? status;
-//   String? message;
-//   FitnessCategory? fitnessCategory;
+class FitnessCategoryModel {
+  String? status;
+  String? message;
+  FitnessCategory? fitnessCategory;
 
-//   FitnessCategoryModel({this.status, this.message, this.fitnessCategory});
+  FitnessCategoryModel({this.status, this.message, this.fitnessCategory});
 
-//   FitnessCategoryModel.fromJson(Map<String, dynamic> json) {
-//     status = json['status'];
-//     message = json['message'];
-//     fitnessCategory = json['FitnessCategory'] != null
-//         ? FitnessCategory.fromJson(json['FitnessCategory'])
-//         : null;
-//   }
+  FitnessCategoryModel.fromJson(Map<String, dynamic> json) {
+    status = json['status'];
+    message = json['message'];
+    fitnessCategory =
+        json['data'] != null ? FitnessCategory.fromJson(json['data']) : null;
+  }
 
-//   Map<String, dynamic> toJson() {
-//     final Map<String, dynamic> data = <String, dynamic>{};
-//     data['status'] = status;
-//     data['message'] = message;
-//     if (fitnessCategory != null) {
-//       data['FitnessCategory'] = fitnessCategory!.toJson();
-//     }
-//     return data;
-//   }
-// }
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['status'] = status;
+    data['message'] = message;
+    if (fitnessCategory != null) {
+      data['data'] = fitnessCategory!.toJson();
+    }
+    return data;
+  }
+}
 
 class FitnessCategory {
   String? categoryHeading;

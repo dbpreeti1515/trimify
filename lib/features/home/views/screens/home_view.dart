@@ -531,7 +531,7 @@ class HomeView extends StatelessWidget {
               child: CustomeButton(
                 text: AppStrings.startButtonText.toUpperCase(),
                 onPressed: () {
-                  context.push(AppRoutes.fitnessCategoryScreen);
+                  context.push(AppRoutes.fitnessCategoryScreen, extra: "5");
                 },
                 icon: Icon(
                   Icons.play_circle,

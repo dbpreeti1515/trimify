@@ -13,16 +13,29 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shimmer/shimmer.dart';
 
-class FitnessCategoriesScreen extends StatelessWidget {
+class FitnessCategoriesScreen extends StatefulWidget {
   const FitnessCategoriesScreen({super.key});
+
+  @override
+  State<FitnessCategoriesScreen> createState() =>
+      _FitnessCategoriesScreenState();
+}
+
+class _FitnessCategoriesScreenState extends State<FitnessCategoriesScreen> {
+  late FitnessController controller;
+  @override
+  void initState() {
+    controller = Get.put(FitnessController());
+    controller.fetchCategories(context);
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
-    final controller = Get.put(FitnessController());
-    controller.fetchCategories(context);
-   controller.fetchCategory(context, "5");
+
+    //  controller.fetchCategory(context, "5");
     //intro.fetchIntroduction(context, "5");
 
     //controller.fetchSessions(context, "5");
@@ -58,53 +71,60 @@ class FitnessCategoriesScreen extends StatelessWidget {
                       physics: const NeverScrollableScrollPhysics(),
                       itemCount: 4,
                       itemBuilder: (context, index) {
-                        return FitnessCategoriesShimmerCard();
+                        return const FitnessCategoriesShimmerCard();
                       },
                     ),
-                  ],
-                  // If error
-                  if (!controller.isCategoriesLoading &&
-                      controller.categories.isEmpty)
-                    ...[],
+                  ]
+                  // If Error
+                  else if (controller.categoriesErrorMesssage != "") ...[
+                    SizedBox(
+                      height: height * 0.7,
+                      child: Center(
+                        child: MyManropeText(
+                          text: controller.categoriesErrorMesssage,
+                          fontSize: AppSizer.fontSize16,
+                          color: Colors.red,
+                        ),
+                      ),
+                    ),
+                  ]
+                  // If No Data found
+                  else if (controller.categories.isEmpty) ...[
+                    SizedBox(
+                      height: height * 0.7,
+                      child: Center(
+                        child: MyManropeText(
+                          text: "No data found",
+                          fontSize: AppSizer.fontSize16,
+                          color: Colors.red,
+                        ),
+                      ),
+                    ),
+                  ]
                   // If Data
-                  ListView.builder(
-                    shrinkWrap: true,
-                    physics: const NeverScrollableScrollPhysics(),
-                    itemCount: controller.categories.length,
-                    itemBuilder: (context, index) {
-                      final category = controller.categories[index];
-                      return buildSections(
+                  else
+                    ListView.builder(
+                      shrinkWrap: true,
+                      physics: const NeverScrollableScrollPhysics(),
+                      itemCount: controller.categories.length,
+                      itemBuilder: (context, index) {
+                        final category = controller.categories[index];
+                        return buildSections(
                           context,
                           // AppStrings.fitzone,
                           category.heading ?? "",
                           category.subHeading ?? "",
                           // category.image ?? "",
-                          AppImages.fitZone, () {
-                        context.push(AppRoutes.fitnessCategoryScreen);
-                        controller.fetchCategory(
-                          context,
-                          category.id.toString(),
+                          AppImages.fitZone,
+                          () {
+                            context.push(
+                              AppRoutes.fitnessCategoryScreen,
+                              extra: category.id.toString(),
+                            );
+                          },
                         );
-                      }
-                          // () => context.push(AppRoutes.fitnessCategoryScreen),
-                          );
-                    },
-                  ),
-                  // buildSections(
-                  //   context,
-                  //   AppStrings.fitzone,
-                  //   AppStrings.fitzoneHeading,
-                  //   AppImages.fitZone,
-                  //   () => context.push(AppRoutes.fitnessCategoryScreen),
-                  // ),
-                  // SizedBox(height: height * 0.02),
-                  // buildSections(
-                  //   context,
-                  //   AppStrings.calmCorner,
-                  //   AppStrings.calmCornerHeading,
-                  //   AppImages.clamCorner,
-                  //   () => context.push(AppRoutes.fitnessCategoryScreen),
-                  // )
+                      },
+                    ),
                 ],
               ),
             )),
@@ -178,28 +198,11 @@ class FitnessCategoriesShimmerCard extends StatelessWidget {
       child: Container(
         width: double.infinity,
         height: height * 0.25,
-        padding: EdgeInsets.all(15.0),
+        padding: const EdgeInsets.all(15.0),
         margin: EdgeInsets.only(bottom: height * 0.02),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(8),
-          color: Colors.grey.withOpacity(0.8),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisAlignment: MainAxisAlignment.end,
-          children: [
-            Container(
-              width: width * 0.6, // Adjust shimmer text width
-              height: height * 0.02, // Adjust shimmer text height
-              color: Colors.white,
-            ),
-            SizedBox(height: height * 0.005),
-            Container(
-              width: width * 0.4, // Adjust shimmer text width
-              height: height * 0.015, // Adjust shimmer text height
-              color: Colors.white.withOpacity(0.8),
-            ),
-          ],
+          color: Colors.grey.withOpacity(0.5),
         ),
       ),
     );

@@ -8,7 +8,12 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 class DayDietMealPlanScreen extends StatelessWidget {
-  DayDietMealPlanScreen({super.key});
+  final String id;
+  final String weak;
+  final String day;
+
+  DayDietMealPlanScreen(
+      {super.key, required this.id, required this.weak, required this.day});
 
   final List<Map<String, String>> dayDietList = [
     {
@@ -33,7 +38,9 @@ class DayDietMealPlanScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     var width = MediaQuery.sizeOf(context).width;
     var height = MediaQuery.sizeOf(context).height;
-
+    print("Day /////////////////////////////////////////");
+    print(id);
+    print(day);
     return Scaffold(
       backgroundColor: AppColor.appBackgroundColor,
       appBar: const TransparentAppBar(),
@@ -68,7 +75,15 @@ class DayDietMealPlanScreen extends StatelessWidget {
                   final dayDiet = dayDietList[index];
                   return InkWell(
                     onTap: () {
-                      context.push(AppRoutes.FOOD_LIST_PLAN_SCREEN);
+                      context.push(
+                        AppRoutes.FOOD_LIST_PLAN_SCREEN,
+                        extra: {
+                          'id': id,
+                          'weak': weak,
+                          'day': day,
+                          'mealType': dayDiet['title']
+                        },
+                      );
                     },
                     child: DayDietCard(
                       iconPath: dayDiet['iconPath']!,

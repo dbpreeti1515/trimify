@@ -30,7 +30,66 @@ class NutritionRepository {
       throw e;
     }
   }
+  Future<ResponseType> getApproveFood(String id) async {
+    try {
+      return await services.sendHttpRequestTrilok(
+          url: AppUrls.getApproveFood,
+          method: HttpMethod.get,
+          id: id
 
+      );
+    } catch (e) {
+      throw e;
+    }
+  }
+  Future<ResponseType> getNonApproveFood(String id) async {
+    try {
+      return await services.sendHttpRequestTrilok(
+          url: AppUrls.getNonApproveFood,
+          method: HttpMethod.get,
+          id: id
+      );
+    } catch (e) {
+      throw e;
+    }
+  }
 
+  Future<ResponseType> getDietMealPlanData(String id) async {
+    try {
+      return await services.sendHttpRequestTrilok(
+          url: AppUrls.getDietMealPlanData,
+          method: HttpMethod.get,
+          id: id
+      );
+    } catch (e) {
+      throw e;
+    }
+  }
+
+  Future<ResponseType> getWeakDietMeal(String id, MapSS body) async {
+    try {
+      return await services.sendHttpRequestTrilok(
+          url: AppUrls.getWeakDietMealData,
+          method: HttpMethod.post,
+          id: id,
+          body: body
+      );
+    } catch (e) {
+      throw e;
+    }
+  }
+
+  Future<ResponseType> getFoodListPlanData(String id, MapSS body) async {
+    try {
+      return await services.sendHttpRequestTrilok(
+          url: AppUrls.getFoodListPlanData,
+          method: HttpMethod.post,
+          id: id,
+          body: body
+      );
+    } catch (e) {
+      throw e;
+    }
+  }
 
 }

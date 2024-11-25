@@ -76,7 +76,19 @@ class AppGoRouter {
           );
         },
       ),
-      _createRoute(AppRoutes.NON_APPROVE_FOOD_SCREEN, const NonApproveFoodScreen()),
+      GoRoute(
+        path: AppRoutes.NON_APPROVE_FOOD_SCREEN,
+        pageBuilder: (context, state) {
+          final extra = state.extra as Map<String, dynamic>? ?? {};
+          final id = extra['id'] as String? ?? 'Unknown ID';  // Retrieve the id
+          return _buildTransitionPage(
+            context,
+            state,
+            NonApproveFoodScreen(id: id),  // Pass the id to DiscoverMoreScreen
+          );
+        },
+      ),
+      // _createRoute(AppRoutes.NON_APPROVE_FOOD_SCREEN, const NonApproveFoodScreen()),
       GoRoute(
         path: AppRoutes.FOOD_DETAIL_SCREEN,
         pageBuilder: (context, state) {
@@ -90,13 +102,74 @@ class AppGoRouter {
           );
         },
       ),
-      _createRoute(AppRoutes.DIET_MEAL_PLAN_RECIPES_SCREEN,
-          const DietMealPlanAndRecipesScreen()),
-      _createRoute(
-          AppRoutes.WEAK_DIET_MEAL_PLAN_SCREEN, const WeakDietMealPlanScreen()),
-      _createRoute(
-          AppRoutes.DAY_DIET_MEAL_PLAN_SCREEN, DayDietMealPlanScreen()),
-      _createRoute(AppRoutes.FOOD_LIST_PLAN_SCREEN, const FoodListPlanScreen()),
+      GoRoute(
+        path: AppRoutes.DIET_MEAL_PLAN_RECIPES_SCREEN,
+        pageBuilder: (context, state) {
+          final extra = state.extra as Map<String, dynamic>? ?? {};
+          final id = extra['id'] as String? ?? 'Unknown ID';  // Retrieve the id
+          return _buildTransitionPage(
+            context,
+            state,
+            DietMealPlanAndRecipesScreen(id: id),  // Pass the id to DiscoverMoreScreen
+          );
+        },
+      ),
+
+      GoRoute(
+        path: AppRoutes.WEAK_DIET_MEAL_PLAN_SCREEN,
+        pageBuilder: (context, state) {
+          final extra = state.extra as Map<String, dynamic>? ?? {};
+          final id = extra['id'] as String? ?? 'Unknown ID';  // Retrieve the id
+          final weak = extra['weak'] as String? ?? 'Unknown weak';  // Retrieve the id
+          return _buildTransitionPage(
+            context,
+            state,
+            WeakDietMealPlanScreen(id: id,weak: weak,),  // Pass the id to DiscoverMoreScreen
+          );
+        },
+      ),
+
+      // _createRoute(AppRoutes.DIET_MEAL_PLAN_RECIPES_SCREEN,
+      //     const DietMealPlanAndRecipesScreen()),
+      // _createRoute(
+      //     AppRoutes.WEAK_DIET_MEAL_PLAN_SCREEN, const WeakDietMealPlanScreen()),
+      GoRoute(
+        path: AppRoutes.DAY_DIET_MEAL_PLAN_SCREEN,
+        pageBuilder: (context, state) {
+          final extra = state.extra as Map<String, dynamic>? ?? {};
+          final id = extra['id'] as String? ?? 'Unknown ID';
+          final weak = extra['weak'] as String? ?? 'Unknown weak';
+          final day = extra['day'] as String? ?? 'Unknown day';
+
+          // Retrieve the id
+// Retrieve the id
+          return _buildTransitionPage(
+            context,
+            state,
+            DayDietMealPlanScreen(id: id,weak: weak,day: day,),  // Pass the id to DiscoverMoreScreen
+          );
+        },
+      ),
+      // _createRoute(
+      //     AppRoutes.DAY_DIET_MEAL_PLAN_SCREEN, DayDietMealPlanScreen()),
+      // _createRoute(AppRoutes.FOOD_LIST_PLAN_SCREEN, const FoodListPlanScreen()),
+      GoRoute(
+        path: AppRoutes.FOOD_LIST_PLAN_SCREEN,
+        pageBuilder: (context, state) {
+          final extra = state.extra as Map<String, dynamic>? ?? {};
+          final id = extra['id'] as String? ?? 'Unknown ID';  // Retrieve the id
+          final weak = extra['weak'] as String? ?? 'Unknown weak';
+          final mealType = extra['mealType'] as String? ?? 'Unknown meal';
+          final day = extra['day'] as String? ?? 'Unknown day';
+
+          // Retrieve the id
+          return _buildTransitionPage(
+            context,
+            state,
+            FoodListPlanScreen(id: id,weak: weak,mealType: mealType,day: day,),  // Pass the id to DiscoverMoreScreen
+          );
+        },
+      ),
       _createRoute(
           AppRoutes.FOOD_RECIPES_DETAIL_SCREEN, const FoodRecipesDetailScreen()),
       _createRoute(AppRoutes.CHANGE_PASSWORD_SCREEN, const ChangePasswordScreen()),

@@ -35,7 +35,10 @@ class NetworkApiServices {
       // url = url.replace(path: url.path + id);
       url = Uri.parse(url.toString() + id);
       print(url);
+print(")))))))))))))))))))))))))))");
     }
+    print(body);
+    print("-///////////////////////////////////////////////////////");
 
     if (body != null) (body).log(url.path);
     dynamic responseJson;

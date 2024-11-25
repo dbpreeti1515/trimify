@@ -23,7 +23,8 @@ class AboutFoodWidget extends StatelessWidget {
     return ReusableScreenStructure(
       title: title,
       backgroundImage: 'assets/backGroundImages/Approved Foods.png',
-      bodyContent: ListView.builder(
+      bodyContent:
+      ListView.builder(
         physics: const NeverScrollableScrollPhysics(),
         padding: EdgeInsets.zero,
         itemCount: items.length,

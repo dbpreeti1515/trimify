@@ -25,6 +25,12 @@ class AppUrls {
 //nutrition
   static Uri getNutationAllPrograms = setUrls("api/programs");
   static Uri getNutritionProgram = setUrls("api/program-details/");
+  static Uri getApproveFood = setUrls("api/approved-foods/");
+  static Uri getNonApproveFood = setUrls("api/non-approved-foods/");
+  static Uri getDietMealPlanData = setUrls("api/diet-plan-weeks/");
+  static Uri getWeakDietMealData = setUrls("api/diet-plan-days/");
+  static Uri getFoodListPlanData = setUrls("api/diet-plan-meals/");
+
 
 
 

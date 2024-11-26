@@ -1,4 +1,4 @@
-import 'package:desa/features/home/views/single_blog_by_id_screen.dart';
+import 'package:desa/features/home/views/screens/single_blog_by_id_screen.dart';
 import 'package:desa/features/profile/view/about_app.dart';
 import 'package:desa/features/static/bottomNavigationBar/views/bottom_navigation_bar_view.dart';
 

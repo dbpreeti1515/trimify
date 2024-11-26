@@ -1,14 +1,15 @@
+import 'package:desa/features/home/views/single_blog_by_id_screen.dart';
 import 'package:desa/features/profile/view/about_app.dart';
 import 'package:desa/features/static/bottomNavigationBar/views/bottom_navigation_bar_view.dart';
 
 import 'package:desa/features/fitness/view/screens/fitness_categories_screen.dart';
 import 'package:desa/features/fitness/view/screens/fitness_category_screen.dart';
-import 'package:desa/features/fitness/view/screens/fitness_introduction_screen.dart';
+import 'package:desa/features/introduction/view/screen/introduction_screen.dart';
 import 'package:desa/features/fitness/view/screens/fitness_session_screen.dart';
 import 'package:desa/features/fitness/view/screens/fitness_sessions_screen.dart';
-import 'package:desa/features/home/views/discover_more_screen.dart';
-import 'package:desa/features/home/views/notification_screen.dart';
-import 'package:desa/features/home/views/single_blog_by_id_screen.dart';
+import 'package:desa/features/home/views/screens/discover_more_screen.dart';
+import 'package:desa/features/home/views/screens/notification_screen.dart';
+import 'package:desa/features/home/views/screens/nutrition_insights_detail_screen.dart';
 import 'package:desa/features/profile/view/FAQ_screen.dart';
 import 'package:desa/features/profile/view/change_password_screen.dart';
 import 'package:desa/features/profile/view/help_&_support_screen.dart';
@@ -57,7 +58,7 @@ class AppGoRouter {
           return _buildTransitionPage(
             context,
             state,
-            NutritionProgramScreen( id: id),
+            NutritionProgramScreen(id: id),
           );
         },
       ),
@@ -68,11 +69,11 @@ class AppGoRouter {
         path: AppRoutes.APPROVE_FOOD_SCREEN,
         pageBuilder: (context, state) {
           final extra = state.extra as Map<String, dynamic>? ?? {};
-          final id = extra['id'] as String? ?? 'Unknown ID';  // Retrieve the id
+          final id = extra['id'] as String? ?? 'Unknown ID'; // Retrieve the id
           return _buildTransitionPage(
             context,
             state,
-            ApproveFoodScreen(id: id),  // Pass the id to DiscoverMoreScreen
+            ApproveFoodScreen(id: id), // Pass the id to DiscoverMoreScreen
           );
         },
       ),
@@ -80,11 +81,11 @@ class AppGoRouter {
         path: AppRoutes.NON_APPROVE_FOOD_SCREEN,
         pageBuilder: (context, state) {
           final extra = state.extra as Map<String, dynamic>? ?? {};
-          final id = extra['id'] as String? ?? 'Unknown ID';  // Retrieve the id
+          final id = extra['id'] as String? ?? 'Unknown ID'; // Retrieve the id
           return _buildTransitionPage(
             context,
             state,
-            NonApproveFoodScreen(id: id),  // Pass the id to DiscoverMoreScreen
+            NonApproveFoodScreen(id: id), // Pass the id to DiscoverMoreScreen
           );
         },
       ),
@@ -106,11 +107,12 @@ class AppGoRouter {
         path: AppRoutes.DIET_MEAL_PLAN_RECIPES_SCREEN,
         pageBuilder: (context, state) {
           final extra = state.extra as Map<String, dynamic>? ?? {};
-          final id = extra['id'] as String? ?? 'Unknown ID';  // Retrieve the id
+          final id = extra['id'] as String? ?? 'Unknown ID'; // Retrieve the id
           return _buildTransitionPage(
             context,
             state,
-            DietMealPlanAndRecipesScreen(id: id),  // Pass the id to DiscoverMoreScreen
+            DietMealPlanAndRecipesScreen(
+                id: id), // Pass the id to DiscoverMoreScreen
           );
         },
       ),
@@ -119,12 +121,16 @@ class AppGoRouter {
         path: AppRoutes.WEAK_DIET_MEAL_PLAN_SCREEN,
         pageBuilder: (context, state) {
           final extra = state.extra as Map<String, dynamic>? ?? {};
-          final id = extra['id'] as String? ?? 'Unknown ID';  // Retrieve the id
-          final weak = extra['weak'] as String? ?? 'Unknown weak';  // Retrieve the id
+          final id = extra['id'] as String? ?? 'Unknown ID'; // Retrieve the id
+          final weak =
+              extra['weak'] as String? ?? 'Unknown weak'; // Retrieve the id
           return _buildTransitionPage(
             context,
             state,
-            WeakDietMealPlanScreen(id: id,weak: weak,),  // Pass the id to DiscoverMoreScreen
+            WeakDietMealPlanScreen(
+              id: id,
+              weak: weak,
+            ), // Pass the id to DiscoverMoreScreen
           );
         },
       ),
@@ -146,7 +152,11 @@ class AppGoRouter {
           return _buildTransitionPage(
             context,
             state,
-            DayDietMealPlanScreen(id: id,weak: weak,day: day,),  // Pass the id to DiscoverMoreScreen
+            DayDietMealPlanScreen(
+              id: id,
+              weak: weak,
+              day: day,
+            ), // Pass the id to DiscoverMoreScreen
           );
         },
       ),
@@ -157,7 +167,7 @@ class AppGoRouter {
         path: AppRoutes.FOOD_LIST_PLAN_SCREEN,
         pageBuilder: (context, state) {
           final extra = state.extra as Map<String, dynamic>? ?? {};
-          final id = extra['id'] as String? ?? 'Unknown ID';  // Retrieve the id
+          final id = extra['id'] as String? ?? 'Unknown ID'; // Retrieve the id
           final weak = extra['weak'] as String? ?? 'Unknown weak';
           final mealType = extra['mealType'] as String? ?? 'Unknown meal';
           final day = extra['day'] as String? ?? 'Unknown day';
@@ -166,29 +176,37 @@ class AppGoRouter {
           return _buildTransitionPage(
             context,
             state,
-            FoodListPlanScreen(id: id,weak: weak,mealType: mealType,day: day,),  // Pass the id to DiscoverMoreScreen
+            FoodListPlanScreen(
+              id: id,
+              weak: weak,
+              mealType: mealType,
+              day: day,
+            ), // Pass the id to DiscoverMoreScreen
           );
         },
       ),
+      _createRoute(AppRoutes.FOOD_RECIPES_DETAIL_SCREEN,
+          const FoodRecipesDetailScreen()),
       _createRoute(
-          AppRoutes.FOOD_RECIPES_DETAIL_SCREEN, const FoodRecipesDetailScreen()),
-      _createRoute(AppRoutes.CHANGE_PASSWORD_SCREEN, const ChangePasswordScreen()),
+          AppRoutes.CHANGE_PASSWORD_SCREEN, const ChangePasswordScreen()),
+      _createRoute(AppRoutes.NOTIFICATION_SETTING_SCREEN,
+          const NotificationSettingScreen()),
       _createRoute(
-          AppRoutes.NOTIFICATION_SETTING_SCREEN, const NotificationSettingScreen()),
-      _createRoute(AppRoutes.HELP_AND_SUPPORT_SCREEN, const HelpAndSupportScreen()),
+          AppRoutes.HELP_AND_SUPPORT_SCREEN, const HelpAndSupportScreen()),
       _createRoute(AppRoutes.FAQ_SCREEN, const FaqScreen()),
-      _createRoute(AppRoutes.PRIVACY_POLICY_SCREEN, const PrivacyPolicyScreen()),
       _createRoute(
-          AppRoutes.TERMS_AND_CONDITION_SCREEN, const TermsAndConditionScreen()),
+          AppRoutes.PRIVACY_POLICY_SCREEN, const PrivacyPolicyScreen()),
+      _createRoute(AppRoutes.TERMS_AND_CONDITION_SCREEN,
+          const TermsAndConditionScreen()),
       GoRoute(
         path: AppRoutes.DISCOVER_MORE_SCREEN,
         pageBuilder: (context, state) {
           final extra = state.extra as Map<String, dynamic>? ?? {};
-          final id = extra['id'] as String? ?? 'Unknown ID';  // Retrieve the id
+          final id = extra['id'] as String? ?? 'Unknown ID'; // Retrieve the id
           return _buildTransitionPage(
             context,
             state,
-            DiscoverMoreScreen(id: id),  // Pass the id to DiscoverMoreScreen
+            DiscoverMoreScreen(id: id), // Pass the id to DiscoverMoreScreen
           );
         },
       ),
@@ -197,31 +215,72 @@ class AppGoRouter {
         path: AppRoutes.SINGLE_BLOG_BY_ID_SCREEN,
         pageBuilder: (context, state) {
           final extra = state.extra as Map<String, dynamic>? ?? {};
-          final id = extra['id'] as String? ?? 'Unknown ID';  // Retrieve the id
+          final id = extra['id'] as String? ?? 'Unknown ID'; // Retrieve the id
           return _buildTransitionPage(
             context,
             state,
-            SingleBlogByIdScreen(id: id),  // Pass the id to DiscoverMoreScreen
+            SingleBlogByIdScreen(id: id), // Pass the id to DiscoverMoreScreen
           );
         },
       ),
-
-
-      // _createRoute(AppRoutes.DISCOVER_MORE_SCREEN, const DiscoverMoreScreen()),
-      // _createRoute(AppRoutes.SINGLE_BLOG_BY_ID_SCREEN,
-      //     const SingleBlogByIdScreen()),
       _createRoute(AppRoutes.NOTIFICATION_SCREEN, const NotificationScreen()),
       _createRoute(AppRoutes.ABOUT_APP_SCREEN, const AboutAppScreen()),
+
+      _createRoute(
+          AppRoutes.progressCategoriesScreen, const ProgressCategoriesScreen()),
+      _createRoute(
+          AppRoutes.TERMS_AND_CONDITION_SCREEN, TermsAndConditionScreen()),
+
+      // _createRoute(AppRoutes.NUTRITION_INSIGHTS_DETAIL_SCREEN,
+      //     NutritionInsightsDetailScreen()),
+      _createRoute(AppRoutes.NOTIFICATION_SCREEN, NotificationScreen()),
+      // -- Fitness
       _createRoute(
           AppRoutes.fitnessCategoriesScreen, const FitnessCategoriesScreen()),
-      _createRoute(
-          AppRoutes.fitnessCategoryScreen, const FitnessCategoryScreen()),
-      _createRoute(
-          AppRoutes.fitnessIntroScreen, const FitnessIntroductionScreen()),
-      _createRoute(
-          AppRoutes.fitnessSessionsScreen, const FitnessSessionsScreen()),
-      _createRoute(
-          AppRoutes.fitnessSessionScreen, const FitnessSessionScreen()),
+      GoRoute(
+        path: AppRoutes.fitnessCategoryScreen,
+        pageBuilder: (context, state) {
+          final id = state.extra as String;
+          return _buildTransitionPage(
+            context,
+            state,
+            FitnessCategoryScreen(id: id),
+          );
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.introductionScreen,
+        pageBuilder: (context, state) {
+          final id = state.extra as String;
+          return _buildTransitionPage(
+            context,
+            state,
+            IntroductionScreen(id: id),
+          );
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.fitnessSessionsScreen,
+        pageBuilder: (context, state) {
+          final id = state.extra as String;
+          return _buildTransitionPage(
+            context,
+            state,
+            FitnessSessionsScreen(id: id),
+          );
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.fitnessSessionScreen,
+        pageBuilder: (context, state) {
+          final id = state.extra as String;
+          return _buildTransitionPage(
+            context,
+            state,
+            FitnessSessionScreen(id: id),
+          );
+        },
+      ),
       _createRoute(
           AppRoutes.progressCategoriesScreen, const ProgressCategoriesScreen()),
       _createRoute(
@@ -252,6 +311,8 @@ class AppGoRouter {
     );
   }
 }
+
+
 // class AppGoRouter {
 //   static GoRouter router = GoRouter(
 //     routes: [
@@ -371,8 +432,8 @@ class AppGoRouter {
 //         builder: (context, state) => const FitnessCategoryScreen(),
 //       ),
 //       GoRoute(
-//         path: AppRoutes.fitnessIntroScreen,
-//         builder: (context, state) => const FitnessIntroductionScreen(),
+//         path: AppRoutes.introductionScreen,
+//         builder: (context, state) => const IntroductionScreen(),
 //       ),
 //       GoRoute(
 //         path: AppRoutes.fitnessSessionsScreen,

@@ -14,7 +14,7 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shimmer/shimmer.dart';
 
-import '../../../utils/components/appbar/transparent_appBar.dart';
+import '../../../../utils/components/appbar/transparent_appBar.dart';
 
 class DiscoverMoreScreen extends StatelessWidget {
   final String id;

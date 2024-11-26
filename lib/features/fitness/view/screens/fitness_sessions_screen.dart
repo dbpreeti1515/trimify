@@ -1,52 +1,104 @@
-import 'package:desa/features/progress/view/screens/my_nutrition_diary_screen.dart';
+import 'package:desa/features/fitness/controllers/fitness_categories_controller.dart';
+import 'package:desa/features/fitness/controllers/fitness_session_controller.dart';
+import 'package:desa/features/fitness/controllers/fitness_sessions_controller.dart';
 import 'package:desa/utils/components/background/custom_background_widget.dart';
 import 'package:desa/utils/components/text/app_text.dart';
 import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
 import 'package:desa/utils/constants/app_svg.dart';
+import 'package:desa/utils/loaders/shimmer/fitness_sessions_shimmer.dart';
 import 'package:desa/utils/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 
-class FitnessSessionsScreen extends StatelessWidget {
-  const FitnessSessionsScreen({super.key});
+class FitnessSessionsScreen extends StatefulWidget {
+  final String id;
+  const FitnessSessionsScreen({super.key, required this.id});
+
+  @override
+  State<FitnessSessionsScreen> createState() => _FitnessSessionsScreenState();
+}
+
+class _FitnessSessionsScreenState extends State<FitnessSessionsScreen> {
+  late FitnessSessionsController controller;
+
+  @override
+  void initState() {
+    controller = Get.put(FitnessSessionsController());
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      controller.fetchSessions(context, widget.id);
+    });
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
+
     return CustomWidgetFromBackGround(
-      backgroundImage: AppSvg.workoutSessionsBg,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          SizedBox(height: height * 0.02),
-          MySofiaSansText(
-            text: "Workout Sessions",
-            fontSize: AppSizer.fontSize30,
-            height: width * 0.0027,
-            fontWeight: FontWeight.w800,
-          ),
-          SizedBox(height: height * 0.04),
-          Expanded(
-            child: ListView.builder(
-              itemCount: 2,
-              itemBuilder: (context, index) {
-                return buildSections(
-                  context: context,
-                  svg: AppSvg.book,
-                  heading: "Stretches",
-                  subHeading:
-                      "Ignite your fitness journey with dynamic workouts and training tips.",
-                  onTap: () => context.push(AppRoutes.fitnessSessionScreen),
-                );
-              },
-            ),
-          ),
-        ],
-      ),
-    );
+        backgroundImage: AppSvg.workoutSessionsBg,
+        child: Obx(() {
+          // If loading
+          if (controller.isLoading) {
+            return const FitnessSessionsShimmer();
+          }
+          // If error
+          else if (controller.errorMessage != "") {
+            return Center(
+                child: MyManropeText(
+              text: controller.errorMessage,
+              fontSize: AppSizer.fontSize16,
+              color: Colors.red,
+            ));
+          }
+          // If No Data
+          else if (controller.sessions.sessions == null ||
+              controller.sessions.sessions!.isEmpty) {
+            return Center(
+                child: MyManropeText(
+              text: "No data found",
+              fontSize: AppSizer.fontSize16,
+              color: Colors.red,
+            ));
+          }
+          // If Data
+          else {
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                SizedBox(height: height * 0.02),
+                MySofiaSansText(
+                  text: controller.sessions.heading ?? "",
+                  fontSize: AppSizer.fontSize30,
+                  height: width * 0.0027,
+                  fontWeight: FontWeight.w800,
+                ),
+                SizedBox(height: height * 0.04),
+                Expanded(
+                  child: ListView.builder(
+                    itemCount: controller.sessions.sessions?.length ?? 0,
+                    itemBuilder: (context, index) {
+                      final session = controller.sessions.sessions?[index];
+                      return buildSections(
+                        context: context,
+                        svg: AppSvg.book,
+                        heading: session?.title ?? "",
+                        subHeading: session?.description ?? "",
+                        onTap: () => context.push(
+                          AppRoutes.fitnessSessionScreen,
+                          extra: session!.id.toString(),
+                        ),
+                      );
+                    },
+                  ),
+                ),
+              ],
+            );
+          }
+        }));
   }
 
   Widget buildSections({
@@ -90,23 +142,12 @@ class FitnessSessionsScreen extends StatelessWidget {
                 ),
                 SizedBox(height: height * 0.004),
                 SizedBox(
-                  width: width * 0.6,
-                  child: Row(
-                    children: [
-                      MyManropeText(
-                        text: "30 mins",
-                        color: AppColor.bodyTextColor,
-                        fontWeight: FontWeight.w700,
-                        fontSize: AppSizer.fontSize10,
-                      ),
-                      SizedBox(width: width * 0.02),
-                      MyManropeText(
-                        text: "• 182 kcal",
-                        color: AppColor.bodyTextColor,
-                        fontWeight: FontWeight.w700,
-                        fontSize: AppSizer.fontSize10,
-                      ),
-                    ],
+                  width: width * 0.7,
+                  child: MyManropeText(
+                    text: subHeading,
+                    color: AppColor.bodyTextColor,
+                    fontWeight: FontWeight.w700,
+                    fontSize: AppSizer.fontSize10,
                   ),
                 ),
               ],

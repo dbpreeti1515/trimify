@@ -15,7 +15,7 @@
 // import 'package:flutter/services.dart';
 // // import 'package:flutter/widgets.dart';
 // import 'package:google_fonts/google_fonts.dart';
-    //:48
+//:48
 import 'dart:math' as math;
 import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
@@ -24,6 +24,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
+
 // The M3 sizes are coming from the tokens, but are hand coded,
 // as the current token DB does not contain landscape versions.
 const Size _calendarPortraitDialogSizeM2 = Size(330.0, 518.0);
@@ -182,22 +183,22 @@ Future<DateTime?> showAppDatePicker({
   lastDate = DateUtils.dateOnly(lastDate);
 
   assert(
-  !lastDate.isBefore(firstDate),
-  'lastDate $lastDate must be on or after firstDate $firstDate.',
+    !lastDate.isBefore(firstDate),
+    'lastDate $lastDate must be on or after firstDate $firstDate.',
   );
   assert(
-  initialDate == null || !initialDate.isBefore(firstDate),
-  'initialDate $initialDate must be on or after firstDate $firstDate.',
+    initialDate == null || !initialDate.isBefore(firstDate),
+    'initialDate $initialDate must be on or after firstDate $firstDate.',
   );
   assert(
-  initialDate == null || !initialDate.isAfter(lastDate),
-  'initialDate $initialDate must be on or before lastDate $lastDate.',
+    initialDate == null || !initialDate.isAfter(lastDate),
+    'initialDate $initialDate must be on or before lastDate $lastDate.',
   );
   assert(
-  selectableDayPredicate == null ||
-      initialDate == null ||
-      selectableDayPredicate(initialDate),
-  'Provided initialDate $initialDate must satisfy provided selectableDayPredicate.',
+    selectableDayPredicate == null ||
+        initialDate == null ||
+        selectableDayPredicate(initialDate),
+    'Provided initialDate $initialDate must satisfy provided selectableDayPredicate.',
   );
   assert(debugCheckHasMaterialLocalizations(context));
 
@@ -397,33 +398,28 @@ class DatePickerDialog extends StatefulWidget {
     this.onDatePickerModeChange,
     this.switchToInputEntryModeIcon,
     this.switchToCalendarEntryModeIcon,
-  })
-      : initialDate =
-  initialDate == null ? null : DateUtils.dateOnly(initialDate),
+  })  : initialDate =
+            initialDate == null ? null : DateUtils.dateOnly(initialDate),
         firstDate = DateUtils.dateOnly(firstDate),
         lastDate = DateUtils.dateOnly(lastDate),
         currentDate = DateUtils.dateOnly(currentDate ?? DateTime.now()) {
     assert(
-    !this.lastDate.isBefore(this.firstDate),
-    'lastDate ${this.lastDate} must be on or after firstDate ${this
-        .firstDate}.',
+      !this.lastDate.isBefore(this.firstDate),
+      'lastDate ${this.lastDate} must be on or after firstDate ${this.firstDate}.',
     );
     assert(
-    initialDate == null || !this.initialDate!.isBefore(this.firstDate),
-    'initialDate ${this.initialDate} must be on or after firstDate ${this
-        .firstDate}.',
+      initialDate == null || !this.initialDate!.isBefore(this.firstDate),
+      'initialDate ${this.initialDate} must be on or after firstDate ${this.firstDate}.',
     );
     assert(
-    initialDate == null || !this.initialDate!.isAfter(this.lastDate),
-    'initialDate ${this.initialDate} must be on or before lastDate ${this
-        .lastDate}.',
+      initialDate == null || !this.initialDate!.isAfter(this.lastDate),
+      'initialDate ${this.initialDate} must be on or before lastDate ${this.lastDate}.',
     );
     assert(
-    selectableDayPredicate == null ||
-        initialDate == null ||
-        selectableDayPredicate!(this.initialDate!),
-    'Provided initialDate ${this
-        .initialDate} must satisfy provided selectableDayPredicate',
+      selectableDayPredicate == null ||
+          initialDate == null ||
+          selectableDayPredicate!(this.initialDate!),
+      'Provided initialDate ${this.initialDate} must satisfy provided selectableDayPredicate',
     );
   }
 
@@ -528,11 +524,11 @@ class DatePickerDialog extends StatefulWidget {
 class _DatePickerDialogState extends State<DatePickerDialog>
     with RestorationMixin {
   late final RestorableDateTimeN _selectedDate =
-  RestorableDateTimeN(widget.initialDate);
+      RestorableDateTimeN(widget.initialDate);
   late final _RestorableDatePickerEntryMode _entryMode =
-  _RestorableDatePickerEntryMode(widget.initialEntryMode);
+      _RestorableDatePickerEntryMode(widget.initialEntryMode);
   final _RestorableAutovalidateMode _autovalidateMode =
-  _RestorableAutovalidateMode(AutovalidateMode.disabled);
+      _RestorableAutovalidateMode(AutovalidateMode.disabled);
 
   @override
   void dispose() {
@@ -601,9 +597,7 @@ class _DatePickerDialogState extends State<DatePickerDialog>
   }
 
   Size _dialogSize(BuildContext context) {
-    final bool useMaterial3 = Theme
-        .of(context)
-        .useMaterial3;
+    final bool useMaterial3 = Theme.of(context).useMaterial3;
     final bool isCalendar = switch (_entryMode.value) {
       DatePickerEntryMode.calendar || DatePickerEntryMode.calendarOnly => true,
       DatePickerEntryMode.input || DatePickerEntryMode.inputOnly => false,
@@ -612,9 +606,9 @@ class _DatePickerDialogState extends State<DatePickerDialog>
 
     return switch ((isCalendar, orientation)) {
       (true, Orientation.portrait) when useMaterial3 =>
-      _calendarPortraitDialogSizeM3,
+        _calendarPortraitDialogSizeM3,
       (false, Orientation.portrait) when useMaterial3 =>
-      _inputPortraitDialogSizeM3,
+        _inputPortraitDialogSizeM3,
       (true, Orientation.portrait) => _calendarPortraitDialogSizeM2,
       (false, Orientation.portrait) => _inputPortraitDialogSizeM2,
       (true, Orientation.landscape) => _calendarLandscapeDialogSize,
@@ -623,7 +617,7 @@ class _DatePickerDialogState extends State<DatePickerDialog>
   }
 
   static const Map<ShortcutActivator, Intent> _formShortcutMap =
-  <ShortcutActivator, Intent>{
+      <ShortcutActivator, Intent>{
     // Pressing enter on the field will move focus to the next field or control.
     SingleActivator(LogicalKeyboardKey.enter): NextFocusIntent(),
   };
@@ -633,7 +627,7 @@ class _DatePickerDialogState extends State<DatePickerDialog>
     final ThemeData theme = Theme.of(context);
     final bool useMaterial3 = theme.useMaterial3;
     final MaterialLocalizations localizations =
-    MaterialLocalizations.of(context);
+        MaterialLocalizations.of(context);
     final Orientation orientation = MediaQuery.orientationOf(context);
     final DatePickerThemeData datePickerTheme = DatePickerTheme.of(context);
     final DatePickerThemeData defaults = DatePickerTheme.defaults(context);
@@ -810,26 +804,23 @@ class _DatePickerDialogState extends State<DatePickerDialog>
     // 14 is a common font size used to compute the effective text scale.
     const double fontSizeToScale = 14.0;
     final double textScaleFactor = MediaQuery.textScalerOf(context)
-        .clamp(maxScaleFactor: _kMaxTextScaleFactor)
-        .scale(fontSizeToScale) /
+            .clamp(maxScaleFactor: _kMaxTextScaleFactor)
+            .scale(fontSizeToScale) /
         fontSizeToScale;
     final Size dialogSize = _dialogSize(context) * textScaleFactor;
-    final DialogTheme dialogTheme = theme.dialogTheme;
-    final height = MediaQuery
-        .sizeOf(context)
-        .height;
-    final width = MediaQuery
-        .sizeOf(context)
-        .width;
+    //  final DialogTheme dialogTheme = theme.dialogTheme;
+    final height = MediaQuery.sizeOf(context).height;
+    final width = MediaQuery.sizeOf(context).width;
     return Dialog(
       backgroundColor:
-      datePickerTheme.backgroundColor ?? defaults.backgroundColor,
+          datePickerTheme.backgroundColor ?? defaults.backgroundColor,
       elevation: useMaterial3
           ? datePickerTheme.elevation ?? defaults.elevation!
-          : datePickerTheme.elevation ?? dialogTheme.elevation ?? 24,
+          : datePickerTheme.elevation ?? 24,
+      //    : datePickerTheme.elevation ?? dialogTheme.elevation ?? 24,
       shadowColor: datePickerTheme.shadowColor ?? defaults.shadowColor,
       surfaceTintColor:
-      datePickerTheme.surfaceTintColor ?? defaults.surfaceTintColor,
+          datePickerTheme.surfaceTintColor ?? defaults.surfaceTintColor,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(12.0),
       ),
@@ -853,53 +844,52 @@ class _DatePickerDialogState extends State<DatePickerDialog>
           maxScaleFactor: _kMaxTextScaleFactor,
           child: LayoutBuilder(
               builder: (BuildContext context, BoxConstraints constraints) {
-                final Size portraitDialogSize = useMaterial3
-                    ? _inputPortraitDialogSizeM3
-                    : _inputPortraitDialogSizeM2;
-                // Make sure the portrait dialog can fit the contents comfortably when
-                // resized from the landscape dialog.
-                final bool isFullyPortrait = constraints.maxHeight >=
-                    math.min(dialogSize.height, portraitDialogSize.height);
+            final Size portraitDialogSize = useMaterial3
+                ? _inputPortraitDialogSizeM3
+                : _inputPortraitDialogSizeM2;
+            // Make sure the portrait dialog can fit the contents comfortably when
+            // resized from the landscape dialog.
+            final bool isFullyPortrait = constraints.maxHeight >=
+                math.min(dialogSize.height, portraitDialogSize.height);
 
-                switch (orientation) {
-                  case Orientation.portrait:
-                    return Column(
-                      mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: <Widget>[
-                        header,
-                        if (useMaterial3)
-                          Divider(
-                              height: 0, color: datePickerTheme.dividerColor),
-                        if (isFullyPortrait) ...<Widget>[
+            switch (orientation) {
+              case Orientation.portrait:
+                return Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: <Widget>[
+                    header,
+                    if (useMaterial3)
+                      Divider(height: 0, color: datePickerTheme.dividerColor),
+                    if (isFullyPortrait) ...<Widget>[
+                      Expanded(child: picker),
+                      actions,
+                    ],
+                  ],
+                );
+              case Orientation.landscape:
+                return Row(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: <Widget>[
+                    header,
+                    if (useMaterial3)
+                      VerticalDivider(
+                          width: 0, color: datePickerTheme.dividerColor),
+                    Flexible(
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: <Widget>[
                           Expanded(child: picker),
                           actions,
                         ],
-                      ],
-                    );
-                  case Orientation.landscape:
-                    return Row(
-                      mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: <Widget>[
-                        header,
-                        if (useMaterial3)
-                          VerticalDivider(
-                              width: 0, color: datePickerTheme.dividerColor),
-                        Flexible(
-                          child: Column(
-                            mainAxisSize: MainAxisSize.min,
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: <Widget>[
-                              Expanded(child: picker),
-                              actions,
-                            ],
-                          ),
-                        ),
-                      ],
-                    );
-                }
-              }),
+                      ),
+                    ),
+                  ],
+                );
+            }
+          }),
         ),
       ),
     );
@@ -911,8 +901,9 @@ class _DatePickerDialogState extends State<DatePickerDialog>
 // This serializes each entry as a unique `int` value.
 class _RestorableDatePickerEntryMode
     extends RestorableValue<DatePickerEntryMode> {
-  _RestorableDatePickerEntryMode(DatePickerEntryMode defaultValue,)
-      : _defaultValue = defaultValue;
+  _RestorableDatePickerEntryMode(
+    DatePickerEntryMode defaultValue,
+  ) : _defaultValue = defaultValue;
 
   final DatePickerEntryMode _defaultValue;
 
@@ -937,8 +928,9 @@ class _RestorableDatePickerEntryMode
 //
 // This serializes each entry as a unique `int` value.
 class _RestorableAutovalidateMode extends RestorableValue<AutovalidateMode> {
-  _RestorableAutovalidateMode(AutovalidateMode defaultValue,)
-      : _defaultValue = defaultValue;
+  _RestorableAutovalidateMode(
+    AutovalidateMode defaultValue,
+  ) : _defaultValue = defaultValue;
 
   final AutovalidateMode _defaultValue;
 
@@ -1116,14 +1108,14 @@ class _DatePickerHeader extends StatelessWidget {
                   if (entryModeButton != null)
                     Padding(
                       padding: theme.useMaterial3
-                      // TODO(TahaTesser): This is an eye-balled M3 entry mode button padding
-                      // from https://m3.material.io/components/date-pickers/specs#c16c142b-4706-47f3-9400-3cde654b9aa8.
-                      // Update this value to use tokens when available.
+                          // TODO(TahaTesser): This is an eye-balled M3 entry mode button padding
+                          // from https://m3.material.io/components/date-pickers/specs#c16c142b-4706-47f3-9400-3cde654b9aa8.
+                          // Update this value to use tokens when available.
                           ? const EdgeInsetsDirectional.only(
-                        start: 8.0,
-                        end: 4.0,
-                        bottom: 6.0,
-                      )
+                              start: 8.0,
+                              end: 4.0,
+                              bottom: 6.0,
+                            )
                           : const EdgeInsets.symmetric(horizontal: 4),
                       child: Semantics(
                         container: true,
@@ -1269,33 +1261,33 @@ Future<DateTimeRange?> showDateRangePicker({
   final Icon? switchToCalendarEntryModeIcon,
 }) async {
   assert(
-  initialDateRange == null ||
-      !initialDateRange.start.isAfter(initialDateRange.end),
-  "initialDateRange's start date must not be after it's end date.",
+    initialDateRange == null ||
+        !initialDateRange.start.isAfter(initialDateRange.end),
+    "initialDateRange's start date must not be after it's end date.",
   );
   initialDateRange =
-  initialDateRange == null ? null : DateUtils.datesOnly(initialDateRange);
+      initialDateRange == null ? null : DateUtils.datesOnly(initialDateRange);
   firstDate = DateUtils.dateOnly(firstDate);
   lastDate = DateUtils.dateOnly(lastDate);
   assert(
-  !lastDate.isBefore(firstDate),
-  'lastDate $lastDate must be on or after firstDate $firstDate.',
+    !lastDate.isBefore(firstDate),
+    'lastDate $lastDate must be on or after firstDate $firstDate.',
   );
   assert(
-  initialDateRange == null || !initialDateRange.start.isBefore(firstDate),
-  "initialDateRange's start date must be on or after firstDate $firstDate.",
+    initialDateRange == null || !initialDateRange.start.isBefore(firstDate),
+    "initialDateRange's start date must be on or after firstDate $firstDate.",
   );
   assert(
-  initialDateRange == null || !initialDateRange.end.isBefore(firstDate),
-  "initialDateRange's end date must be on or after firstDate $firstDate.",
+    initialDateRange == null || !initialDateRange.end.isBefore(firstDate),
+    "initialDateRange's end date must be on or after firstDate $firstDate.",
   );
   assert(
-  initialDateRange == null || !initialDateRange.start.isAfter(lastDate),
-  "initialDateRange's start date must be on or before lastDate $lastDate.",
+    initialDateRange == null || !initialDateRange.start.isAfter(lastDate),
+    "initialDateRange's start date must be on or before lastDate $lastDate.",
   );
   assert(
-  initialDateRange == null || !initialDateRange.end.isAfter(lastDate),
-  "initialDateRange's end date must be on or before lastDate $lastDate.",
+    initialDateRange == null || !initialDateRange.end.isAfter(lastDate),
+    "initialDateRange's end date must be on or before lastDate $lastDate.",
   );
   currentDate = DateUtils.dateOnly(currentDate ?? DateTime.now());
   assert(debugCheckHasMaterialLocalizations(context));
@@ -1363,8 +1355,8 @@ String _formatRangeStartDate(MaterialLocalizations localizations,
   return startDate == null
       ? localizations.dateRangeStartLabel
       : (endDate == null || startDate.year == endDate.year)
-      ? localizations.formatShortMonthDay(startDate)
-      : localizations.formatShortDate(startDate);
+          ? localizations.formatShortMonthDay(startDate)
+          : localizations.formatShortDate(startDate);
 }
 
 /// Returns an locale-appropriate string to describe the end of a date range.
@@ -1378,10 +1370,10 @@ String _formatRangeEndDate(MaterialLocalizations localizations,
   return endDate == null
       ? localizations.dateRangeEndLabel
       : (startDate != null &&
-      startDate.year == endDate.year &&
-      startDate.year == currentDate.year)
-      ? localizations.formatShortMonthDay(endDate)
-      : localizations.formatShortDate(endDate);
+              startDate.year == endDate.year &&
+              startDate.year == currentDate.year)
+          ? localizations.formatShortMonthDay(endDate)
+          : localizations.formatShortDate(endDate);
 }
 
 /// A Material-style date range picker dialog.
@@ -1552,15 +1544,15 @@ class DateRangePickerDialog extends StatefulWidget {
 class _DateRangePickerDialogState extends State<DateRangePickerDialog>
     with RestorationMixin {
   late final _RestorableDatePickerEntryMode _entryMode =
-  _RestorableDatePickerEntryMode(widget.initialEntryMode);
+      _RestorableDatePickerEntryMode(widget.initialEntryMode);
   late final RestorableDateTimeN _selectedStart =
-  RestorableDateTimeN(widget.initialDateRange?.start);
+      RestorableDateTimeN(widget.initialDateRange?.start);
   late final RestorableDateTimeN _selectedEnd =
-  RestorableDateTimeN(widget.initialDateRange?.end);
+      RestorableDateTimeN(widget.initialDateRange?.end);
   final RestorableBool _autoValidate = RestorableBool(false);
   final GlobalKey _calendarPickerKey = GlobalKey();
   final GlobalKey<_InputDateRangePickerState> _inputPickerKey =
-  GlobalKey<_InputDateRangePickerState>();
+      GlobalKey<_InputDateRangePickerState>();
 
   @override
   String? get restorationId => widget.restorationId;
@@ -1612,7 +1604,7 @@ class _DateRangePickerDialogState extends State<DateRangePickerDialog>
           _entryMode.value = DatePickerEntryMode.input;
 
         case DatePickerEntryMode.input:
-        // Validate the range dates
+          // Validate the range dates
           if (_selectedStart.value != null &&
               (_selectedStart.value!.isBefore(widget.firstDate) ||
                   _selectedStart.value!.isAfter(widget.lastDate))) {
@@ -1657,7 +1649,7 @@ class _DateRangePickerDialogState extends State<DateRangePickerDialog>
     final bool useMaterial3 = theme.useMaterial3;
     final Orientation orientation = MediaQuery.orientationOf(context);
     final MaterialLocalizations localizations =
-    MaterialLocalizations.of(context);
+        MaterialLocalizations.of(context);
     final DatePickerThemeData datePickerTheme = DatePickerTheme.of(context);
     final DatePickerThemeData defaults = DatePickerTheme.defaults(context);
 
@@ -1687,12 +1679,12 @@ class _DateRangePickerDialogState extends State<DateRangePickerDialog>
           onCancel: _handleCancel,
           entryModeButton: showEntryModeButton
               ? IconButton(
-            icon: widget.switchToInputEntryModeIcon ??
-                Icon(useMaterial3 ? Icons.edit_outlined : Icons.edit),
-            padding: EdgeInsets.zero,
-            tooltip: localizations.inputDateModeButtonLabel,
-            onPressed: _handleEntryModeToggle,
-          )
+                  icon: widget.switchToInputEntryModeIcon ??
+                      Icon(useMaterial3 ? Icons.edit_outlined : Icons.edit),
+                  padding: EdgeInsets.zero,
+                  tooltip: localizations.inputDateModeButtonLabel,
+                  onPressed: _handleEntryModeToggle,
+                )
               : null,
           confirmText: widget.saveText ??
               (useMaterial3
@@ -1757,12 +1749,12 @@ class _DateRangePickerDialogState extends State<DateRangePickerDialog>
           onCancel: _handleCancel,
           entryModeButton: showEntryModeButton
               ? IconButton(
-            icon: widget.switchToCalendarEntryModeIcon ??
-                const Icon(Icons.calendar_today),
-            padding: EdgeInsets.zero,
-            tooltip: localizations.calendarModeButtonLabel,
-            onPressed: _handleEntryModeToggle,
-          )
+                  icon: widget.switchToCalendarEntryModeIcon ??
+                      const Icon(Icons.calendar_today),
+                  padding: EdgeInsets.zero,
+                  tooltip: localizations.calendarModeButtonLabel,
+                  onPressed: _handleEntryModeToggle,
+                )
               : null,
           confirmText: widget.confirmText ?? localizations.okButtonLabel,
           cancelText: widget.cancelText ??
@@ -1774,30 +1766,33 @@ class _DateRangePickerDialogState extends State<DateRangePickerDialog>
                   ? localizations.dateRangePickerHelpText
                   : localizations.dateRangePickerHelpText.toUpperCase()),
         );
-        final DialogTheme dialogTheme = theme.dialogTheme;
+        //final DialogTheme dialogTheme = theme.dialogTheme;
         size = orientation == Orientation.portrait
             ? (useMaterial3
-            ? _inputPortraitDialogSizeM3
-            : _inputPortraitDialogSizeM2)
+                ? _inputPortraitDialogSizeM3
+                : _inputPortraitDialogSizeM2)
             : _inputRangeLandscapeDialogSize;
         elevation = useMaterial3
             ? datePickerTheme.elevation ?? defaults.elevation!
-            : datePickerTheme.elevation ?? dialogTheme.elevation ?? 24;
+            : datePickerTheme.elevation ?? 24;
+        // : datePickerTheme.elevation ?? dialogTheme.elevation ?? 24;
         shadowColor = datePickerTheme.shadowColor ?? defaults.shadowColor;
         surfaceTintColor =
             datePickerTheme.surfaceTintColor ?? defaults.surfaceTintColor;
         shape = useMaterial3
             ? datePickerTheme.shape ?? defaults.shape
-            : datePickerTheme.shape ?? dialogTheme.shape ?? defaults.shape;
+            : datePickerTheme.shape ?? defaults.shape;
+
+        // : datePickerTheme.shape ?? dialogTheme.shape ?? defaults.shape;
 
         insetPadding =
-        const EdgeInsets.symmetric(horizontal: 16.0, vertical: 24.0);
+            const EdgeInsets.symmetric(horizontal: 16.0, vertical: 24.0);
     }
 
     return Dialog(
       insetPadding: insetPadding,
       backgroundColor:
-      datePickerTheme.backgroundColor ?? defaults.backgroundColor,
+          datePickerTheme.backgroundColor ?? defaults.backgroundColor,
       elevation: elevation,
       shadowColor: shadowColor,
       surfaceTintColor: surfaceTintColor,
@@ -1854,7 +1849,7 @@ class _CalendarRangePickerDialog extends StatelessWidget {
     final ThemeData theme = Theme.of(context);
     final bool useMaterial3 = theme.useMaterial3;
     final MaterialLocalizations localizations =
-    MaterialLocalizations.of(context);
+        MaterialLocalizations.of(context);
     final Orientation orientation = MediaQuery.orientationOf(context);
     final DatePickerThemeData themeData = DatePickerTheme.of(context);
     final DatePickerThemeData defaults = DatePickerTheme.defaults(context);
@@ -1870,9 +1865,9 @@ class _CalendarRangePickerDialog extends StatelessWidget {
     final TextStyle? headlineStyle = themeData.rangePickerHeaderHeadlineStyle ??
         defaults.rangePickerHeaderHeadlineStyle;
     final TextStyle? headlineHelpStyle =
-    (themeData.rangePickerHeaderHelpStyle ??
-        defaults.rangePickerHeaderHelpStyle)
-        ?.apply(color: headerForeground);
+        (themeData.rangePickerHeaderHelpStyle ??
+                defaults.rangePickerHeaderHelpStyle)
+            ?.apply(color: headerForeground);
     final String startDateText = _formatRangeStartDate(
         localizations, selectedStartDate, selectedEndDate);
     final String endDateText = _formatRangeEndDate(
@@ -1884,7 +1879,7 @@ class _CalendarRangePickerDialog extends StatelessWidget {
     );
     final TextStyle? endDateStyle = headlineStyle?.apply(
       color:
-      selectedEndDate != null ? headerForeground : headerDisabledForeground,
+          selectedEndDate != null ? headerForeground : headerDisabledForeground,
     );
     final ButtonStyle buttonStyle = TextButton.styleFrom(
         foregroundColor: headerForeground,
@@ -1918,9 +1913,7 @@ class _CalendarRangePickerDialog extends StatelessWidget {
           bottom: PreferredSize(
             preferredSize: const Size(double.infinity, 64),
             child: Row(children: <Widget>[
-              SizedBox(width: MediaQuery
-                  .sizeOf(context)
-                  .width < 360 ? 42 : 72),
+              SizedBox(width: MediaQuery.sizeOf(context).width < 360 ? 42 : 72),
               Expanded(
                 child: Semantics(
                   label: '$helpText $startDateText to $endDateText',
@@ -2011,24 +2004,23 @@ class _CalendarDateRangePicker extends StatefulWidget {
     DateTime? currentDate,
     required this.onStartDateChanged,
     required this.onEndDateChanged,
-  })
-      : initialStartDate = initialStartDate != null
-      ? DateUtils.dateOnly(initialStartDate)
-      : null,
+  })  : initialStartDate = initialStartDate != null
+            ? DateUtils.dateOnly(initialStartDate)
+            : null,
         initialEndDate =
-        initialEndDate != null ? DateUtils.dateOnly(initialEndDate) : null,
+            initialEndDate != null ? DateUtils.dateOnly(initialEndDate) : null,
         firstDate = DateUtils.dateOnly(firstDate),
         lastDate = DateUtils.dateOnly(lastDate),
         currentDate = DateUtils.dateOnly(currentDate ?? DateTime.now()) {
     assert(
-    this.initialStartDate == null ||
-        this.initialEndDate == null ||
-        !this.initialStartDate!.isAfter(initialEndDate!),
-    'initialStartDate must be on or before initialEndDate.',
+      this.initialStartDate == null ||
+          this.initialEndDate == null ||
+          !this.initialStartDate!.isAfter(initialEndDate!),
+      'initialStartDate must be on or before initialEndDate.',
     );
     assert(
-    !this.lastDate.isBefore(this.firstDate),
-    'firstDate must be on or before lastDate.',
+      !this.lastDate.isBefore(this.firstDate),
+      'firstDate must be on or before lastDate.',
     );
   }
 
@@ -2108,9 +2100,7 @@ class _CalendarDateRangePickerState extends State<_CalendarDateRangePicker> {
       DateUtils.monthDelta(widget.firstDate, widget.lastDate) + 1;
 
   void _vibrate() {
-    switch (Theme
-        .of(context)
-        .platform) {
+    switch (Theme.of(context).platform) {
       case TargetPlatform.android:
       case TargetPlatform.fuchsia:
         HapticFeedback.vibrate();
@@ -2150,13 +2140,13 @@ class _CalendarDateRangePickerState extends State<_CalendarDateRangePicker> {
     });
   }
 
-  Widget _buildMonthItem(BuildContext context, int index,
-      bool beforeInitialMonth) {
+  Widget _buildMonthItem(
+      BuildContext context, int index, bool beforeInitialMonth) {
     final int monthIndex = beforeInitialMonth
         ? _initialMonthIndex - index - 1
         : _initialMonthIndex + index;
     final DateTime month =
-    DateUtils.addMonthsToMonthDate(widget.firstDate, monthIndex);
+        DateUtils.addMonthsToMonthDate(widget.firstDate, monthIndex);
     return _MonthItem(
       selectedDateStart: _startDate,
       selectedDateEnd: _endDate,
@@ -2181,7 +2171,7 @@ class _CalendarDateRangePickerState extends State<_CalendarDateRangePicker> {
             firstDate: widget.firstDate,
             lastDate: widget.lastDate,
             initialFocusedDay:
-            _startDate ?? widget.initialStartDate ?? widget.currentDate,
+                _startDate ?? widget.initialStartDate ?? widget.currentDate,
             // In order to prevent performance issues when displaying the
             // correct initial month, 2 `SliverList`s are used to split the
             // months. The first item in the second SliverList is the initial
@@ -2193,7 +2183,7 @@ class _CalendarDateRangePickerState extends State<_CalendarDateRangePicker> {
               slivers: <Widget>[
                 SliverList(
                   delegate: SliverChildBuilderDelegate(
-                        (BuildContext context, int index) =>
+                    (BuildContext context, int index) =>
                         _buildMonthItem(context, index, true),
                     childCount: _initialMonthIndex,
                   ),
@@ -2201,7 +2191,7 @@ class _CalendarDateRangePickerState extends State<_CalendarDateRangePicker> {
                 SliverList(
                   key: sliverAfterKey,
                   delegate: SliverChildBuilderDelegate(
-                        (BuildContext context, int index) =>
+                    (BuildContext context, int index) =>
                         _buildMonthItem(context, index, false),
                     childCount: _numberOfMonths - _initialMonthIndex,
                   ),
@@ -2236,15 +2226,15 @@ class _CalendarKeyboardNavigator extends StatefulWidget {
 class _CalendarKeyboardNavigatorState
     extends State<_CalendarKeyboardNavigator> {
   final Map<ShortcutActivator, Intent> _shortcutMap =
-  const <ShortcutActivator, Intent>{
+      const <ShortcutActivator, Intent>{
     SingleActivator(LogicalKeyboardKey.arrowLeft):
-    DirectionalFocusIntent(TraversalDirection.left),
+        DirectionalFocusIntent(TraversalDirection.left),
     SingleActivator(LogicalKeyboardKey.arrowRight):
-    DirectionalFocusIntent(TraversalDirection.right),
+        DirectionalFocusIntent(TraversalDirection.right),
     SingleActivator(LogicalKeyboardKey.arrowDown):
-    DirectionalFocusIntent(TraversalDirection.down),
+        DirectionalFocusIntent(TraversalDirection.down),
     SingleActivator(LogicalKeyboardKey.arrowUp):
-    DirectionalFocusIntent(TraversalDirection.up),
+        DirectionalFocusIntent(TraversalDirection.up),
   };
   late Map<Type, Action<Intent>> _actionMap;
   late FocusNode _dayGridFocus;
@@ -2257,7 +2247,7 @@ class _CalendarKeyboardNavigatorState
 
     _actionMap = <Type, Action<Intent>>{
       NextFocusIntent:
-      CallbackAction<NextFocusIntent>(onInvoke: _handleGridNextFocus),
+          CallbackAction<NextFocusIntent>(onInvoke: _handleGridNextFocus),
       PreviousFocusIntent: CallbackAction<PreviousFocusIntent>(
           onInvoke: _handleGridPreviousFocus),
       DirectionalFocusIntent: CallbackAction<DirectionalFocusIntent>(
@@ -2305,7 +2295,7 @@ class _CalendarKeyboardNavigatorState
     assert(_focusedDay != null);
     setState(() {
       final DateTime? nextDate =
-      _nextDateInDirection(_focusedDay!, intent.direction);
+          _nextDateInDirection(_focusedDay!, intent.direction);
       if (nextDate != null) {
         _focusedDay = nextDate;
         _dayTraversalDirection = intent.direction;
@@ -2314,15 +2304,15 @@ class _CalendarKeyboardNavigatorState
   }
 
   static const Map<TraversalDirection, int> _directionOffset =
-  <TraversalDirection, int>{
+      <TraversalDirection, int>{
     TraversalDirection.up: -DateTime.daysPerWeek,
     TraversalDirection.right: 1,
     TraversalDirection.down: DateTime.daysPerWeek,
     TraversalDirection.left: -1,
   };
 
-  int _dayDirectionOffset(TraversalDirection traversalDirection,
-      TextDirection textDirection) {
+  int _dayDirectionOffset(
+      TraversalDirection traversalDirection, TextDirection textDirection) {
     // Swap left and right if the text direction if RTL
     if (textDirection == TextDirection.rtl) {
       if (traversalDirection == TraversalDirection.left) {
@@ -2406,12 +2396,12 @@ class _DayHeaders extends StatelessWidget {
   ///     _ _ _ _ 1 2 3
   ///     4 5 6 7 8 9 10
   ///
-  List<Widget> _getDayHeaders(TextStyle headerStyle,
-      MaterialLocalizations localizations) {
+  List<Widget> _getDayHeaders(
+      TextStyle headerStyle, MaterialLocalizations localizations) {
     final List<Widget> result = <Widget>[];
     for (int i = localizations.firstDayOfWeekIndex;
-    result.length < DateTime.daysPerWeek;
-    i = (i + 1) % DateTime.daysPerWeek) {
+        result.length < DateTime.daysPerWeek;
+        i = (i + 1) % DateTime.daysPerWeek) {
       final String weekday = localizations.narrowWeekdays[i];
       result.add(ExcludeSemantics(
         child: Center(child: Text(weekday, style: headerStyle)),
@@ -2425,9 +2415,9 @@ class _DayHeaders extends StatelessWidget {
     final ThemeData themeData = Theme.of(context);
     final ColorScheme colorScheme = themeData.colorScheme;
     final TextStyle textStyle =
-    themeData.textTheme.titleSmall!.apply(color: colorScheme.onSurface);
+        themeData.textTheme.titleSmall!.apply(color: colorScheme.onSurface);
     final MaterialLocalizations localizations =
-    MaterialLocalizations.of(context);
+        MaterialLocalizations.of(context);
     final List<Widget> labels = _getDayHeaders(textStyle, localizations);
 
     // Add leading and trailing boxes for edges of the custom grid layout.
@@ -2487,8 +2477,7 @@ class _MonthSliverGridLayout extends SliverGridLayout {
     required this.dayChildWidth,
     required this.edgeChildWidth,
     required this.reverseCrossAxis,
-  })
-      : assert(crossAxisCount > 0),
+  })  : assert(crossAxisCount > 0),
         assert(dayChildWidth >= 0),
         assert(edgeChildWidth >= 0);
 
@@ -2549,7 +2538,7 @@ class _MonthSliverGridLayout extends SliverGridLayout {
     final bool isEdge =
         adjustedIndex == 0 || adjustedIndex == crossAxisCount - 1;
     final double crossAxisStart =
-    math.max(0, (adjustedIndex - 1) * dayChildWidth + edgeChildWidth);
+        math.max(0, (adjustedIndex - 1) * dayChildWidth + edgeChildWidth);
 
     return SliverGridGeometry(
       scrollOffset: (index ~/ crossAxisCount) * _rowHeight,
@@ -2582,13 +2571,12 @@ class _MonthItem extends StatefulWidget {
     required this.firstDate,
     required this.lastDate,
     required this.displayedMonth,
-  })
-      : assert(!firstDate.isAfter(lastDate)),
+  })  : assert(!firstDate.isAfter(lastDate)),
         assert(selectedDateStart == null ||
             !selectedDateStart.isBefore(firstDate)),
         assert(selectedDateEnd == null || !selectedDateEnd.isBefore(firstDate)),
         assert(
-        selectedDateStart == null || !selectedDateStart.isAfter(lastDate)),
+            selectedDateStart == null || !selectedDateStart.isAfter(lastDate)),
         assert(selectedDateEnd == null || !selectedDateEnd.isAfter(lastDate)),
         assert(selectedDateStart == null ||
             selectedDateEnd == null ||
@@ -2634,7 +2622,7 @@ class _MonthItemState extends State<_MonthItem> {
         widget.displayedMonth.year, widget.displayedMonth.month);
     _dayFocusNodes = List<FocusNode>.generate(
       daysInMonth,
-          (int index) =>
+      (int index) =>
           FocusNode(skipTraversal: true, debugLabel: 'Day ${index + 1}'),
     );
   }
@@ -2643,9 +2631,7 @@ class _MonthItemState extends State<_MonthItem> {
   void didChangeDependencies() {
     super.didChangeDependencies();
     // Check to see if the focused date is in this month, if so focus it.
-    final DateTime? focusedDate = _FocusedDate
-        .maybeOf(context)
-        ?.date;
+    final DateTime? focusedDate = _FocusedDate.maybeOf(context)?.date;
     if (focusedDate != null &&
         DateUtils.isSameMonth(widget.displayedMonth, focusedDate)) {
       _dayFocusNodes[focusedDate.day - 1].requestFocus();
@@ -2661,20 +2647,14 @@ class _MonthItemState extends State<_MonthItem> {
   }
 
   Color _highlightColor(BuildContext context) {
-    return DatePickerTheme
-        .of(context)
-        .rangeSelectionBackgroundColor ??
-        DatePickerTheme
-            .defaults(context)
-            .rangeSelectionBackgroundColor!;
+    return DatePickerTheme.of(context).rangeSelectionBackgroundColor ??
+        DatePickerTheme.defaults(context).rangeSelectionBackgroundColor!;
   }
 
   void _dayFocusChanged(bool focused) {
     if (focused) {
       final TraversalDirection? focusDirection =
-          _FocusedDate
-              .maybeOf(context)
-              ?.scrollDirection;
+          _FocusedDate.maybeOf(context)?.scrollDirection;
       if (focusDirection != null) {
         ScrollPositionAlignmentPolicy policy =
             ScrollPositionAlignmentPolicy.explicit;
@@ -2732,7 +2712,7 @@ class _MonthItemState extends State<_MonthItem> {
 
   Widget _buildEdgeBox(BuildContext context, bool isHighlighted) {
     const Widget empty =
-    LimitedBox(maxWidth: 0.0, maxHeight: 0.0, child: SizedBox.expand());
+        LimitedBox(maxWidth: 0.0, maxHeight: 0.0, child: SizedBox.expand());
     return isHighlighted
         ? ColoredBox(color: _highlightColor(context), child: empty)
         : empty;
@@ -2743,7 +2723,7 @@ class _MonthItemState extends State<_MonthItem> {
     final ThemeData themeData = Theme.of(context);
     final TextTheme textTheme = themeData.textTheme;
     final MaterialLocalizations localizations =
-    MaterialLocalizations.of(context);
+        MaterialLocalizations.of(context);
     final int year = widget.displayedMonth.year;
     final int month = widget.displayedMonth.month;
     final int daysInMonth = DateUtils.getDaysInMonth(year, month);
@@ -2783,7 +2763,7 @@ class _MonthItemState extends State<_MonthItem> {
       final List<Widget> weekList = dayItems.sublist(start, end);
 
       final DateTime dateAfterLeadingPadding =
-      DateTime(year, month, start - dayOffset + 1);
+          DateTime(year, month, start - dayOffset + 1);
       // Only color the edge container if it is after the start date and
       // on/before the end date.
       final bool isLeadingInRange = !(dayOffset > 0 && i == 0) &&
@@ -2799,7 +2779,7 @@ class _MonthItemState extends State<_MonthItem> {
           (end == dayItems.length &&
               dayItems.length % DateTime.daysPerWeek == 0)) {
         final DateTime dateBeforeTrailingPadding =
-        DateTime(year, month, end - dayOffset);
+            DateTime(year, month, end - dayOffset);
         // Only color the edge container if it is on/after the start date and
         // before the end date.
         final bool isTrailingInRange = widget.selectedDateStart != null &&
@@ -2813,9 +2793,9 @@ class _MonthItemState extends State<_MonthItem> {
     }
 
     final double maxWidth =
-    MediaQuery.orientationOf(context) == Orientation.landscape
-        ? _maxCalendarWidthLandscape
-        : _maxCalendarWidthPortrait;
+        MediaQuery.orientationOf(context) == Orientation.landscape
+            ? _maxCalendarWidthLandscape
+            : _maxCalendarWidthPortrait;
     return Column(
       children: <Widget>[
         ConstrainedBox(
@@ -2914,7 +2894,7 @@ class _DayItemState extends State<_DayItem> {
     final ColorScheme colorScheme = theme.colorScheme;
     final TextTheme textTheme = theme.textTheme;
     final MaterialLocalizations localizations =
-    MaterialLocalizations.of(context);
+        MaterialLocalizations.of(context);
     final DatePickerThemeData datePickerTheme = DatePickerTheme.of(context);
     final DatePickerThemeData defaults = DatePickerTheme.defaults(context);
     final TextDirection textDirection = Directionality.of(context);
@@ -2927,11 +2907,12 @@ class _DayItemState extends State<_DayItem> {
       return getProperty(datePickerTheme) ?? getProperty(defaults);
     }
 
-    T? resolve<T>(MaterialStateProperty<T>? Function(DatePickerThemeData? theme)
-    getProperty,
+    T? resolve<T>(
+        MaterialStateProperty<T>? Function(DatePickerThemeData? theme)
+            getProperty,
         Set<MaterialState> states) {
       return effectiveValue(
-            (DatePickerThemeData? theme) {
+        (DatePickerThemeData? theme) {
           return getProperty(theme)?.resolve(states);
         },
       );
@@ -2946,18 +2927,16 @@ class _DayItemState extends State<_DayItem> {
     _statesController.value = states;
 
     final Color? dayForegroundColor = resolve<Color?>(
-            (DatePickerThemeData? theme) => theme?.dayForegroundColor, states);
+        (DatePickerThemeData? theme) => theme?.dayForegroundColor, states);
     final Color? dayBackgroundColor = resolve<Color?>(
-            (DatePickerThemeData? theme) => theme?.dayBackgroundColor, states);
+        (DatePickerThemeData? theme) => theme?.dayBackgroundColor, states);
     final MaterialStateProperty<Color?> dayOverlayColor =
-    MaterialStateProperty.resolveWith<Color?>(
-            (Set<MaterialState> states) =>
-            effectiveValue(
-                  (DatePickerThemeData? theme) =>
-              widget.isInRange
-                  ? theme?.rangeSelectionOverlayColor?.resolve(states)
-                  : theme?.dayOverlayColor?.resolve(states),
-            ));
+        MaterialStateProperty.resolveWith<Color?>(
+            (Set<MaterialState> states) => effectiveValue(
+                  (DatePickerThemeData? theme) => widget.isInRange
+                      ? theme?.rangeSelectionOverlayColor?.resolve(states)
+                      : theme?.dayOverlayColor?.resolve(states),
+                ));
 
     _HighlightPainter? highlightPainter;
 
@@ -3009,10 +2988,9 @@ class _DayItemState extends State<_DayItem> {
     // for the day of month. To do that we prepend day of month to the
     // formatted full date.
     final String semanticLabelSuffix =
-    widget.isToday ? ', ${localizations.currentDateLabel}' : '';
+        widget.isToday ? ', ${localizations.currentDateLabel}' : '';
     String semanticLabel =
-        '$dayText, ${localizations.formatFullDate(
-        widget.day)}$semanticLabelSuffix';
+        '$dayText, ${localizations.formatFullDate(widget.day)}$semanticLabelSuffix';
     if (widget.isSelectedDayStart) {
       semanticLabel =
           localizations.dateRangeStartDateSemanticLabel(semanticLabel);
@@ -3149,10 +3127,10 @@ class _InputDateRangePickerDialog extends StatelessWidget {
   final String? helpText;
   final Widget? entryModeButton;
 
-  String _formatDateRange(BuildContext context, DateTime? start, DateTime? end,
-      DateTime now) {
+  String _formatDateRange(
+      BuildContext context, DateTime? start, DateTime? end, DateTime now) {
     final MaterialLocalizations localizations =
-    MaterialLocalizations.of(context);
+        MaterialLocalizations.of(context);
     final String startText = _formatRangeStartDate(localizations, start, end);
     final String endText = _formatRangeEndDate(localizations, start, end, now);
     if (start == null || end == null) {
@@ -3166,11 +3144,9 @@ class _InputDateRangePickerDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final bool useMaterial3 = Theme
-        .of(context)
-        .useMaterial3;
+    final bool useMaterial3 = Theme.of(context).useMaterial3;
     final MaterialLocalizations localizations =
-    MaterialLocalizations.of(context);
+        MaterialLocalizations.of(context);
     final Orientation orientation = MediaQuery.orientationOf(context);
     final DatePickerThemeData datePickerTheme = DatePickerTheme.of(context);
     final DatePickerThemeData defaults = DatePickerTheme.defaults(context);
@@ -3181,10 +3157,7 @@ class _InputDateRangePickerDialog extends StatelessWidget {
     // the M3 default here.
     TextStyle? headlineStyle = (orientation == Orientation.portrait)
         ? datePickerTheme.headerHeadlineStyle ?? defaults.headerHeadlineStyle
-        : Theme
-        .of(context)
-        .textTheme
-        .headlineSmall;
+        : Theme.of(context).textTheme.headlineSmall;
 
     final Color? headerForegroundColor =
         datePickerTheme.headerForegroundColor ?? defaults.headerForegroundColor;
@@ -3193,10 +3166,8 @@ class _InputDateRangePickerDialog extends StatelessWidget {
     final String dateText = _formatDateRange(
         context, selectedStartDate, selectedEndDate, currentDate!);
     final String semanticDateText = selectedStartDate != null &&
-        selectedEndDate != null
-        ? '${localizations.formatMediumDate(
-        selectedStartDate!)} – ${localizations.formatMediumDate(
-        selectedEndDate!)}'
+            selectedEndDate != null
+        ? '${localizations.formatMediumDate(selectedStartDate!)} – ${localizations.formatMediumDate(selectedEndDate!)}'
         : '';
 
     final Widget header = _DatePickerHeader(
@@ -3241,37 +3212,37 @@ class _InputDateRangePickerDialog extends StatelessWidget {
     // 14 is a common font size used to compute the effective text scale.
     const double fontSizeToScale = 14.0;
     final double textScaleFactor = MediaQuery.textScalerOf(context)
-        .clamp(maxScaleFactor: _kMaxTextScaleFactor)
-        .scale(fontSizeToScale) /
+            .clamp(maxScaleFactor: _kMaxTextScaleFactor)
+            .scale(fontSizeToScale) /
         fontSizeToScale;
     final Size dialogSize = (useMaterial3
-        ? _inputPortraitDialogSizeM3
-        : _inputPortraitDialogSizeM2) *
+            ? _inputPortraitDialogSizeM3
+            : _inputPortraitDialogSizeM2) *
         textScaleFactor;
     switch (orientation) {
       case Orientation.portrait:
         return LayoutBuilder(
             builder: (BuildContext context, BoxConstraints constraints) {
-              final Size portraitDialogSize = useMaterial3
-                  ? _inputPortraitDialogSizeM3
-                  : _inputPortraitDialogSizeM2;
-              // Make sure the portrait dialog can fit the contents comfortably when
-              // resized from the landscape dialog.
-              final bool isFullyPortrait = constraints.maxHeight >=
-                  math.min(dialogSize.height, portraitDialogSize.height);
+          final Size portraitDialogSize = useMaterial3
+              ? _inputPortraitDialogSizeM3
+              : _inputPortraitDialogSizeM2;
+          // Make sure the portrait dialog can fit the contents comfortably when
+          // resized from the landscape dialog.
+          final bool isFullyPortrait = constraints.maxHeight >=
+              math.min(dialogSize.height, portraitDialogSize.height);
 
-              return Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: <Widget>[
-                  header,
-                  if (isFullyPortrait) ...<Widget>[
-                    Expanded(child: picker),
-                    actions,
-                  ],
-                ],
-              );
-            });
+          return Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: <Widget>[
+              header,
+              if (isFullyPortrait) ...<Widget>[
+                Expanded(child: picker),
+                actions,
+              ],
+            ],
+          );
+        });
 
       case Orientation.landscape:
         return Row(
@@ -3319,12 +3290,11 @@ class _InputDateRangePicker extends StatefulWidget {
     this.autofocus = false,
     this.autovalidate = false,
     this.keyboardType = TextInputType.datetime,
-  })
-      : initialStartDate = initialStartDate == null
-      ? null
-      : DateUtils.dateOnly(initialStartDate),
+  })  : initialStartDate = initialStartDate == null
+            ? null
+            : DateUtils.dateOnly(initialStartDate),
         initialEndDate =
-        initialEndDate == null ? null : DateUtils.dateOnly(initialEndDate),
+            initialEndDate == null ? null : DateUtils.dateOnly(initialEndDate),
         firstDate = DateUtils.dateOnly(firstDate),
         lastDate = DateUtils.dateOnly(lastDate);
 
@@ -3422,7 +3392,7 @@ class _InputDateRangePickerState extends State<_InputDateRangePicker> {
   void didChangeDependencies() {
     super.didChangeDependencies();
     final MaterialLocalizations localizations =
-    MaterialLocalizations.of(context);
+        MaterialLocalizations.of(context);
     if (_startDate != null) {
       _startInputText = localizations.formatCompactDate(_startDate!);
       final bool selectText = widget.autofocus && !_autoSelected;
@@ -3448,9 +3418,7 @@ class _InputDateRangePickerState extends State<_InputDateRangePicker> {
     if (startError == null && endError == null) {
       if (_startDate!.isAfter(_endDate!)) {
         startError = widget.errorInvalidRangeText ??
-            MaterialLocalizations
-                .of(context)
-                .invalidDateRangeLabel;
+            MaterialLocalizations.of(context).invalidDateRangeLabel;
       }
     }
     setState(() {
@@ -3462,35 +3430,31 @@ class _InputDateRangePickerState extends State<_InputDateRangePicker> {
 
   DateTime? _parseDate(String? text) {
     final MaterialLocalizations localizations =
-    MaterialLocalizations.of(context);
+        MaterialLocalizations.of(context);
     return localizations.parseCompactDate(text);
   }
 
   String? _validateDate(DateTime? date) {
     if (date == null) {
       return widget.errorFormatText ??
-          MaterialLocalizations
-              .of(context)
-              .invalidDateFormatLabel;
+          MaterialLocalizations.of(context).invalidDateFormatLabel;
     } else if (date.isBefore(widget.firstDate) ||
         date.isAfter(widget.lastDate)) {
       return widget.errorInvalidText ??
-          MaterialLocalizations
-              .of(context)
-              .dateOutOfRangeLabel;
+          MaterialLocalizations.of(context).dateOutOfRangeLabel;
     }
     return null;
   }
 
-  void _updateController(TextEditingController controller, String text,
-      bool selectText) {
+  void _updateController(
+      TextEditingController controller, String text, bool selectText) {
     TextEditingValue textEditingValue = controller.value.copyWith(text: text);
     if (selectText) {
       textEditingValue = textEditingValue.copyWith(
           selection: TextSelection(
-            baseOffset: 0,
-            extentOffset: text.length,
-          ));
+        baseOffset: 0,
+        extentOffset: text.length,
+      ));
     }
     controller.value = textEditingValue;
   }
@@ -3522,7 +3486,7 @@ class _InputDateRangePickerState extends State<_InputDateRangePicker> {
     final ThemeData theme = Theme.of(context);
     final bool useMaterial3 = theme.useMaterial3;
     final MaterialLocalizations localizations =
-    MaterialLocalizations.of(context);
+        MaterialLocalizations.of(context);
     final InputDecorationTheme inputTheme = theme.inputDecorationTheme;
     final InputBorder inputBorder = inputTheme.border ??
         (useMaterial3
@@ -3557,7 +3521,7 @@ class _InputDateRangePickerState extends State<_InputDateRangePicker> {
               filled: inputTheme.filled,
               hintText: widget.fieldEndHintText ?? localizations.dateHelpText,
               labelText:
-              widget.fieldEndLabelText ?? localizations.dateRangeEndLabel,
+                  widget.fieldEndLabelText ?? localizations.dateRangeEndLabel,
               errorText: _endErrorText,
             ),
             keyboardType: widget.keyboardType,

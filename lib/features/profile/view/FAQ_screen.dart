@@ -106,7 +106,7 @@ class FaqScreen extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   SizedBox(
-                    width: width * 0.75,
+                    width: width * 0.72,
                     child: MyManropeText(
                       text: controller.faqData.value!.data![index].question!,
                       color: AppColor.primaryColor2,

@@ -1,4 +1,6 @@
+import 'package:desa/features/authentication/controllers/auth_controller.dart';
 import 'package:desa/utils/constants/app_colors.dart';
+import 'package:desa/utils/network/network_controller.dart';
 import 'package:flutter/material.dart';
 
 import 'package:get/get.dart';
@@ -13,19 +15,27 @@ class SplashScreenView extends StatefulWidget {
 }
 
 class _SplashScreenViewState extends State<SplashScreenView> {
-  SplashScreenController controller = Get.put(SplashScreenController());
-
   @override
   void initState() {
+    startTimer();
     super.initState();
-    controller.startSplashTimer(context);
+  }
+
+  void startTimer() {
+    Get.put(NetworkManager());
+    Future.delayed(const Duration(seconds: 2), () {
+      final controller = Get.put(AuthController());
+      controller.screenRedirect(context);
+    });
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColor.primaryColor3,
-      body: Center(child: Image.asset('assets/onbordingScreen/DC Logo.png')),
+      body: Center(
+        child: Image.asset('assets/onbordingScreen/DC Logo.png'),
+      ),
     );
   }
 }

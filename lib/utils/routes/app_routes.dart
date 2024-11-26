@@ -27,15 +27,14 @@ abstract class AppRoutes {
   static const PRIVACY_POLICY_SCREEN = '/privacy-policy-screen';
   static const TERMS_AND_CONDITION_SCREEN = '/terms-and-condition-screen';
   static const DISCOVER_MORE_SCREEN = '/discover-more-screen';
-  static const SINGLE_BLOG_BY_ID_SCREEN =
-      '/single-blog-by-id-screen';
+  static const SINGLE_BLOG_BY_ID_SCREEN = '/single-blog-by-id-screen';
   static const NOTIFICATION_SCREEN = '/notification-screen';
   static const ABOUT_APP_SCREEN = '/about-app-screen';
 
   // -- Fitness
   static const fitnessCategoriesScreen = "/fitnessCategoriesScreen";
   static const fitnessCategoryScreen = "/fitnessCategoryScreen";
-  static const fitnessIntroScreen = "/fitnessIntroScreen";
+  static const introductionScreen = "/introductionScreen";
   static const fitnessSessionsScreen = "/fitnessSessionsScreen";
   static const fitnessSessionScreen = "/fitnessSessionScreen";
 

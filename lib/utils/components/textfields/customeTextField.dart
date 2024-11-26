@@ -1,4 +1,5 @@
 import 'package:desa/utils/constants/app_colors.dart';
+import 'package:desa/utils/validators/validators.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -51,6 +52,8 @@ class _MyTextFeildState extends State<MyTextFeild> {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
     String inputText = widget.controller!.text;
+    final isPasswordField =
+        widget.validator == 'Password' || widget.validator == 'ConfirmPassword';
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -65,9 +68,9 @@ class _MyTextFeildState extends State<MyTextFeild> {
             controller: widget.controller,
             cursorColor: AppColor.primaryColor1,
             maxLines: widget.maxLines ?? 1,
-            obscureText: widget.validator == 'Password' ? observeTextField : false,
+            obscureText: isPasswordField ? observeTextField : false,
             decoration: InputDecoration(
-              suffixIcon: widget.validator == 'Password'
+              suffixIcon: isPasswordField
                   ? IconButton(
                       onPressed: () {
                         setState(() {
@@ -92,31 +95,31 @@ class _MyTextFeildState extends State<MyTextFeild> {
               ),
               contentPadding: EdgeInsets.only(top: 0, left: width * 0.035),
               hoverColor: AppColor.primaryColor1,
-              border: OutlineInputBorder(
+              border: const OutlineInputBorder(
                 borderSide: BorderSide(
                   color: AppColor.primaryColor1,
                   width: 1.4,
                 ),
               ),
-              disabledBorder: OutlineInputBorder(
+              disabledBorder: const OutlineInputBorder(
                 borderSide: BorderSide(
                   color: AppColor.primaryColor1,
                   width: 1.4,
                 ),
               ),
-              enabledBorder: OutlineInputBorder(
+              enabledBorder: const OutlineInputBorder(
                 borderSide: BorderSide(
                   color: AppColor.primaryColor1,
                   width: 1.4,
                 ),
               ),
-              focusedBorder: OutlineInputBorder(
+              focusedBorder: const OutlineInputBorder(
                 borderSide: BorderSide(
                   color: AppColor.primaryColor1,
                   width: 1.4,
                 ),
               ),
-              errorBorder: OutlineInputBorder(
+              errorBorder: const OutlineInputBorder(
                 borderSide: BorderSide(
                   color: Colors.red,
                   width: 1.4,
@@ -195,6 +198,11 @@ class _MyTextFeildState extends State<MyTextFeild> {
                   return 'Only letters and a single space between words are allowed';
                 }
                 return null;
+              } else if (widget.validator == "ConfirmPassword") {
+                return Validator.validateConfirmPassword(
+                  value: value,
+                  valController: widget.controller!.text,
+                );
               }
               // else if (widget.validator == "Name") {
               //   // Phone number validation: 10 digits
@@ -220,6 +228,142 @@ class _MyTextFeildState extends State<MyTextFeild> {
                 return 'Filed Cannot be empty or only contain spaces ';
               }
             },
+            focusNode: widget.focusNode,
+            onFieldSubmitted: widget.onSubmit,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class NewMyTextFeild extends StatefulWidget {
+  final TextEditingController? controller;
+  final String hintText;
+  final Color? hintTextColor;
+  final Color? fillColor;
+  final int? maxLines;
+  final int? maxLength;
+  final Widget? suffix;
+  final Widget? prefix;
+  final double? textFieldHeight;
+  final FocusNode? focusNode;
+  final Function(String)? onChange;
+  final Function(String)? onSubmit;
+  final TextInputType? keyboardType; // New parameter
+  final String? Function(String?)? validator;
+  final bool? typingEnabled;
+  final String? heightFormat;
+  final bool? isPasswordField;
+
+  const NewMyTextFeild(
+      {super.key,
+      this.controller,
+      required this.hintText,
+      this.onChange,
+      this.textFieldHeight,
+      this.suffix,
+      this.fillColor,
+      this.validator,
+      this.focusNode,
+      this.onSubmit,
+      this.maxLines,
+      this.maxLength,
+      this.hintTextColor,
+      this.keyboardType,
+      this.typingEnabled,
+      this.prefix,
+      this.heightFormat,
+      this.isPasswordField});
+
+  @override
+  State<NewMyTextFeild> createState() => _NewMyTextFeildState();
+}
+
+class _NewMyTextFeildState extends State<NewMyTextFeild> {
+  bool observeTextField = true;
+
+  @override
+  Widget build(BuildContext context) {
+    final height = MediaQuery.sizeOf(context).height;
+    final width = MediaQuery.sizeOf(context).width;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        SizedBox(
+          // height: textFieldHeight ?? height * 0.05,
+          child: TextFormField(
+            enabled: widget.typingEnabled ?? true,
+            keyboardType: widget.keyboardType,
+            maxLength: widget.maxLength,
+            onChanged: widget.onChange,
+            onTapOutside: (event) => FocusScope.of(context).unfocus(),
+            controller: widget.controller,
+            cursorColor: AppColor.primaryColor1,
+            maxLines: widget.maxLines ?? 1,
+            obscureText:
+                widget.isPasswordField ?? false ? observeTextField : false,
+            decoration: InputDecoration(
+              suffixIcon: widget.isPasswordField ?? false
+                  ? IconButton(
+                      onPressed: () {
+                        setState(() {
+                          observeTextField = !observeTextField;
+                        });
+                      },
+                      icon: Icon(
+                        observeTextField
+                            ? Icons.remove_red_eye_outlined
+                            : Icons.remove_red_eye,
+                        color: AppColor.primaryColor1,
+                        size: width * 0.06,
+                      ),
+                    )
+                  : widget.suffix ?? const SizedBox(),
+              floatingLabelBehavior: FloatingLabelBehavior.never,
+              hintText: widget.hintText,
+              hintStyle: GoogleFonts.manrope(
+                color: AppColor.primaryColor1,
+                fontSize: width * 0.03,
+                fontWeight: FontWeight.w700,
+              ),
+              contentPadding: EdgeInsets.only(top: 0, left: width * 0.035),
+              hoverColor: AppColor.primaryColor1,
+              border: const OutlineInputBorder(
+                borderSide: BorderSide(
+                  color: AppColor.primaryColor1,
+                  width: 1.4,
+                ),
+              ),
+              disabledBorder: const OutlineInputBorder(
+                borderSide: BorderSide(
+                  color: AppColor.primaryColor1,
+                  width: 1.4,
+                ),
+              ),
+              enabledBorder: const OutlineInputBorder(
+                borderSide: BorderSide(
+                  color: AppColor.primaryColor1,
+                  width: 1.4,
+                ),
+              ),
+              focusedBorder: const OutlineInputBorder(
+                borderSide: BorderSide(
+                  color: AppColor.primaryColor1,
+                  width: 1.4,
+                ),
+              ),
+              errorBorder: const OutlineInputBorder(
+                borderSide: BorderSide(
+                  color: Colors.red,
+                  width: 1.4,
+                ),
+              ),
+              fillColor: widget.fillColor ?? Colors.transparent,
+              filled: true,
+              focusColor: Colors.black,
+            ),
+            validator: widget.validator,
             focusNode: widget.focusNode,
             onFieldSubmitted: widget.onSubmit,
           ),

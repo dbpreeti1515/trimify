@@ -32,18 +32,13 @@ class NutritionProgramScreen extends StatelessWidget {
     });
   }
 
-
-
-
-
-
   Widget _buildBodyContent(
     BuildContext context,
     NutritionProgramController controller,
   ) {
     if (controller.isLoading.value) {
       // Shimmer Loading
-      return _buildShimmerScreen(AppSizer.height,AppRes.width);
+      return _buildShimmerScreen(AppSizer.height, AppRes.width);
     } else if (controller.errorMessage.isNotEmpty) {
       // Error Display
       return ErrorDisplay(
@@ -70,7 +65,7 @@ class NutritionProgramScreen extends StatelessWidget {
           baseColor: Colors.grey[300]!,
           highlightColor: Colors.grey[100]!,
           child: Container(
-            width: AppRes.width*0.7, // Adjust width for heading
+            width: AppRes.width * 0.7, // Adjust width for heading
             height: height * 0.05,
             margin: EdgeInsets.only(bottom: height * 0.01),
             decoration: BoxDecoration(
@@ -79,10 +74,10 @@ class NutritionProgramScreen extends StatelessWidget {
             ),
           ),
         ),
-        SizedBox(height: height*0.02,),
+        SizedBox(
+          height: height * 0.02,
+        ),
         // Shimmer for subheading
-
-
 
         ListView.builder(
           shrinkWrap: true,
@@ -135,7 +130,7 @@ class NutritionProgramScreen extends StatelessWidget {
       svg: AppSvg.introductionIcon,
       heading: AppStrings.introductionHeading,
       subHeading: AppStrings.introductionSubheading,
-      onTap: () => context.push(AppRoutes.fitnessIntroScreen),
+      onTap: () => context.push(AppRoutes.introductionScreen),
     );
   }
 
@@ -162,7 +157,6 @@ class NutritionProgramScreen extends StatelessWidget {
       ),
     );
   }
-
 
   Widget _buildDietMealPlanSection(BuildContext context) {
     return ImageTitleSubtitleCard(

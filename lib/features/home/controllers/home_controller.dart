@@ -7,6 +7,7 @@ import 'package:desa/features/home/repository/home_repository.dart';
 import 'package:get/get.dart';
 
 class HomeController extends GetxController {
+  static HomeController get instance => Get.find();
   final List<String> waterAmounts = [
     '150 ml',
     '250 ml',

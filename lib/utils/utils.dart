@@ -1,3 +1,5 @@
+import 'package:intl/intl.dart';
+
 class Utils {
   // Create a function named parseDuration which returns Duration by parsing the duration
   static Duration parseDuration(String duration) {
@@ -18,18 +20,48 @@ class Utils {
         milliseconds: milliseconds);
   }
 
+  static String formatDob(String apiDate) {
+    try {
+      // Parse the API date string into a DateTime object
+      DateTime parsedDate = DateTime.parse(apiDate);
+
+      // Format the date as "Month Day, Year"
+      String formattedDate = DateFormat('MMMM d, y').format(parsedDate);
+
+      return formattedDate;
+    } catch (e) {
+      // Handle any parsing errors
+      print("Error formatting date: $e");
+      return apiDate; // Return the original date if formatting fails
+    }
+  }
+
   // Function Returns String 2h 30m by parsing the duration
-  static String parseDurationToHourMinute(String time) {
+  static String parseDurationToHourMinutec(String time) {
     final duration = parseDuration(time);
     String twoDigits(int n) => n.toString().padLeft(2, "0");
     String twoDigitHours = twoDigits(duration.inHours.remainder(24));
     String twoDigitMinutes = twoDigits(duration.inMinutes.remainder(60));
     final String result;
     if (twoDigitHours == "00") {
-      result = "${twoDigitMinutes}m";
+      result = "$twoDigitMinutes mins";
     } else {
-      result = "${twoDigitHours}h ${twoDigitMinutes}m";
+      result = "${twoDigitHours}h $twoDigitMinutes mins";
     }
     return result;
+  }
+
+  static String parseDurationToHourMinute(String totalMinutes) {
+    int minutes = int.parse(totalMinutes);
+    int hours = minutes ~/ 60; // Calculate full hours
+    int remainingMinutes = minutes % 60; // Calculate remaining minutes
+
+    if (hours > 0 && remainingMinutes > 0) {
+      return "${hours}h $remainingMinutes mins";
+    } else if (hours > 0) {
+      return "$hours hours";
+    } else {
+      return "$remainingMinutes mins";
+    }
   }
 }

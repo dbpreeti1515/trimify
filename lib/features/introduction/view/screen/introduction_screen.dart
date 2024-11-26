@@ -1,0 +1,144 @@
+// ignore_for_file: avoid_unnecessary_containers
+
+import 'package:desa/features/introduction/controllers/introduction_controller.dart';
+import 'package:desa/utils/components/background/custom_background_widget.dart';
+import 'package:desa/utils/components/image/app_cache_image.dart';
+import 'package:desa/utils/components/text/app_text.dart';
+import 'package:desa/utils/constants/app_sizer.dart';
+import 'package:desa/utils/constants/app_svg.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_widget_from_html/flutter_widget_from_html.dart';
+import 'package:get/get.dart';
+
+class IntroductionScreen extends StatefulWidget {
+  final String id;
+  const IntroductionScreen({super.key, required this.id});
+
+  @override
+  State<IntroductionScreen> createState() => _IntroductionScreenState();
+}
+
+class _IntroductionScreenState extends State<IntroductionScreen> {
+  late IntroductionController controller;
+  @override
+  void initState() {
+    controller = Get.put(IntroductionController());
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      controller.fetchIntroduction(context, widget.id);
+    });
+
+    super.initState();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final height = MediaQuery.sizeOf(context).height;
+    final width = MediaQuery.sizeOf(context).width;
+    return CustomWidgetFromBackGround(
+      backgroundImage: AppSvg.introExerciseBg,
+      padding: EdgeInsets.zero,
+      child: SingleChildScrollView(
+        physics: const BouncingScrollPhysics(),
+        child: Obx(
+          () {
+            // ----  If Loading
+            if (controller.isLoading) {
+              return SizedBox(
+                height: height * 0.8,
+                child: const Center(
+                  child: CircularProgressIndicator(),
+                ),
+              );
+            }
+            // ----  If Error
+            else if (controller.errorMessage.value != "") {
+              return Center(
+                  child: MyManropeText(
+                text: controller.errorMessage.value,
+                fontSize: AppSizer.fontSize16,
+                color: Colors.red,
+              ));
+            }
+            // ----  If No Data Found
+            else if (controller.introduction.html == null ||
+                controller.introduction.illustrators == null) {
+              return Center(
+                  child: MyManropeText(
+                text: "No data found",
+                fontSize: AppSizer.fontSize16,
+                color: Colors.red,
+              ));
+            }
+            // ----  If Data Found
+            else {
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Visibility(
+                    visible: controller.introduction.html?.isNotEmpty ?? false,
+                    child: AppCacheImage(
+                      image: controller.introduction.illustrators!.first,
+                      isNetworkImage: true,
+                      width: width,
+                      height: height * 0.25,
+                      fit: BoxFit.contain,
+                    ),
+                  ),
+                  // Align(
+                  //   alignment: Alignment.center,
+                  //   child: SvgPicture.asset(
+                  //     AppSvg.exercise_01,
+                  //     width: width * 0.8,
+                  //   ),
+                  // ),
+                  if (controller.introduction.html != null &&
+                      controller.introduction.html!.isNotEmpty)
+                    // -- HTML Data render here
+                    Padding(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: AppSizer.horizontal15,
+                        vertical: AppSizer.vertical20,
+                      ),
+                      child: HtmlWidget(
+                        controller.introduction.html ?? "",
+                        textStyle: const TextStyle(color: Colors.black),
+                      ),
+                    )
+                  else
+                    Padding(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: AppSizer.horizontal15,
+                        vertical: AppSizer.vertical20,
+                      ),
+                      child: Center(
+                          child: MyManropeText(
+                        text: "HTML Not Found",
+                        fontSize: AppSizer.fontSize16,
+                        color: Colors.red,
+                      )),
+                    ),
+
+                  Visibility(
+                    visible: controller.introduction.html!.isNotEmpty &&
+                        controller.introduction.illustrators!.length > 1,
+                    child: AppCacheImage(
+                      image: controller.introduction.illustrators!.last,
+                      isNetworkImage: true,
+                      width: width,
+                      height: height * 0.25,
+                      fit: BoxFit.contain,
+                    ),
+                  )
+                  // SvgPicture.asset(
+                  //   AppSvg.exercise_02,
+                  //   fit: BoxFit.cover,
+                  // ),
+                ],
+              );
+            }
+          },
+        ),
+      ),
+    );
+  }
+}

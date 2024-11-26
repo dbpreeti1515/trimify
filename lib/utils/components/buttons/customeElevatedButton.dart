@@ -205,3 +205,106 @@ class CustomeLogOutButton extends StatelessWidget {
 //     );
 //   }
 // }
+
+
+
+
+
+
+
+
+
+
+// class CustomeButton extends StatelessWidget {
+//   final String text;
+//   final VoidCallback onPressed;
+//   final double horizontalPadding;
+//   final double verticalPadding;
+//   final Color colour;
+//   final Color textColour;
+//   final bool transparent;
+//   final double? borderRadius;
+//   final double? borderWidth;
+//   final Icon? icon; // Optional icon parameter
+//   final double? textSize; // Optional text size parameter
+//   final bool? isLoading; // Add a loading state
+
+//   const CustomeButton({
+//     super.key,
+//     required this.text,
+//     required this.onPressed,
+//     this.horizontalPadding = 70.0,
+//     this.verticalPadding = 12.0,
+//     Color? colour,
+//     Color? textColour,
+//     this.transparent = false,
+//     this.borderRadius, // Optional user-defined border radius
+//     this.borderWidth, // Optional user-defined border width
+//     this.icon, // Optional icon
+//     this.textSize,
+//     this.isLoading = false,
+//   })  : colour = colour ?? AppColor.primaryColor1,
+//         textColour = textColour ?? Colors.white;
+
+//   @override
+//   Widget build(BuildContext context) {
+//     final size = MediaQuery.of(context).size;
+//     final defaultBorderRadius = size.width * 0.027;
+//     final defaultBorderWidth = 2.0;
+//     final defaultTextSize = size.width * 0.035; // Default text size
+
+//     return ElevatedButton(
+//       onPressed: !isLoading! ? null : onPressed,
+//       style: ElevatedButton.styleFrom(
+//         backgroundColor: colour,
+//         elevation: 0,
+//         shadowColor: Colors.transparent,
+//         shape: RoundedRectangleBorder(
+//           borderRadius: BorderRadius.circular(
+//             borderRadius ?? defaultBorderRadius, // Use user-defined or default
+//           ),
+//           side: BorderSide(
+//             color: AppColor.primaryColor1,
+//             width: borderWidth ??
+//                 defaultBorderWidth, // Use user-defined or default
+//           ),
+//         ),
+//         padding: EdgeInsets.symmetric(
+//           horizontal: horizontalPadding,
+//           vertical: verticalPadding,
+//         ),
+//       ),
+//       child: isLoading!
+//           ? Row(
+//               mainAxisSize: MainAxisSize.min,
+//               children: [
+//                 Center(
+//                   child: SizedBox(
+//                     height: size.width * 0.05,
+//                     width: size.width * 0.05,
+//                     child: const CircularProgressIndicator(
+//                       valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+//                     ),
+//                   ),
+//                 ),
+//               ],
+//             )
+//           : Row(
+//               mainAxisSize: MainAxisSize.min,
+//               children: [
+//                 MyManropeText(
+//                   text: text,
+//                   fontSize: textSize ?? defaultTextSize,
+//                   // Use user-defined or default text size
+//                   color: textColour,
+//                   fontWeight: FontWeight.w600,
+//                 ),
+//                 if (icon != null) ...[
+//                   const SizedBox(width: 8.0), // Spacing between text and icon
+//                   icon!,
+//                 ],
+//               ],
+//             ),
+//     );
+//   }
+// }

@@ -1,12 +1,17 @@
+import 'package:desa/features/authentication/controllers/auth_controller.dart';
+import 'package:desa/features/home/controllers/home_controller.dart';
 import 'package:desa/utils/cards/image_title_card.dart';
 import 'package:desa/utils/components/buttons/customeElevatedButton.dart';
+import 'package:desa/utils/components/image/app_cache_image.dart';
 import 'package:desa/utils/components/text/app_text.dart';
 import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
 import 'package:desa/utils/constants/resuable_box_decoration.dart';
 import 'package:desa/utils/routes/app_pages.dart';
+import 'package:desa/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 
 class ProfileScreen extends StatelessWidget {
@@ -16,6 +21,8 @@ class ProfileScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
+    final authController = AuthController.instance;
+    final user = authController.user;
     return Scaffold(
       backgroundColor: AppColor.appBackgroundColor,
       appBar: AppBar(
@@ -26,6 +33,18 @@ class ProfileScreen extends StatelessWidget {
       body: SingleChildScrollView(
         child: Stack(
           children: [
+            // Positioned(
+            //   top: -height * 0.02,
+            //   child: AppCacheImage(
+            //     image: authController.user.profileImage ?? "",
+            //     isCircular: true,
+            //     isNetworkImage: true,
+            //     errorWidget: SvgPicture.asset(
+            //       'assets/profileIcons/profile_background.svg',
+            //       fit: BoxFit.contain,
+            //     ),
+            //   ),
+            // ),
             Positioned(
               top: -height * 0.02,
               child: SvgPicture.asset(
@@ -45,17 +64,24 @@ class ProfileScreen extends StatelessWidget {
                         SizedBox(
                           height: AppSizer.height * 0.11,
                         ),
-                        SvgPicture.asset(
-                          'assets/homePageIcons/profileicon.svg',
+                        AppCacheImage(
+                          image: user.profileImage ?? "",
+                          isCircular: true,
                           width: AppSizer.width * 0.3,
+                          height: AppSizer.width * 0.3,
+                          isNetworkImage: true,
+                          errorWidget: SvgPicture.asset(
+                            'assets/homePageIcons/profileicon.svg',
+                            fit: BoxFit.contain,
+                          ),
                         ),
-                        SizedBox(
-                          height: AppSizer.height * 0.02,
-                        ),
-                        const MySofiaSansText(text: 'Omaid Zamani'),
-                        SizedBox(
-                          height: AppSizer.height * 0.005,
-                        ),
+                        // SvgPicture.asset(
+                        //   'assets/homePageIcons/profileicon.svg',
+                        //   width: AppSizer.width * 0.3,
+                        // ),
+                        SizedBox(height: AppSizer.height * 0.02),
+                        MySofiaSansText(text: user.name ?? ""),
+                        SizedBox(height: AppSizer.height * 0.005),
                         Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
@@ -63,25 +89,19 @@ class ProfileScreen extends StatelessWidget {
                               Icons.calendar_month,
                               size: AppSizer.width * 0.05,
                             ),
-                            SizedBox(
-                              width: AppSizer.width * 0.02,
-                            ),
-                            const MyManropeText(
-                              text: 'July 10, 1992',
+                            SizedBox(width: AppSizer.width * 0.02),
+                            MyManropeText(
+                              text: Utils.formatDob(user.dob ?? ""),
                               color: AppColor.primaryColor2,
                             )
                           ],
                         ),
-                        SizedBox(
-                          height: AppSizer.height * 0.005,
-                        ),
-                        const MyManropeText(
-                          text: 'info@desaconsulting.com.au',
+                        SizedBox(height: AppSizer.height * 0.01),
+                        MyManropeText(
+                          text: user.email ?? "",
                           color: AppColor.greyTextColor,
                         ),
-                        SizedBox(
-                          height: AppSizer.height * 0.025,
-                        ),
+                        SizedBox(height: AppSizer.height * 0.025),
                         Container(
                           decoration: ReusableDecoration.reusableBoxDecoration(
                               context: context),
@@ -101,20 +121,20 @@ class ProfileScreen extends StatelessWidget {
                                     SizedBox(
                                       width: AppSizer.width * 0.015,
                                     ),
-                                    const MyManropeText(
-                                      text: 'Male',
+                                    MyManropeText(
+                                      text: user.gender?.capitalizeFirst ?? "",
                                       color: AppColor.primaryColor2,
                                     ),
                                   ],
                                 ),
                               ),
                               Container(
-                                  height: AppSizer.height * 0.05,
-                                  // Add height constraint for the divider
-                                  width: AppSizer.width * 0.0015,
-                                  // Thickness of the divider
-                                  color:
-                                      AppColor.greyTextColor.withOpacity(0.5)),
+                                height: AppSizer.height * 0.05,
+                                // Add height constraint for the divider
+                                width: AppSizer.width * 0.0015,
+                                // Thickness of the divider
+                                color: AppColor.greyTextColor.withOpacity(0.5),
+                              ),
                               Padding(
                                 padding: EdgeInsets.symmetric(
                                     vertical: AppSizer.vertical8),
@@ -127,8 +147,8 @@ class ProfileScreen extends StatelessWidget {
                                     SizedBox(
                                       width: AppSizer.width * 0.015,
                                     ),
-                                    const MyManropeText(
-                                      text: '178 cm',
+                                    MyManropeText(
+                                      text: '${user.height} cm',
                                       color: AppColor.primaryColor2,
                                     ),
                                   ],
@@ -153,8 +173,8 @@ class ProfileScreen extends StatelessWidget {
                                     SizedBox(
                                       width: AppSizer.width * 0.015,
                                     ),
-                                    const MyManropeText(
-                                      text: '80 kg',
+                                    MyManropeText(
+                                      text: '${user.weight} kg',
                                       color: AppColor.primaryColor2,
                                     ),
                                   ],
@@ -208,7 +228,8 @@ class ProfileScreen extends StatelessWidget {
                       ),
                       CustomeLogOutButton(
                           text: 'LogOut',
-                          onPressed: () => context.go(AppRoutes.LOGIN_SCREEN),
+                          onPressed: () => authController.logout(context),
+                          // onPressed: () => context.go(AppRoutes.LOGIN_SCREEN),
                           transparent: true,
                           icon: SvgPicture.asset(
                             'assets/profileIcons/logout-box-line.svg',

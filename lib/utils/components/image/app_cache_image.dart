@@ -1,6 +1,4 @@
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:desa/utils/constants/app_colors.dart';
-import 'package:desa/utils/constants/app_images.dart';
 import 'package:flutter/material.dart';
 import '../shimmer/app_shimmer_effect.dart';
 
@@ -15,6 +13,7 @@ class AppCacheImage extends StatelessWidget {
     this.fit = BoxFit.cover,
     this.onDoubleTap,
     this.errorWidget,
+    this.isCircular = false,
   });
 
   final BoxFit? fit;
@@ -25,41 +24,50 @@ class AppCacheImage extends StatelessWidget {
   final double height;
   final VoidCallback? onDoubleTap;
   final Widget? errorWidget;
+  final bool? isCircular;
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
       onDoubleTap: onDoubleTap ?? () {},
-      child: Container(
-        width: width,
-        height: height,
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(12),
-          color: AppColor.grey,
-        ),
-        child: isNetworkImage
-            ? CachedNetworkImage(
-                height: height,
-                fit: fit,
-                color: overlayColor,
-                imageUrl: image,
-                filterQuality: FilterQuality.high,
-                progressIndicatorBuilder: (context, url, progress) =>
-                    AppShimerEffect(
-                  width: width,
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(isCircular ?? false ? 100 : 0),
+        child: SizedBox(
+          width: width,
+          height: height,
+          // decoration: BoxDecoration(
+          //   borderRadius: BorderRadius.circular(12),
+          //   color: AppColor.grey,
+          // ),
+          child: isNetworkImage
+              ? CachedNetworkImage(
                   height: height,
-                  radius: 1,
+                  fit: fit,
+                  color: overlayColor,
+                  imageUrl: image,
+                  filterQuality: FilterQuality.high,
+                  progressIndicatorBuilder: (context, url, progress) =>
+                      AppShimerEffect(
+                    width: width,
+                    height: height,
+                    radius: 1,
+                  ),
+                  errorListener: (value) => const Icon(Icons.error),
+                  errorWidget: (_, __, ___) =>
+                      errorWidget ?? const Icon(Icons.error),
+                )
+              : ClipRRect(
+                  borderRadius:
+                      BorderRadius.circular(isCircular ?? false ? 100 : 0),
+                  child: SizedBox(
+                    width: width,
+                    height: height,
+                    child: const Center(
+                      child: Icon(Icons.error),
+                    ),
+                  ),
                 ),
-                errorListener: (value) => const Icon(Icons.error),
-                errorWidget: (_, __, ___) => errorWidget ?? Image.asset(""),
-                // const Icon(Icons.error),
-              )
-            : Image(
-                fit: fit,
-                image: const AssetImage(AppImages.placeholder),
-                color: overlayColor,
-                height: height,
-              ),
+        ),
       ),
     );
   }

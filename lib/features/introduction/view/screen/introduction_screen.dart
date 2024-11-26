@@ -1,26 +1,24 @@
 // ignore_for_file: avoid_unnecessary_containers
 
-import 'package:desa/features/fitness/controllers/introduction_controller.dart';
+import 'package:desa/features/introduction/controllers/introduction_controller.dart';
 import 'package:desa/utils/components/background/custom_background_widget.dart';
 import 'package:desa/utils/components/image/app_cache_image.dart';
 import 'package:desa/utils/components/text/app_text.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
 import 'package:desa/utils/constants/app_svg.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_widget_from_html/flutter_widget_from_html.dart';
 import 'package:get/get.dart';
 
-class FitnessIntroductionScreen extends StatefulWidget {
+class IntroductionScreen extends StatefulWidget {
   final String id;
-  const FitnessIntroductionScreen({super.key, required this.id});
+  const IntroductionScreen({super.key, required this.id});
 
   @override
-  State<FitnessIntroductionScreen> createState() =>
-      _FitnessIntroductionScreenState();
+  State<IntroductionScreen> createState() => _IntroductionScreenState();
 }
 
-class _FitnessIntroductionScreenState extends State<FitnessIntroductionScreen> {
+class _IntroductionScreenState extends State<IntroductionScreen> {
   late IntroductionController controller;
   @override
   void initState() {

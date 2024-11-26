@@ -1,18 +1,15 @@
 import 'package:desa/data/datasources/remote/api_call_handler.dart';
-import 'package:desa/features/fitness/controllers/app_video_player_controller.dart';
+import 'package:desa/utils/videoPlayer/app_video_player_controller.dart';
 import 'package:desa/features/fitness/models/fitness_session_model.dart';
 import 'package:desa/features/fitness/repositories/fitness_repository.dart';
+import 'package:desa/features/fitness/view/screens/fitness_session_screen.dart';
+import 'package:desa/utils/extensions/extensions.dart';
+import 'package:desa/utils/utils.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 
 class FitnessSessionController extends GetxController {
   static FitnessSessionController get instance => Get.find();
-
-  @override
-  void onInit() {
-    Get.put(AppVideoPlayerController());
-    super.onInit();
-  }
 
   // -- Variables
   final apiCallHandler = ApiCallHandler();
@@ -21,6 +18,7 @@ class FitnessSessionController extends GetxController {
   final _isLoading = false.obs;
   final _sessionErrorMessage = "".obs;
   RxInt selectedStep = 0.obs;
+  final loading = false.obs;
 
   // -- Getters
   FitnessSession get session => _session.value;
@@ -29,6 +27,7 @@ class FitnessSessionController extends GetxController {
 
   // -- Reset Methods
   void resetSession() {
+    setSelectedStep(0);
     _session.value = FitnessSession.empty();
     _sessionErrorMessage.value = "";
   }
@@ -45,18 +44,18 @@ class FitnessSessionController extends GetxController {
 
   void setSelectedStep(int index) {
     selectedStep.value = index;
+    getCurrentVideoDuration();
   }
 
+  // -- Video Player Methods
   void changeVideo(int index) {
     setSelectedStep(index);
-
-    // "http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"
-    // "http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4"
-
-    AppVideoPlayerController.instance
-        .play(session.steps?.stepsPrograms?[index].video ?? "");
+    AppVideoPlayerController.instance.play(
+      session.steps?.stepsPrograms?[index].video ?? "",
+    );
   }
 
+  // -- Auto Play Next Video
   void playNextVideo() {
     final videoList = session.steps?.stepsPrograms;
     // Find the index of the current video
@@ -70,14 +69,27 @@ class FitnessSessionController extends GetxController {
       // Play the next video
       AppVideoPlayerController.instance.play(nextVideoUrl!);
       setSelectedStep(currentIndex + 1);
+    } else {
+      // No next video, do nothing
+      ("No next video available.").log("playNextVideo()");
     }
-    // else {
-    // No next video, do nothing
-    //   print("No next video available.");
-    // }
   }
 
-  final loading = false.obs;
+  // -- On Back
+  void onBackVideoPlayer(BuildContext context) {
+    if (Get.isRegistered<AppVideoPlayerController>()) {
+      Get.delete<AppVideoPlayerController>();
+      Navigator.pop(context);
+    } else {
+      Navigator.pop(context);
+    }
+  }
+
+  // -- Get the Video Duration
+  String getCurrentVideoDuration() {
+    final duration = session.steps?.stepsPrograms?[selectedStep.value].duration;
+    return Utils.parseDurationToHourMinute(duration ?? "0");
+  }
 
   // -- API Calls
   Future<void> fetchSession(BuildContext context, String id) async {

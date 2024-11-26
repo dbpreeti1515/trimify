@@ -109,14 +109,17 @@ class StepsPrograms {
   String? heading;
   String? subHeading;
   String? video;
+  String? duration;
 
-  StepsPrograms({this.id, this.heading, this.subHeading, this.video});
+  StepsPrograms(
+      {this.id, this.heading, this.subHeading, this.video, this.duration});
 
   StepsPrograms.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     heading = json['heading'];
     subHeading = json['subHeading'];
     video = json['video'];
+    duration = json['duration'];
   }
 
   Map<String, dynamic> toJson() {
@@ -125,6 +128,7 @@ class StepsPrograms {
     data['heading'] = heading;
     data['subHeading'] = subHeading;
     data['video'] = video;
+    data['duration'] = duration;
     return data;
   }
 
@@ -135,6 +139,6 @@ class StepsPrograms {
 
   @override
   String toString() {
-    return 'StepsPrograms(id: $id, heading: $heading, subHeading: $subHeading, video: $video)';
+    return 'StepsPrograms(id: $id, heading: $heading, subHeading: $subHeading, video: $video , duration: $duration)';
   }
 }

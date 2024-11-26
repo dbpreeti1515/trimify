@@ -2,7 +2,7 @@ import 'package:desa/features/static/bottomNavigationBar/views/bottom_navigation
 
 import 'package:desa/features/fitness/view/screens/fitness_categories_screen.dart';
 import 'package:desa/features/fitness/view/screens/fitness_category_screen.dart';
-import 'package:desa/features/fitness/view/screens/fitness_introduction_screen.dart';
+import 'package:desa/features/introduction/view/screen/introduction_screen.dart';
 import 'package:desa/features/fitness/view/screens/fitness_session_screen.dart';
 import 'package:desa/features/fitness/view/screens/fitness_sessions_screen.dart';
 import 'package:desa/features/home/views/screens/discover_more_screen.dart';
@@ -101,13 +101,13 @@ class AppGoRouter {
         },
       ),
       GoRoute(
-        path: AppRoutes.fitnessIntroScreen,
+        path: AppRoutes.introductionScreen,
         pageBuilder: (context, state) {
           final id = state.extra as String;
           return _buildTransitionPage(
             context,
             state,
-            FitnessIntroductionScreen(id: id),
+            IntroductionScreen(id: id),
           );
         },
       ),
@@ -136,7 +136,7 @@ class AppGoRouter {
       // _createRoute(
       //     AppRoutes.fitnessCategoryScreen, const FitnessCategoryScreen()),
       // _createRoute(
-      //     AppRoutes.fitnessIntroScreen, const FitnessIntroductionScreen()),
+      //     AppRoutes.introductionScreen, const IntroductionScreen()),
       // _createRoute(
       //     AppRoutes.fitnessSessionsScreen, const FitnessSessionsScreen()),
       // _createRoute(
@@ -292,8 +292,8 @@ class AppGoRouter {
 //         builder: (context, state) => const FitnessCategoryScreen(),
 //       ),
 //       GoRoute(
-//         path: AppRoutes.fitnessIntroScreen,
-//         builder: (context, state) => const FitnessIntroductionScreen(),
+//         path: AppRoutes.introductionScreen,
+//         builder: (context, state) => const IntroductionScreen(),
 //       ),
 //       GoRoute(
 //         path: AppRoutes.fitnessSessionsScreen,

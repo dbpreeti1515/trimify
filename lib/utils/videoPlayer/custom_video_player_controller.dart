@@ -8,7 +8,7 @@ import 'package:chewie/src/cupertino/cupertino_progress_bar.dart';
 import 'package:chewie/src/cupertino/widgets/cupertino_options_dialog.dart';
 import 'package:chewie/src/helpers/utils.dart';
 import 'package:chewie/src/notifiers/index.dart';
-import 'package:desa/features/fitness/controllers/app_video_player_controller.dart';
+import 'package:desa/utils/videoPlayer/app_video_player_controller.dart';
 import 'package:desa/utils/videoPlayer/draggable_volume_bar.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';

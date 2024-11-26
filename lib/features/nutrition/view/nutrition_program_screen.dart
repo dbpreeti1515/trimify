@@ -38,7 +38,7 @@ class NutritionProgramScreen extends StatelessWidget {
       svg: AppSvg.introductionIcon,
       heading: AppStrings.introductionHeading,
       subHeading: AppStrings.introductionSubheading,
-      onTap: () => context.push(AppRoutes.fitnessIntroScreen),
+      onTap: () => context.push(AppRoutes.introductionScreen),
     );
   }
 
@@ -92,7 +92,7 @@ class NutritionProgramScreen extends StatelessWidget {
 //                 subHeading:
 //                 "Increase your energy, and become a healthier version of yourself.",
 //                 onTap: () {
-//                   context.push(AppRoutes.fitnessIntroScreen);
+//                   context.push(AppRoutes.introductionScreen);
 //                 }),
 //             ImageTitleSubtitleCard(
 //                 svg: 'assets/nutritionIcons/aproveFoodIconP.svg',

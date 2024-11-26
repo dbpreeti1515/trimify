@@ -3,33 +3,46 @@ import 'dart:async';
 import 'package:chewie/chewie.dart';
 import 'package:desa/features/fitness/controllers/fitness_session_controller.dart';
 import 'package:desa/utils/videoPlayer/custom_video_player_controller.dart';
-import 'package:desa/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:video_player/video_player.dart';
-import '../../../../utils/extensions/extensions.dart';
+
+import '../../../utils/extensions/extensions.dart';
+// -- Network Videos
+// "http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"
+// "http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4"
 
 class AppVideoPlayerController extends GetxController {
   static AppVideoPlayerController get instance => Get.find();
 
   // -- Variables
-  bool _hasVideoCompleted = false;
-  RxString errorMessage = "".obs;
   Rx<Future<void>> initializeVideoPlayerFuture = Future.value().obs;
+  late VideoPlayerController _videoPlayerController;
+  late ChewieController _chewieController;
+  RxString videoUrl = "".obs;
+  RxString errorMessage = "".obs;
+  bool _hasVideoCompleted = false;
+  bool _isChewieInitialized = false;
+
+  // -- Getters
+  ChewieController get chewieController => _chewieController;
 
   @override
   void onClose() {
+    pauseVideo();
     _videoPlayerController.removeListener(_videoPlayerListener);
     _videoPlayerController.dispose();
-    _chewieController.dispose();
+    // Dispose ChewieController only if it is initialized
+    if (_isChewieInitialized) {
+      _chewieController.dispose();
+    }
+
     super.onClose();
   }
 
+  // --- Helper Functions
   void init(String url) {
-    print("Init --- $url");
     videoUrl.value = url;
-    // videoUrl.value =
-    //     "http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4";
     initializeVideoPlayer();
   }
 
@@ -46,21 +59,9 @@ class AppVideoPlayerController extends GetxController {
     initializeVideoPlayer();
   }
 
-  // -- Variables
-  late VideoPlayerController _videoPlayerController;
-  late ChewieController _chewieController;
-  // late Future<void> _initializeVideoPlayerFuture;
-  RxString videoUrl = ''.obs;
-  final Rx<Duration> lastPosition = Duration.zero.obs;
-
-  // -- Getters
-  ChewieController get chewieController => _chewieController;
-
-  // ---- Helper Functions ----
-  void setLastPosition(String resumeTime) {
-    if (resumeTime != "0") {
-      lastPosition.value = Utils.parseDuration(resumeTime);
-      lastPosition.refresh();
+  void pauseVideo() {
+    if (_videoPlayerController.value.isInitialized) {
+      _videoPlayerController.pause();
     }
   }
 
@@ -89,24 +90,26 @@ class AppVideoPlayerController extends GetxController {
           ),
         ),
       );
+
+      // Mark ChewieController as initialized
+      _isChewieInitialized = true;
+
       _videoPlayerController.addListener(_videoPlayerListener);
       update();
     }).onError((error, stackTrace) {
       errorMessage.value = error.toString();
-      // MySnackBar.showError(title: error, message: stackTrace.toString());
       ("$error $stackTrace").log("Video Player Controller");
     });
   }
 
   void _videoPlayerListener() {
     if (_videoPlayerController.value.isPlaying) {
-      print("Video is playing");
+      ("Video is playing").log();
     } else if (_videoPlayerController.value.isCompleted) {
       if (!_hasVideoCompleted) {
         _hasVideoCompleted = true;
-        print("Video has ended");
+        ("Video has ended").log();
         FitnessSessionController.instance.playNextVideo();
-        completeWatching();
       }
     } else if (_videoPlayerController.value.isBuffering) {
       //  print("Video is buffering");
@@ -114,21 +117,4 @@ class AppVideoPlayerController extends GetxController {
       //  print("Video is paused");
     }
   }
-
-  // --------------------- Pause Video ---------------------
-  void pauseVideo() {
-    _videoPlayerController.pause();
-  }
-
-  // Resume video from last position
-  void resumeFromLastPosition(Duration lastPosition) {
-    _videoPlayerController.seekTo(lastPosition);
-    _videoPlayerController.play();
-  }
-
-  // --------------------- Add Continue Watching ---------------------
-  Future<void> addContinueWatching() async {}
-
-  // --------------------- Complete Watching ---------------------
-  Future<void> completeWatching() async {}
 }

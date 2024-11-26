@@ -1,6 +1,6 @@
 import 'package:desa/data/datasources/remote/api_call_handler.dart';
-import 'package:desa/features/fitness/models/introduction_model.dart';
-import 'package:desa/features/fitness/repositories/introduction_repository.dart';
+import 'package:desa/features/introduction/model/introduction_model.dart';
+import 'package:desa/features/introduction/repository/introduction_repository.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -47,7 +47,5 @@ class IntroductionController extends GetxController {
       errorMessage: errorMessage,
       isLoading: _isLoading,
     );
-
-    // print(introduction.toString());
   }
 }

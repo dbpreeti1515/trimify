@@ -1,7 +1,6 @@
 import 'package:desa/data/datasources/remote/api_call_handler.dart';
 import 'package:desa/features/fitness/models/fitness_categories_model.dart';
 import 'package:desa/features/fitness/models/fitness_category_model.dart';
-import 'package:desa/features/fitness/models/fitness_session_model.dart';
 import 'package:desa/features/fitness/models/fitness_sessions_model.dart';
 import 'package:desa/features/fitness/repositories/fitness_repository.dart';
 import 'package:flutter/cupertino.dart';
@@ -17,33 +16,27 @@ class FitnessController extends GetxController {
   final _categories = <FitnessCategories>[].obs;
   final _category = FitnessCategory.empty().obs;
   final _sessions = FitnessSessions().obs;
-  final _session = FitnessSession.empty().obs;
 
   final _isCategoriesLoading = false.obs;
   final _isCategoryLoading = false.obs;
   final _isSessionsLoading = false.obs;
-  final _isSessionLoading = false.obs;
 
   final _categoriesErrorMessage = "".obs;
   final _categoryErrorMessage = "".obs;
   final _sessionsErrorMessage = "".obs;
-  final _sessionErrorMessage = "".obs;
 
   // -- Getters
   List<FitnessCategories> get categories => _categories;
   FitnessCategory get category => _category.value;
   FitnessSessions get sessions => _sessions.value;
-  FitnessSession get session => _session.value;
 
   String get categoriesErrorMesssage => _categoriesErrorMessage.value;
   String get categoryErrorMesssage => _categoryErrorMessage.value;
   String get sessionsErrorMesssage => _sessionsErrorMessage.value;
-  String get sessionErrorMesssage => _sessionErrorMessage.value;
 
   bool get isCategoriesLoading => _isCategoriesLoading.value;
   bool get isCategoryLoading => _isCategoryLoading.value;
   bool get isSessionsLoading => _isSessionsLoading.value;
-  bool get isSessionLoading => _isSessionLoading.value;
 
   // -- Reset Methods
   void resetCategories() {
@@ -61,11 +54,6 @@ class FitnessController extends GetxController {
     _sessionsErrorMessage.value = "";
   }
 
-  void resetSession() {
-    _session.value = FitnessSession.empty();
-    _sessionErrorMessage.value = "";
-  }
-
   // -- Set Methods
   void setCategories(Map<String, dynamic> result) {
     final categories = FitnessCategoriesModel.fromJson(result);
@@ -80,11 +68,6 @@ class FitnessController extends GetxController {
   void setSessions(Map<String, dynamic> data) {
     final sessions = FitnessSessions.fromJson(data['data']);
     _sessions.value = sessions;
-  }
-
-  void setSession(Map<String, dynamic> data) {
-    final session = FitnessSession.fromJson(data['data']);
-    _session.value = session;
   }
 
   // -- API Calls
@@ -126,21 +109,6 @@ class FitnessController extends GetxController {
       onSuccess: (result) => setSessions(result),
       errorMessage: _sessionsErrorMessage,
       isLoading: _isSessionsLoading,
-    );
-  }
-
-  Future<void> fetchSession(BuildContext context, String id) async {
-    if (id.isEmpty) {
-      _sessionErrorMessage.value = "Invalid Session ID.";
-      return;
-    }
-    resetSession();
-    await apiCallHandler.apiHandler(
-      context: context,
-      apiCall: () => _repo.session(id),
-      onSuccess: (result) => setSession(result),
-      errorMessage: _sessionErrorMessage,
-      isLoading: _isSessionLoading,
     );
   }
 }

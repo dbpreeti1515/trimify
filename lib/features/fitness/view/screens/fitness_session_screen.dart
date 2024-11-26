@@ -1,15 +1,15 @@
-import 'package:desa/features/fitness/controllers/app_video_player_controller.dart';
-import 'package:desa/features/fitness/controllers/fitness_controller.dart';
 import 'package:desa/features/fitness/controllers/fitness_session_controller.dart';
 import 'package:desa/utils/components/text/app_text.dart';
 import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
 import 'package:desa/utils/constants/app_svg.dart';
+import 'package:desa/utils/loaders/shimmer/fitness_session_shimmer.dart';
+import 'package:desa/utils/videoPlayer/app_video_player_controller.dart';
 import 'package:desa/utils/videoPlayer/video_player.dart';
+import 'package:desa/utils/videoPlayer/video_player_back_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
-import 'package:shimmer/shimmer.dart';
 
 class FitnessSessionScreen extends StatefulWidget {
   final String id;
@@ -23,6 +23,7 @@ class _FitnessSessionScreenState extends State<FitnessSessionScreen> {
   @override
   void initState() {
     final controller = Get.put(FitnessSessionController());
+    Get.put(AppVideoPlayerController());
     WidgetsBinding.instance.addPostFrameCallback((_) {
       controller.fetchSession(context, widget.id);
     });
@@ -33,7 +34,7 @@ class _FitnessSessionScreenState extends State<FitnessSessionScreen> {
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
-    final controller = Get.put(FitnessSessionController());
+    final controller = FitnessSessionController.instance;
     return Scaffold(
       body: SafeArea(
         child: Obx(
@@ -67,39 +68,7 @@ class _FitnessSessionScreenState extends State<FitnessSessionScreen> {
                         ),
                       ),
                       // -- Back Button
-                      Align(
-                        alignment: Alignment.topLeft,
-                        child: InkWell(
-                          onTap: () {
-                            if (Get.isRegistered<AppVideoPlayerController>()) {
-                              //   Navigator.pop(context);
-                              AppVideoPlayerController.instance.pauseVideo();
-                              Get.delete<AppVideoPlayerController>();
-                              Navigator.pop(context);
-                            } else {
-                              Navigator.pop(context);
-                            }
-                          },
-                          child: Container(
-                            height: height * 0.035,
-                            margin: EdgeInsets.only(
-                              left: width * 0.03,
-                              top: height * 0.025,
-                            ),
-                            decoration: BoxDecoration(
-                              color: AppColor.black.withOpacity(0.2),
-                              borderRadius: BorderRadius.circular(10.0),
-                            ),
-                            padding:
-                                EdgeInsets.symmetric(horizontal: width * 0.04),
-                            child: Icon(
-                              Icons.arrow_back_ios,
-                              color: AppColor.white,
-                              size: width * 0.045,
-                            ),
-                          ),
-                        ),
-                      ),
+                      const VideoPlayerBackButton(),
                     ],
                   ),
                   SizedBox(height: height * 0.04),
@@ -128,39 +97,8 @@ class _FitnessSessionScreenState extends State<FitnessSessionScreen> {
                         ),
                       ),
                       // -- Back Button
-                      Align(
-                        alignment: Alignment.topLeft,
-                        child: InkWell(
-                          onTap: () {
-                            if (Get.isRegistered<AppVideoPlayerController>()) {
-                              //   Navigator.pop(context);
-                              AppVideoPlayerController.instance.pauseVideo();
-                              Get.delete<AppVideoPlayerController>();
-                              Navigator.pop(context);
-                            } else {
-                              Navigator.pop(context);
-                            }
-                          },
-                          child: Container(
-                            height: height * 0.035,
-                            margin: EdgeInsets.only(
-                              left: width * 0.03,
-                              top: height * 0.025,
-                            ),
-                            decoration: BoxDecoration(
-                              color: AppColor.black.withOpacity(0.2),
-                              borderRadius: BorderRadius.circular(10.0),
-                            ),
-                            padding:
-                                EdgeInsets.symmetric(horizontal: width * 0.04),
-                            child: Icon(
-                              Icons.arrow_back_ios,
-                              color: AppColor.white,
-                              size: width * 0.045,
-                            ),
-                          ),
-                        ),
-                      ),
+                      const VideoPlayerBackButton(),
+                      // -- Video Player
                       const VideoPlayerScreen(),
                     ],
                   ),
@@ -175,7 +113,6 @@ class _FitnessSessionScreenState extends State<FitnessSessionScreen> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            SizedBox(height: height * 0.01),
                             // -- Heading and Time
                             Row(
                               children: [
@@ -194,7 +131,8 @@ class _FitnessSessionScreenState extends State<FitnessSessionScreen> {
                                     ),
                                     SizedBox(width: width * 0.012),
                                     MyManropeText(
-                                      text: "30 Mins",
+                                      text:
+                                          controller.getCurrentVideoDuration(),
                                       color: AppColor.bodyTextColor,
                                       fontWeight: FontWeight.w800,
                                       fontSize: AppSizer.fontSize11,
@@ -332,7 +270,7 @@ class _FitnessSessionScreenState extends State<FitnessSessionScreen> {
                 SizedBox(
                   width: width * 0.6,
                   child: MyManropeText(
-                    text: "30 mins",
+                    text: subHeading,
                     color: AppColor.bodyTextColor,
                     fontWeight: FontWeight.w700,
                     fontSize: AppSizer.fontSize10,
@@ -354,154 +292,6 @@ class _FitnessSessionScreenState extends State<FitnessSessionScreen> {
                 //   )
                 : SvgPicture.asset(AppSvg.arrow)
           ],
-        ),
-      ),
-    );
-  }
-}
-
-class FitnessSessionShimmer extends StatelessWidget {
-  const FitnessSessionShimmer({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    final height = MediaQuery.of(context).size.height;
-    final width = MediaQuery.of(context).size.width;
-
-    return Column(
-      children: [
-        Shimmer.fromColors(
-          baseColor: Colors.grey.withOpacity(0.3),
-          highlightColor: Colors.grey.withOpacity(0.1),
-          child: AspectRatio(
-            aspectRatio: 16 / 9,
-            child: Container(
-              color: Colors.grey.withOpacity(0.5),
-              width: width,
-            ),
-          ),
-        ),
-        Expanded(
-          child: SingleChildScrollView(
-            physics: const BouncingScrollPhysics(),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: 20.0,
-                vertical: 10.0,
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  SizedBox(height: height * 0.01),
-                  // Shimmer for Heading and Time
-                  Row(
-                    children: [
-                      _shimmerBox(
-                        width: width * 0.4,
-                        height: height * 0.03,
-                      ),
-                      const Spacer(),
-                      Row(
-                        children: [
-                          _shimmerBox(
-                            width: width * 0.042,
-                            height: width * 0.042,
-                            shape: BoxShape.circle,
-                          ),
-                          SizedBox(width: width * 0.012),
-                          _shimmerBox(
-                            width: width * 0.2,
-                            height: height * 0.02,
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
-                  SizedBox(height: height * 0.02),
-                  // Shimmer for Description
-                  _shimmerBox(
-                    width: double.infinity,
-                    height: height * 0.1,
-                  ),
-                  SizedBox(height: height * 0.02),
-                  Divider(
-                    color: Colors.grey.withOpacity(0.5),
-                    thickness: 1.8,
-                  ),
-                  SizedBox(height: height * 0.02),
-                  // Shimmer for Steps Heading
-                  _shimmerBox(
-                    width: width * 0.4,
-                    height: height * 0.03,
-                  ),
-                  SizedBox(height: height * 0.03),
-                  // Shimmer for Steps List
-                  ListView.builder(
-                    itemCount: 3, // Placeholder count for shimmer
-                    shrinkWrap: true,
-                    physics: const NeverScrollableScrollPhysics(),
-                    itemBuilder: (context, index) {
-                      return _buildSectionShimmer(height, width);
-                    },
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildSectionShimmer(double height, double width) {
-    return Column(
-      children: [
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            _shimmerBox(
-              width: width * 0.1,
-              height: height * 0.05,
-              shape: BoxShape.circle,
-            ),
-            SizedBox(width: width * 0.04),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                _shimmerBox(
-                  width: width * 0.6,
-                  height: height * 0.02,
-                ),
-                SizedBox(height: height * 0.01),
-                _shimmerBox(
-                  width: width * 0.5,
-                  height: height * 0.015,
-                ),
-              ],
-            ),
-          ],
-        ),
-        SizedBox(height: height * 0.02),
-      ],
-    );
-  }
-
-  Widget _shimmerBox({
-    required double width,
-    required double height,
-    BoxShape shape = BoxShape.rectangle,
-  }) {
-    return Shimmer.fromColors(
-      baseColor: Colors.grey.withOpacity(0.3),
-      highlightColor: Colors.grey.withOpacity(0.1),
-      child: Container(
-        width: width,
-        height: height,
-        decoration: BoxDecoration(
-          color: Colors.grey.withOpacity(0.5),
-          shape: shape,
-          borderRadius:
-              shape == BoxShape.rectangle ? BorderRadius.circular(8.0) : null,
         ),
       ),
     );

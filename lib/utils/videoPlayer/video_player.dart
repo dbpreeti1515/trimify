@@ -1,7 +1,8 @@
 import 'package:chewie/chewie.dart';
-import 'package:desa/features/fitness/controllers/app_video_player_controller.dart';
+import 'package:desa/utils/videoPlayer/app_video_player_controller.dart';
 import 'package:desa/utils/components/text/app_text.dart';
 import 'package:desa/utils/constants/app_colors.dart';
+import 'package:desa/utils/videoPlayer/video_player_back_button.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -11,8 +12,6 @@ class VideoPlayerScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final controller = AppVideoPlayerController.instance;
-    final height = MediaQuery.sizeOf(context).height;
-    final width = MediaQuery.sizeOf(context).width;
     return Column(
       children: [
         // Video Player
@@ -35,38 +34,7 @@ class VideoPlayerScreen extends StatelessWidget {
                   ),
                 ),
                 // -- Back Button
-                Align(
-                  alignment: Alignment.topLeft,
-                  child: InkWell(
-                    onTap: () {
-                      if (Get.isRegistered<AppVideoPlayerController>()) {
-                        //   Navigator.pop(context);
-                        AppVideoPlayerController.instance.pauseVideo();
-                        Get.delete<AppVideoPlayerController>();
-                        Navigator.pop(context);
-                      } else {
-                        Navigator.pop(context);
-                      }
-                    },
-                    child: Container(
-                      height: height * 0.035,
-                      margin: EdgeInsets.only(
-                        left: width * 0.03,
-                        top: height * 0.025,
-                      ),
-                      decoration: BoxDecoration(
-                        color: AppColor.black.withOpacity(0.2),
-                        borderRadius: BorderRadius.circular(10.0),
-                      ),
-                      padding: EdgeInsets.symmetric(horizontal: width * 0.04),
-                      child: Icon(
-                        Icons.arrow_back_ios,
-                        color: AppColor.white,
-                        size: width * 0.045,
-                      ),
-                    ),
-                  ),
-                ),
+                const VideoPlayerBackButton(),
               ],
             );
           }
@@ -79,9 +47,9 @@ class VideoPlayerScreen extends StatelessWidget {
                   child: Chewie(controller: controller.chewieController),
                 );
               } else {
-                return SizedBox(
-                  height: MediaQuery.of(context).size.height * 0.32,
-                  child: const Center(
+                return const AspectRatio(
+                  aspectRatio: 16 / 9,
+                  child: Center(
                     child: CircularProgressIndicator(
                       color: Colors.grey,
                     ),

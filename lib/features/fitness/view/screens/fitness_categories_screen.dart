@@ -1,4 +1,4 @@
-import 'package:desa/features/fitness/controllers/fitness_controller.dart';
+import 'package:desa/features/fitness/controllers/fitness_categories_controller.dart';
 import 'package:desa/utils/components/headings/heading_subheading_widget.dart';
 import 'package:desa/utils/components/image/app_cache_image.dart';
 import 'package:desa/utils/components/text/app_text.dart';
@@ -20,10 +20,10 @@ class FitnessCategoriesScreen extends StatefulWidget {
 }
 
 class _FitnessCategoriesScreenState extends State<FitnessCategoriesScreen> {
-  late FitnessController controller;
+  late FitnessCategoriesController controller;
   @override
   void initState() {
-    controller = Get.put(FitnessController());
+    controller = Get.put(FitnessCategoriesController());
     controller.fetchCategories(context);
     super.initState();
   }
@@ -57,7 +57,7 @@ class _FitnessCategoriesScreenState extends State<FitnessCategoriesScreen> {
                   ),
                   SizedBox(height: height * 0.03),
                   // If loading
-                  if (controller.isCategoriesLoading) ...[
+                  if (controller.isLoading) ...[
                     ListView.builder(
                       shrinkWrap: true,
                       physics: const NeverScrollableScrollPhysics(),
@@ -68,12 +68,12 @@ class _FitnessCategoriesScreenState extends State<FitnessCategoriesScreen> {
                     ),
                   ]
                   // If Error
-                  else if (controller.categoriesErrorMesssage != "") ...[
+                  else if (controller.errorMessage != "") ...[
                     SizedBox(
                       height: height * 0.7,
                       child: Center(
                         child: MyManropeText(
-                          text: controller.categoriesErrorMesssage,
+                          text: controller.errorMessage,
                           fontSize: AppSizer.fontSize16,
                           color: Colors.red,
                         ),

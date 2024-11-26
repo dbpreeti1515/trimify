@@ -178,14 +178,9 @@ class _FitnessSessionScreenState extends State<FitnessSessionScreen> {
                                     context: context,
                                     index: "${index + 1}",
                                     isSelected: index == selectedStep,
-                                    //isSelected: index == 0,
                                     heading: step?.heading ?? "",
                                     subHeading: step?.subHeading ?? "",
                                     onTap: () => controller.changeVideo(index),
-                                    // onTap: () {
-                                    //   AppVideoPlayerController.instance.play(
-                                    //       "http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4");
-                                    // },
                                   );
                                 },
                               );

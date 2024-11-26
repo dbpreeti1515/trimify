@@ -1,10 +1,9 @@
 import 'package:desa/data/datasources/remote/api_call_handler.dart';
-import 'package:desa/utils/videoPlayer/app_video_player_controller.dart';
 import 'package:desa/features/fitness/models/fitness_session_model.dart';
 import 'package:desa/features/fitness/repositories/fitness_repository.dart';
-import 'package:desa/features/fitness/view/screens/fitness_session_screen.dart';
 import 'package:desa/utils/extensions/extensions.dart';
 import 'package:desa/utils/utils.dart';
+import 'package:desa/utils/videoPlayer/app_video_player_controller.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 

@@ -1,4 +1,6 @@
-import 'package:desa/features/fitness/controllers/fitness_controller.dart';
+import 'package:desa/features/fitness/controllers/fitness_categories_controller.dart';
+import 'package:desa/features/fitness/controllers/fitness_session_controller.dart';
+import 'package:desa/features/fitness/controllers/fitness_sessions_controller.dart';
 import 'package:desa/utils/components/background/custom_background_widget.dart';
 import 'package:desa/utils/components/text/app_text.dart';
 import 'package:desa/utils/constants/app_colors.dart';
@@ -20,16 +22,14 @@ class FitnessSessionsScreen extends StatefulWidget {
 }
 
 class _FitnessSessionsScreenState extends State<FitnessSessionsScreen> {
-  late FitnessController controller;
+  late FitnessSessionsController controller;
 
   @override
   void initState() {
-    controller = FitnessController.instance;
-
+    controller = Get.put(FitnessSessionsController());
     WidgetsBinding.instance.addPostFrameCallback((_) {
       controller.fetchSessions(context, widget.id);
     });
-
     super.initState();
   }
 
@@ -42,14 +42,14 @@ class _FitnessSessionsScreenState extends State<FitnessSessionsScreen> {
         backgroundImage: AppSvg.workoutSessionsBg,
         child: Obx(() {
           // If loading
-          if (controller.isSessionsLoading) {
+          if (controller.isLoading) {
             return const FitnessSessionsShimmer();
           }
           // If error
-          else if (controller.sessionsErrorMesssage != "") {
+          else if (controller.errorMessage != "") {
             return Center(
                 child: MyManropeText(
-              text: controller.sessionsErrorMesssage,
+              text: controller.errorMessage,
               fontSize: AppSizer.fontSize16,
               color: Colors.red,
             ));

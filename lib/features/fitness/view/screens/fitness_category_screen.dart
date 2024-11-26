@@ -1,4 +1,5 @@
-import 'package:desa/features/fitness/controllers/fitness_controller.dart';
+import 'package:desa/features/fitness/controllers/fitness_category_controller.dart';
+import 'package:desa/features/fitness/controllers/fitness_categories_controller.dart';
 import 'package:desa/utils/components/background/custom_background_widget.dart';
 import 'package:desa/utils/components/snackbar/app_snackbar.dart';
 import 'package:desa/utils/components/text/app_text.dart';
@@ -11,7 +12,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:shimmer/shimmer.dart';
 
 class FitnessCategoryScreen extends StatefulWidget {
   final String id;
@@ -25,10 +25,10 @@ class FitnessCategoryScreen extends StatefulWidget {
 }
 
 class _FitnessCategoryScreenState extends State<FitnessCategoryScreen> {
-  late FitnessController controller;
+  late FitnessCategoryController controller;
   @override
   void initState() {
-    controller = FitnessController.instance;
+    controller = Get.put(FitnessCategoryController());
     WidgetsBinding.instance.addPostFrameCallback((_) {
       controller.fetchCategory(context, widget.id);
     });
@@ -46,19 +46,19 @@ class _FitnessCategoryScreenState extends State<FitnessCategoryScreen> {
       child: Obx(
         () {
           // If loading
-          if (controller.isCategoryLoading) {
+          if (controller.isLoading) {
             return const FitnessCategoryShimmer();
           }
           // If error
-          else if (controller.categoryErrorMesssage != "") {
+          else if (controller.errorMessage != "") {
             return Center(
                 child: MyManropeText(
-              text: controller.categoryErrorMesssage,
+              text: controller.errorMessage,
               fontSize: AppSizer.fontSize16,
               color: Colors.red,
             ));
           }
-          // If No Data
+          // If No Data -- Managed Under Data
           // if (!controller.isCategoriesLoading &&
           //     controller.categories.isEmpty) {}
           else {

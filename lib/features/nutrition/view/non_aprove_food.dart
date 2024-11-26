@@ -1,19 +1,14 @@
 import 'package:desa/features/nutrition/controller/non_approve_food_controller.dart';
-import 'package:desa/features/nutrition/models/about_food_model.dart';
 import 'package:desa/utils/cards/image_title_card.dart';
 import 'package:desa/utils/components/error_display/erroe_dispaly.dart';
 import 'package:desa/utils/components/warning_dispaly.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
 import 'package:desa/utils/resuableScreenStructure/resuable_screen_structure.dart';
 import 'package:desa/utils/routes/app_pages.dart';
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shimmer/shimmer.dart';
-
-import 'widget/about_food_widget.dart';
-
 class NonApproveFoodScreen extends StatelessWidget {
   final String id;
   const NonApproveFoodScreen({super.key, required this.id});
@@ -21,19 +16,17 @@ class NonApproveFoodScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final NonApproveFoodController controller = Get.put(NonApproveFoodController());
     Future.microtask(() => controller.fetchNonApproveFood(id));
-
     return ReusableScreenStructure(
       title: "Non Approve Food",
       backgroundImage: 'assets/backGroundImages/Approved Foods.png',
       bodyContent: Obx(() {
         if (controller.isLoading.value) {
-          // Loading state
           return _buildShimmerList();
         } else if (controller.errorMessage.isNotEmpty) {
-          // Error state
           return ErrorDisplay(
             errorMessage: controller.errorMessage.value,
-            onTap: () => controller.fetchNonApproveFood(id), // Retry logic
+            onTap: () => controller.fetchNonApproveFood(id),
+            // Retry logic
           );
         } else if (controller.nonApproveFoodDataList.value?.data == null ||
             controller.nonApproveFoodDataList.value!.data!.isEmpty) {

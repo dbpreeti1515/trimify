@@ -1,4 +1,5 @@
 import 'package:desa/features/nutrition/controller/nutrition_controller.dart';
+import 'package:desa/utils/cards/Image_title_subtitle_card.dart';
 import 'package:desa/utils/cards/search_meal_card.dart';
 import 'package:desa/utils/components/error_display/erroe_dispaly.dart';
 import 'package:desa/utils/components/headings/heading_subheading_widget.dart';
@@ -114,6 +115,7 @@ class NutritionScreen extends StatelessWidget {
               },
               child: Obx(
                 () => MySearchTextFeild(
+                  controller: controller.searchController,
                   hintText: controller.isSearchFocused.value
                       ? AppStrings.searchHintFocused
                       : AppStrings.searchHintDefault,
@@ -128,7 +130,9 @@ class NutritionScreen extends StatelessWidget {
                       height: AppSizer.height * 0.025,
                     ),
                   ),
-                  onChange: (value) {},
+                  onChange: (value) {
+                    controller.fetchSearchMeal(value);
+                  },
                   suffix: controller.isSearchFocused.value
                       ? CustomDropdown(
                           items: const [
@@ -161,36 +165,160 @@ class NutritionScreen extends StatelessWidget {
     );
   }
 
+
   Widget _buildSearchResults(NutritionController controller) {
-    return Expanded(
-      child: Padding(
-        padding: EdgeInsets.symmetric(
-          horizontal: AppSizer.horizontal15,
-        ),
-        child: ListView.builder(
-          itemCount: 10,
-          itemBuilder: (context, index) {
-            return SearchMealCard(
-              title: 'trilok',
-              imageUrl: '',
-              calories: '20',
-              carbs: '20',
-              description:
-                  'dfsdfdgggdgdgdfgddsfsd dsfdsds dssdfsdfdsfds sd fsddfgdfgsz s fd bdf bdfbdfb',
-              fats: '20',
-              protein: '20',
-              onTap: () {
-                context.push(AppRoutes.FOOD_RECIPES_DETAIL_SCREEN);
-              },
-              onChange: (value) {
-                print(value);
-              },
-            );
-          },
+    return Obx(
+          () => Expanded(
+        child: Padding(
+          padding: EdgeInsets.symmetric(horizontal: AppSizer.horizontal15),
+          child: controller.isLoadingSearch.value
+          // Show shimmer effect while loading
+              ? _buildShimmerList()
+          // Show error message if there's an error
+              : controller.errorMessageSearch.value.isNotEmpty
+              ? ErrorDisplay(
+            errorMessage: controller.errorMessageSearch.value,
+            onTap: () {
+              controller.fetchSearchMeal(controller.searchController.text);
+            },
+          )
+          // Show warning message if no data available
+              : controller.searchMealData.value?.data?.isEmpty ?? true
+
+          ?            SizedBox(
+            width: AppSizer.width,
+            child: Column(
+              mainAxisSize: MainAxisSize.max,
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                SvgPicture.asset(
+                  'assets/homePageIcons/ChatIcon.svg',
+                  width: AppSizer.width * 0.18, // Slightly larger icon for better visibility
+                ),
+                SizedBox(
+                  height: AppSizer.height * 0.01, // Increased spacing between the icon and text
+                ),
+                MyManropeText(
+                  text: 'No Meals Available',
+                  fontWeight: FontWeight.w800,
+                  fontSize: AppSizer.fontSize22, // Larger font size for the heading
+                  color: AppColor.primaryColor1, // Use a primary color to highlight the message
+                ),
+                SizedBox(
+                  height: AppSizer.height * 0.005, // Slightly larger spacing for readability
+                ),
+                SizedBox(
+                  width: AppSizer.width * 0.7, // Slightly wider for better layout
+                  child: MyManropeText(
+                    text: 'Unfortunately, we couldn\'t find any meals matching your search query. Please try again with different keywords.',
+                    textAlign: TextAlign.center,
+                    fontSize: AppSizer.fontSize13, // Slightly larger text for easier reading
+                    fontWeight: FontWeight.w500,
+                    color: AppColor.greyTextColor, // Subtle text color for the description
+                  ),
+                ),
+              ],
+            ),
+          )
+
+          //     ? const WarningDisplay(
+          //   warningMessage: "No meals found for the search query.",
+          // )
+          // Show search results if data is available
+              : ListView.builder(
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            itemCount: controller.searchMealData.value?.data?.length ?? 0,
+            itemBuilder: (context, index) {
+              final meal = controller.searchMealData.value!.data![index];
+              return ImageTitleSubtitleCard(
+                onTap: () {
+                  // Handle item tap
+                },
+                heading: meal.mealName!,
+                subHeading: "${meal.mealName} kcal",
+              );
+            },
+          ),
         ),
       ),
     );
   }
+
+// Shimmer effect for loading state
+  Widget _buildShimmerList() {
+    return ListView.builder(
+      physics: const NeverScrollableScrollPhysics(),
+      padding: EdgeInsets.zero,
+      itemCount: 3, // Number of shimmer items
+      shrinkWrap: true,
+      itemBuilder: (context, index) {
+        return Padding(
+          padding: EdgeInsets.symmetric(vertical: AppSizer.height * 0.012),
+          child: Shimmer.fromColors(
+            baseColor: Colors.grey[300]!,
+            highlightColor: Colors.grey[100]!,
+            child: Container(
+              height: AppSizer.height * 0.078,
+              decoration: BoxDecoration(
+                color: Colors.grey[300],
+                borderRadius: BorderRadius.circular(AppSizer.width*0.025),
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+  // Widget _buildSearchResults(NutritionController controller) {
+  //   return Obx(()=>Expanded(
+  //     child: Padding(
+  //       padding: EdgeInsets.symmetric(
+  //         horizontal: AppSizer.horizontal15,
+  //       ),
+  //       child: ListView.builder(
+  //         shrinkWrap: true,
+  //         physics: const NeverScrollableScrollPhysics(),
+  //         itemCount: controller.searchMealData.value!.data!.length,
+  //         // controller.foodListPlanData.value!.data!.meals!.length,
+  //         itemBuilder: (context, index) {
+  //           // final meal = controller
+  //           //     .foodListPlanData.value!.data!.meals![index];
+  //           return ImageTitleSubtitleCard(
+  //             onTap: () {
+  //               // context.push(AppRoutes.FOOD_RECIPES_DETAIL_SCREEN);
+  //             },
+  //             heading: controller.searchMealData.value!.data![index].mealName!,
+  //             subHeading:
+  //             "${controller.searchMealData.value!.data![index].mealName} kcal",
+  //           );
+  //         },
+  //       ),
+  //       // child: ListView.builder(
+  //       //   itemCount: 10,
+  //       //   itemBuilder: (context, index) {
+  //       //     return SearchMealCard(
+  //       //       title: 'trilok',
+  //       //       imageUrl: '',
+  //       //       calories: '20',
+  //       //       carbs: '20',
+  //       //       description:
+  //       //           'dfsdfdgggdgdgdfgddsfsd dsfdsds dssdfsdfdsfds sd fsddfgdfgsz s fd bdf bdfbdfb',
+  //       //       fats: '20',
+  //       //       protein: '20',
+  //       //       onTap: () {
+  //       //         context.push(AppRoutes.FOOD_RECIPES_DETAIL_SCREEN);
+  //       //       },
+  //       //       onChange: (value) {
+  //       //         print(value);
+  //       //       },
+  //       //     );
+  //       //   },
+  //       // ),
+  //     ),
+  //   ));
+  // }
 
   Widget _buildGridContent(
     NutritionController controller,
@@ -276,7 +404,11 @@ class NutritionScreen extends StatelessWidget {
               onTap: () {
                 context.push(
                   AppRoutes.NUTRITION_PROGRAM_SCREEN,
-                  extra: {'id': controller.nutritionAllProgramData.value!.data![index].id.toString()}, // Pass the id as an extra argument
+                  extra: {
+                    'id': controller
+                        .nutritionAllProgramData.value!.data![index].id
+                        .toString()
+                  }, // Pass the id as an extra argument
                 );
                 // context.push(AppRoutes.NUTRITION_PROGRAM_SCREEN,extra: 'id': cont);
               },

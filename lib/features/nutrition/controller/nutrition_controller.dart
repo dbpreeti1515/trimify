@@ -1,5 +1,6 @@
 import 'package:desa/data/datasources/remote/network_api_service.dart';
 import 'package:desa/features/nutrition/models/nutration_all_program_model.dart';
+import 'package:desa/features/nutrition/models/search_meal_model.dart';
 import 'package:desa/features/nutrition/repository/nutration_repository.dart';
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
@@ -37,10 +38,12 @@ class NutritionController extends GetxController
   void onSearchFocusLost() {
     isSearchFocused.value = false;
     animationController.reverse();
+    searchController.clear();
   }
 
   void updateMealType(String mealType) {
     selectedMealType.value = mealType;
+    fetchSearchMeal(searchController.text);
   }
 
   @override
@@ -72,5 +75,37 @@ class NutritionController extends GetxController
     }
   }
 
+TextEditingController searchController  = TextEditingController();
+  var searchMealData = Rx<SearchMealModel?>(null);
+  var isLoadingSearch = false.obs;
+  var errorMessageSearch = ''.obs;
+
+
+
+
+  Future<void> fetchSearchMeal(String meal) async {
+    searchMealData.value = null; // Reset FAQ data
+    errorMessageSearch.value = ''; // Reset error message
+    print(searchController.text);
+    print("))))))))))))))))))))))))))))))))");
+    MapSS query  =  {
+      'meal': meal,
+      'meal_type': selectedMealType.value,
+    };
+    try {
+      isLoadingSearch.value = true;
+
+      final ResponseType response = await NutritionRepository().searchMeal(query);
+      if (response.isNotEmpty) {
+        searchMealData.value = SearchMealModel.fromJson(response);
+      }
+
+      isLoadingSearch.value = false;
+    } catch (e) {
+      isLoadingSearch.value = false;
+      errorMessageSearch.value = '${e.toString()}  Please try again later.';
+      print('Error fetching FAQs: $e');
+    }
+  }
 
 }

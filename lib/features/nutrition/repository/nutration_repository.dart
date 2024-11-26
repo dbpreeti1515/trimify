@@ -92,4 +92,17 @@ class NutritionRepository {
     }
   }
 
+
+  Future<ResponseType> searchMeal(MapSS query) async {
+    try {
+      return await services.sendHttpRequestTrilok(
+          url: AppUrls.searchMealFromNutration,
+          method: HttpMethod.get,
+        queryParams: query
+      );
+    } catch (e) {
+      throw e;
+    }
+  }
+
 }

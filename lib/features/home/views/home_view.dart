@@ -23,12 +23,13 @@ import 'package:shimmer/shimmer.dart';
 import 'widgets/LinearProgressIndicator.dart';
 
 class HomeView extends StatelessWidget {
-  HomeView({super.key});
+  const HomeView({super.key});
 
   @override
   Widget build(BuildContext context) {
     final HomeController controller = Get.put(HomeController());
     controller.fetchBlogsCategoryList();
+    controller.fetchSessionData();
     final size = MediaQuery.of(context).size;
     final height = size.height;
     final width = size.width;
@@ -68,8 +69,6 @@ class HomeView extends StatelessWidget {
       surfaceTintColor: AppColor.appBackgroundColor,
       shadowColor: Colors.grey.withOpacity(0.2),
       automaticallyImplyLeading: false,
-
-
       title: InkWell(
         onTap: () {
           Get.find<BottomNavigationBarController>().selectedIndex.value = 4;
@@ -266,93 +265,267 @@ class HomeView extends StatelessWidget {
   }
 
   Widget _buildExerciseRoutineCard(
-      double width, double height, var controller) {
+      double width, double height, HomeController controller) {
     return CustomContainer(
       child: Padding(
         padding: EdgeInsets.symmetric(
           horizontal: width * 0.04,
           vertical: height * 0.02,
         ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            MyManropeText(
-              text: AppStrings.exerciseRoutineTitle,
-              fontWeight: FontWeight.w800,
-              fontSize: AppSizer.fontSize18,
-            ),
-            SizedBox(height: height * 0.007),
-            MyManropeText(
-              text: AppStrings.exerciseRoutineSubtitle,
-              color: AppColor.greyTextColor,
-              fontSize: AppSizer.fontSize13,
-            ),
-            SizedBox(height: height * 0.02),
-            Obx(() {
-              final workoutSessions = controller.workoutSessions;
-              final isExpanded = controller.isExpanded.value;
-              final remainingItemCount = workoutSessions.length - 4;
+        child: Obx(() {
+          if (controller.isLoadingSession.value) {
+            // Show shimmer effect when loading
+            return _buildShimmerList(width, height);
+          } else if (controller.errorMessageSession.value.isNotEmpty) {
+            // Show error message if there's an error
+            return ErrorDisplay(
+              errorMessage: controller.errorMessageSession.value,
+              onTap: () => controller.fetchSessionData(),
+              boxHeight: height*0.43,
+// Retry on tap
+            );
+          } else if (controller.sessionData.value?.data?.sessions == null ||
+              controller.sessionData.value?.data?.sessions?.isEmpty == true) {
+            // No data available
+            return  WarningDisplay(
+              warningMessage: "No sessions available.",
+              boxHeight: height*0.43,
+            );
+          } else {
 
-              // Determine the item count based on expanded/collapsed state
-              int calculateItemCount() {
-                return isExpanded
-                    ? workoutSessions.length + 1
-                    : (workoutSessions.length > 4 ? 5 : workoutSessions.length);
-              }
 
-              bool shouldShowViewMoreButton(int index) =>
-                  !isExpanded && index == 4 && workoutSessions.length > 4;
+            // Data rendering state
+            final workoutSessions =
+                controller.sessionData.value!.data!.sessions;
+            final isExpanded = controller.isExpanded.value;
+            final remainingItemCount = workoutSessions!.length - 4;
 
-              bool shouldShowShowLessButton(int index) =>
-                  isExpanded && index == workoutSessions.length;
+            // Calculate the number of items based on the expanded state
+            int calculateItemCount() {
+              return isExpanded
+                  ? workoutSessions.length + 1
+                  : (workoutSessions.length > 4 ? 5 : workoutSessions.length);
+            }
 
-              return ListView.builder(
-                physics: const NeverScrollableScrollPhysics(),
-                shrinkWrap: true,
-                itemCount: calculateItemCount(),
-                padding: EdgeInsets.zero,
-                itemBuilder: (context, index) {
-                  // Display the "View More" button
-                  if (shouldShowViewMoreButton(index)) {
-                    return ActionListTile(
-                      title: '+ $remainingItemCount More Activities',
-                      onTap: () => controller.isExpanded.value = true,
-                      iconSize: width * 0.035,
+            bool shouldShowViewMoreButton(int index) =>
+                !isExpanded && index == 4 && workoutSessions.length > 4;
+
+            bool shouldShowShowLessButton(int index) =>
+                isExpanded && index == workoutSessions.length;
+
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                MyManropeText(
+                  text: controller.sessionData.value?.data?.heading ?? '',
+                  fontWeight: FontWeight.w800,
+                  fontSize: AppSizer.fontSize18,
+                ),
+                SizedBox(height: height * 0.007),
+                MyManropeText(
+                  text: controller.sessionData.value?.data?.subHeading ?? '',
+                  color: AppColor.greyTextColor,
+                  fontSize: AppSizer.fontSize13,
+                ),
+                SizedBox(height: height * 0.02),
+                ListView.builder(
+                  physics: const NeverScrollableScrollPhysics(),
+                  shrinkWrap: true,
+                  itemCount: calculateItemCount(),
+                  padding: EdgeInsets.zero,
+                  itemBuilder: (context, index) {
+                    // Display the "View More" button
+                    if (shouldShowViewMoreButton(index)) {
+                      return ActionListTile(
+                        title: '+ $remainingItemCount More Activities',
+                        onTap: () => controller.isExpanded.value = true,
+                        iconSize: width * 0.035,
+                      );
+                    }
+                    // Display the "Show Less" button
+                    if (shouldShowShowLessButton(index)) {
+                      return ActionListTile(
+                        title: 'Show less',
+                        onTap: () => controller.isExpanded.value = false,
+                        iconSize: width * 0.035,
+                      );
+                    }
+
+                    // Display the workout session item
+                    final session = workoutSessions[index];
+                    return Column(
+                      children: [
+                        CustomListTile(
+                          iconPath: session.image ?? '',
+                          // Fallback icon path
+                          title: session.title ?? 'Untitled Session',
+                          // Fallback text
+                          subtitle: session.description ??
+                              'No description available.',
+                          onTap: () {
+                            // Handle session tap (e.g., navigate to detail screen)
+                          },
+                        ),
+                        Divider()
+                      ],
                     );
-                  }
-                  // Display the "Show Less" button
-                  if (shouldShowShowLessButton(index)) {
-                    return ActionListTile(
-                      title: 'Show less',
-                      onTap: () => controller.isExpanded.value = false,
-                      iconSize: width * 0.035,
-                    );
-                  }
-
-                  // Display the workout session item
-                  final session = workoutSessions[index];
-                  return Column(
-                    children: [
-                      CustomListTile(
-                        iconPath: session.iconPath,
-                        title: session.title,
-                        subtitle: '${session.time} • ${session.kcal}',
-                        onTap: () {
-                          context.push(AppRoutes.fitnessSessionScreen);
-                          // Define action on tap
-                        },
-                      ),
-                      Divider()
-                    ],
-                  );
-                },
-              );
-            }),
-          ],
-        ),
+                  },
+                ),
+              ],
+            );
+          }
+        }),
       ),
     );
   }
+
+
+// Shimmer effect for loading state
+  Widget _buildShimmerList(double width, double height) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Shimmer.fromColors(
+          baseColor: Colors.grey[300]!,
+          highlightColor: Colors.grey[100]!,
+          child: Container(
+            width: AppRes.width*0.6, // Adjust width for heading
+            height: height * 0.03,
+            margin: EdgeInsets.only(bottom: height * 0.01),
+            decoration: BoxDecoration(
+              color: Colors.grey[300],
+              borderRadius: BorderRadius.circular(10),
+            ),
+          ),
+        ),
+        // Shimmer for subheading
+        Shimmer.fromColors(
+          baseColor: Colors.grey[300]!,
+          highlightColor: Colors.grey[100]!,
+          child: Container(
+            width: AppRes.width*0.45, // Adjust width for heading
+            height: height * 0.02,
+            margin: EdgeInsets.only(bottom: height * 0.01),
+            decoration: BoxDecoration(
+              color: Colors.grey[300],
+              borderRadius: BorderRadius.circular(10),
+            ),
+          ),
+        ),
+        ListView.builder(
+          physics: const NeverScrollableScrollPhysics(),
+          shrinkWrap: true,
+          itemCount: 3,
+          // Display a few dummy items during loading
+          padding: EdgeInsets.zero,
+          itemBuilder: (context, index) {
+            return Padding(
+              padding: EdgeInsets.symmetric(vertical: height * 0.01),
+              child: Shimmer.fromColors(
+                baseColor: Colors.grey[300]!,
+                highlightColor: Colors.grey[100]!,
+                child: Container(
+                  height: height * 0.1,
+                  decoration: BoxDecoration(
+                    color: Colors.grey[300],
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                ),
+              ),
+            );
+          },
+        ),
+      ],
+    );
+  }
+
+  // Widget _buildExerciseRoutineCard(
+  //     double width, double height, HomeController controller) {
+  //   return CustomContainer(
+  //     child: Padding(
+  //       padding: EdgeInsets.symmetric(
+  //         horizontal: width * 0.04,
+  //         vertical: height * 0.02,
+  //       ),
+  //       child: Column(
+  //         crossAxisAlignment: CrossAxisAlignment.start,
+  //         children: [
+  //           MyManropeText(
+  //             text: controller.sessionData.value!.data!.heading??'',
+  //             fontWeight: FontWeight.w800,
+  //             fontSize: AppSizer.fontSize18,
+  //           ),
+  //           SizedBox(height: height * 0.007),
+  //           MyManropeText(
+  //             text: controller.sessionData.value!.data!.subHeading??'',
+  //             color: AppColor.greyTextColor,
+  //             fontSize: AppSizer.fontSize13,
+  //           ),
+  //           SizedBox(height: height * 0.02),
+  //           Obx(() {
+  //             final workoutSessions = controller.sessionData.value!.data!.sessions;
+  //             final isExpanded = controller.isExpanded.value;
+  //             final remainingItemCount = workoutSessions!.length - 4;
+  //             // Determine the item count based on expanded/collapsed state
+  //             int calculateItemCount() {
+  //               return isExpanded
+  //                   ? workoutSessions.length + 1
+  //                   : (workoutSessions.length > 4 ? 5 : workoutSessions.length);
+  //             }
+  //
+  //             bool shouldShowViewMoreButton(int index) =>
+  //                 !isExpanded && index == 4 && workoutSessions.length > 4;
+  //
+  //             bool shouldShowShowLessButton(int index) =>
+  //                 isExpanded && index == workoutSessions.length;
+  //
+  //             return ListView.builder(
+  //               physics: const NeverScrollableScrollPhysics(),
+  //               shrinkWrap: true,
+  //               itemCount: calculateItemCount(),
+  //               padding: EdgeInsets.zero,
+  //               itemBuilder: (context, index) {
+  //                 // Display the "View More" button
+  //                 if (shouldShowViewMoreButton(index)) {
+  //                   return ActionListTile(
+  //                     title: '+ $remainingItemCount More Activities',
+  //                     onTap: () => controller.isExpanded.value = true,
+  //                     iconSize: width * 0.035,
+  //                   );
+  //                 }
+  //                 // Display the "Show Less" button
+  //                 if (shouldShowShowLessButton(index)) {
+  //                   return ActionListTile(
+  //                     title: 'Show less',
+  //                     onTap: () => controller.isExpanded.value = false,
+  //                     iconSize: width * 0.035,
+  //                   );
+  //                 }
+  //
+  //                 // Display the workout session item
+  //                 final session = workoutSessions[index];
+  //                 return Column(
+  //                   children: [
+  //                     CustomListTile(
+  //                       iconPath: "session.iconPath",
+  //                       title: session.title!,
+  //                       subtitle: session.description!,
+  //                       onTap: () {
+  //                         // context.push(AppRoutes.fitnessSessionScreen);
+  //                         // Define action on tap
+  //                       },
+  //                     ),
+  //                     Divider()
+  //                   ],
+  //                 );
+  //               },
+  //             );
+  //           }),
+  //         ],
+  //       ),
+  //     ),
+  //   );
+  // }
 
   Widget _buildCalmCornerCard(
       double width, double height, BuildContext context) {
@@ -456,7 +629,8 @@ class HomeView extends StatelessWidget {
     );
   }
 
-  Widget _buildGridInfoCards(double width, double height, HomeController controller) {
+  Widget _buildGridInfoCards(
+      double width, double height, HomeController controller) {
     return Obx(() {
       if (controller.isLoading.value) {
         // Show shimmer effect while loading
@@ -470,7 +644,8 @@ class HomeView extends StatelessWidget {
             mainAxisSpacing: height * 0.02,
             childAspectRatio: width / (height * 0.445),
           ),
-          itemCount: 4, // Number of shimmer placeholders
+          itemCount: 4,
+          // Number of shimmer placeholders
           itemBuilder: (context, index) {
             return Shimmer.fromColors(
               baseColor: Colors.grey[300]!,
@@ -487,11 +662,16 @@ class HomeView extends StatelessWidget {
         );
       } else if (controller.errorMessage.isNotEmpty) {
         // Show error message if there's an error
-        return ErrorDisplay(onTap: controller.fetchBlogsCategoryList, errorMessage: controller.errorMessage.value,boxHeight: height*0.25);
+        return ErrorDisplay(
+            onTap: controller.fetchBlogsCategoryList,
+            errorMessage: controller.errorMessage.value,
+            boxHeight: height * 0.25);
       } else if (controller.blogCategoryList.value?.data == null ||
           controller.blogCategoryList.value!.data!.isEmpty) {
         // Show "No Data" message when the list is empty
-        return WarningDisplay(boxHeight: height*0.2,);
+        return WarningDisplay(
+          boxHeight: height * 0.2,
+        );
       } else {
         // Show actual grid when data is loaded
         return GridView.builder(
@@ -511,7 +691,9 @@ class HomeView extends StatelessWidget {
               onTap: () {
                 context.push(
                   AppRoutes.DISCOVER_MORE_SCREEN,
-                  extra: {'id': category.id.toString()}, // Pass the id as an extra argument
+                  extra: {
+                    'id': category.id.toString()
+                  }, // Pass the id as an extra argument
                 );
               },
               child: InfoCard(
@@ -527,85 +709,83 @@ class HomeView extends StatelessWidget {
   }
 
   //
-    // Widget _buildGridInfoCards(
-    //
-    //     double width, double height, HomeController controller) {
-    //   return Obx(() {
-    //     if (controller.isLoading.value) {
-    //       // Show shimmer effect while loading
-    //       return GridView.builder(
-    //         physics: const NeverScrollableScrollPhysics(),
-    //         shrinkWrap: true,
-    //         padding: EdgeInsets.all(width * 0.02),
-    //         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-    //           crossAxisCount: 2,
-    //           crossAxisSpacing: width * 0.045,
-    //           mainAxisSpacing: height * 0.02,
-    //           childAspectRatio: width / (height * 0.445),
-    //         ),
-    //         itemCount: 4, // Number of shimmer placeholders
-    //         itemBuilder: (context, index) {
-    //           return Shimmer.fromColors(
-    //             baseColor: Colors.grey[300]!,
-    //             highlightColor: Colors.grey[100]!,
-    //             child: Container(
-    //               decoration: BoxDecoration(
-    //                 color: Colors.grey[300],
-    //                 borderRadius: BorderRadius.circular(8),
-    //               ),
-    //               margin: EdgeInsets.symmetric(horizontal: width * 0.01),
-    //             ),
-    //           );
-    //         },
-    //       );
-    //     } else if (controller.blogCategoryList.value?.data == null ||
-    //         controller.blogCategoryList.value!.data!.isEmpty) {
-    //       // Show "No Data" message when the list is empty
-    //       return Center(
-    //         child: Text(
-    //           "No Categories Found",
-    //           style: TextStyle(
-    //             fontSize: width * 0.04,
-    //             color: Colors.grey,
-    //           ),
-    //         ),
-    //       );
-    //     } else {
-    //       // Show actual grid when data is loaded
-    //       return GridView.builder(
-    //         physics: const NeverScrollableScrollPhysics(),
-    //         shrinkWrap: true,
-    //         padding: EdgeInsets.all(width * 0.02),
-    //         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-    //           crossAxisCount: 2,
-    //           crossAxisSpacing: width * 0.045,
-    //           mainAxisSpacing: height * 0.02,
-    //           childAspectRatio: width / (height * 0.445),
-    //         ),
-    //         itemCount: controller.blogCategoryList.value!.data!.length,
-    //         itemBuilder: (context, index) {
-    //           return InkWell(
-    //             onTap: () {
-    //               // context.push(AppRoutes.DISCOVER_MORE_SCREEN);
-    //               context.push(
-    //                 AppRoutes.DISCOVER_MORE_SCREEN,
-    //                 extra: {'id': controller.blogCategoryList.value!.data![index].id.toString()},  // Pass the id as an extra argument
-    //               );
-    //             },
-    //             child: InfoCard(
-    //               iconPath: controller.blogCategoryList.value!.data![index].image!,
-    //               title: controller.blogCategoryList.value!.data![index].title!,
-    //               description:
-    //               controller.blogCategoryList.value!.data![index].description!,
-    //             ),
-    //           );
-    //         },
-    //       );
-    //     }
-    //   });
-    // }
-
-
+  // Widget _buildGridInfoCards(
+  //
+  //     double width, double height, HomeController controller) {
+  //   return Obx(() {
+  //     if (controller.isLoading.value) {
+  //       // Show shimmer effect while loading
+  //       return GridView.builder(
+  //         physics: const NeverScrollableScrollPhysics(),
+  //         shrinkWrap: true,
+  //         padding: EdgeInsets.all(width * 0.02),
+  //         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+  //           crossAxisCount: 2,
+  //           crossAxisSpacing: width * 0.045,
+  //           mainAxisSpacing: height * 0.02,
+  //           childAspectRatio: width / (height * 0.445),
+  //         ),
+  //         itemCount: 4, // Number of shimmer placeholders
+  //         itemBuilder: (context, index) {
+  //           return Shimmer.fromColors(
+  //             baseColor: Colors.grey[300]!,
+  //             highlightColor: Colors.grey[100]!,
+  //             child: Container(
+  //               decoration: BoxDecoration(
+  //                 color: Colors.grey[300],
+  //                 borderRadius: BorderRadius.circular(8),
+  //               ),
+  //               margin: EdgeInsets.symmetric(horizontal: width * 0.01),
+  //             ),
+  //           );
+  //         },
+  //       );
+  //     } else if (controller.blogCategoryList.value?.data == null ||
+  //         controller.blogCategoryList.value!.data!.isEmpty) {
+  //       // Show "No Data" message when the list is empty
+  //       return Center(
+  //         child: Text(
+  //           "No Categories Found",
+  //           style: TextStyle(
+  //             fontSize: width * 0.04,
+  //             color: Colors.grey,
+  //           ),
+  //         ),
+  //       );
+  //     } else {
+  //       // Show actual grid when data is loaded
+  //       return GridView.builder(
+  //         physics: const NeverScrollableScrollPhysics(),
+  //         shrinkWrap: true,
+  //         padding: EdgeInsets.all(width * 0.02),
+  //         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+  //           crossAxisCount: 2,
+  //           crossAxisSpacing: width * 0.045,
+  //           mainAxisSpacing: height * 0.02,
+  //           childAspectRatio: width / (height * 0.445),
+  //         ),
+  //         itemCount: controller.blogCategoryList.value!.data!.length,
+  //         itemBuilder: (context, index) {
+  //           return InkWell(
+  //             onTap: () {
+  //               // context.push(AppRoutes.DISCOVER_MORE_SCREEN);
+  //               context.push(
+  //                 AppRoutes.DISCOVER_MORE_SCREEN,
+  //                 extra: {'id': controller.blogCategoryList.value!.data![index].id.toString()},  // Pass the id as an extra argument
+  //               );
+  //             },
+  //             child: InfoCard(
+  //               iconPath: controller.blogCategoryList.value!.data![index].image!,
+  //               title: controller.blogCategoryList.value!.data![index].title!,
+  //               description:
+  //               controller.blogCategoryList.value!.data![index].description!,
+  //             ),
+  //           );
+  //         },
+  //       );
+  //     }
+  //   });
+  // }
 
   Widget _buildCalmCornerDetails(
       double width, double height, BuildContext context) {

@@ -1,4 +1,5 @@
 import 'package:desa/utils/components/image/app_cache_image.dart';
+import 'package:desa/utils/components/image/custome_network_image.dart';
 import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
 import 'package:flutter/material.dart';
@@ -29,7 +30,7 @@ class CircularIconContainer extends StatelessWidget {
       ),
       child: Padding(
         padding: EdgeInsets.all(AppSizer.width * 0.02),
-        child: Image.network(iconPath),
+        child: CustomNetworkImage(imageUrl: iconPath,)
         // child: SvgPicture.asset(
         //   iconPath,
         //   height: AppSizer.height * 0.02,

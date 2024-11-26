@@ -38,17 +38,16 @@ class HomeRepository {
     }
   }
 
+  Future<ResponseType> getSessionData() async {
+    try {
+      return await services.sendHttpRequest(
+        url: AppUrls.getSessionData,
+        method: HttpMethod.get,
+      );
+    } catch (e) {
+      throw e;
+    }
+  }
 
-
-// Future<ResponseType> getPages(MapSS body) async {
-  //   try {
-  //     return await services.sendHttpRequest(
-  //       url: AppUrls.getPages,
-  //       method: HttpMethod.get,
-  //     );
-  //   } catch (e) {
-  //     throw e;
-  //   }
-  // }
 
 }

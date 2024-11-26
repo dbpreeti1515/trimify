@@ -31,13 +31,13 @@ class CustomListTile extends StatelessWidget {
           contentPadding: EdgeInsets.symmetric(horizontal: width*0.014),
           leading:CircularIconContainer(iconPath: iconPath,),
           title: MySofiaSansText(
-            text: 'Strength & Conditioning',
+            text: title,
             color: AppColor.primaryColor2,
             fontSize: AppSizer.fontSize15,
             fontWeight: FontWeight.w800,
           ),
           subtitle: MyManropeText(
-            text: '30 mins  •  182 kcal',
+            text: subtitle,
             color: AppColor.greyTextColor,
             fontSize: AppSizer.fontSize11,
           ),

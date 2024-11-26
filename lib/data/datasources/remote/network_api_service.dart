@@ -14,12 +14,190 @@ typedef ResponseType = Map<String, dynamic>;
 
 class NetworkApiServices {
   // -- Method to build the full URL with query parameters
+
+
+
+
+  Future sendHttpRequestTrilok({
+    required Uri url,
+    required HttpMethod method,
+    MapSS? body,
+    Map<String, String>? queryParams,
+    String? id,
+  }) async {
+    // Append ID if provided
+    if (id != null) {
+      url = Uri.parse(url.toString() + id);
+    }
+
+    // Add query parameters if provided
+    if (queryParams != null && queryParams.isNotEmpty) {
+      url = url.replace(queryParameters: queryParams);
+    }
+
+    if (body != null) (body).log(url.path);
+
+    dynamic responseJson;
+    final getHeader = await UserPreferences().getHeader();
+
+    try {
+      // Create request based on HTTP method
+      final http.Request request = _createHttpRequest(
+        method: method,
+        url: url,
+        body: body,
+        headers: getHeader,
+      );
+
+      // Send the request
+      http.StreamedResponse streamedResponse = await request.send().timeout(const Duration(seconds: 30));
+      http.Response response = await http.Response.fromStream(streamedResponse);
+
+      // Log the response status code and path
+      print(response.statusCode);
+      response.statusCode.log(response.request!.url.path.toString());
+
+      // Handle response
+      responseJson = _handleResponse(response);
+      print(responseJson);
+
+      return responseJson;
+    } on SocketException {
+      throw FetchDataException("No Internet Connection");
+    } on TimeoutException {
+      throw FetchDataException("Request timed out. Please try again later.");
+    } catch (e) {
+      // Log any other exceptions
+      throw FetchDataException("An error occurred: $e");
+    }
+  }
+
+// Helper function to create the request
+  http.Request _createHttpRequest({
+    required HttpMethod method,
+    required Uri url,
+    MapSS? body,
+    required Map<String, String> headers,
+  }) {
+    late final http.Request request;
+
+    switch (method) {
+      case HttpMethod.get:
+        request = http.Request('GET', url);
+        break;
+      case HttpMethod.post:
+        request = http.Request('POST', url);
+        if (body != null) {
+          request.bodyFields = body;
+        }
+        break;
+      case HttpMethod.put:
+        request = http.Request('PUT', url);
+        if (body != null) {
+          request.body = json.encode(body);
+        }
+        break;
+      case HttpMethod.delete:
+        request = http.Request('DELETE', url);
+        if (body != null) {
+          request.bodyFields = body;
+        }
+        break;
+    }
+
+    request.headers.addAll(headers);
+    return request;
+  }
+
+// Helper function to handle response
+  dynamic _handleResponse(http.Response response) {
+    // Check if response status code indicates success
+    if (response.statusCode >= 200 && response.statusCode < 300) {
+      return jsonDecode(response.body); // Assuming the response is JSON
+    } else {
+      // Handle error cases
+      _logError(response);
+      throw FetchDataException("Failed to fetch data. Status code: ${response.statusCode}");
+    }
+  }
+
+// Log error response for debugging purposes
+  void _logError(http.Response response) {
+    print('Error response: ${response.statusCode}');
+    print('Response body: ${response.body}');
+  }
+
+//
+//   Future sendHttpRequestTrilok({
+//     required Uri url,
+//     required HttpMethod method,
+//     MapSS? body,
+//     Map<String, String>? queryParams,
+//     String? id,
+//
+//   }) async {
+//     if (id != null) {
+//       url = Uri.parse(url.toString() + id);
+//     }
+//     if (body != null) (body).log(url.path);
+//     dynamic responseJson;
+//     final getHeader = await UserPreferences().getHeader();
+//     try {
+//       late final http.Request request;
+//       switch (method) {
+//         case HttpMethod.get:
+//           request = http.Request('GET', url);
+//           request.headers.addAll(getHeader);
+//           break;
+//         case HttpMethod.post:
+//           request = http.Request('POST', url);
+//           if (body != null) {
+//             request.bodyFields = body;
+//           }
+//           request.headers.addAll(getHeader);
+//           break;
+//         case HttpMethod.put:
+//           request = http.Request('PUT', url);
+//           request.body = json.encode(body);
+//           request.headers.addAll(getHeader);
+//           break;
+//         case HttpMethod.delete:
+//           request = http.Request('DELETE', url);
+//           if (body != null) {
+//             request.bodyFields = body;
+//           }
+//           request.headers.addAll(getHeader);
+//           break;
+//       }
+// // request.headers.log("Header");
+//       http.StreamedResponse streamedResponse =
+//       await request.send().timeout(const Duration(seconds: 30));
+//       http.Response response = await http.Response.fromStream(streamedResponse);
+// //  response.body.log(uri.path);
+//       print(response.statusCode);
+//       responseJson = errorHandling(response);
+//       (response.statusCode).log(response.request!.url.path.toString());
+//       print(responseJson);
+//       return responseJson;
+//     } on SocketException {
+//       throw FetchDataException("No Internet Connection");
+//     } on TimeoutException {
+//       throw FetchDataException("Request timed out. Please try again later.");
+//     }
+//   }
+
   Future<Uri> buildUri(
     Uri uri,
-    Map<String, String>? queryParams,
-  ) async {
-    // final uri = Uri.parse(baseUrl + endpoint);
-    if (queryParams != null) {
+    Map<String, String>? queryParams, {
+    String? id, // Optional ID to append to the path
+  }) async {
+    // Append the ID to the path if provided
+    if (id != null && id.isNotEmpty) {
+      final pathWithId = '${uri.path}/$id';
+      uri = uri.replace(path: pathWithId);
+    }
+    // Add query parameters if provided
+    if (queryParams != null && queryParams.isNotEmpty) {
       return uri.replace(queryParameters: queryParams);
     }
     return uri;
@@ -34,7 +212,6 @@ class NetworkApiServices {
   }) async {
     final uri = url;
     print(uri);
-
     if (body != null) (body).log(uri.path);
     dynamic responseJson;
     final getHeader = await UserPreferences().getHeader();
@@ -65,11 +242,11 @@ class NetworkApiServices {
           request.headers.addAll(getHeader);
           break;
       }
-      // request.headers.log("Header");
+// request.headers.log("Header");
       http.StreamedResponse streamedResponse =
           await request.send().timeout(const Duration(seconds: 30));
       http.Response response = await http.Response.fromStream(streamedResponse);
-      //  response.body.log(uri.path);
+//  response.body.log(uri.path);
       print(response.statusCode);
       responseJson = errorHandling(response);
       (response.statusCode).log(response.request!.url.path.toString());
@@ -82,7 +259,7 @@ class NetworkApiServices {
     }
   }
 
-  // SEND HTTP REQUEST WITHOUT HEADER
+// SEND HTTP REQUEST WITHOUT HEADER
   Future sendHttpRequestWithoutToken({
     required Uri url,
     required HttpMethod method,

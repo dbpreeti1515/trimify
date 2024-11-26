@@ -1,7 +1,9 @@
 import 'package:desa/features/fitness/controllers/fitness_categories_controller.dart';
+import 'package:desa/utils/components/error_display/erroe_dispaly.dart';
 import 'package:desa/utils/components/headings/heading_subheading_widget.dart';
 import 'package:desa/utils/components/image/app_cache_image.dart';
 import 'package:desa/utils/components/text/app_text.dart';
+import 'package:desa/utils/components/warning_dispaly.dart';
 import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
 import 'package:desa/utils/constants/app_strings.dart';
@@ -69,19 +71,25 @@ class _FitnessCategoriesScreenState extends State<FitnessCategoriesScreen> {
                   ]
                   // If Error
                   else if (controller.errorMessage != "") ...[
-                    SizedBox(
-                      height: height * 0.7,
-                      child: Center(
-                        child: MyManropeText(
-                          text: controller.errorMessage,
-                          fontSize: AppSizer.fontSize16,
-                          color: Colors.red,
-                        ),
-                      ),
+                    // WarningDisplay(),
+                    ErrorDisplay(
+                      onTap: () {},
+                      errorMessage: controller.errorMessage,
                     ),
+                    // SizedBox(
+                    //   height: height * 0.7,
+                    //   child: Center(
+                    //     child: MyManropeText(
+                    //       text: controller.errorMessage,
+                    //       fontSize: AppSizer.fontSize16,
+                    //       color: Colors.red,
+                    //     ),
+                    //   ),
+                    // ),
                   ]
                   // If No Data found
                   else if (controller.categories.isEmpty) ...[
+                    WarningDisplay(),
                     SizedBox(
                       height: height * 0.7,
                       child: Center(

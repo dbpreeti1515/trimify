@@ -217,7 +217,9 @@ class ProfileScreen extends StatelessWidget {
                         svg: 'assets/profileIcons/headphone-line.svg',
                       ),
                       ImageTitleCard(
-                        onTap: () {},
+                        onTap: () {
+                          context.push(AppRoutes.ABOUT_APP_SCREEN);
+                        },
                         heading: 'About App',
                         svg: 'assets/profileIcons/about_appIcon.svg',
                       ),

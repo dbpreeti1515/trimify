@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 
+
 class ReusableScreenStructure extends StatelessWidget {
   final String title;
   final String? description;

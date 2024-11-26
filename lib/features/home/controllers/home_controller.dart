@@ -1,5 +1,9 @@
+import 'package:desa/data/datasources/remote/network_api_service.dart';
+import 'package:desa/features/home/model/blog_categpry_lsit_model.dart';
 import 'package:desa/features/home/model/dietSummeryModel.dart';
+import 'package:desa/features/home/model/session_model.dart';
 import 'package:desa/features/home/model/workOut_session_modal.dart';
+import 'package:desa/features/home/repository/home_repository.dart';
 import 'package:get/get.dart';
 
 class HomeController extends GetxController {
@@ -132,9 +136,62 @@ class HomeController extends GetxController {
     ),
   ];
 
+  var blogCategoryList = Rx<BlogCategoryListModel?>(null);
+  var isLoading = false.obs;
+  var errorMessage = ''.obs;
+
+  Future<void> fetchBlogsCategoryList() async {
+    blogCategoryList.value = null; // Reset FAQ data
+    errorMessage.value = ''; // Reset error message
+    try {
+      isLoading.value = true;
+
+      final ResponseType response = await HomeRepository().getBlogsList();
+      if (response.isNotEmpty) {
+        blogCategoryList.value = BlogCategoryListModel.fromJson(response);
+      }
+
+      isLoading.value = false;
+    } catch (e) {
+      isLoading.value = false;
+      errorMessage.value = '${e.toString()}  Please try again later.';
+      print('Error fetching FAQs: $e');
+    }
+  }
+
+
+
+
+
+  // session data call
+  var sessionData = Rx<SessionModel?>(null);
+  var isLoadingSession = false.obs;
+  var errorMessageSession = ''.obs;
+
+  Future<void> fetchSessionData() async {
+    sessionData.value = null; // Reset FAQ data
+    errorMessageSession.value = ''; // Reset error message
+    try {
+      isLoadingSession.value = true;
+
+      final ResponseType response = await HomeRepository().getSessionData();
+      if (response.isNotEmpty) {
+        sessionData.value = SessionModel.fromJson(response);
+      }
+
+      isLoadingSession.value = false;
+    } catch (e) {
+      isLoadingSession.value = false;
+      errorMessageSession.value = '${e.toString()}  Please try again later.';
+      print('Error fetching FAQs: $e');
+    }
+  }
+
+
   var isExpanded = false.obs; // Observable to track expanded state
 
   var selectedIndex = (-1).obs;
+
   void updateSelectedIndex(int index) {
     if (index == selectedIndex.value) {
       selectedIndex.value = -1;

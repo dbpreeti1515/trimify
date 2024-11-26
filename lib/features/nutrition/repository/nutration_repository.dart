@@ -1,0 +1,108 @@
+import 'package:desa/data/datasources/remote/network_api_service.dart';
+import 'package:desa/utils/constants/app_urls.dart';
+import 'package:desa/utils/constants/enum.dart';
+
+class NutritionRepository {
+  NetworkApiServices services = NetworkApiServices();
+
+
+  Future<ResponseType> getNutritionAllPrograms() async {
+    try {
+      return await services.sendHttpRequestTrilok(
+          url: AppUrls.getNutationAllPrograms,
+          method: HttpMethod.get,
+
+      );
+    } catch (e) {
+      throw e;
+    }
+  }
+
+  Future<ResponseType> getNutritionProgram(String id) async {
+    try {
+      return await services.sendHttpRequestTrilok(
+        url: AppUrls.getNutritionProgram,
+        method: HttpMethod.get,
+        id: id
+
+      );
+    } catch (e) {
+      throw e;
+    }
+  }
+  Future<ResponseType> getApproveFood(String id) async {
+    try {
+      return await services.sendHttpRequestTrilok(
+          url: AppUrls.getApproveFood,
+          method: HttpMethod.get,
+          id: id
+
+      );
+    } catch (e) {
+      throw e;
+    }
+  }
+  Future<ResponseType> getNonApproveFood(String id) async {
+    try {
+      return await services.sendHttpRequestTrilok(
+          url: AppUrls.getNonApproveFood,
+          method: HttpMethod.get,
+          id: id
+      );
+    } catch (e) {
+      throw e;
+    }
+  }
+
+  Future<ResponseType> getDietMealPlanData(String id) async {
+    try {
+      return await services.sendHttpRequestTrilok(
+          url: AppUrls.getDietMealPlanData,
+          method: HttpMethod.get,
+          id: id
+      );
+    } catch (e) {
+      throw e;
+    }
+  }
+
+  Future<ResponseType> getWeakDietMeal(String id, MapSS body) async {
+    try {
+      return await services.sendHttpRequestTrilok(
+          url: AppUrls.getWeakDietMealData,
+          method: HttpMethod.post,
+          id: id,
+          body: body
+      );
+    } catch (e) {
+      throw e;
+    }
+  }
+
+  Future<ResponseType> getFoodListPlanData(String id, MapSS body) async {
+    try {
+      return await services.sendHttpRequestTrilok(
+          url: AppUrls.getFoodListPlanData,
+          method: HttpMethod.post,
+          id: id,
+          body: body
+      );
+    } catch (e) {
+      throw e;
+    }
+  }
+
+
+  Future<ResponseType> searchMeal(MapSS query) async {
+    try {
+      return await services.sendHttpRequestTrilok(
+          url: AppUrls.searchMealFromNutration,
+          method: HttpMethod.get,
+        queryParams: query
+      );
+    } catch (e) {
+      throw e;
+    }
+  }
+
+}

@@ -222,10 +222,7 @@ class NutritionScreen extends StatelessWidget {
             ),
           )
 
-          //     ? const WarningDisplay(
-          //   warningMessage: "No meals found for the search query.",
-          // )
-          // Show search results if data is available
+
               : ListView.builder(
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),

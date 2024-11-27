@@ -51,4 +51,10 @@ class AppUrls {
   //Profile
   static Uri getFAQ = setUrls("/api/faqs");
   static Uri getPages = setUrls("/api/pages");
+
+  // nutrition_diary
+  static Uri searchMealFromProgress = setUrls("/api/meal-search");
+  static Uri getConsumedMeal = setUrls("/api/consumed-foods");
+  static Uri addMeal = setUrls("/api/add-consumed-foods");
+  static Uri getDietSummaryData = setUrls("/api/diet-summary");
 }

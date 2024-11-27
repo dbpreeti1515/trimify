@@ -21,10 +21,8 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:shimmer/shimmer.dart';
-
 class HomeView extends StatelessWidget {
   const HomeView({super.key});
-
   @override
   Widget build(BuildContext context) {
     final HomeController controller = Get.put(HomeController());
@@ -34,7 +32,6 @@ class HomeView extends StatelessWidget {
     final height = size.height;
     final width = size.width;
     final spacer = SizedBox(height: height * 0.03);
-
     controller.fetchBlogsCategoryList();
     return Scaffold(
       appBar: _buildAppBar(width, height, context),
@@ -61,7 +58,6 @@ class HomeView extends StatelessWidget {
       ),
     );
   }
-
   AppBar _buildAppBar(double width, double height, BuildContext context) {
     return AppBar(
       elevation: 3,
@@ -117,7 +113,6 @@ class HomeView extends StatelessWidget {
       ],
     );
   }
-
   Widget _buildMotivationCard(double width, double height) {
     return Center(
       child: CustomContainer(
@@ -177,7 +172,6 @@ class HomeView extends StatelessWidget {
       ),
     );
   }
-
   Widget _buildDietSummaryCard(
       double width, double height, BuildContext context) {
     return CustomContainer(
@@ -379,7 +373,6 @@ class HomeView extends StatelessWidget {
       ),
     );
   }
-
 
 // Shimmer effect for loading state
   Widget _buildShimmerList(double width, double height) {

@@ -1,3 +1,4 @@
+import 'package:desa/utils/components/image/custome_network_image.dart';
 import 'package:desa/utils/components/text/app_text.dart';
 import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
@@ -14,6 +15,7 @@ class SearchMealCard extends StatefulWidget {
   final String fats;
   final String carbs;
   final String calories;
+  final String? selectedValue;
   final Function(String selectedValue) onChange; // Added onTap callback
   final Function()? onTap; // Added onTap callback
 
@@ -27,6 +29,7 @@ class SearchMealCard extends StatefulWidget {
       required this.carbs,
       required this.calories,
       required this.onChange, // Make onTap optional
+      this.selectedValue, // Make onTap optional
       this.onTap});
 
   @override
@@ -35,10 +38,11 @@ class SearchMealCard extends StatefulWidget {
 
 class _SearchMealCardState extends State<SearchMealCard> {
   bool isExpanded = false;
-  String? selectedValue;
 
   @override
   Widget build(BuildContext context) {
+    String selectedValue = widget.selectedValue ?? '';
+
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
     return Container(
@@ -70,10 +74,12 @@ class _SearchMealCardState extends State<SearchMealCard> {
                   children: [
                     ClipRRect(
                       borderRadius: BorderRadius.circular(8),
-                      child: Container(
-                        height: width * 0.11,
-                        width: width * 0.11,
-                        color: AppColor.grey,
+                      child: Center(
+                        child: CustomNetworkImage(
+                          imageUrl: widget.imageUrl,
+                          height: width * 0.11,
+                          width: width * 0.11,
+                        ),
                       ),
                     ),
                     SizedBox(width: width * 0.03),

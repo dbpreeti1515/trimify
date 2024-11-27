@@ -133,7 +133,8 @@ class _SearchMealDropDownState extends State<SearchMealDropDown> {
 
   @override
   Widget build(BuildContext context) {
-    final isValueSelected = selectedValue != null;
+    // final isValueSelected = selectedValue != null || selectedValue!.isNotEmpty;
+    final isValueSelected = selectedValue != null && selectedValue!.isNotEmpty;
 
     return GestureDetector(
       onTap: _toggleDropdown,

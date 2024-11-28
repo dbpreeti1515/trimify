@@ -13,6 +13,7 @@ import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
 import 'package:desa/utils/constants/app_strings.dart';
 import 'package:desa/utils/constants/app_svg.dart';
+import 'package:desa/utils/network/network_controller.dart';
 import 'package:desa/utils/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -28,6 +29,7 @@ class HomeView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final HomeController controller = Get.put(HomeController());
+    Get.put(NetworkManager(context));
     controller.fetchBlogsCategoryList();
     controller.fetchSessionData();
     final size = MediaQuery.of(context).size;
@@ -281,19 +283,17 @@ class HomeView extends StatelessWidget {
             return ErrorDisplay(
               errorMessage: controller.errorMessageSession.value,
               onTap: () => controller.fetchSessionData(),
-              boxHeight: height*0.43,
+              boxHeight: height * 0.43,
 // Retry on tap
             );
           } else if (controller.sessionData.value?.data?.sessions == null ||
               controller.sessionData.value?.data?.sessions?.isEmpty == true) {
             // No data available
-            return  WarningDisplay(
+            return WarningDisplay(
               warningMessage: "No sessions available.",
-              boxHeight: height*0.43,
+              boxHeight: height * 0.43,
             );
           } else {
-
-
             // Data rendering state
             final workoutSessions =
                 controller.sessionData.value!.data!.sessions;
@@ -379,7 +379,6 @@ class HomeView extends StatelessWidget {
     );
   }
 
-
 // Shimmer effect for loading state
   Widget _buildShimmerList(double width, double height) {
     return Column(
@@ -389,7 +388,7 @@ class HomeView extends StatelessWidget {
           baseColor: Colors.grey[300]!,
           highlightColor: Colors.grey[100]!,
           child: Container(
-            width: AppRes.width*0.6, // Adjust width for heading
+            width: AppRes.width * 0.6, // Adjust width for heading
             height: height * 0.03,
             margin: EdgeInsets.only(bottom: height * 0.01),
             decoration: BoxDecoration(
@@ -403,7 +402,7 @@ class HomeView extends StatelessWidget {
           baseColor: Colors.grey[300]!,
           highlightColor: Colors.grey[100]!,
           child: Container(
-            width: AppRes.width*0.45, // Adjust width for heading
+            width: AppRes.width * 0.45, // Adjust width for heading
             height: height * 0.02,
             margin: EdgeInsets.only(bottom: height * 0.01),
             decoration: BoxDecoration(

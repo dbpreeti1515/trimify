@@ -51,4 +51,10 @@ class AppUrls {
   //Profile
   static Uri getFAQ = setUrls("/api/faqs");
   static Uri getPages = setUrls("/api/pages");
+
+  // -- Water
+  static Uri waterGoal = setUrls("/api/water-goal");
+  static Uri recordWater = setUrls("/api/record-water");
+  static Uri waterIntake = setUrls("/api/water-intake");
+  static Uri waterIntakeGraph = setUrls("/api/water-intake-graph");
 }

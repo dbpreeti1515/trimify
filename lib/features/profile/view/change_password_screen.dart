@@ -7,6 +7,7 @@ import 'package:desa/utils/resuableScreenStructure/resuable_screen_structure.dar
 import 'package:desa/utils/validators/validators.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 
 class ChangePasswordScreen extends StatelessWidget {
   const ChangePasswordScreen({super.key});
@@ -17,6 +18,10 @@ class ChangePasswordScreen extends StatelessWidget {
     return ReusableScreenStructure(
         title: 'Change Password',
         description: 'Secure your account by updating your password regularly.',
+        onBack: () {
+          Get.delete<ChangePasswordController>();
+          context.pop();
+        },
         bodyContent: Column(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
@@ -70,48 +75,5 @@ class ChangePasswordScreen extends StatelessWidget {
             )
           ],
         ));
-
-    //   Stack(
-    //   children: [
-    //     Image.asset(
-    //       'assets/backGroundImages/profile_inner_screen.png',
-    //       width: AppSizer.width,
-    //       height: AppSizer.height,
-    //     ),
-    //     SafeArea(
-    //       child: Scaffold(
-    //         backgroundColor: Colors.transparent,
-    //         appBar: const TransparentAppBar(),
-    //         body: Padding(
-    //           padding: EdgeInsets.symmetric(
-    //             vertical: AppSizer.vertical6,
-    //             horizontal: AppSizer.horizontal20,
-    //           ),
-    //           child: Column(
-    //             crossAxisAlignment: CrossAxisAlignment.start,
-    //             children: [
-    //               // Title and Description
-    //               MyManropeText(
-    //                 text: "Change Password",
-    //                 fontSize: AppSizer.fontSize22,
-    //                 fontWeight: FontWeight.w900,
-    //               ),
-    //               SizedBox(height: AppSizer.height * 0.01),
-    //               MyManropeText(
-    //                 text:
-    //                     "Secure your account by updating your password regularly.",
-    //                 color: AppColor.greyTextColor,
-    //                 fontWeight: FontWeight.w600,
-    //               ),
-    //               SizedBox(height: AppSizer.height * 0.025),
-    //
-    //               // Custom Table with Borders
-    //             ],
-    //           ),
-    //         ),
-    //       ),
-    //     ),
-    //   ],
-    // );
   }
 }

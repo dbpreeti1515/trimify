@@ -7,13 +7,13 @@ import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 
-
 class ReusableScreenStructure extends StatelessWidget {
   final String title;
   final String? description;
   final Widget bodyContent;
   final Widget? appBar;
   final String? backgroundImage;
+  final VoidCallback? onBack;
 
   const ReusableScreenStructure({
     super.key,
@@ -22,6 +22,7 @@ class ReusableScreenStructure extends StatelessWidget {
     required this.bodyContent,
     this.appBar,
     this.backgroundImage = 'assets/backGroundImages/forgotPassword.png',
+    this.onBack,
   });
   @override
   Widget build(BuildContext context) {
@@ -37,7 +38,6 @@ class ReusableScreenStructure extends StatelessWidget {
             backgroundImage!,
             fit: BoxFit.cover,
           ),
-
         ),
         Scaffold(
           backgroundColor: Colors.transparent,
@@ -48,7 +48,7 @@ class ReusableScreenStructure extends StatelessWidget {
                 Icons.arrow_back_ios_new_sharp,
                 size: AppSizer.width * 0.05,
               ),
-              onPressed: () => context.pop(),
+              onPressed: onBack ?? () => context.pop(),
             ),
           ),
           body: SingleChildScrollView(

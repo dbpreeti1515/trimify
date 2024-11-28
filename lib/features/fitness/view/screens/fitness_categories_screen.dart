@@ -71,35 +71,15 @@ class _FitnessCategoriesScreenState extends State<FitnessCategoriesScreen> {
                   ]
                   // If Error
                   else if (controller.errorMessage != "") ...[
-                    // WarningDisplay(),
                     ErrorDisplay(
-                      onTap: () {},
+                      onTap: () => controller.fetchCategories(context),
                       errorMessage: controller.errorMessage,
+                      boxHeight: height * 0.55,
                     ),
-                    // SizedBox(
-                    //   height: height * 0.7,
-                    //   child: Center(
-                    //     child: MyManropeText(
-                    //       text: controller.errorMessage,
-                    //       fontSize: AppSizer.fontSize16,
-                    //       color: Colors.red,
-                    //     ),
-                    //   ),
-                    // ),
                   ]
                   // If No Data found
                   else if (controller.categories.isEmpty) ...[
-                    WarningDisplay(),
-                    SizedBox(
-                      height: height * 0.7,
-                      child: Center(
-                        child: MyManropeText(
-                          text: "No data found",
-                          fontSize: AppSizer.fontSize16,
-                          color: Colors.red,
-                        ),
-                      ),
-                    ),
+                    WarningDisplay(boxHeight: height * 0.5),
                   ]
                   // If Data
                   else
@@ -176,6 +156,23 @@ class _FitnessCategoriesScreenState extends State<FitnessCategoriesScreen> {
                     ],
                   ),
                 ),
+              ),
+            ),
+          ),
+          // -- Gradient
+          Container(
+            width: double.infinity,
+            height: height * 0.25,
+            margin: EdgeInsets.only(bottom: height * 0.02),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(8),
+              gradient: LinearGradient(
+                begin: Alignment.bottomCenter,
+                end: Alignment.topCenter,
+                colors: [
+                  const Color(0xFF193167),
+                  const Color(0xFF193167).withOpacity(0.0),
+                ],
               ),
             ),
           ),

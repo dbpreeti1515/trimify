@@ -10,38 +10,40 @@ import 'package:get/get.dart';
 final AppDebouncer _debouncer = AppDebouncer(milliseconds: 500);
 
 class AppSnackBar {
-  static hideSnackBar() =>
-      ScaffoldMessenger.of(Get.context!).hideCurrentSnackBar();
+  // static hideSnackBar() =>
+  //     ScaffoldMessenger.of(Get.context!).hideCurrentSnackBar();
 
   static customToast(BuildContext context, {required message}) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        elevation: 0,
-        content: Container(
-          padding: const EdgeInsets.all(10.0),
-          decoration: BoxDecoration(
-            color: Colors.black.withOpacity(0.6),
-            borderRadius: BorderRadius.circular(8),
-          ),
-          child: Center(
-            child: Text(
-              message,
-              style: const TextStyle(
-                color: AppColor.white,
-                fontWeight: FontWeight.w500,
-                fontSize: 12,
+    _debouncer.run(() {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          elevation: 0,
+          content: Container(
+            padding: const EdgeInsets.all(10.0),
+            decoration: BoxDecoration(
+              color: Colors.black.withOpacity(0.8),
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: Center(
+              child: Text(
+                message,
+                style: const TextStyle(
+                  color: AppColor.white,
+                  fontWeight: FontWeight.w600,
+                  fontSize: 12,
+                ),
               ),
             ),
           ),
+          duration: const Duration(seconds: 3),
+          backgroundColor: AppColor.transparent,
+          behavior: SnackBarBehavior.floating,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(10),
+          ),
         ),
-        duration: const Duration(seconds: 3),
-        backgroundColor: AppColor.transparent,
-        behavior: SnackBarBehavior.floating,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(10),
-        ),
-      ),
-    );
+      );
+    });
   }
 
   static customToastWithIcon({required message, required IconData icon}) {

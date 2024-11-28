@@ -38,21 +38,21 @@ class ImageTitleCard extends StatelessWidget {
           children: [
             number != null
                 ? Container(
-              child: Stack(
-                children: [
-                  _buildImage(width),
-                  Positioned(
-                    top: AppSizer.height * 0.006,
-                    left: width * .01,
-                    child: MyManropeText(
-                      text: number!,
-                      color: Colors.white,
-                      fontSize: AppSizer.fontSize12,
+                    child: Stack(
+                      children: [
+                        _buildImage(width),
+                        Positioned(
+                          top: AppSizer.height * 0.006,
+                          left: width * .01,
+                          child: MyManropeText(
+                            text: number!,
+                            color: Colors.white,
+                            fontSize: AppSizer.fontSize12,
+                          ),
+                        ),
+                      ],
                     ),
-                  ),
-                ],
-              ),
-            )
+                  )
                 : _buildImage(width),
             SizedBox(width: width * 0.04),
             MySofiaSansText(
@@ -77,15 +77,15 @@ class ImageTitleCard extends StatelessWidget {
       // If the image is a URL, use CustomNetworkImage
       return CustomNetworkImage(
         imageUrl: svg,
-        height: AppSizer.height * 0.032,
-        width: width * 0.05,
+        height: AppSizer.height * 0.04,
+        width: width * 0.06,
       );
     } else {
       // If the image is SVG, use SvgPicture.asset
       return SvgPicture.asset(
         svg,
-        width: width * 0.05,
-        height: AppSizer.height * 0.032,
+        height: AppSizer.height * 0.04,
+        width: width * 0.06,
       );
     }
   }

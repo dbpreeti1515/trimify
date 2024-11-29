@@ -57,4 +57,7 @@ class AppUrls {
   static Uri recordWater = setUrls("/api/record-water");
   static Uri waterIntake = setUrls("/api/water-intake");
   static Uri waterIntakeGraph = setUrls("/api/water-intake-graph");
+
+  // -- Notification
+  static Uri notificationToggle = setUrls("/api/notifications");
 }

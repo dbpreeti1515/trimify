@@ -10,26 +10,28 @@ class NotificationSettingScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ReusableScreenStructure(
-        title: 'Notification Settings',
-        description:
-            'Customise your alerts to stay on track with your fitness goals.',
-        bodyContent: Column(
-          children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                MyManropeText(
-                  text: 'Push Notifications',
-                  fontSize: AppSizer.width * 0.04,
-                ),
-                Switch(
-                    value: true,
-                    activeColor: AppColor.primaryColor1,
-                    onChanged: (value) {})
-              ],
-            ),
-          ],
-        ));
+      title: 'Notification Settings',
+      description:
+          'Customise your alerts to stay on track with your fitness goals.',
+      bodyContent: Column(
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              MyManropeText(
+                text: 'Push Notifications',
+                fontSize: AppSizer.width * 0.04,
+              ),
+              Switch(
+                value: true,
+                activeColor: AppColor.primaryColor1,
+                onChanged: (value) {},
+              )
+            ],
+          ),
+        ],
+      ),
+    );
   }
 }

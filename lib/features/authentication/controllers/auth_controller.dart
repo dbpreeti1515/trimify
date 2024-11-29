@@ -55,6 +55,12 @@ class AuthController extends GetxController {
     isLogoutLoading.refresh();
   }
 
+  void toggleNotification() {
+    print("Old Notification Status == ${_user.value.notificationStatus} ");
+    _user.value.notificationStatus = !_user.value.notificationStatus!;
+    print("New Notification Status == ${_user.value.notificationStatus} ");
+  }
+
   void onErrorHandler(Object? error, StackTrace stackTrace) {
     ("$error $stackTrace").log("Auth Controller");
   }

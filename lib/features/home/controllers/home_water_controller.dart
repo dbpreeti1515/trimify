@@ -1,18 +1,23 @@
 import 'package:desa/data/datasources/remote/api_call_handler.dart';
-import 'package:desa/features/progress/controllers/water_intake_controller.dart';
-import 'package:desa/features/progress/controllers/wave_animation_controller.dart';
-import 'package:desa/features/progress/models/water_goal_model.dart';
-import 'package:desa/features/progress/repositories/water_progress_repository.dart';
+import 'package:desa/features/water/models/water_goal_model.dart';
+import 'package:desa/features/water/repositories/water_progress_repository.dart';
 import 'package:desa/utils/components/snackbar/app_snackbar.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-class WaterGoalController extends GetxController {
-  static WaterGoalController get intance => Get.find();
+class HomeWaterController extends GetxController {
+  static HomeWaterController get intance => Get.find();
+
+  BuildContext context;
+  HomeWaterController(this.context);
+
+  @override
+  void onInit() {
+    fetchWaterGoal();
+    super.onInit();
+  }
 
   // -- Variables
-  final waveController = WaveController.instance;
-
   final _repo = WaterProgressRepository();
   final apiCallHandler = ApiCallHandler();
   final Rx<WaterGoalModel> _waterGoal = WaterGoalModel().obs;
@@ -20,7 +25,6 @@ class WaterGoalController extends GetxController {
   final _isRecordingWater = false.obs;
   final _watergoalErrorMessage = "".obs;
   final _waterRecordErrorMessage = "".obs;
-
   final waterGlassSize = ["150", "250", "350", "450", "600", "1000"];
   var selectedIndex = (-1).obs;
 
@@ -52,7 +56,7 @@ class WaterGoalController extends GetxController {
   }
 
   // -- API Functions
-  Future<void> fetchWaterGoal(BuildContext context) async {
+  Future<void> fetchWaterGoal() async {
     await apiCallHandler.apiHandler(
       context: context,
       apiCall: () => _repo.waterGoal(),
@@ -60,15 +64,10 @@ class WaterGoalController extends GetxController {
       errorMessage: _watergoalErrorMessage,
       isLoading: _isGoalLoading,
     );
-    waveController.initializeGoal(
-      double.parse(waterGoal.data?.totalGoal?.toString() ?? "0.0"),
-      double.parse(waterGoal.data?.completedGoal?.toString() ?? "0.0"),
-      context,
-    );
   }
 
   // -- Record Water
-  Future<void> recordWater(BuildContext context) async {
+  Future<void> recordWater() async {
     if (selectedIndex.value == -1) {
       AppSnackBar.customToast(
         context,
@@ -89,16 +88,8 @@ class WaterGoalController extends GetxController {
       errorMessage: _waterRecordErrorMessage,
       isLoading: _isRecordingWater,
     );
-    // -- Update the Water Level
-    waveController.recordWaterLevel(
-      double.parse(waterGoal.data?.completedGoal?.toString() ?? "0.0"),
-      context,
-    );
+
     // Reset Selected Glass
     selectedIndex.value = -1;
-
-    // -- Add The New Water Record
-    final waterIntakeController = WaterIntakeController.intance;
-    waterIntakeController.addNewRecord(int.parse(selectedGlassSize));
   }
 }

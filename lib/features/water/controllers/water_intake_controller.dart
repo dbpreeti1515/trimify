@@ -1,6 +1,6 @@
 import 'package:desa/data/datasources/remote/api_call_handler.dart';
-import 'package:desa/features/progress/models/water_intake_model.dart';
-import 'package:desa/features/progress/repositories/water_progress_repository.dart';
+import 'package:desa/features/water/models/water_intake_model.dart';
+import 'package:desa/features/water/repositories/water_progress_repository.dart';
 import 'package:desa/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -18,17 +18,18 @@ class WaterIntakeController extends GetxController {
   }
 
   // -- Variables
-
   final _repo = WaterProgressRepository();
   final apiCallHandler = ApiCallHandler();
   final Rx<WaterIntakeModel> _waterIntake = WaterIntakeModel().obs;
   final _isLoading = false.obs;
   final _erroMessage = "".obs;
+  final _viewAllLogs = false.obs;
 
   // -- Getter
   WaterIntakeModel get waterIntake => _waterIntake.value;
   bool get isLoading => _isLoading.value;
   String get errorMessage => _erroMessage.value;
+  bool get viewAllLogs => _viewAllLogs.value;
 
   // -- Helper Functions
   void setWaterIntake(Map<String, dynamic> response) {
@@ -51,6 +52,10 @@ class WaterIntakeController extends GetxController {
       ),
     );
     _waterIntake.refresh();
+  }
+
+  void toogleViewAllLogs() {
+    _viewAllLogs.value = !_viewAllLogs.value;
   }
 
   // -- API Functions

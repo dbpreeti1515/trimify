@@ -4,6 +4,7 @@ import 'package:desa/features/home/views/widgets/Info_card.dart';
 import 'package:desa/features/home/views/widgets/custome_listTile.dart';
 import 'package:desa/features/home/views/widgets/dietSummeryList.dart';
 import 'package:desa/features/home/views/widgets/home_appbar.dart';
+import 'package:desa/features/home/views/widgets/home_water_section.dart';
 import 'package:desa/features/home/views/widgets/water_intake_circle.dart';
 import 'package:desa/features/static/bottomNavigationBar/controllers/bottom_navigation_bar_controller.dart';
 import 'package:desa/utils/components/buttons/customeElevatedButton.dart';
@@ -49,7 +50,8 @@ class HomeView extends StatelessWidget {
           spacer,
           _buildDietSummaryCard(width, height, context),
           spacer,
-          _buildWaterMonitorCard(width, height, context),
+          const HomeWaterSection(),
+          // _buildWaterMonitorCard(width, height, context),
           spacer,
           _buildExerciseRoutineCard(width, height),
           spacer,
@@ -267,7 +269,7 @@ class HomeView extends StatelessWidget {
                   }),
                 )),
             SizedBox(height: height * 0.03),
-            const LinearProgressExample(progressValue: 50),
+            const LinearProgressExample(),
             SizedBox(height: height * 0.03),
             _buildRecordWaterButton(width),
           ],

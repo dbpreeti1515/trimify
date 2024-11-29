@@ -24,7 +24,7 @@ class AuthController extends GetxController {
 
   final emailController =
       TextEditingController(text: "dbradhikaraghuvanshi@gmail.com");
-  final passwordController = TextEditingController(text: "Rajat@12345");
+  final passwordController = TextEditingController(text: "1234567");
   final formkey = GlobalKey<FormState>();
 
   RxBool isSignInLoading = false.obs;

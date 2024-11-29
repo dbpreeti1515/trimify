@@ -1,7 +1,7 @@
 import 'package:desa/data/datasources/remote/api_call_handler.dart';
 import 'package:desa/features/authentication/controllers/auth_controller.dart';
-import 'package:desa/features/progress/models/water_intake_graph_model.dart';
-import 'package:desa/features/progress/repositories/water_progress_repository.dart';
+import 'package:desa/features/water/models/water_intake_graph_model.dart';
+import 'package:desa/features/water/repositories/water_progress_repository.dart';
 import 'package:desa/utils/components/snackbar/app_snackbar.dart';
 import 'package:desa/utils/datePicker/date_picker.dart';
 import 'package:flutter/material.dart';

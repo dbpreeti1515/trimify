@@ -1,4 +1,4 @@
-import 'package:desa/features/progress/controllers/water_intake_controller.dart';
+import 'package:desa/features/water/controllers/water_intake_controller.dart';
 import 'package:desa/utils/components/error_display/erroe_dispaly.dart';
 import 'package:desa/utils/components/text/app_text.dart';
 import 'package:desa/utils/constants/app_colors.dart';
@@ -25,7 +25,7 @@ class WaterMoniterTodayIntakeSection extends StatelessWidget {
         width: width,
         padding: EdgeInsets.symmetric(
           horizontal: width * 0.04,
-          vertical: height * 0.02,
+          vertical: height * 0.01,
         ),
         decoration: BoxDecoration(
           color: Colors.white,
@@ -41,6 +41,7 @@ class WaterMoniterTodayIntakeSection extends StatelessWidget {
           () => Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              SizedBox(height: height * 0.01),
               MyManropeText(
                 text: "Today's Intake",
                 color: AppColor.primaryColor1,
@@ -50,7 +51,7 @@ class WaterMoniterTodayIntakeSection extends StatelessWidget {
               SizedBox(height: height * 0.02),
               if (controller.isLoading) ...[
                 SizedBox(
-                  height: height * 0.15,
+                  height: height * 0.2,
                   child: const Center(
                     child: CircularProgressIndicator(
                       color: AppColor.primaryColor1,
@@ -103,7 +104,12 @@ class WaterMoniterTodayIntakeSection extends StatelessWidget {
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
                   padding: EdgeInsets.zero,
-                  itemCount: controller.waterIntake.data?.length,
+                  itemCount: controller.viewAllLogs
+                      ? controller.waterIntake.data?.length
+                      : (controller.waterIntake.data!.length > 5
+                          ? 5
+                          : controller.waterIntake.data!.length),
+                  //   itemCount: controller.waterIntake.data?.length,
                   itemBuilder: (context, index) {
                     final data = controller.waterIntake.data![index];
                     return Column(
@@ -127,8 +133,9 @@ class WaterMoniterTodayIntakeSection extends StatelessWidget {
                           ],
                         ),
                         Visibility(
-                          visible:
-                              index != controller.waterIntake.data!.length - 1,
+                          visible: controller.viewAllLogs
+                              ? index != controller.waterIntake.data!.length - 1
+                              : index != 4,
                           child: Divider(
                             thickness: 1.5,
                             color: AppColor.bodyTextColor.withOpacity(0.2),
@@ -139,7 +146,22 @@ class WaterMoniterTodayIntakeSection extends StatelessWidget {
                     );
                   },
                 ),
-                SizedBox(height: height * 0.01),
+                if (controller.waterIntake.data!.length > 5) ...[
+                  SizedBox(height: height * 0.01),
+                  Align(
+                    alignment: Alignment.centerRight,
+                    child: TextButton(
+                      onPressed: controller.toogleViewAllLogs,
+                      child: MyManropeText(
+                        text:
+                            controller.viewAllLogs ? "Show Less" : "View More",
+                        color: AppColor.primaryColor1,
+                        fontWeight: FontWeight.bold,
+                        fontSize: AppSizer.fontSize12,
+                      ),
+                    ),
+                  ),
+                ]
               ]
             ],
           ),

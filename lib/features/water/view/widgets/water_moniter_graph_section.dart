@@ -1,5 +1,5 @@
-import 'package:desa/features/progress/controllers/water_intake_graph_controller.dart';
-import 'package:desa/features/progress/view/widgets/water_summary_chart.dart';
+import 'package:desa/features/water/controllers/water_intake_graph_controller.dart';
+import 'package:desa/features/water/view/widgets/water_summary_chart.dart';
 import 'package:desa/utils/components/error_display/erroe_dispaly.dart';
 import 'package:desa/utils/components/text/app_text.dart';
 import 'package:desa/utils/components/warning_dispaly.dart';
@@ -116,7 +116,9 @@ class WaterMoniterGraphSection extends StatelessWidget {
                       Container(
                         width: AppSizer.width * 0.26,
                         padding: const EdgeInsets.symmetric(
-                            horizontal: 14, vertical: 7),
+                          horizontal: 14,
+                          vertical: 7,
+                        ),
                         decoration: BoxDecoration(
                           border: Border.all(
                               color: AppColor.cardBackGroundBlueColor),

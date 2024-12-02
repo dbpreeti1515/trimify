@@ -61,10 +61,7 @@ class UserPreferences {
 
   // -- Get header
   Future<Map<String, String>> getHeader() async {
-    // final String? token = await getToken();
-
-    final String? token =
-        '162|qDjqzKT3oI5SvIobYIkKNzeQFlRBxf7KEH9vZioW1baf1dcf';
+    final String? token = await getToken();
     if (token == null) return <String, String>{};
     return {
       'Authorization': 'Bearer $token',

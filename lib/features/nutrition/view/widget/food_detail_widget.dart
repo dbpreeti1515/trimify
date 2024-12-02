@@ -124,7 +124,7 @@ class FoodDetailWidget extends StatelessWidget {
                         : Align(
                             alignment: Alignment.centerLeft,
                             child: MyManropeText(
-                              text: food.quantity!,
+                              text: food.quantity ?? "0",
                               color: AppColor.primaryColor5,
                               fontSize: AppSizer.fontSize12,
                             ),

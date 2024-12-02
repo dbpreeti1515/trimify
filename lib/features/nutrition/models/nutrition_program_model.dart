@@ -25,14 +25,11 @@ class NutritionProgramModel {
 class Data {
   String? heading;
   int? programId;
-
   Data({this.heading, this.programId});
-
   Data.fromJson(Map<String, dynamic> json) {
     heading = json['heading'];
     programId = json['program_id'];
   }
-
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
     data['heading'] = this.heading;

@@ -5,12 +5,17 @@ import 'package:flutter/material.dart';
 
 class DietCard extends StatelessWidget {
   final String heading;
+  final String heading2;
+
   final int value;
+  final String value2;
   final Color color;
   const DietCard(
       {super.key,
       required this.heading,
+      required this.heading2,
       required this.value,
+      required this.value2,
       required this.color});
 
   @override
@@ -65,6 +70,25 @@ class DietCard extends StatelessWidget {
               // Color of the progress bar
               borderRadius: BorderRadius.circular(25),
             ),
+          ),
+          SizedBox(height: height * 0.01),
+
+          Row(
+            children: [
+              MyManropeText(
+                text: heading2,
+                color: AppColor.bodyTextColor,
+                fontWeight: FontWeight.w700,
+                fontSize: AppSizer.fontSize13,
+              ),
+              const Spacer(),
+              MyManropeText(
+                text: value2.toString(),
+                color: AppColor.primaryColor1,
+                fontWeight: FontWeight.w900,
+                fontSize: AppSizer.fontSize14,
+              ),
+            ],
           ),
         ],
       ),

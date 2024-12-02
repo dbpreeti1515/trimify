@@ -26,6 +26,7 @@ class NutritionScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final controller = Get.put(NutritionController());
     final width = MediaQuery.sizeOf(context).width;
+    controller.fetchNutritionAllPrograms();
     return Scaffold(
       appBar: AppBar(
         toolbarHeight: 0,
@@ -222,10 +223,7 @@ class NutritionScreen extends StatelessWidget {
             ),
           )
 
-          //     ? const WarningDisplay(
-          //   warningMessage: "No meals found for the search query.",
-          // )
-          // Show search results if data is available
+
               : ListView.builder(
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),

@@ -1,0 +1,49 @@
+import 'package:desa/data/datasources/remote/network_api_service.dart';
+import 'package:desa/utils/constants/app_urls.dart';
+import 'package:desa/utils/constants/enum.dart';
+
+class NutritionDiaryRepository {
+  NetworkApiServices services = NetworkApiServices();
+
+  Future<ResponseType> getSearchMeal(MapSS query) async {
+    try {
+      return await services.sendHttpRequestTrilok(
+          url: AppUrls.searchMealFromProgress,
+          method: HttpMethod.get,
+          queryParams: query);
+    } catch (e) {
+      throw e;
+    }
+  }
+
+  Future<ResponseType> getConsumedMealData() async {
+    try {
+      return await services.sendHttpRequestTrilok(
+        url: AppUrls.getConsumedMeal,
+        method: HttpMethod.get,
+      );
+    } catch (e) {
+      throw e;
+    }
+  }
+  Future<ResponseType> getDietSummaryData(MapSS body) async {
+    try {
+      return await services.sendHttpRequestTrilok(
+        url: AppUrls.getDietSummaryData,
+        method: HttpMethod.post,
+        body: body
+      );
+    } catch (e) {
+      throw e;
+    }
+  }
+
+  Future<ResponseType> addMeal(MapSS body) async {
+    try {
+      return await services.sendHttpRequestTrilok(
+          url: AppUrls.addMeal, method: HttpMethod.post, body: body);
+    } catch (e) {
+      throw e;
+    }
+  }
+}

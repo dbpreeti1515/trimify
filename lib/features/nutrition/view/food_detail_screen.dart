@@ -1,7 +1,15 @@
-import 'package:desa/features/nutrition/models/food_detail_model.dart';
+import 'package:desa/features/nutrition/controller/food_detail_controller.dart';
+import 'package:desa/utils/components/appbar/transparent_appBar.dart';
+import 'package:desa/utils/components/error_display/erroe_dispaly.dart';
+import 'package:desa/utils/components/text/app_text.dart';
+import 'package:desa/utils/components/warning_dispaly.dart';
+import 'package:desa/utils/constants/app_colors.dart';
+import 'package:desa/utils/constants/app_sizer.dart';
 import 'package:flutter/material.dart';
-
+import 'package:get/get.dart';
+import 'package:shimmer/shimmer.dart';
 import 'widget/food_detail_widget.dart';
+import 'package:desa/features/nutrition/controller/food_detail_controller.dart';
 
 class FoodDetailScreen extends StatelessWidget {
   final bool isApproved;
@@ -15,37 +23,156 @@ class FoodDetailScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final title = isApproved ? 'Approved Foods' : 'Non-Approved Foods';
-    final description = isApproved
-        ? 'Hydration is key for metabolism and energy levels. Stick to water, herbal teas, and black coffee to keep you hydrated without added sugars.'
-        : 'List of non-approved foods to avoid for better health.';
+    FoodDetailController controller = Get.put(FoodDetailController());
+    controller.fetchFoodDetails(
+        id, isApproved); // Fetching data when the screen is loaded
 
-    // Approved food list
-    final approvedFoodList = [
-      FoodDetailModel(name: 'Mineral Water', quantity: '8-10 cups per day'),
-      FoodDetailModel(name: 'Milk', quantity: '30mls per day'),
-      FoodDetailModel(name: 'Herbal Tea', quantity: '1-2 cups per day'),
-      FoodDetailModel(name: 'Black Coffee', quantity: '1-2 cups per day'),
-    ];
+    return Scaffold(
+      backgroundColor: AppColor.appBackgroundColor,
+      appBar: const TransparentAppBar(),
+      body: SafeArea(
+        child: Padding(
+          padding: EdgeInsets.symmetric(
+            vertical: AppSizer.vertical6,
+            horizontal: AppSizer.horizontal20,
+          ),
+          child: Obx(() {
+            if (controller.isLoading.value) {
+              // Show shimmer effect while loading
+              return _buildShimmerEffect();
+            } else if (controller.errorMessage.isNotEmpty) {
+              // Display error message
+              return ErrorDisplay(
+                errorMessage: controller.errorMessage.value,
+                onTap: () =>
+                    controller.fetchFoodDetails(id, isApproved), // Retry logic
+              );
+              ;
+            } else if (controller.foodDetailDataList.value?.data == null ||
+                controller.foodDetailDataList.value!.data!.chart!.isEmpty) {
+              // Handle no data case
+              return const WarningDisplay(
+                warningMessage: "No food details available.",
+              );
+            } else {
+              // Show the actual content once data is available
+              return FoodDetailWidget(
+                title: controller.foodDetailDataList.value!.data!.title!,
+                isApproved: isApproved,
+                description:
+                    controller.foodDetailDataList.value!.data!.description!,
+                listOfFood: controller.foodDetailDataList.value!.data!.chart!,
+              );
+            }
+          }),
+        ),
+      ),
+    );
+  }
 
-    // Non-approved food list
-    final nonApprovedFoodList = [
-      FoodDetailModel(name: 'Sugary Drinks'),
-      FoodDetailModel(name: 'Fried Foods'),
-      FoodDetailModel(name: 'High-fat Dairy Products'),
-      FoodDetailModel(name: 'Processed Snacks'),
-    ];
+  Widget _buildShimmerEffect() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        // Shimmer effect for Title
+        Shimmer.fromColors(
+          baseColor: Colors.grey[300]!,
+          highlightColor: Colors.grey[100]!,
+          child: Container(
+            height: AppSizer.height * 0.035,
+            width: AppSizer.width * 0.4,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(AppSizer.width * 0.015),
+              color: Colors.white,
+            ),
+          ),
+        ),
+        SizedBox(height: AppSizer.height * 0.005),
 
-    final listOfFood = isApproved ? approvedFoodList : nonApprovedFoodList;
 
-    return FoodDetailWidget(
-      title: title,
-      isApproved: isApproved,
-      description: description,
-      listOfFood: listOfFood,
+        // Shimmer effect for Description
+        Shimmer.fromColors(
+          baseColor: Colors.grey[300]!,
+          highlightColor: Colors.grey[100]!,
+          child: Container(
+            height: AppSizer.height * 0.022,
+            width: AppSizer.width * 0.6,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(AppSizer.width * 0.015),
+              color: Colors.white,
+            ),
+          ),
+        ),
+
+
+        SizedBox(height: AppSizer.height * 0.03),
+        // Shimmer effect for Table Header and Rows
+        Shimmer.fromColors(
+          baseColor: Colors.grey[300]!,
+          highlightColor: Colors.grey[100]!,
+          child: Container(
+            height: AppSizer.height * 0.2,
+            width: AppSizer.width ,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(AppSizer.width * 0.015),
+              color: Colors.white,
+            ),
+          ),
+        ),
+      ],
     );
   }
 }
+// Error screen widget
+
+// class FoodDetailScreen extends StatelessWidget {
+//   final bool isApproved;
+//   final String id;
+//
+//   const FoodDetailScreen({
+//     super.key,
+//     required this.isApproved,
+//     required this.id,
+//   });
+//
+//   @override
+//   Widget build(BuildContext context) {
+//
+//
+//     FoodDetailController controller  = Get.put(FoodDetailController());
+//    controller.fetchFoodDetails(id, isApproved);
+//
+//     return FoodDetailWidget(
+//       title: controller.foodDetailDataList.value!.data!.title!,
+//       isApproved: isApproved,
+//       description: controller.foodDetailDataList.value!.data!.description!,
+//       listOfFood: controller.foodDetailDataList.value!.data!.chart!,
+//     );
+//   }
+// }
+
+// final title = isApproved ? 'Approved Foods' : 'Non-Approved Foods';
+// final description = isApproved
+//     ? 'Hydration is key for metabolism and energy levels. Stick to water, herbal teas, and black coffee to keep you hydrated without added sugars.'
+//     : 'List of non-approved foods to avoid for better health.';
+
+// Approved food list
+// final approvedFoodList = [
+//   FoodDetailModel(name: 'Mineral Water', quantity: '8-10 cups per day'),
+//   FoodDetailModel(name: 'Milk', quantity: '30mls per day'),
+//   FoodDetailModel(name: 'Herbal Tea', quantity: '1-2 cups per day'),
+//   FoodDetailModel(name: 'Black Coffee', quantity: '1-2 cups per day'),
+// ];
+//
+// // Non-approved food list
+// final nonApprovedFoodList = [
+//   FoodDetailModel(name: 'Sugary Drinks'),
+//   FoodDetailModel(name: 'Fried Foods'),
+//   FoodDetailModel(name: 'High-fat Dairy Products'),
+//   FoodDetailModel(name: 'Processed Snacks'),
+// ];
+
+// final listOfFood = isApproved ? approvedFoodList : nonApprovedFoodList;
 
 // Updated FoodDetailModel class with optional quantity
 

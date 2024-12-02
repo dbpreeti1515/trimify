@@ -8,7 +8,7 @@ import 'package:flutter/material.dart';
 class FoodDetailWidget extends StatelessWidget {
   final String title;
   final String description;
-  final List<FoodDetailModel> listOfFood;
+  final List<Chart> listOfFood;
   final bool isApproved; // Determines if the table shows both columns
   const FoodDetailWidget({
     super.key,
@@ -17,72 +17,67 @@ class FoodDetailWidget extends StatelessWidget {
     required this.listOfFood,
     this.isApproved = true,
   });
+
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColor.appBackgroundColor,
-      appBar: const TransparentAppBar(),
-      body: SafeArea(
-        child: Padding(
-          padding: EdgeInsets.symmetric(
-            vertical: AppSizer.vertical6,
-            horizontal: AppSizer.horizontal20,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        // Title and Description
+        MyManropeText(
+          text: title,
+          fontSize: AppSizer.fontSize22,
+          fontWeight: FontWeight.w900,
+        ),
+        SizedBox(height: AppSizer.height * 0.002),
+        MyManropeText(
+          text: description,
+          color: AppColor.greyTextColor,
+          fontWeight: FontWeight.w600,
+        ),
+        SizedBox(height: AppSizer.height * 0.005),
+
+        Table(
+          border: TableBorder(
+            top: BorderSide(color: AppColor.primaryColor1, width: 1.5),
+            bottom: BorderSide(color: AppColor.primaryColor1, width: 1.5),
+            left: BorderSide(color: AppColor.primaryColor1, width: 1.5),
+            right: BorderSide(color: AppColor.primaryColor1, width: 1.5),
+            horizontalInside: BorderSide(
+              color: AppColor.primaryColor1.withOpacity(0.9),
+              width: 1.5,
+            ),
+            verticalInside: BorderSide(
+              color: AppColor.primaryColor1.withOpacity(0.9),
+              width: 1.5,
+            ),
           ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // Title and Description
-              MyManropeText(
-                text: title,
-                fontSize: AppSizer.fontSize22,
-                fontWeight: FontWeight.w900,
+          columnWidths: {
+            0: FlexColumnWidth(1),
+            if (isApproved) 1: FlexColumnWidth(1),
+            // Add column width only if approved
+          },
+          children: [
+            // Header Row
+            TableRow(
+              decoration: BoxDecoration(
+                color: AppColor.primaryColor1,
               ),
-              SizedBox(height: AppSizer.height * 0.01),
-              MyManropeText(
-                text: description,
-                color: AppColor.greyTextColor,
-                fontWeight: FontWeight.w600,
-              ),
-              SizedBox(height: AppSizer.height * 0.025),
-            
-              // Custom Table with Borders
-              Table(
-                border: TableBorder(
-                  top: BorderSide(color: AppColor.primaryColor1, width: 1.5),
-                  bottom: BorderSide(color: AppColor.primaryColor1, width: 1.5),
-                  left: BorderSide(color: AppColor.primaryColor1, width: 1.5),
-                  right: BorderSide(color: AppColor.primaryColor1, width: 1.5),
-                  horizontalInside: BorderSide(
-                    color: AppColor.primaryColor1.withOpacity(0.9),
-                    width: 1.5,
-                  ),
-                  verticalInside: BorderSide(
-                    color: AppColor.primaryColor1.withOpacity(0.9),
-                    width: 1.5,
-                  ),
-                ),
-                columnWidths:  {
-                  0: FlexColumnWidth(1),
-                  if (isApproved) 1: FlexColumnWidth(1), // Add column width only if approved
-                },
-                children: [
-                  // Header Row
-                  TableRow(
-                    decoration: BoxDecoration(
-                      color: AppColor.primaryColor1,
-                    ),
-                    children: [
-                      Padding(
-                        padding: EdgeInsets.symmetric(vertical: AppSizer.vertical2,horizontal: AppSizer.vertical10),
-                        child: isApproved?Center(
+              children: [
+                Padding(
+                  padding: EdgeInsets.symmetric(
+                      vertical: AppSizer.vertical2,
+                      horizontal: AppSizer.vertical10),
+                  child: isApproved
+                      ? Center(
                           child: MySofiaSansText(
                             text: 'Name',
                             color: Colors.white,
                             fontWeight: FontWeight.w700,
                             fontSize: AppSizer.fontSize14,
-            
                           ),
-                        ): Align(
+                        )
+                      : Align(
                           alignment: Alignment.centerLeft,
                           child: MySofiaSansText(
                             text: 'Name',
@@ -91,67 +86,68 @@ class FoodDetailWidget extends StatelessWidget {
                             fontSize: AppSizer.fontSize14,
                           ),
                         ),
+                ),
+                if (isApproved)
+                  Center(
+                    child: Padding(
+                      padding:
+                          EdgeInsets.symmetric(vertical: AppSizer.vertical2),
+                      child: MySofiaSansText(
+                        text: 'Quantity',
+                        color: Colors.white,
+                        fontWeight: FontWeight.w700,
+                        fontSize: AppSizer.fontSize14,
                       ),
-                      if (isApproved)
-                        Center(
-                          child: Padding(
-                            padding: EdgeInsets.symmetric(vertical: AppSizer.vertical2),
-                            child: MySofiaSansText(
-                              text: 'Quantity',
-                              color: Colors.white,
-                              fontWeight: FontWeight.w700,
-                              fontSize: AppSizer.fontSize14,
-                            ),
-                          ),
-                        ),
-                    ],
+                    ),
                   ),
-                  // Data Rows
-                  ...listOfFood.map((food) {
-                    return TableRow(
-                      decoration: BoxDecoration(
-                        color: AppColor.primaryColor4.withOpacity(0.6),
-                      ),
-                      children: [
-                        Padding(
-                          padding: EdgeInsets.symmetric(vertical: AppSizer.vertical6,horizontal: AppSizer.horizontal20),
-                          child: isApproved
-                              ? Center(
+              ],
+            ),
+            // Data Rows
+            ...listOfFood.map((food) {
+              return TableRow(
+                decoration: BoxDecoration(
+                  color: AppColor.primaryColor4.withOpacity(0.6),
+                ),
+                children: [
+                  Padding(
+                    padding: EdgeInsets.symmetric(
+                        vertical: AppSizer.vertical6,
+                        horizontal: AppSizer.horizontal20),
+                    child: isApproved
+                        ? Center(
                             child: MyManropeText(
-                              text: food.name,
+                              text: food.foodName!,
                               color: AppColor.primaryColor5,
                               fontSize: AppSizer.fontSize12,
                             ),
                           )
-                              : Align(
+                        : Align(
                             alignment: Alignment.centerLeft,
                             child: MyManropeText(
-                              text: food.name,
+                              text: food.quantity!,
                               color: AppColor.primaryColor5,
                               fontSize: AppSizer.fontSize12,
                             ),
                           ),
+                  ),
+                  if (isApproved)
+                    Center(
+                      child: Padding(
+                        padding:
+                            EdgeInsets.symmetric(vertical: AppSizer.vertical6),
+                        child: MyManropeText(
+                          text: food.quantity ?? '',
+                          color: AppColor.primaryColor5,
+                          fontSize: AppSizer.fontSize12,
                         ),
-                        if (isApproved)
-                          Center(
-                            child: Padding(
-                              padding: EdgeInsets.symmetric(vertical: AppSizer.vertical6),
-                              child: MyManropeText(
-                                text: food.quantity ?? '',
-                                color: AppColor.primaryColor5,
-                                fontSize: AppSizer.fontSize12,
-                              ),
-                            ),
-                          ),
-                      ],
-                    );
-                  }).toList(),
+                      ),
+                    ),
                 ],
-              ),
-            ],
-          ),
+              );
+            }).toList(),
+          ],
         ),
-      ),
+      ],
     );
   }
 }

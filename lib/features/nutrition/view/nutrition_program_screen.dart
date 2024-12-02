@@ -78,7 +78,6 @@ class NutritionProgramScreen extends StatelessWidget {
           height: height * 0.02,
         ),
         // Shimmer for subheading
-
         ListView.builder(
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
@@ -130,7 +129,12 @@ class NutritionProgramScreen extends StatelessWidget {
       svg: AppSvg.introductionIcon,
       heading: AppStrings.introductionHeading,
       subHeading: AppStrings.introductionSubheading,
-      onTap: () => context.push(AppRoutes.introductionScreen),
+      onTap: () => context.push(
+        AppRoutes.introductionScreen,
+        extra: id,
+      ),
+      // onTap: () =>
+      //     context.push(AppRoutes.introductionScreen, extra: {'id': id}),
     );
   }
 
@@ -140,8 +144,8 @@ class NutritionProgramScreen extends StatelessWidget {
       heading: AppStrings.approvedFoodsHeading,
       subHeading: AppStrings.approvedFoodsSubheading,
       onTap: () => context.push(
-        AppRoutes.APPROVE_FOOD_SCREEN,
-        extra: {'id': id}, // Pass the id as an extra argument
+        AppRoutes.APPROVE_NON_APPROVE_FOOD_SCREEN,
+        extra: {'isApproved': true}, // Pass the id as an extra argument
       ),
     );
   }
@@ -152,8 +156,8 @@ class NutritionProgramScreen extends StatelessWidget {
       heading: AppStrings.nonApprovedFoodsHeading,
       subHeading: AppStrings.nonApprovedFoodsSubheading,
       onTap: () => context.push(
-        AppRoutes.NON_APPROVE_FOOD_SCREEN,
-        extra: {'id': id}, // Pass the id as an extra argument
+        AppRoutes.APPROVE_NON_APPROVE_FOOD_SCREEN,
+        extra: {'isApproved': false}, // Pass the id as an extra argument
       ),
     );
   }

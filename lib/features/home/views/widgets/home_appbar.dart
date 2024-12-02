@@ -51,14 +51,14 @@ class HomeAppBar extends StatelessWidget {
           ],
         ),
       ),
-      //   leadingWidth: width * 0.155,
+      leadingWidth: width * 0.16,
       toolbarHeight: AppSizer.appBarHeight,
       leading: InkWell(
         onTap: () {
           Get.find<BottomNavigationBarController>().selectedIndex.value = 4;
         },
         child: Padding(
-          padding: const EdgeInsets.only(left: 10, top: 10, bottom: 10),
+          padding: EdgeInsets.only(left: width * 0.03),
           child: Center(
               child: AppCacheImage(
             image: authController.user.profileImage ?? "",

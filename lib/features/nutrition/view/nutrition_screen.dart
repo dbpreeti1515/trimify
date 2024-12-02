@@ -166,79 +166,88 @@ class NutritionScreen extends StatelessWidget {
     );
   }
 
-
   Widget _buildSearchResults(NutritionController controller) {
     return Obx(
-          () => Expanded(
+      () => Expanded(
         child: Padding(
           padding: EdgeInsets.symmetric(horizontal: AppSizer.horizontal15),
           child: controller.isLoadingSearch.value
-          // Show shimmer effect while loading
+              // Show shimmer effect while loading
               ? _buildShimmerList()
-          // Show error message if there's an error
+              // Show error message if there's an error
               : controller.errorMessageSearch.value.isNotEmpty
-              ? ErrorDisplay(
-            errorMessage: controller.errorMessageSearch.value,
-            onTap: () {
-              controller.fetchSearchMeal(controller.searchController.text);
-            },
-          )
-          // Show warning message if no data available
-              : controller.searchMealData.value?.data?.isEmpty ?? true
-
-          ?            SizedBox(
-            width: AppSizer.width,
-            child: Column(
-              mainAxisSize: MainAxisSize.max,
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                SvgPicture.asset(
-                  'assets/homePageIcons/ChatIcon.svg',
-                  width: AppSizer.width * 0.18, // Slightly larger icon for better visibility
-                ),
-                SizedBox(
-                  height: AppSizer.height * 0.01, // Increased spacing between the icon and text
-                ),
-                MyManropeText(
-                  text: 'No Meals Available',
-                  fontWeight: FontWeight.w800,
-                  fontSize: AppSizer.fontSize22, // Larger font size for the heading
-                  color: AppColor.primaryColor1, // Use a primary color to highlight the message
-                ),
-                SizedBox(
-                  height: AppSizer.height * 0.005, // Slightly larger spacing for readability
-                ),
-                SizedBox(
-                  width: AppSizer.width * 0.7, // Slightly wider for better layout
-                  child: MyManropeText(
-                    text: 'Unfortunately, we couldn\'t find any meals matching your search query. Please try again with different keywords.',
-                    textAlign: TextAlign.center,
-                    fontSize: AppSizer.fontSize13, // Slightly larger text for easier reading
-                    fontWeight: FontWeight.w500,
-                    color: AppColor.greyTextColor, // Subtle text color for the description
-                  ),
-                ),
-              ],
-            ),
-          )
-
-
-              : ListView.builder(
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            itemCount: controller.searchMealData.value?.data?.length ?? 0,
-            itemBuilder: (context, index) {
-              final meal = controller.searchMealData.value!.data![index];
-              return ImageTitleSubtitleCard(
-                onTap: () {
-                  // Handle item tap
-                },
-                heading: meal.mealName!,
-                subHeading: "${meal.mealName} kcal",
-              );
-            },
-          ),
+                  ? ErrorDisplay(
+                      errorMessage: controller.errorMessageSearch.value,
+                      onTap: () {
+                        controller
+                            .fetchSearchMeal(controller.searchController.text);
+                      },
+                    )
+                  // Show warning message if no data available
+                  : controller.searchMealData.value?.data?.isEmpty ?? true
+                      ? SizedBox(
+                          width: AppSizer.width,
+                          child: Column(
+                            mainAxisSize: MainAxisSize.max,
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            crossAxisAlignment: CrossAxisAlignment.center,
+                            children: [
+                              SvgPicture.asset(
+                                'assets/homePageIcons/ChatIcon.svg',
+                                width: AppSizer.width *
+                                    0.18, // Slightly larger icon for better visibility
+                              ),
+                              SizedBox(
+                                height: AppSizer.height *
+                                    0.01, // Increased spacing between the icon and text
+                              ),
+                              MyManropeText(
+                                text: 'No Meals Available',
+                                fontWeight: FontWeight.w800,
+                                fontSize: AppSizer
+                                    .fontSize22, // Larger font size for the heading
+                                color: AppColor
+                                    .primaryColor1, // Use a primary color to highlight the message
+                              ),
+                              SizedBox(
+                                height: AppSizer.height *
+                                    0.005, // Slightly larger spacing for readability
+                              ),
+                              SizedBox(
+                                width: AppSizer.width *
+                                    0.7, // Slightly wider for better layout
+                                child: MyManropeText(
+                                  text:
+                                      'Unfortunately, we couldn\'t find any meals matching your search query. Please try again with different keywords.',
+                                  textAlign: TextAlign.center,
+                                  fontSize: AppSizer
+                                      .fontSize13, // Slightly larger text for easier reading
+                                  fontWeight: FontWeight.w500,
+                                  color: AppColor
+                                      .greyTextColor, // Subtle text color for the description
+                                ),
+                              ),
+                            ],
+                          ),
+                        )
+                      : ListView.builder(
+                          shrinkWrap: true,
+                          physics: const NeverScrollableScrollPhysics(),
+                          itemCount:
+                              controller.searchMealData.value?.data?.length ??
+                                  0,
+                          itemBuilder: (context, index) {
+                            final meal =
+                                controller.searchMealData.value!.data![index];
+                            return ImageTitleSubtitleCard(
+                              onTap: () {
+                                // Handle item tap
+                              },
+                              heading: meal.mealName!,
+                              subHeading: "${meal.mealName} kcal",
+                            );
+                          },
+                        ),
         ),
       ),
     );
@@ -261,7 +270,7 @@ class NutritionScreen extends StatelessWidget {
               height: AppSizer.height * 0.078,
               decoration: BoxDecoration(
                 color: Colors.grey[300],
-                borderRadius: BorderRadius.circular(AppSizer.width*0.025),
+                borderRadius: BorderRadius.circular(AppSizer.width * 0.025),
               ),
             ),
           ),
@@ -424,17 +433,33 @@ class NutritionScreen extends StatelessWidget {
                         height: height,
                         width: width,
                       ),
+                      // Container(
+                      //   decoration: BoxDecoration(
+                      //     gradient: LinearGradient(
+                      //       begin: Alignment.bottomCenter,
+                      //       end: Alignment.topCenter,
+                      //       colors: [
+                      //         AppColor.primaryColor1.withOpacity(0.9),
+                      //         AppColor.primaryColor1.withOpacity(0.8),
+                      //         AppColor.primaryColor1.withOpacity(0.7),
+                      //         AppColor.primaryColor1.withOpacity(0.5),
+                      //         Colors.transparent,
+                      //       ],
+                      //     ),
+                      //   ),
+                      // ),
+                      // -- Gradient
                       Container(
+                        width: double.infinity,
                         decoration: BoxDecoration(
+                          borderRadius:
+                              BorderRadius.circular(AppSizer.width * 0.025),
                           gradient: LinearGradient(
                             begin: Alignment.bottomCenter,
                             end: Alignment.topCenter,
                             colors: [
-                              AppColor.primaryColor1.withOpacity(0.9),
-                              AppColor.primaryColor1.withOpacity(0.8),
-                              AppColor.primaryColor1.withOpacity(0.7),
-                              AppColor.primaryColor1.withOpacity(0.5),
-                              Colors.transparent,
+                              const Color(0xFF193167),
+                              const Color(0xFF193167).withOpacity(0.0),
                             ],
                           ),
                         ),

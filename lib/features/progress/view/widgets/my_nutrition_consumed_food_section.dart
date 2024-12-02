@@ -11,20 +11,14 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shimmer/shimmer.dart';
-
 class MyNutritionConsumedFoodSection extends StatelessWidget {
   final MyNutritionDiaryController controller;
-
   const MyNutritionConsumedFoodSection({super.key, required this.controller});
-
   @override
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
-
-    // Reactive variable to control the expanded state
     final RxBool isExpanded = false.obs;
-
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -75,8 +69,8 @@ class MyNutritionConsumedFoodSection extends StatelessWidget {
                       fats: meal.fat!.toString(),
                       protein: meal.protein!.toString(),
                       onTap: () {
-                        context.push(AppRoutes.FOOD_RECIPES_DETAIL_SCREEN);
-                        // Define your onTap logic here
+                        context.push(AppRoutes.FOOD_RECIPES_DETAIL_SCREEN,
+                            extra: {'id': meal.id.toString()});
                       },
                     );
                   },

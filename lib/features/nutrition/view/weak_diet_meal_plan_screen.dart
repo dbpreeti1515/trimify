@@ -2,9 +2,11 @@ import 'package:desa/features/nutrition/controller/weak_diet_meal_controller.dar
 import 'package:desa/utils/cards/title_card.dart';
 import 'package:desa/utils/components/appbar/transparent_appBar.dart';
 import 'package:desa/utils/components/error_display/erroe_dispaly.dart';
+import 'package:desa/utils/components/snackbar/app_snackbar.dart';
 import 'package:desa/utils/components/text/app_text.dart';
 import 'package:desa/utils/components/warning_dispaly.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
+import 'package:desa/utils/constants/enum.dart';
 import 'package:desa/utils/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -29,17 +31,6 @@ class WeakDietMealPlanScreen extends StatelessWidget {
 
     var width = MediaQuery.sizeOf(context).width;
     var height = MediaQuery.sizeOf(context).height;
-
-    // List of days
-    final List<String> days = [
-      "Monday",
-      "Tuesday",
-      "Wednesday",
-      "Thursday",
-      "Friday",
-      "Saturday",
-      "Sunday"
-    ];
 
     return Scaffold(
       appBar: const TransparentAppBar(),
@@ -82,27 +73,126 @@ class WeakDietMealPlanScreen extends StatelessWidget {
               ),
               Expanded(
                 child: ListView.builder(
-                  itemCount: controller.weakDietMealData.value!.data!.days!
-                      .length, // Use the length of the days list
+                  itemCount: controller.days.length,
                   itemBuilder: (context, index) {
+                    // Extract responseDays from the controller's weakDietMealData
+                    List<String> responseDays = controller
+                            .weakDietMealData.value?.data?.days
+                            ?.map((day) => day.day ?? '')
+                            .toList() ??
+                        [];
+
+                    // Safely get 'day' value from weakDietMealData, fallback to null if out of range
+                    var day = index <
+                            int.parse((controller
+                                    .weakDietMealData.value?.data?.days!.length)
+                                .toString())
+                        ? controller
+                            .weakDietMealData.value!.data!.days![index].day
+                        : null;
+
+                    // Convert day to num (double) safely
+                    num dayValue = (day != null && day.isNotEmpty)
+                        ? (double.tryParse(day) ?? 0) // Parse string to num
+                        : 0; // If day is null or empty, fallback to 0
                     return TitleCard(
-                      heading: controller.weakDietMealData.value!.data!
-                          .days![index].day!, // Pass each day as heading
+                      heading: controller.days[index],
                       onTap: () {
-                        context.push(
-                          AppRoutes.DAY_DIET_MEAL_PLAN_SCREEN,
-                          extra: {
-                            'id': id,
-                            'weak': weak,
-                            'day': controller
-                                .weakDietMealData.value!.data!.days![index].day!
-                          },
-                        );
+                        if (day != null) {
+                          // If day is available, navigate to the next screen
+                          context.push(
+                            AppRoutes.DAY_DIET_MEAL_PLAN_SCREEN,
+                            extra: {
+                              'id': id,
+                              'weak': weak,
+                              'day': dayValue.toString(),
+                              // Use the 'dayValue' (which is num) here
+                            },
+                          );
+                        } else {
+                          // If the day is NOT available in weakDietMealData, show a snackbar
+                          AppSnackBar.showSnackbar(
+                            context: context,
+                            title: "This day is not available.",
+                            type: SnackbarType.warning,
+                          );
+                        }
                       },
                     );
                   },
                 ),
-              ),
+              )
+
+              // Expanded(
+              //   child: ListView.builder(
+              //     itemCount: controller.days.length,
+              //     itemBuilder: (context, index) {
+              //       // Extract responseDays from the controller's weakDietMealData
+              //       List<String> responseDays = controller.weakDietMealData
+              //           .value?.data?.days
+              //           ?.map((day) => day.day ?? '')
+              //           .toList() ?? [];
+              //
+              //       return TitleCard(
+              //         heading: controller.days[index],
+              //         // Pass each day as heading
+              //         onTap: () {
+              //           // Check if the current day is in the responseDays list
+              //           if (responseDays.contains(controller.days[index])) {
+              //             // If the day is in the responseDays list, navigate to the next screen
+              //             context.push(
+              //               AppRoutes.DAY_DIET_MEAL_PLAN_SCREEN,
+              //               extra: {
+              //                 'id': id,
+              //                 'weak': weak,
+              //                 'day': controller.weakDietMealData.value!.data!
+              //                     .days![index].day!,
+              //               },
+              //             );
+              //           } else {
+              //             // If the day is NOT in the responseDays list, show a snackbar or handle the error
+              //             AppSnackBar.showSnackbar(
+              //               context: context,
+              //               title: "This day is not available.",
+              //               type: SnackbarType.warning,
+              //             );
+              //           }
+              //         },
+              //       );
+              //     },
+              //   ),
+              // ),
+
+              // Expanded(
+              //   child: ListView.builder(
+              //     itemCount: controller.days.length,
+              //     // Use the length of the days list
+              //     itemBuilder: (context, index) {
+              //       return TitleCard(
+              //         heading: controller.days[index],
+              //         // Pass each day as heading
+              //         onTap: () {
+              //
+              //
+              //             context.push(
+              //               AppRoutes.DAY_DIET_MEAL_PLAN_SCREEN,
+              //               extra: {
+              //                 'id': id,
+              //                 'weak': weak,
+              //                 'day': controller.weakDietMealData.value!.data!
+              //                     .days![index].day!
+              //               },
+              //             );
+              //
+              //           //
+              //           // else{
+              //           //   AppSnackBar.showSnackbar(context: context, title: "title",type: SnackbarType.warning);
+              //           // }
+              //         },
+              //       );
+              //     },
+              //   ),
+              // ),
             ],
           );
         }

@@ -4,6 +4,7 @@ import 'package:desa/features/home/views/widgets/LinearProgressIndicator.dart';
 import 'package:desa/features/home/views/widgets/custome_listTile.dart';
 import 'package:desa/features/home/views/widgets/dietSummeryList.dart';
 import 'package:desa/features/home/views/widgets/water_intake_circle.dart';
+import 'package:desa/features/progress/controllers/my_nutrition_diary_controller.dart';
 import 'package:desa/features/static/bottomNavigationBar/controllers/bottom_navigation_bar_controller.dart';
 import 'package:desa/utils/components/buttons/customeElevatedButton.dart';
 import 'package:desa/utils/components/container/customeContiner.dart';
@@ -174,6 +175,8 @@ class HomeView extends StatelessWidget {
   }
   Widget _buildDietSummaryCard(
       double width, double height, BuildContext context) {
+
+
     return CustomContainer(
       child: Padding(
         padding: EdgeInsets.symmetric(

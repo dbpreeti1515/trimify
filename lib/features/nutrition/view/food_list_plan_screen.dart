@@ -26,13 +26,12 @@ class FoodListPlanScreen extends StatelessWidget {
     required this.day,
   });
 
-
   @override
   Widget build(BuildContext context) {
     final FoodListPlanController controller = Get.put(FoodListPlanController());
     // Fetch data dynamically
     Future.microtask(
-            () => controller.fetchFoodListPlanData(id, mealType, weak, day));
+        () => controller.fetchFoodListPlanData(id, mealType, weak, day));
 
     var height = MediaQuery.sizeOf(context).height;
 
@@ -88,17 +87,17 @@ class FoodListPlanScreen extends StatelessWidget {
                     shrinkWrap: true,
                     physics: const NeverScrollableScrollPhysics(),
                     itemCount:
-                    controller.foodListPlanData.value!.data!.meals!.length,
+                        controller.foodListPlanData.value!.data!.meals!.length,
                     itemBuilder: (context, index) {
                       final meal = controller
                           .foodListPlanData.value!.data!.meals![index];
                       return ImageTitleSubtitleCard(
                         onTap: () {
-                          context.push(AppRoutes.FOOD_RECIPES_DETAIL_SCREEN);
+                          context.push(AppRoutes.FOOD_RECIPES_DETAIL_SCREEN,
+                              extra: {'id': meal.id.toString()});
                         },
                         heading: meal.meal!,
                         subHeading: '${meal.calories!} kcal',
-
                       );
                     },
                   ),
@@ -121,7 +120,7 @@ class FoodListPlanScreen extends StatelessWidget {
           baseColor: Colors.grey[300]!,
           highlightColor: Colors.grey[100]!,
           child: Container(
-            width: AppRes.width*0.6, // Adjust width for heading
+            width: AppRes.width * 0.6, // Adjust width for heading
             height: height * 0.03,
             margin: EdgeInsets.only(bottom: height * 0.01),
             decoration: BoxDecoration(
@@ -135,7 +134,7 @@ class FoodListPlanScreen extends StatelessWidget {
           baseColor: Colors.grey[300]!,
           highlightColor: Colors.grey[100]!,
           child: Container(
-            width: AppRes.width*0.45, // Adjust width for heading
+            width: AppRes.width * 0.45, // Adjust width for heading
             height: height * 0.02,
             margin: EdgeInsets.only(bottom: height * 0.035),
             decoration: BoxDecoration(

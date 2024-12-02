@@ -27,9 +27,18 @@ class WeakDietMealController extends GetxController {
     } catch (e) {
       isLoading.value = false;
       errorMessage.value = '${e.toString()}  Please try again later.';
-      print('Error fetching FAQs: $e');
-      print("++++++++++++++++++++++++++++++++++++++++++++++++++++++");
+
 
     }
   }
+  final List<String> days = [
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday",
+    "Sunday"
+  ];
+
 }

@@ -26,6 +26,7 @@ class NutritionScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final controller = Get.put(NutritionController());
     final width = MediaQuery.sizeOf(context).width;
+    controller.fetchNutritionAllPrograms();
     return Scaffold(
       appBar: AppBar(
         toolbarHeight: 0,

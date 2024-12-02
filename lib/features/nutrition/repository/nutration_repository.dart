@@ -5,13 +5,11 @@ import 'package:desa/utils/constants/enum.dart';
 class NutritionRepository {
   NetworkApiServices services = NetworkApiServices();
 
-
   Future<ResponseType> getNutritionAllPrograms() async {
     try {
       return await services.sendHttpRequestTrilok(
-          url: AppUrls.getNutationAllPrograms,
-          method: HttpMethod.get,
-
+        url: AppUrls.getNutationAllPrograms,
+        method: HttpMethod.get,
       );
     } catch (e) {
       throw e;
@@ -21,46 +19,60 @@ class NutritionRepository {
   Future<ResponseType> getNutritionProgram(String id) async {
     try {
       return await services.sendHttpRequestTrilok(
-        url: AppUrls.getNutritionProgram,
+          url: AppUrls.getNutritionProgram, method: HttpMethod.get, id: id);
+    } catch (e) {
+      throw e;
+    }
+  }
+
+  Future<ResponseType> getApproveNonApproveFood() async {
+    try {
+      return await services.sendHttpRequestTrilok(
+        url: AppUrls.getApproveNonApproveFood,
         method: HttpMethod.get,
-        id: id
-
       );
     } catch (e) {
       throw e;
     }
   }
-  Future<ResponseType> getApproveFood(String id) async {
+
+  Future<ResponseType> getFoodRecipesDetail(String id) async {
     try {
       return await services.sendHttpRequestTrilok(
-          url: AppUrls.getApproveFood,
-          method: HttpMethod.get,
-          id: id
-
-      );
+          url: AppUrls.getRecipesFoodDetail, method: HttpMethod.get, id: id);
     } catch (e) {
       throw e;
     }
   }
-  Future<ResponseType> getNonApproveFood(String id) async {
+
+  Future<ResponseType> getFoodDetailData(String id, MapSS body) async {
     try {
       return await services.sendHttpRequestTrilok(
-          url: AppUrls.getNonApproveFood,
-          method: HttpMethod.get,
-          id: id
-      );
+          url: AppUrls.getFoodDetailData,
+          method: HttpMethod.post,
+          id: id,
+          body: body);
     } catch (e) {
       throw e;
     }
   }
+
+  // Future<ResponseType> getNonApproveFood(String id) async {
+  //   try {
+  //     return await services.sendHttpRequestTrilok(
+  //         url: AppUrls.getNonApproveFood,
+  //         method: HttpMethod.get,
+  //         id: id
+  //     );
+  //   } catch (e) {
+  //     throw e;
+  //   }
+  // }
 
   Future<ResponseType> getDietMealPlanData(String id) async {
     try {
       return await services.sendHttpRequestTrilok(
-          url: AppUrls.getDietMealPlanData,
-          method: HttpMethod.get,
-          id: id
-      );
+          url: AppUrls.getDietMealPlanData, method: HttpMethod.get, id: id);
     } catch (e) {
       throw e;
     }
@@ -72,8 +84,7 @@ class NutritionRepository {
           url: AppUrls.getWeakDietMealData,
           method: HttpMethod.post,
           id: id,
-          body: body
-      );
+          body: body);
     } catch (e) {
       throw e;
     }
@@ -85,24 +96,20 @@ class NutritionRepository {
           url: AppUrls.getFoodListPlanData,
           method: HttpMethod.post,
           id: id,
-          body: body
-      );
+          body: body);
     } catch (e) {
       throw e;
     }
   }
-
 
   Future<ResponseType> searchMeal(MapSS query) async {
     try {
       return await services.sendHttpRequestTrilok(
           url: AppUrls.searchMealFromNutration,
           method: HttpMethod.get,
-        queryParams: query
-      );
+          queryParams: query);
     } catch (e) {
       throw e;
     }
   }
-
 }

@@ -77,4 +77,13 @@ class Utils {
   static String formatTime(DateTime dateTime) {
     return DateFormat('h:mm a').format(dateTime);
   }
+
+  // Formate Progress
+  static String formateProgress(int value) {
+    if (value <= 100) {
+      return value.toString();
+    } else {
+      return "100";
+    }
+  }
 }

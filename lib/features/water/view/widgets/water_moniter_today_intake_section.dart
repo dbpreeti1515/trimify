@@ -135,7 +135,10 @@ class WaterMoniterTodayIntakeSection extends StatelessWidget {
                         Visibility(
                           visible: controller.viewAllLogs
                               ? index != controller.waterIntake.data!.length - 1
-                              : index != 4,
+                              : index < 4
+                                  ? index !=
+                                      controller.waterIntake.data!.length - 1
+                                  : index != 4,
                           child: Divider(
                             thickness: 1.5,
                             color: AppColor.bodyTextColor.withOpacity(0.2),
@@ -161,7 +164,8 @@ class WaterMoniterTodayIntakeSection extends StatelessWidget {
                       ),
                     ),
                   ),
-                ]
+                ] else
+                  SizedBox(height: height * 0.01),
               ]
             ],
           ),

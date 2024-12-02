@@ -22,9 +22,8 @@ class AuthController extends GetxController {
   final _authRepo = AuthRepo();
   final _user = User.empty().obs;
 
-  final emailController =
-      TextEditingController(text: "dbradhikaraghuvanshi@gmail.com");
-  final passwordController = TextEditingController(text: "1234567");
+  final emailController = TextEditingController(text: "user@gmail.com");
+  final passwordController = TextEditingController(text: "Password@123");
   final formkey = GlobalKey<FormState>();
 
   RxBool isSignInLoading = false.obs;
@@ -56,9 +55,7 @@ class AuthController extends GetxController {
   }
 
   void toggleNotification() {
-    print("Old Notification Status == ${_user.value.notificationStatus} ");
     _user.value.notificationStatus = !_user.value.notificationStatus!;
-    print("New Notification Status == ${_user.value.notificationStatus} ");
   }
 
   void onErrorHandler(Object? error, StackTrace stackTrace) {
@@ -168,7 +165,7 @@ class AuthController extends GetxController {
       context.loaderOverlay.show();
       await _authRepo.logout(body);
       await prefs.clearAll().then((val) {
-        print("Local Cleared");
+        ("Local Cleared").log("Logut Auth Controller");
       }); // Clear All Local Data
       // -- Remove the Navigation Menu Controller
       // -- Bcause after logout if we again sign it was not having initial values

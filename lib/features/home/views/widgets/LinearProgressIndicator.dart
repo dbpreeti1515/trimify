@@ -22,7 +22,8 @@ class LinearProgressExample extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               MyManropeText(
-                text: '${controller.waterGoal.data?.percentage}% Completed',
+                text:
+                    '${Utils.formateProgress(controller.waterGoal.data?.percentage ?? 0)}% Completed',
                 color: AppColor.greyTextColor,
               ),
               MyManropeText(

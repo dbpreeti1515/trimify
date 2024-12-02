@@ -35,79 +35,89 @@ class _FitnessCategoriesScreenState extends State<FitnessCategoriesScreen> {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
 
+    // Example refresh function
+    Future<void> refreshData() async {
+      controller.fetchCategories(context);
+    }
+
     return Scaffold(
       appBar: AppBar(
         toolbarHeight: 0,
         backgroundColor: AppColor.appBackgroundColor,
         surfaceTintColor: AppColor.appBackgroundColor,
       ),
-      body: SingleChildScrollView(
-        physics: const BouncingScrollPhysics(),
-        child: Padding(
-            padding: EdgeInsets.symmetric(
-              horizontal: AppSizer.horizontal15,
-              vertical: AppSizer.vertical10,
-            ),
-            child: Obx(
-              () => Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  SizedBox(height: height * 0.02),
-                  const HeadingSubheadingWidget(
-                    heading: AppStrings.exericesMeditationHeading,
-                    subHeading: AppStrings.exericesMeditationSubHeading,
-                  ),
-                  SizedBox(height: height * 0.03),
-                  // If loading
-                  if (controller.isLoading) ...[
-                    ListView.builder(
-                      shrinkWrap: true,
-                      physics: const NeverScrollableScrollPhysics(),
-                      itemCount: 4,
-                      itemBuilder: (context, index) {
-                        return const FitnessCategoriesShimmerCard();
-                      },
-                    ),
-                  ]
-                  // If Error
-                  else if (controller.errorMessage != "") ...[
-                    ErrorDisplay(
-                      onTap: () => controller.fetchCategories(context),
-                      errorMessage: controller.errorMessage,
-                      boxHeight: height * 0.55,
-                    ),
-                  ]
-                  // If No Data found
-                  else if (controller.categories.isEmpty) ...[
-                    WarningDisplay(boxHeight: height * 0.5),
-                  ]
-                  // If Data
-                  else
-                    ListView.builder(
-                      shrinkWrap: true,
-                      physics: const NeverScrollableScrollPhysics(),
-                      itemCount: controller.categories.length,
-                      itemBuilder: (context, index) {
-                        final category = controller.categories[index];
-                        return buildSections(
-                          context,
-                          // AppStrings.fitzone,
-                          category.heading ?? "",
-                          category.subHeading ?? "",
-                          category.image ?? "",
-                          // AppImages.fitZone,
-                          () {
-                            context.push(
-                              AppRoutes.fitnessCategoryScreen,
-                              extra: category.id.toString(),
-                            );
-                          },
-                        );
-                      },
-                    ),
-                ],
+      body: RefreshIndicator(
+        onRefresh: refreshData,
+        color: AppColor.primaryColor1,
+        child: SingleChildScrollView(
+          physics: const BouncingScrollPhysics(),
+          child: Padding(
+              padding: EdgeInsets.symmetric(
+                horizontal: AppSizer.horizontal15,
+                vertical: AppSizer.vertical10,
               ),
-            )),
+              child: Obx(
+                () => Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    SizedBox(height: height * 0.02),
+                    const HeadingSubheadingWidget(
+                      heading: AppStrings.exericesMeditationHeading,
+                      subHeading: AppStrings.exericesMeditationSubHeading,
+                    ),
+                    SizedBox(height: height * 0.03),
+                    // If loading
+                    if (controller.isLoading) ...[
+                      ListView.builder(
+                        shrinkWrap: true,
+                        physics: const NeverScrollableScrollPhysics(),
+                        itemCount: 4,
+                        itemBuilder: (context, index) {
+                          return const FitnessCategoriesShimmerCard();
+                        },
+                      ),
+                    ]
+                    // If Error
+                    else if (controller.errorMessage != "") ...[
+                      ErrorDisplay(
+                        onTap: () => controller.fetchCategories(context),
+                        errorMessage: controller.errorMessage,
+                        boxHeight: height * 0.55,
+                      ),
+                    ]
+                    // If No Data found
+                    else if (controller.categories.isEmpty) ...[
+                      WarningDisplay(boxHeight: height * 0.5),
+                      SizedBox(height: height * 0.2),
+                    ]
+                    // If Data
+                    else
+                      ListView.builder(
+                        shrinkWrap: true,
+                        physics: const NeverScrollableScrollPhysics(),
+                        itemCount: controller.categories.length,
+                        itemBuilder: (context, index) {
+                          final category = controller.categories[index];
+                          return buildSections(
+                            context,
+                            // AppStrings.fitzone,
+                            category.heading ?? "",
+                            category.subHeading ?? "",
+                            category.image ?? "",
+                            // AppImages.fitZone,
+                            () {
+                              context.push(
+                                AppRoutes.fitnessCategoryScreen,
+                                extra: category.id.toString(),
+                              );
+                            },
+                          );
+                        },
+                      ),
+                  ],
+                ),
+              )),
+        ),
       ),
     );
   }

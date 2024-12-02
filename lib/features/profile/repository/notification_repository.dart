@@ -15,4 +15,15 @@ class NotificationRepository {
       rethrow;
     }
   }
+
+  Future<ResponseType> fetchNotifications() async {
+    try {
+      return await services.sendHttpRequest(
+        url: AppUrls.fetchNotifications,
+        method: HttpMethod.get,
+      );
+    } catch (e) {
+      rethrow;
+    }
+  }
 }

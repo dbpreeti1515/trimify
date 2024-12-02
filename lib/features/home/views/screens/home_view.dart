@@ -1,15 +1,12 @@
-import 'package:desa/features/authentication/controllers/auth_controller.dart';
 import 'package:desa/features/home/controllers/home_controller.dart';
 import 'package:desa/features/home/views/widgets/Info_card.dart';
 import 'package:desa/features/home/views/widgets/custome_listTile.dart';
 import 'package:desa/features/home/views/widgets/dietSummeryList.dart';
 import 'package:desa/features/home/views/widgets/home_appbar.dart';
+import 'package:desa/features/home/views/widgets/home_quotes_section.dart';
 import 'package:desa/features/home/views/widgets/home_water_section.dart';
-import 'package:desa/features/home/views/widgets/water_intake_circle.dart';
-import 'package:desa/features/static/bottomNavigationBar/controllers/bottom_navigation_bar_controller.dart';
 import 'package:desa/utils/components/buttons/customeElevatedButton.dart';
 import 'package:desa/utils/components/container/customeContiner.dart';
-import 'package:desa/utils/components/image/app_cache_image.dart';
 import 'package:desa/utils/components/text/app_text.dart';
 import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
@@ -17,14 +14,11 @@ import 'package:desa/utils/constants/app_strings.dart';
 import 'package:desa/utils/constants/app_svg.dart';
 import 'package:desa/utils/routes/app_pages.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:google_fonts/google_fonts.dart';
-import '../widgets/LinearProgressIndicator.dart';
 
 class HomeView extends StatelessWidget {
-  HomeView({super.key});
+  const HomeView({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -46,7 +40,8 @@ class HomeView extends StatelessWidget {
         ),
         physics: const BouncingScrollPhysics(),
         children: [
-          _buildMotivationCard(width, height),
+          const HomeQuotesSection(),
+          // _buildMotivationCard(width, height),
           spacer,
           _buildDietSummaryCard(width, height, context),
           spacer,
@@ -60,130 +55,6 @@ class HomeView extends StatelessWidget {
           _buildDiscoverMoreCard(width, height),
           spacer,
         ],
-      ),
-    );
-  }
-
-  // AppBar _buildAppBar(double width, double height, BuildContext context) {
-  //   final authController = AuthController.instance;
-  //   final userFirstName = authController.user.name?.split(" ")[0].toUpperCase();
-  //   return AppBar(
-  //     elevation: 3,
-  //     backgroundColor: Colors.white,
-  //     surfaceTintColor: AppColor.appBackgroundColor,
-  //     shadowColor: Colors.grey.withOpacity(0.2),
-  //     automaticallyImplyLeading: false,
-  //     title: InkWell(
-  //       onTap: () {
-  //         Get.find<BottomNavigationBarController>().selectedIndex.value = 4;
-  //       },
-  //       child: Column(
-  //         crossAxisAlignment: CrossAxisAlignment.start,
-  //         children: [
-  //           MySofiaSansText(
-  //             text: "HELLO  ${userFirstName ?? ""}",
-  //             fontSize: AppSizer.fontSize17,
-  //             height: height * 0.001,
-  //             fontWeight: FontWeight.w800,
-  //           ),
-  //           SizedBox(height: AppSizer.height * 0.005),
-  //           MyManropeText(
-  //             text: AppStrings.greeting,
-  //             color: AppColor.greyTextColor,
-  //             fontWeight: FontWeight.w600,
-  //             fontSize: AppSizer.fontSize12,
-  //           ),
-  //         ],
-  //       ),
-  //     ),
-  //     //   leadingWidth: width * 0.155,
-  //     toolbarHeight: AppSizer.appBarHeight,
-  //     leading: InkWell(
-  //       onTap: () {
-  //         Get.find<BottomNavigationBarController>().selectedIndex.value = 4;
-  //       },
-  //       child: Padding(
-  //         padding: const EdgeInsets.only(left: 10, top: 10, bottom: 10),
-  //         child: Center(
-  //             child: AppCacheImage(
-  //           image: authController.user.profileImage ?? "",
-  //           isCircular: true,
-  //           isNetworkImage: true,
-  //           errorWidget: SvgPicture.asset(
-  //             AppSvg.profileIcon,
-  //             fit: BoxFit.contain,
-  //           ),
-  //         )),
-  //       ),
-  //     ),
-  //     actions: [
-  //       IconButton(
-  //         onPressed: () {
-  //           context.push(AppRoutes.NOTIFICATION_SCREEN);
-  //         },
-  //         icon: SvgPicture.asset(AppSvg.notificationIcon),
-  //       ),
-  //       SizedBox(width: width * 0.015),
-  //     ],
-  //   );
-  // }
-
-  Widget _buildMotivationCard(double width, double height) {
-    return Center(
-      child: CustomContainer(
-        color: AppColor.cardBackGroundBlueColor,
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            SizedBox(
-              width: width * 0.55,
-              child: Stack(
-                children: [
-                  Padding(
-                    padding:
-                        EdgeInsets.only(top: height * 0.04, left: width * 0.06),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          AppStrings.motivationTitle,
-                          style: GoogleFonts.damion(
-                            fontSize: width * 0.055,
-                            fontWeight: FontWeight.w500,
-                            fontStyle: FontStyle.normal,
-                            color: AppColor.primaryColor1,
-                          ),
-                          textAlign: TextAlign.start,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                        SizedBox(height: height * 0.015),
-                        MyManropeText(
-                          text: AppStrings.motivationText,
-                          color: AppColor.darkGreyColor,
-                          fontSize: AppSizer.fontSize15,
-                          fontWeight: FontWeight.w600,
-                        )
-                      ],
-                    ),
-                  ),
-                  Padding(
-                    padding: EdgeInsets.symmetric(
-                      vertical: height * 0.03,
-                      horizontal: width * 0.02,
-                    ),
-                    child: SvgPicture.asset(AppSvg.tuneIcon),
-                  ),
-                ],
-              ),
-            ),
-            Image.asset(
-              AppSvg.homeBanner1,
-              height: height * 0.21,
-              fit: BoxFit.fill,
-            ),
-          ],
-        ),
       ),
     );
   }
@@ -215,63 +86,6 @@ class HomeView extends StatelessWidget {
             ),
             SizedBox(height: height * 0.03),
             DietSummaryList(),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildWaterMonitorCard(
-    double width,
-    double height,
-    BuildContext context,
-  ) {
-    final controller = HomeController.instance;
-    return CustomContainer(
-      color: AppColor.cardBackGroundBlueColor,
-      child: Padding(
-        padding: EdgeInsets.symmetric(
-          horizontal: width * 0.04,
-          vertical: height * 0.02,
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            _buildSectionHeader(
-              AppStrings.waterMonitorTitle,
-              AppStrings.viewReport,
-              width,
-              () {
-                context.push(AppRoutes.waterMonitorScreen);
-              },
-            ),
-            SizedBox(height: height * 0.007),
-            SizedBox(
-              width: width * 0.8,
-              child: MyManropeText(
-                text: AppStrings.waterMonitorSubtitle,
-                color: AppColor.greyTextColor,
-                fontSize: AppSizer.fontSize13,
-              ),
-            ),
-            SizedBox(height: height * 0.03),
-            Obx(() => Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children:
-                      List.generate(controller.waterAmounts.length, (index) {
-                    return GestureDetector(
-                      onTap: () => controller.updateSelectedIndex(index),
-                      child: WaterIntakeCircle(
-                        waterAmount: controller.waterAmounts[index],
-                        isSelected: controller.selectedIndex.value == index,
-                      ),
-                    );
-                  }),
-                )),
-            SizedBox(height: height * 0.03),
-            const LinearProgressExample(),
-            SizedBox(height: height * 0.03),
-            _buildRecordWaterButton(width),
           ],
         ),
       ),
@@ -440,33 +254,6 @@ class HomeView extends StatelessWidget {
           ),
         ),
       ],
-    );
-  }
-
-  Widget _buildRecordWaterButton(double width) {
-    final controller = HomeController.instance;
-    return Obx(
-      () => Row(
-        mainAxisAlignment: MainAxisAlignment.end,
-        children: [
-          CustomeButton(
-            text: AppStrings.recordWaterButtonText.toUpperCase(),
-            colour: controller.selectedIndex.value == -1
-                ? AppColor.primaryColor4
-                : null,
-            textColour: controller.selectedIndex.value == -1
-                ? AppColor.primaryColor1
-                : null,
-            onPressed: () {},
-            horizontalPadding: width * 0.035,
-            verticalPadding: AppSizer.height * 0.001,
-            transparent: controller.selectedIndex.value != -1,
-            borderRadius: width * 0.012,
-            borderWidth: width * 0.002,
-            textSize: AppSizer.fontSize10,
-          ),
-        ],
-      ),
     );
   }
 

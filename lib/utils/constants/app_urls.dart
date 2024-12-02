@@ -41,16 +41,24 @@ class AppUrls {
   // -- nutrition
   static Uri getNutationAllPrograms = setUrls("/api/programs");
   static Uri getNutritionProgram = setUrls("/api/program-details/");
-  static Uri getApproveFood = setUrls("/api/approved-foods/");
+  static Uri getApproveNonApproveFood = setUrls("/api/all-foods");
   static Uri getNonApproveFood = setUrls("/api/non-approved-foods/");
   static Uri getDietMealPlanData = setUrls("/api/diet-plan-weeks/");
   static Uri getWeakDietMealData = setUrls("/api/diet-plan-days/");
   static Uri getFoodListPlanData = setUrls("/api/diet-plan-meals/");
   static Uri searchMealFromNutration = setUrls("/api/meal_search");
+  static Uri getFoodDetailData = setUrls("/api/chart/");
+  static Uri getRecipesFoodDetail = setUrls("/api/meal/");
 
   // -- Profile
   static Uri getFAQ = setUrls("/api/faqs");
   static Uri getPages = setUrls("/api/pages");
+
+  // nutrition_diary
+  static Uri searchMealFromProgress = setUrls("/api/meal-search");
+  static Uri getConsumedMeal = setUrls("/api/consumed-foods");
+  static Uri addMeal = setUrls("/api/add-consumed-foods");
+  static Uri getDietSummaryData = setUrls("/api/diet-summary");
 
   // -- Water
   static Uri waterGoal = setUrls("/api/water-goal");

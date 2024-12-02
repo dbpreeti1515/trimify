@@ -12,6 +12,7 @@ import 'package:get/get.dart';
 
 class IntroductionScreen extends StatefulWidget {
   final String id;
+
   const IntroductionScreen({super.key, required this.id});
 
   @override
@@ -20,6 +21,7 @@ class IntroductionScreen extends StatefulWidget {
 
 class _IntroductionScreenState extends State<IntroductionScreen> {
   late IntroductionController controller;
+
   @override
   void initState() {
     controller = Get.put(IntroductionController());

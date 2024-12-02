@@ -1,4 +1,5 @@
 import 'package:desa/features/fitness/view/screens/fitness_categories_screen.dart';
+import 'package:desa/features/home/views/home_view.dart';
 import 'package:desa/features/home/views/screens/home_view.dart';
 import 'package:desa/features/nutrition/view/nutrition_screen.dart';
 import 'package:desa/features/profile/view/profile_screen.dart';

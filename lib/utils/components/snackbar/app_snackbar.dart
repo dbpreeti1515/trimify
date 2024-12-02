@@ -6,13 +6,11 @@ import 'package:desa/utils/helper/debouncing.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 
 final AppDebouncer _debouncer = AppDebouncer(milliseconds: 500);
 
 class AppSnackBar {
-  // static hideSnackBar() =>
-  //     ScaffoldMessenger.of(Get.context!).hideCurrentSnackBar();
-
   static customToast(BuildContext context, {required message}) {
     _debouncer.run(() {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -146,7 +144,8 @@ class AppSnackBar {
           ),
         ],
       ),
-      backgroundColor: Colors.white, // White background
+      backgroundColor: Colors.white,
+      // White background
       duration: const Duration(seconds: 3),
       behavior: SnackBarBehavior.floating,
       shape: RoundedRectangleBorder(
@@ -221,7 +220,8 @@ class AppSnackBar {
           ),
         ],
       ),
-      backgroundColor: Colors.white, // White background
+      backgroundColor: Colors.white,
+      // White background
       duration: const Duration(seconds: 3),
       behavior: SnackBarBehavior.floating,
       shape: RoundedRectangleBorder(
@@ -353,11 +353,16 @@ class AppSnackBar {
     final snackBar = SnackBar(
       content: IntrinsicHeight(
         child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
             // Leading Colored Bar
             Container(
               width: width * 0.028,
+              constraints: BoxConstraints(
+                minHeight: AppSizer.height *
+                    0.08, // Set your minimum height here (e.g., 50)
+              ),
               decoration: BoxDecoration(
                 borderRadius: const BorderRadius.only(
                   bottomLeft: Radius.circular(16),
@@ -382,6 +387,7 @@ class AppSnackBar {
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     // Title
                     MyManropeText(
@@ -419,6 +425,20 @@ class AppSnackBar {
 
     _debouncer.run(() {
       ScaffoldMessenger.of(context).showSnackBar(snackBar);
+    });
+  }
+
+  static void showToast(
+      {String message = 'Some thing went wrong. Please try again later.'}) {
+    _debouncer.run(() {
+      Fluttertoast.showToast(
+          msg: message,
+          toastLength: Toast.LENGTH_SHORT,
+          gravity: ToastGravity.BOTTOM,
+          timeInSecForIosWeb: 1,
+          backgroundColor: Colors.grey.shade900,
+          textColor: Colors.white,
+          fontSize: Get.width * 0.03);
     });
   }
 }

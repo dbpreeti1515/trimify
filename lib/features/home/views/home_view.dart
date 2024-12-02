@@ -39,8 +39,13 @@
 //     controller.fetchBlogsCategoryList();
 //     return Scaffold(
 //       appBar: _buildAppBar(width, height, context),
+//       appBar: _buildAppBar(width, height, context),
 //       body: ListView(
 //         padding: EdgeInsets.symmetric(
+//           vertical: height * 0.02,
+//           horizontal: AppSizer.horizontal15,
+//         ),
+//         physics: const BouncingScrollPhysics(),
 //           vertical: height * 0.02,
 //           horizontal: AppSizer.horizontal15,
 //         ),
@@ -66,10 +71,33 @@
 //   AppBar _buildAppBar(double width, double height, BuildContext context) {
 //     return AppBar(
 //       elevation: 3,
+//       elevation: 3,
 //       backgroundColor: Colors.white,
 //       surfaceTintColor: AppColor.appBackgroundColor,
 //       shadowColor: Colors.grey.withOpacity(0.2),
 //       automaticallyImplyLeading: false,
+//       title: InkWell(
+//         onTap: () {
+//           Get.find<BottomNavigationBarController>().selectedIndex.value = 4;
+//         },
+//         child: Column(
+//           crossAxisAlignment: CrossAxisAlignment.start,
+//           children: [
+//             MySofiaSansText(
+//               text: AppStrings.helloText.toUpperCase(),
+//               fontSize: AppSizer.fontSize17,
+//               height: height * 0.001,
+//               fontWeight: FontWeight.w800,
+//             ),
+//             SizedBox(height: AppSizer.height * 0.005),
+//             MyManropeText(
+//               text: AppStrings.greeting,
+//               color: AppColor.greyTextColor,
+//               fontWeight: FontWeight.w600,
+//               fontSize: AppSizer.fontSize12,
+//             ),
+//           ],
+//         ),
 //       title: InkWell(
 //         onTap: () {
 //           Get.find<BottomNavigationBarController>().selectedIndex.value = 4;
@@ -105,10 +133,26 @@
 //             AppSvg.profileIcon,
 //             fit: BoxFit.contain,
 //           ),
+//       leadingWidth: width * 0.155,
+//       toolbarHeight: AppSizer.appBarHeight,
+//       leading: InkWell(
+//         onTap: () {
+//           Get.find<BottomNavigationBarController>().selectedIndex.value = 4;
+//         },
+//         child: Padding(
+//           padding: EdgeInsets.only(left: width * 0.045),
+//           child: SvgPicture.asset(
+//             AppSvg.profileIcon,
+//             fit: BoxFit.contain,
+//           ),
 //         ),
 //       ),
 //       actions: [
 //         IconButton(
+//           onPressed: () {
+//             context.push(AppRoutes.NOTIFICATION_SCREEN);
+//           },
+//           icon: SvgPicture.asset(AppSvg.notificationIcon),
 //           onPressed: () {
 //             context.push(AppRoutes.NOTIFICATION_SCREEN);
 //           },
@@ -166,9 +210,48 @@
 //                     child: SvgPicture.asset(AppSvg.tuneIcon),
 //                   ),
 //                 ],
+//               width: width * 0.55,
+//               child: Stack(
+//                 children: [
+//                   Padding(
+//                     padding:
+//                         EdgeInsets.only(top: height * 0.04, left: width * 0.06),
+//                     child: Column(
+//                       crossAxisAlignment: CrossAxisAlignment.start,
+//                       children: [
+//                         Text(
+//                           AppStrings.motivationTitle,
+//                           style: GoogleFonts.damion(
+//                             fontSize: width * 0.055,
+//                             fontWeight: FontWeight.w500,
+//                             fontStyle: FontStyle.normal,
+//                             color: AppColor.primaryColor1,
+//                           ),
+//                           textAlign: TextAlign.start,
+//                           overflow: TextOverflow.ellipsis,
+//                         ),
+//                         SizedBox(height: height * 0.015),
+//                         MyManropeText(
+//                           text: AppStrings.motivationText,
+//                           color: AppColor.darkGreyColor,
+//                           fontSize: AppSizer.fontSize15,
+//                           fontWeight: FontWeight.w600,
+//                         )
+//                       ],
+//                     ),
+//                   ),
+//                   Padding(
+//                     padding: EdgeInsets.symmetric(
+//                       vertical: height * 0.03,
+//                       horizontal: width * 0.02,
+//                     ),
+//                     child: SvgPicture.asset(AppSvg.tuneIcon),
+//                   ),
+//                 ],
 //               ),
 //             ),
 //             Image.asset(
+//               AppSvg.homeBanner1,
 //               AppSvg.homeBanner1,
 //               height: height * 0.21,
 //               fit: BoxFit.fill,
@@ -187,6 +270,10 @@
 //           horizontal: width * 0.04,
 //           vertical: height * 0.02,
 //         ),
+//         padding: EdgeInsets.symmetric(
+//           horizontal: width * 0.04,
+//           vertical: height * 0.02,
+//         ),
 //         child: Column(
 //           crossAxisAlignment: CrossAxisAlignment.start,
 //           children: [
@@ -199,7 +286,17 @@
 //               },
 //             ),
 //             SizedBox(height: height * 0.007),
+//             _buildSectionHeader(
+//               AppStrings.dietSummaryTitle,
+//               AppStrings.viewReport,
+//               width,
+//               () {
+//                 context.push(AppRoutes.myNutritionDiaryScreen);
+//               },
+//             ),
+//             SizedBox(height: height * 0.007),
 //             MyManropeText(
+//               text: AppStrings.dietSummarySubtitle,
 //               text: AppStrings.dietSummarySubtitle,
 //               color: AppColor.greyTextColor,
 //               fontSize: AppSizer.fontSize13,
@@ -482,7 +579,12 @@
 //           mainAxisAlignment: MainAxisAlignment.spaceBetween,
 //           children: [
 //             _buildCalmCornerDetails(width, height, context),
+//             _buildCalmCornerDetails(width, height, context),
 //             Image.asset(
+//               AppSvg.homeBanner2,
+//               width: width * 0.48,
+//               // height: height * 0.185,
+//               fit: BoxFit.cover,
 //               AppSvg.homeBanner2,
 //               width: width * 0.48,
 //               // height: height * 0.185,
@@ -499,21 +601,27 @@
 //       child: Padding(
 //         padding: EdgeInsets.symmetric(
 //             horizontal: width * 0.04, vertical: height * 0.02),
+//         padding: EdgeInsets.symmetric(
+//             horizontal: width * 0.04, vertical: height * 0.02),
 //         child: Column(
 //           crossAxisAlignment: CrossAxisAlignment.start,
 //           children: [
 //             MyManropeText(
 //               text: AppStrings.discoverMoreTitle,
+//               text: AppStrings.discoverMoreTitle,
 //               fontWeight: FontWeight.w800,
 //               fontSize: AppSizer.fontSize18,
 //             ),
 //             SizedBox(height: height * 0.005),
+//             SizedBox(height: height * 0.005),
 //             MyManropeText(
+//               text: AppStrings.discoverMoreSubtitle,
 //               text: AppStrings.discoverMoreSubtitle,
 //               color: AppColor.greyTextColor,
 //               fontSize: AppSizer.fontSize13,
 //             ),
 //             SizedBox(height: height * 0.03),
+//             _buildGridInfoCards(width, height, controller),
 //             _buildGridInfoCards(width, height, controller),
 //           ],
 //         ),
@@ -607,24 +715,34 @@
 //         horizontal: width * 0.045,
 //         vertical: height * 0.015,
 //       ),
+//       padding: EdgeInsets.symmetric(
+//         horizontal: width * 0.045,
+//         vertical: height * 0.015,
+//       ),
 //       child: SizedBox(
+//         width: width * 0.35,
 //         width: width * 0.35,
 //         child: Column(
 //           crossAxisAlignment: CrossAxisAlignment.start,
 //           children: [
 //             MyManropeText(
 //               text: AppStrings.calmCornerTitle,
+//               text: AppStrings.calmCornerTitle,
 //               fontWeight: FontWeight.w900,
 //               fontSize: AppSizer.fontSize16,
 //             ),
 //             SizedBox(height: height * 0.007),
+//             SizedBox(height: height * 0.007),
 //             const MyManropeText(
+//               text: AppStrings.calmCornerSubtitle,
 //               text: AppStrings.calmCornerSubtitle,
 //               fontWeight: FontWeight.w600,
 //               color: AppColor.greyTextColor,
 //             ),
 //             SizedBox(height: height * 0.014),
+//             SizedBox(height: height * 0.014),
 //             const MyManropeText(
+//               text: AppStrings.calmCornerSessions,
 //               text: AppStrings.calmCornerSessions,
 //               color: AppColor.primaryColor2,
 //             ),

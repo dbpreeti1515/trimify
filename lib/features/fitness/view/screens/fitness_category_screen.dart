@@ -75,6 +75,7 @@ class _FitnessCategoryScreenState extends State<FitnessCategoryScreen> {
                   fontWeight: FontWeight.w800,
                 ),
                 SizedBox(height: height * 0.01),
+
                 MyManropeText(
                   text: controller.category.categorySubHeading ?? "",
                   //    text: AppStrings.fitzoneTitle,

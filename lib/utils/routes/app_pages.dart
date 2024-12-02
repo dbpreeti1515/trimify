@@ -1,4 +1,4 @@
-import 'package:desa/features/home/views/single_blog_by_id_screen.dart';
+import 'package:desa/features/home/views/screens/single_blog_by_id_screen.dart';
 import 'package:desa/features/profile/view/about_app.dart';
 import 'package:desa/features/static/bottomNavigationBar/views/bottom_navigation_bar_view.dart';
 
@@ -9,7 +9,6 @@ import 'package:desa/features/fitness/view/screens/fitness_session_screen.dart';
 import 'package:desa/features/fitness/view/screens/fitness_sessions_screen.dart';
 import 'package:desa/features/home/views/screens/discover_more_screen.dart';
 import 'package:desa/features/home/views/screens/notification_screen.dart';
-import 'package:desa/features/home/views/screens/nutrition_insights_detail_screen.dart';
 import 'package:desa/features/profile/view/FAQ_screen.dart';
 import 'package:desa/features/profile/view/change_password_screen.dart';
 import 'package:desa/features/profile/view/help_&_support_screen.dart';
@@ -20,16 +19,14 @@ import 'package:desa/features/progress/view/screens/my_nutrition_diary_screen.da
 import 'package:desa/features/progress/view/screens/progress_categories_screen.dart';
 import 'package:desa/features/water/view/screens/water_monitor_screen.dart';
 
-import 'package:desa/features/nutrition/view/approve_food_Screen.dart';
+import 'package:desa/features/nutrition/view/approve_non_approve_food_Screen.dart';
 import 'package:desa/features/nutrition/view/day_diet_meal_plan_screen.dart';
 import 'package:desa/features/nutrition/view/diet_meal_plan_and_recipes.dart';
 import 'package:desa/features/nutrition/view/food_detail_screen.dart';
 import 'package:desa/features/nutrition/view/food_list_plan_screen.dart';
 import 'package:desa/features/nutrition/view/food_recipes_detail_screen.dart';
-import 'package:desa/features/nutrition/view/non_aprove_food.dart';
 import 'package:desa/features/nutrition/view/nutrition_program_screen.dart';
 import 'package:desa/features/nutrition/view/weak_diet_meal_plan_screen.dart';
-import 'package:desa/features/static/bottomNavigationBar/views/bottom_navigation_bar_view.dart';
 import 'package:flutter/material.dart';
 
 import 'package:go_router/go_router.dart';
@@ -66,29 +63,29 @@ class AppGoRouter {
       //     AppRoutes.NUTRITION_PROGRAM_SCREEN, const NutritionProgramScreen()),
       // _createRoute(AppRoutes.APPROVE_FOOD_SCREEN, const ApproveFoodScreen()),
       GoRoute(
-        path: AppRoutes.APPROVE_FOOD_SCREEN,
+        path: AppRoutes.APPROVE_NON_APPROVE_FOOD_SCREEN,
         pageBuilder: (context, state) {
           final extra = state.extra as Map<String, dynamic>? ?? {};
-          final id = extra['id'] as String? ?? 'Unknown ID'; // Retrieve the id
+          final isApproved = extra['isApproved'] as bool? ?? true;
           return _buildTransitionPage(
             context,
             state,
-            ApproveFoodScreen(id: id), // Pass the id to DiscoverMoreScreen
+            ApproveNonApproveFoodScreen(isApprove: isApproved), // Pass the id to DiscoverMoreScreen
           );
         },
       ),
-      GoRoute(
-        path: AppRoutes.NON_APPROVE_FOOD_SCREEN,
-        pageBuilder: (context, state) {
-          final extra = state.extra as Map<String, dynamic>? ?? {};
-          final id = extra['id'] as String? ?? 'Unknown ID'; // Retrieve the id
-          return _buildTransitionPage(
-            context,
-            state,
-            NonApproveFoodScreen(id: id), // Pass the id to DiscoverMoreScreen
-          );
-        },
-      ),
+      // GoRoute(
+      //   path: AppRoutes.NON_APPROVE_FOOD_SCREEN,
+      //   pageBuilder: (context, state) {
+      //     final extra = state.extra as Map<String, dynamic>? ?? {};
+      //     final id = extra['id'] as String? ?? 'Unknown ID'; // Retrieve the id
+      //     return _buildTransitionPage(
+      //       context,
+      //       state,
+      //       NonApproveFoodScreen(id: id), // Pass the id to DiscoverMoreScreen
+      //     );
+      //   },
+      // ),
       // _createRoute(AppRoutes.NON_APPROVE_FOOD_SCREEN, const NonApproveFoodScreen()),
       GoRoute(
         path: AppRoutes.FOOD_DETAIL_SCREEN,
@@ -185,8 +182,20 @@ class AppGoRouter {
           );
         },
       ),
-      _createRoute(AppRoutes.FOOD_RECIPES_DETAIL_SCREEN,
-          const FoodRecipesDetailScreen()),
+      GoRoute(
+        path: AppRoutes.FOOD_RECIPES_DETAIL_SCREEN,
+        pageBuilder: (context, state) {
+          final extra = state.extra as Map<String, dynamic>? ?? {};
+          final id = extra['id'] as String? ?? 'Unknown ID'; // Retrieve the id
+          return _buildTransitionPage(
+            context,
+            state,
+            FoodRecipesDetailScreen(id: id), // Pass the id to DiscoverMoreScreen
+          );
+        },
+      ),
+      // _createRoute(AppRoutes.FOOD_RECIPES_DETAIL_SCREEN,
+      //     const FoodRecipesDetailScreen()),
       _createRoute(
           AppRoutes.CHANGE_PASSWORD_SCREEN, const ChangePasswordScreen()),
       _createRoute(AppRoutes.NOTIFICATION_SETTING_SCREEN,

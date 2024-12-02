@@ -1,11 +1,11 @@
-class ApproveFoodModel {
+class ApproveNonApproveFoodModel {
   String? status;
   String? message;
   List<Data>? data;
 
-  ApproveFoodModel({this.status, this.message, this.data});
+  ApproveNonApproveFoodModel({this.status, this.message, this.data});
 
-  ApproveFoodModel.fromJson(Map<String, dynamic> json) {
+  ApproveNonApproveFoodModel.fromJson(Map<String, dynamic> json) {
     status = json['status'];
     message = json['message'];
     if (json['data'] != null) {

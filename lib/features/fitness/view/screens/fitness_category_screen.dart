@@ -1,6 +1,7 @@
 import 'package:desa/features/fitness/controllers/fitness_category_controller.dart';
 import 'package:desa/features/fitness/controllers/fitness_categories_controller.dart';
 import 'package:desa/utils/components/background/custom_background_widget.dart';
+import 'package:desa/utils/components/error_display/erroe_dispaly.dart';
 import 'package:desa/utils/components/snackbar/app_snackbar.dart';
 import 'package:desa/utils/components/text/app_text.dart';
 import 'package:desa/utils/constants/app_colors.dart';
@@ -51,12 +52,11 @@ class _FitnessCategoryScreenState extends State<FitnessCategoryScreen> {
           }
           // If error
           else if (controller.errorMessage != "") {
-            return Center(
-                child: MyManropeText(
-              text: controller.errorMessage,
-              fontSize: AppSizer.fontSize16,
-              color: Colors.red,
-            ));
+            return ErrorDisplay(
+              onTap: () => controller.fetchCategory(context, widget.id),
+              errorMessage: controller.errorMessage,
+              boxHeight: height * 0.7,
+            );
           }
           // If No Data -- Managed Under Data
           // if (!controller.isCategoriesLoading &&

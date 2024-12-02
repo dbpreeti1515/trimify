@@ -64,4 +64,26 @@ class Utils {
       return "$remainingMinutes mins";
     }
   }
+
+  /// Converts a string value in milliliters (ml) to liters (L).
+  /// Example: "2500" -> 2.5, "500" -> 0.5
+  static double mlToLiters(int mlValue) {
+    // Convert ml to liters (1 liter = 1000 ml)
+    return mlValue / 1000.0;
+  }
+
+  /// Converts a DateTime object into a string formatted as "h:mm a".
+  /// Example: 5:30 PM, 4:30 AM
+  static String formatTime(DateTime dateTime) {
+    return DateFormat('h:mm a').format(dateTime);
+  }
+
+  // Formate Progress
+  static String formateProgress(int value) {
+    if (value <= 100) {
+      return value.toString();
+    } else {
+      return "100";
+    }
+  }
 }

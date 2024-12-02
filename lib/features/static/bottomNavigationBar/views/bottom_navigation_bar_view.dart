@@ -34,7 +34,7 @@ class BottomNavigationBarView extends StatelessWidget {
                 blurRadius: 20,
                 spreadRadius: 0.1)
           ]),
-          height: AppRes.height * 0.1,
+          height: AppRes.height * 0.12,
           child: ClipRRect(
             borderRadius: BorderRadius.circular(AppSizer.width * 0.025),
             child: BottomNavigationBar(

@@ -17,6 +17,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shimmer/shimmer.dart';
+
 class MyNutritionDiaryScreen extends StatelessWidget {
   const MyNutritionDiaryScreen({super.key});
   @override
@@ -28,19 +29,30 @@ class MyNutritionDiaryScreen extends StatelessWidget {
       controller.fetchConsumedMealData();
       controller.fetchDietSummaryData();
     });
+
+    // Example refresh function
+    Future<void> refreshData() async {
+      controller.fetchConsumedMealData();
+      controller.fetchDietSummaryData();
+    }
+
     return Obx(
       () => Scaffold(
         appBar: _buildAppBar(context, controller),
         body: SafeArea(
-          child: SingleChildScrollView(
-            physics: _getScrollPhysics(controller),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                _buildHeadingSection(controller),
-                _buildSearchField(controller, width, height),
-                _buildContentSection(controller, width, height),
-              ],
+          child: RefreshIndicator(
+            onRefresh: refreshData,
+            color: AppColor.primaryColor1,
+            child: SingleChildScrollView(
+              physics: _getScrollPhysics(controller),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  _buildHeadingSection(controller),
+                  _buildSearchField(controller, width, height),
+                  _buildContentSection(controller, width, height),
+                ],
+              ),
             ),
           ),
         ),
@@ -64,6 +76,7 @@ class MyNutritionDiaryScreen extends StatelessWidget {
         ? const NeverScrollableScrollPhysics()
         : const BouncingScrollPhysics();
   }
+
   // Heading Section
   Widget _buildHeadingSection(MyNutritionDiaryController controller) {
     return Obx(
@@ -327,7 +340,6 @@ class MyNutritionDiaryScreen extends StatelessWidget {
     double height,
     MyNutritionDiaryController controller,
   ) {
-
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: AppSizer.horizontal15),
       child: Column(

@@ -17,7 +17,7 @@ import 'package:desa/features/profile/view/privacy_policy_screen.dart';
 import 'package:desa/features/profile/view/terms_and_condation_screen.dart';
 import 'package:desa/features/progress/view/screens/my_nutrition_diary_screen.dart';
 import 'package:desa/features/progress/view/screens/progress_categories_screen.dart';
-import 'package:desa/features/progress/view/screens/water_monitor_screen.dart';
+import 'package:desa/features/water/view/screens/water_monitor_screen.dart';
 
 import 'package:desa/features/nutrition/view/approve_non_approve_food_Screen.dart';
 import 'package:desa/features/nutrition/view/day_diet_meal_plan_screen.dart';

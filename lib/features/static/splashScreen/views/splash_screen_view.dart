@@ -8,7 +8,7 @@ import 'package:get/get.dart';
 import '../controllers/splash_screen_controller.dart';
 
 class SplashScreenView extends StatefulWidget {
-  SplashScreenView({super.key});
+  const SplashScreenView({super.key});
 
   @override
   State<SplashScreenView> createState() => _SplashScreenViewState();
@@ -22,7 +22,7 @@ class _SplashScreenViewState extends State<SplashScreenView> {
   }
 
   void startTimer() {
-    Get.put(NetworkManager());
+    Get.put(NetworkManager(context));
     Future.delayed(const Duration(seconds: 2), () {
       final controller = Get.put(AuthController());
       controller.screenRedirect(context);

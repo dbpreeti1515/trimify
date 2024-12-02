@@ -10,12 +10,11 @@ class ErrorDisplay extends StatelessWidget {
   final String errorMessage;
   final double? boxHeight;
 
-  const ErrorDisplay({
-    super.key,
-    required this.onTap,
-    required this.errorMessage,
-    this.boxHeight
-  });
+  const ErrorDisplay(
+      {super.key,
+      required this.onTap,
+      required this.errorMessage,
+      this.boxHeight});
 
   @override
   Widget build(BuildContext context) {
@@ -24,7 +23,7 @@ class ErrorDisplay extends StatelessWidget {
 
     return SizedBox(
       width: width,
-      height: boxHeight?? height * 0.6,
+      height: boxHeight ?? height * 0.6,
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         crossAxisAlignment: CrossAxisAlignment.center,
@@ -41,20 +40,22 @@ class ErrorDisplay extends StatelessWidget {
             fontWeight: FontWeight.w800,
             fontSize: AppSizer.fontSize16,
           ),
-          SizedBox(
-            height: height * 0.005,
-          ),
-          SizedBox(
-            width: width * 0.6,
-            child: MyManropeText(
-              text: errorMessage,
-              textAlign: TextAlign.center,
-              fontSize: AppSizer.fontSize11,
-              fontWeight: FontWeight.w600,
-              color: AppColor.greyTextColor,
-              maxLines: 3,
+          if (errorMessage != "") ...[
+            SizedBox(
+              height: height * 0.005,
             ),
-          ),
+            SizedBox(
+              width: width * 0.6,
+              child: MyManropeText(
+                text: errorMessage,
+                textAlign: TextAlign.center,
+                fontSize: AppSizer.fontSize11,
+                fontWeight: FontWeight.w600,
+                color: AppColor.greyTextColor,
+                maxLines: 3,
+              ),
+            ),
+          ],
           SizedBox(
             height: height * 0.02,
           ),

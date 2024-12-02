@@ -74,8 +74,7 @@ class ImageTitleCard extends StatelessWidget {
     if (Uri.tryParse(svg)?.hasAbsolutePath ?? false) {
       // If the image is a URL, use CustomNetworkImage
       return ClipRRect(
-        borderRadius: BorderRadius.circular(width*0.015),
-
+        borderRadius: BorderRadius.circular(width * 0.015),
         child: CustomNetworkImage(
           imageUrl: svg,
           height: AppSizer.height * 0.032,

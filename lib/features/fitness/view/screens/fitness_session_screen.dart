@@ -1,5 +1,7 @@
 import 'package:desa/features/fitness/controllers/fitness_session_controller.dart';
+import 'package:desa/utils/components/error_display/erroe_dispaly.dart';
 import 'package:desa/utils/components/text/app_text.dart';
+import 'package:desa/utils/components/warning_dispaly.dart';
 import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
 import 'package:desa/utils/constants/app_svg.dart';
@@ -45,39 +47,22 @@ class _FitnessSessionScreenState extends State<FitnessSessionScreen> {
             }
             // If error
             else if (controller.sessionErrorMesssage != "") {
-              return Center(
-                  child: MyManropeText(
-                text: controller.sessionErrorMesssage,
-                fontSize: AppSizer.fontSize16,
-                color: Colors.red,
-              ));
+              return ErrorDisplay(
+                onTap: () => controller.fetchSession(context, widget.id),
+                errorMessage: controller.sessionErrorMesssage,
+                boxHeight: height * 0.7,
+              );
             }
             // If No Data
             else if (controller.session.steps == null ||
                 controller.session.steps?.stepsPrograms == null) {
               return Column(
                 children: [
-                  Stack(
-                    children: [
-                      // -- Dummy Video Player
-                      AspectRatio(
-                        aspectRatio: 16 / 9,
-                        child: Container(
-                          color: AppColor.grey.withOpacity(0.4),
-                          width: width,
-                        ),
-                      ),
-                      // -- Back Button
-                      const VideoPlayerBackButton(),
-                    ],
-                  ),
+                  const VideoPlayerBackButton(),
                   SizedBox(height: height * 0.04),
-                  Center(
-                      child: MyManropeText(
-                    text: "No data found",
-                    fontSize: AppSizer.fontSize16,
-                    color: Colors.red,
-                  )),
+                  WarningDisplay(
+                    boxHeight: height * 0.6,
+                  )
                 ],
               );
             }

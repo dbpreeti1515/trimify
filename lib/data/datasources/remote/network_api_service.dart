@@ -185,7 +185,7 @@ class NetworkApiServices {
           request.headers.addAll(getHeader);
           break;
       }
-// request.headers.log("Header");
+      request.headers.log("Header");
       http.StreamedResponse streamedResponse =
           await request.send().timeout(const Duration(seconds: 30));
       http.Response response = await http.Response.fromStream(streamedResponse);

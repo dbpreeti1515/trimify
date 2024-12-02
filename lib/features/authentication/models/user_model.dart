@@ -44,17 +44,24 @@ class User {
   String? dob;
   String? mobileNumber;
   String? profileImage;
+  bool? notificationStatus;
+  int? subadminId;
+  String? createdAt;
 
-  User(
-      {this.id,
-      this.name,
-      this.email,
-      this.weight,
-      this.height,
-      this.gender,
-      this.dob,
-      this.mobileNumber,
-      this.profileImage});
+  User({
+    this.id,
+    this.name,
+    this.email,
+    this.weight,
+    this.height,
+    this.gender,
+    this.dob,
+    this.mobileNumber,
+    this.profileImage,
+    this.notificationStatus,
+    this.subadminId,
+    this.createdAt,
+  });
 
   User.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -66,6 +73,9 @@ class User {
     dob = json['dob'];
     mobileNumber = json['mobile_number'];
     profileImage = json['profile_image'];
+    notificationStatus = json['notification_status'];
+    subadminId = json['subadmin_id'];
+    createdAt = json['created_date'];
   }
 
   Map<String, dynamic> toJson() {
@@ -79,20 +89,13 @@ class User {
     data['dob'] = dob;
     data['mobile_number'] = mobileNumber;
     data['profile_image'] = profileImage;
+    data['notification_status'] = notificationStatus;
+    data['subadmin_id'] = subadminId;
+    data['created_date'] = createdAt;
     return data;
   }
 
-  static User empty() => User(
-      // id: 0,
-      // name: "",
-      // email: "",
-      // weight: "",
-      // height: "",
-      // gender: "",
-      // dob: "",
-      // mobileNumber: "",
-      // profileImage: "",
-      );
+  static User empty() => User();
 
   @override
   String toString() {

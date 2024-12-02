@@ -1,3 +1,4 @@
+import 'package:desa/features/water/controllers/water_intake_graph_controller.dart';
 import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
 import 'package:fl_chart/fl_chart.dart';
@@ -10,6 +11,12 @@ class WaterSummaryChart extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final width = MediaQuery.sizeOf(context).width;
+    final controller = WaterIntakeGraphController.intance;
+    final chartConfig = controller.waterIntake.chartConfig;
+    final maxY = double.parse(chartConfig!.maxY.toString());
+    final intervalVal = double.parse(chartConfig.interval.toString());
+    final yAxisLabels = generateYAxisLabels(maxY, intervalVal);
+
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 10),
       child: AspectRatio(
@@ -17,33 +24,25 @@ class WaterSummaryChart extends StatelessWidget {
         child: BarChart(
           BarChartData(
             alignment: BarChartAlignment.spaceAround,
-            maxY: 1250,
+            maxY: maxY,
             backgroundColor: AppColor.cardBackGroundBlueColor.withOpacity(0.4),
             barTouchData: BarTouchData(enabled: false),
             titlesData: FlTitlesData(
-              rightTitles: AxisTitles(
-                sideTitles: SideTitles(
-                  showTitles: false,
-                  interval: 250,
-                  getTitlesWidget: (value, meta) {
-                    return Text('${value.toInt()}');
-                  },
-                ),
+              rightTitles: const AxisTitles(
+                sideTitles: SideTitles(showTitles: false),
               ),
               leftTitles: AxisTitles(
                 sideTitles: SideTitles(
                   showTitles: true,
                   reservedSize: width * 0.14,
-                  interval: 250, // Controls spacing between Y-axis labels
+                  interval: intervalVal,
                   getTitlesWidget: (value, meta) {
-                    // Customize Y-axis labels based on the value
-                    if (value == 0) return buildText("0 L");
-                    if (value == 250) return buildText('0.25 L');
-                    if (value == 500) return buildText('0.5 L');
-                    if (value == 750) return buildText('0.75 L');
-                    if (value == 1000) return buildText('1 L');
-                    if (value == 1250) return buildText('1.2 L');
-                    return Container(); // Hide other labels if not needed
+                    final int intValue = value.toInt();
+                    return (intValue % chartConfig.interval! == 0 &&
+                            intValue <= chartConfig.maxY!)
+                        ? buildText(
+                            yAxisLabels[intValue ~/ chartConfig.interval!])
+                        : Container();
                   },
                 ),
               ),
@@ -54,26 +53,18 @@ class WaterSummaryChart extends StatelessWidget {
                 sideTitles: SideTitles(
                   showTitles: true,
                   getTitlesWidget: (value, meta) {
-                    switch (value.toInt()) {
-                      case 0:
-                        return buildBelowText('8 AM');
-                      case 1:
-                        return buildBelowText('12 AM');
-                      case 2:
-                        return buildBelowText('4 AM');
-                      case 3:
-                        return buildBelowText('8 AM');
-                      case 4:
-                        return buildBelowText('12 AM');
-                    }
-                    return buildBelowText('');
+                    final index = value.toInt();
+                    final data = chartConfig.data![index].day!.substring(0, 3);
+                    return index >= 0 && index < chartConfig.data!.length
+                        ? buildBelowText(data)
+                        : Container();
                   },
                 ),
               ),
             ),
-            gridData: const FlGridData(
+            gridData: FlGridData(
               show: true,
-              horizontalInterval: 250,
+              horizontalInterval: intervalVal,
             ),
             borderData: FlBorderData(
               show: true,
@@ -82,13 +73,13 @@ class WaterSummaryChart extends StatelessWidget {
                 color: AppColor.cardBackGroundBlueColor.withOpacity(0.2),
               ),
             ),
-            barGroups: [
-              makeGroupData(0, 150),
-              makeGroupData(1, 500),
-              makeGroupData(2, 700),
-              makeGroupData(3, 1000),
-              makeGroupData(4, 600),
-            ],
+            barGroups: List.generate(
+              chartConfig.data!.length,
+              (index) => makeGroupData(
+                index,
+                double.parse(chartConfig.data![index].totalMl.toString()),
+              ),
+            ),
           ),
         ),
       ),
@@ -135,5 +126,14 @@ class WaterSummaryChart extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  // Helper method to generate Y-axis labels
+  List<String> generateYAxisLabels(double maxY, double interval) {
+    List<String> labels = [];
+    for (double i = 0; i <= maxY; i += interval) {
+      labels.add('${i / 1000} L'); // Convert to "L" format
+    }
+    return labels;
   }
 }

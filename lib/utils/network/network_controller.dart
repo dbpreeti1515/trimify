@@ -10,6 +10,9 @@ import '../components/snackbar/app_snackbar.dart';
 class NetworkManager extends GetxController {
   static NetworkManager get instance => Get.find();
 
+  BuildContext context;
+  NetworkManager(this.context);
+
   final Connectivity _connectivity = Connectivity();
   late StreamSubscription<ConnectivityResult> _connectivitySubscription;
   final Rx<ConnectivityResult> _connectionStatus = ConnectivityResult.none.obs;
@@ -26,10 +29,10 @@ class NetworkManager extends GetxController {
   // Update the connection status based on changes in connectivity and show a relevant popup for no internet connection.
   Future<void> _updateConnectionStatus(ConnectivityResult result) async {
     _connectionStatus.value = result;
-    if (_connectionStatus.value == ConnectivityResult.none) {
-      AppSnackBar.customToastWithIcon(
+    if (result == ConnectivityResult.none) {
+      AppSnackBar.customToast(
+        context,
         message: "You are currently offline.",
-        icon: Icons.wifi_off_outlined,
       );
     }
   }
@@ -40,9 +43,9 @@ class NetworkManager extends GetxController {
     try {
       final result = await _connectivity.checkConnectivity();
       if (result == ConnectivityResult.none) {
-        AppSnackBar.customToastWithIcon(
+        AppSnackBar.customToast(
+          context,
           message: "You are currently offline.",
-          icon: Icons.wifi_off_outlined,
         );
         return false;
       } else {

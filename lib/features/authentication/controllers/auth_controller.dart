@@ -22,8 +22,7 @@ class AuthController extends GetxController {
   final _authRepo = AuthRepo();
   final _user = User.empty().obs;
 
-  final emailController =
-      TextEditingController(text: "user@gmail.com");
+  final emailController = TextEditingController(text: "user@gmail.com");
   final passwordController = TextEditingController(text: "Password@123");
   final formkey = GlobalKey<FormState>();
 
@@ -55,6 +54,10 @@ class AuthController extends GetxController {
     isLogoutLoading.refresh();
   }
 
+  void toggleNotification() {
+    _user.value.notificationStatus = !_user.value.notificationStatus!;
+  }
+
   void onErrorHandler(Object? error, StackTrace stackTrace) {
     ("$error $stackTrace").log("Auth Controller");
   }
@@ -78,10 +81,8 @@ class AuthController extends GetxController {
           context.pushReplacement(AppRoutes.ONBORDING_SCREEN);
         }
       } else {
-        if (context.mounted)
-          context.pushReplacement(AppRoutes.LOGIN_SCREEN);
-          // context.pushReplacement(AppRoutes.BOTTOM_NAVIGATION_BAR);
-
+        if (context.mounted) context.pushReplacement(AppRoutes.LOGIN_SCREEN);
+        // context.pushReplacement(AppRoutes.BOTTOM_NAVIGATION_BAR);
       }
     }
   }
@@ -165,7 +166,7 @@ class AuthController extends GetxController {
       context.loaderOverlay.show();
       await _authRepo.logout(body);
       await prefs.clearAll().then((val) {
-        print("Local Cleared");
+        ("Local Cleared").log("Logut Auth Controller");
       }); // Clear All Local Data
       // -- Remove the Navigation Menu Controller
       // -- Bcause after logout if we again sign it was not having initial values

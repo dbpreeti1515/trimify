@@ -38,7 +38,7 @@ class AppUrls {
   static Uri getSingleBlogById = setUrls("/api/single-blog/");
   static Uri getSessionData = setUrls("/api/fitzone-sessions-dashboard");
 
-  //nutrition
+  // -- nutrition
   static Uri getNutationAllPrograms = setUrls("/api/programs");
   static Uri getNutritionProgram = setUrls("/api/program-details/");
   static Uri getApproveNonApproveFood = setUrls("/api/all-foods");
@@ -50,7 +50,7 @@ class AppUrls {
   static Uri getFoodDetailData = setUrls("/api/chart/");
   static Uri getRecipesFoodDetail = setUrls("/api/meal/");
 
-  //Profile
+  // -- Profile
   static Uri getFAQ = setUrls("/api/faqs");
   static Uri getPages = setUrls("/api/pages");
 
@@ -59,4 +59,17 @@ class AppUrls {
   static Uri getConsumedMeal = setUrls("/api/consumed-foods");
   static Uri addMeal = setUrls("/api/add-consumed-foods");
   static Uri getDietSummaryData = setUrls("/api/diet-summary");
+
+  // -- Water
+  static Uri waterGoal = setUrls("/api/water-goal");
+  static Uri recordWater = setUrls("/api/record-water");
+  static Uri waterIntake = setUrls("/api/water-intake");
+  static Uri waterIntakeGraph = setUrls("/api/water-intake-graph");
+
+  // -- Notification
+  static Uri notificationToggle = setUrls("/api/notification-status");
+  static Uri fetchNotifications = setUrls("/api/notifications");
+
+  // -- Dashboard
+  static Uri getQutos = setUrls("/api/get-quote");
 }

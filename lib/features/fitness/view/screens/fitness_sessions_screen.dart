@@ -2,7 +2,9 @@ import 'package:desa/features/fitness/controllers/fitness_categories_controller.
 import 'package:desa/features/fitness/controllers/fitness_session_controller.dart';
 import 'package:desa/features/fitness/controllers/fitness_sessions_controller.dart';
 import 'package:desa/utils/components/background/custom_background_widget.dart';
+import 'package:desa/utils/components/error_display/erroe_dispaly.dart';
 import 'package:desa/utils/components/text/app_text.dart';
+import 'package:desa/utils/components/warning_dispaly.dart';
 import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
 import 'package:desa/utils/constants/app_svg.dart';
@@ -47,22 +49,16 @@ class _FitnessSessionsScreenState extends State<FitnessSessionsScreen> {
           }
           // If error
           else if (controller.errorMessage != "") {
-            return Center(
-                child: MyManropeText(
-              text: controller.errorMessage,
-              fontSize: AppSizer.fontSize16,
-              color: Colors.red,
-            ));
+            return ErrorDisplay(
+              onTap: () => controller.fetchSessions(context, widget.id),
+              errorMessage: controller.errorMessage,
+              boxHeight: height * 0.7,
+            );
           }
           // If No Data
           else if (controller.sessions.sessions == null ||
               controller.sessions.sessions!.isEmpty) {
-            return Center(
-                child: MyManropeText(
-              text: "No data found",
-              fontSize: AppSizer.fontSize16,
-              color: Colors.red,
-            ));
+            return WarningDisplay(boxHeight: height * 0.7);
           }
           // If Data
           else {

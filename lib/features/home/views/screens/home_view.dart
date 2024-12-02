@@ -40,7 +40,10 @@ class HomeView extends StatelessWidget {
     final spacer = SizedBox(height: height * 0.03);
     controller.fetchBlogsCategoryList();
     return Scaffold(
-      appBar: _buildAppBar(width, height, context),
+      appBar: PreferredSize(
+        preferredSize: Size.fromHeight(AppSizer.appBarHeight),
+        child: const HomeAppBar(),
+      ),
       body: ListView(
         padding: EdgeInsets.symmetric(
           vertical: height * 0.02,
@@ -119,66 +122,6 @@ class HomeView extends StatelessWidget {
         ),
         SizedBox(width: width * 0.015),
       ],
-    );
-  }
-
-  Widget _buildMotivationCard(double width, double height) {
-    return Center(
-      child: CustomContainer(
-        color: AppColor.cardBackGroundBlueColor,
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            SizedBox(
-              width: width * 0.55,
-              child: Stack(
-                children: [
-                  Padding(
-                    padding:
-                        EdgeInsets.only(top: height * 0.04, left: width * 0.06),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          AppStrings.motivationTitle,
-                          style: GoogleFonts.damion(
-                            fontSize: width * 0.055,
-                            fontWeight: FontWeight.w500,
-                            fontStyle: FontStyle.normal,
-                            color: AppColor.primaryColor1,
-                          ),
-                          textAlign: TextAlign.start,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                        SizedBox(height: height * 0.015),
-                        MyManropeText(
-                          text: AppStrings.motivationText,
-                          color: AppColor.darkGreyColor,
-                          fontSize: AppSizer.fontSize15,
-                          fontWeight: FontWeight.w600,
-                        )
-                      ],
-                    ),
-                  ),
-                  Padding(
-                    padding: EdgeInsets.symmetric(
-                      vertical: height * 0.03,
-                      horizontal: width * 0.02,
-                    ),
-                    child: SvgPicture.asset(AppSvg.tuneIcon),
-                  ),
-                ],
-              ),
-            ),
-            Image.asset(
-              AppSvg.homeBanner1,
-              height: height * 0.21,
-              fit: BoxFit.fill,
-            ),
-          ],
-        ),
-      ),
     );
   }
 

@@ -1,9 +1,7 @@
 import 'package:desa/data/datasources/remote/api_call_handler.dart';
 import 'package:desa/features/home/repository/quotes_repository.dart';
-import 'package:desa/features/profile/repository/notification_repository.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:loader_overlay/loader_overlay.dart';
 
 class QuotesController extends GetxController {
   static QuotesController get instance => Get.find();

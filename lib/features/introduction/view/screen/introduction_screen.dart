@@ -2,8 +2,10 @@
 
 import 'package:desa/features/introduction/controllers/introduction_controller.dart';
 import 'package:desa/utils/components/background/custom_background_widget.dart';
+import 'package:desa/utils/components/error_display/erroe_dispaly.dart';
 import 'package:desa/utils/components/image/app_cache_image.dart';
 import 'package:desa/utils/components/text/app_text.dart';
+import 'package:desa/utils/components/warning_dispaly.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
 import 'package:desa/utils/constants/app_svg.dart';
 import 'package:flutter/material.dart';
@@ -54,22 +56,16 @@ class _IntroductionScreenState extends State<IntroductionScreen> {
             }
             // ----  If Error
             else if (controller.errorMessage.value != "") {
-              return Center(
-                  child: MyManropeText(
-                text: controller.errorMessage.value,
-                fontSize: AppSizer.fontSize16,
-                color: Colors.red,
-              ));
+              return ErrorDisplay(
+                onTap: () => controller.fetchIntroduction(context, widget.id),
+                errorMessage: controller.errorMessage.value,
+                boxHeight: height * 0.7,
+              );
             }
             // ----  If No Data Found
             else if (controller.introduction.html == null ||
                 controller.introduction.illustrators == null) {
-              return Center(
-                  child: MyManropeText(
-                text: "No data found",
-                fontSize: AppSizer.fontSize16,
-                color: Colors.red,
-              ));
+              return WarningDisplay(boxHeight: height * 0.7);
             }
             // ----  If Data Found
             else {

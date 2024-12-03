@@ -16,6 +16,18 @@ import '../../../utils/components/snackbar/app_snackbar.dart';
 class AuthController extends GetxController {
   static AuthController get instance => Get.find();
 
+  BuildContext context;
+  AuthController(this.context);
+
+  @override
+  void onInit() {
+    Future.delayed(const Duration(seconds: 2), () {
+      screenRedirect();
+    });
+
+    super.onInit();
+  }
+
   // -- Variables
   final deviceStorage = GetStorage();
   final prefs = UserPreferences();
@@ -68,7 +80,7 @@ class AuthController extends GetxController {
   }
 
   // --------------------- Screen Redirect ------------------------------
-  Future<void> screenRedirect(BuildContext context) async {
+  Future<void> screenRedirect() async {
     final isAuth = await authentication();
     final isFirstTime = await prefs.getIsFirstTime();
     if (isAuth) {

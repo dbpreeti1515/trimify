@@ -23,15 +23,21 @@ class AppSnackBar {
               borderRadius: BorderRadius.circular(8),
             ),
             child: Center(
-              child: Text(
-                message,
-                style: const TextStyle(
-                  color: AppColor.white,
-                  fontWeight: FontWeight.w600,
-                  fontSize: 12,
+                child: MyManropeText(
+              text: message,
+              color: AppColor.white,
+              fontWeight: FontWeight.w700,
+              fontSize: AppSizer.fontSize13,
+            )
+                // Text(
+                //   message,
+                //   style: TextStyle(
+                //     color: AppColor.white,
+                //     fontWeight: FontWeight.w600,
+                //     fontSize: AppSizer.fontSize13,
+                //   ),
+                // ),
                 ),
-              ),
-            ),
           ),
           duration: const Duration(seconds: 3),
           backgroundColor: AppColor.transparent,

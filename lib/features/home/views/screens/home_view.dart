@@ -43,7 +43,7 @@ class HomeView extends StatelessWidget {
       appBar: PreferredSize(
         preferredSize: Size.fromHeight(AppSizer.appBarHeight),
         child: const HomeAppBar(),
-      ),
+    ),
       body: ListView(
         padding: EdgeInsets.symmetric(
           vertical: height * 0.02,

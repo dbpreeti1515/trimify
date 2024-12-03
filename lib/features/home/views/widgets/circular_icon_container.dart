@@ -28,6 +28,7 @@ class CircularIconContainer extends StatelessWidget {
           width: 1.5,
         ),
       ),
+      
       child: Padding(
         padding: EdgeInsets.all(AppSizer.width * 0.02),
         child: CustomNetworkImage(imageUrl: iconPath,)

@@ -131,8 +131,15 @@ class NutritionProgramScreen extends StatelessWidget {
       subHeading: AppStrings.introductionSubheading,
       onTap: () => context.push(
         AppRoutes.introductionScreen,
-        extra: id,
+        extra: {
+          'from': "nutrition",
+          'id': id.toString(),
+        },
       ),
+      //     context.push(
+      //   AppRoutes.introductionScreen,
+      //   extra: id,
+      // ),
       // onTap: () =>
       //     context.push(AppRoutes.introductionScreen, extra: {'id': id}),
     );

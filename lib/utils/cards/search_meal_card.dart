@@ -1,3 +1,4 @@
+import 'package:desa/utils/components/expandableTextWidget/expandableTextWidget.dart';
 import 'package:desa/utils/components/image/custome_network_image.dart';
 import 'package:desa/utils/components/text/app_text.dart';
 import 'package:desa/utils/constants/app_colors.dart';
@@ -83,12 +84,15 @@ class _SearchMealCardState extends State<SearchMealCard> {
                       ),
                     ),
                     SizedBox(width: width * 0.03),
-                    MyManropeText(
-                      text: widget.title,
-                      color: AppColor.primaryColor1,
-                      fontWeight: FontWeight.w900,
-                      fontSize: AppSizer.fontSize14,
-                      maxLines: 1,
+                    SizedBox(
+                      width: width * 0.35,
+                      child: MyManropeText(
+                        text: widget.title,
+                        color: AppColor.primaryColor1,
+                        fontWeight: FontWeight.w900,
+                        fontSize: AppSizer.fontSize14,
+                        maxLines: 1,
+                      ),
                     ),
                     SizedBox(width: width * 0.015),
                     if (widget.onTap != null)
@@ -112,75 +116,96 @@ class _SearchMealCardState extends State<SearchMealCard> {
             ),
           ),
           SizedBox(height: height * 0.02),
-          SizedBox(
-            width: width * 0.8,
-            child: RichText(
-              text: TextSpan(
-                children: [
-                  TextSpan(
-                    text: isExpanded
-                        ? widget.description
-                        : '${widget.description.substring(0, widget.description.length > 120 ? 120 : widget.description.length)}...',
-
-                    // text: isExpanded
-                    //     ? widget.description
-                    //     : '${widget.description.substring(0, 120)}...', // Adjust for your desired cutoff length
-                    style: GoogleFonts.manrope(
-                      color: AppColor.greyTextColor.withOpacity(0.6),
-                      height: width * 0.0042,
-                      fontWeight: FontWeight.w600,
-                      fontSize: AppSizer.fontSize13,
-                    ),
-                  ),
-                  WidgetSpan(
-                    child: GestureDetector(
-                      onTap: () {
-                        setState(() {
-                          isExpanded = !isExpanded;
-                        });
-                      },
-                      child: Padding(
-                        padding: const EdgeInsets.only(left: 4.0, top: 2),
-                        child: Text(
-                          isExpanded ? " Show less" : " View more",
-                          style: GoogleFonts.manrope(
-                            color: AppColor.primaryColor1,
-                            fontWeight: FontWeight.w900,
-                            fontSize: AppSizer.fontSize13,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-              maxLines: isExpanded ? 1000 : 3,
-              overflow: TextOverflow.ellipsis,
-            ),
-          ),
+          ExpandableText(description: widget.description),
+          // SizedBox(
+          //   width: width * 0.8,
+          //   child: RichText(
+          //     text: TextSpan(
+          //       children: [
+          //         TextSpan(
+          //           text: isExpanded
+          //               ? widget.description
+          //               : '${widget.description.substring(0, widget.description.length > 120 ? 120 : widget.description.length)}...',
+          //
+          //           // text: isExpanded
+          //           //     ? widget.description
+          //           //     : '${widget.description.substring(0, 120)}...', // Adjust for your desired cutoff length
+          //           style: GoogleFonts.manrope(
+          //             color: AppColor.greyTextColor.withOpacity(0.6),
+          //             height: width * 0.0042,
+          //             fontWeight: FontWeight.w600,
+          //             fontSize: AppSizer.fontSize13,
+          //           ),
+          //         ),
+          //         WidgetSpan(
+          //           child: GestureDetector(
+          //             onTap: () {
+          //               setState(() {
+          //                 isExpanded = !isExpanded;
+          //               });
+          //             },
+          //             child: Padding(
+          //               padding: const EdgeInsets.only(left: 4.0, top: 2),
+          //               child: Text(
+          //                 isExpanded ? " Show less" : " View more",
+          //                 style: GoogleFonts.manrope(
+          //                   color: AppColor.primaryColor1,
+          //                   fontWeight: FontWeight.w900,
+          //                   fontSize: AppSizer.fontSize13,
+          //                 ),
+          //               ),
+          //             ),
+          //           ),
+          //         ),
+          //       ],
+          //     ),
+          //     maxLines: isExpanded ? 1000 : 3,
+          //     overflow: TextOverflow.ellipsis,
+          //   ),
+          // ),
           SizedBox(height: height * 0.024),
-          // -- Wrap
           Wrap(
             runSpacing: height * .014,
             children: [
+              _buildNutritionInfo(
+                  context, "Protein", widget.protein, AppColor.primaryColor1),
               SizedBox(
-                width: width * 0.28,
-                child: _buildNutritionInfo(
-                    context, "Protein", widget.protein, AppColor.primaryColor1),
+                width: width * 0.02,
               ),
+              _buildNutritionInfo(context, "Fats", widget.fats, AppColor.cardOrange),
               SizedBox(
-                  width: width * 0.26,
-                  child: _buildNutritionInfo(
-                      context, "Fats", widget.fats, AppColor.cardOrange)),
+                width: width * 0.02,
+              ),
+              _buildNutritionInfo(context, "Carbs", widget.carbs, AppColor.cardYellow),
               SizedBox(
-                width: width * 0.26,
-                child: _buildNutritionInfo(
-                    context, "Carbs", widget.carbs, AppColor.cardYellow),
+                width: width * 0.02,
               ),
               _buildNutritionInfo(
                   context, "Calories", widget.calories, AppColor.cardGreen),
             ],
           ),
+          // -- Wrap
+          // Wrap(
+          //   runSpacing: height * .014,
+          //   children: [
+          //     SizedBox(
+          //       width: width * 0.28,
+          //       child: _buildNutritionInfo(
+          //           context, "Protein", widget.protein, AppColor.primaryColor1),
+          //     ),
+          //     SizedBox(
+          //         width: width * 0.26,
+          //         child: _buildNutritionInfo(
+          //             context, "Fats", widget.fats, AppColor.cardOrange)),
+          //     SizedBox(
+          //       width: width * 0.26,
+          //       child: _buildNutritionInfo(
+          //           context, "Carbs", widget.carbs, AppColor.cardYellow),
+          //     ),
+          //     _buildNutritionInfo(
+          //         context, "Calories", widget.calories, AppColor.cardGreen),
+          //   ],
+          // ),
         ],
       ),
     );
@@ -191,6 +216,7 @@ class _SearchMealCardState extends State<SearchMealCard> {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
     return Row(
+      mainAxisSize: MainAxisSize.min,
       children: [
         Container(
           width: width * 0.012,
@@ -211,13 +237,54 @@ class _SearchMealCardState extends State<SearchMealCard> {
           fontSize: AppSizer.fontSize12,
         ),
         SizedBox(width: width * 0.01),
-        MyManropeText(
-          text: value.toString(),
-          color: AppColor.greyTextColor,
-          fontWeight: FontWeight.w500,
-          fontSize: AppSizer.fontSize12,
+        Container(
+          constraints: BoxConstraints(
+              maxWidth: width*0.45
+          ),
+          child: MyManropeText(
+            text: value.toString(),
+            color: AppColor.greyTextColor,
+            fontWeight: FontWeight.w500,
+            fontSize: AppSizer.fontSize12,
+            maxLines: 1,
+          ),
         ),
       ],
     );
   }
+
+  // Widget _buildNutritionInfo(
+  //     BuildContext context, String label, String value, Color color) {
+  //   final height = MediaQuery.sizeOf(context).height;
+  //   final width = MediaQuery.sizeOf(context).width;
+  //   return Row(
+  //     children: [
+  //       Container(
+  //         width: width * 0.012,
+  //         height: height * .025,
+  //         margin: const EdgeInsets.only(right: 6),
+  //         decoration: BoxDecoration(
+  //           color: color,
+  //           borderRadius: const BorderRadius.only(
+  //             topLeft: Radius.circular(100),
+  //             bottomLeft: Radius.circular(100),
+  //           ),
+  //         ),
+  //       ),
+  //       MyManropeText(
+  //         text: "$label:",
+  //         color: AppColor.greyTextColor,
+  //         fontWeight: FontWeight.w800,
+  //         fontSize: AppSizer.fontSize12,
+  //       ),
+  //       SizedBox(width: width * 0.01),
+  //       MyManropeText(
+  //         text: value.toString(),
+  //         color: AppColor.greyTextColor,
+  //         fontWeight: FontWeight.w500,
+  //         fontSize: AppSizer.fontSize12,
+  //       ),
+  //     ],
+  //   );
+  // }
 }

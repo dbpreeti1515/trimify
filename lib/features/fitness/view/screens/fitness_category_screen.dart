@@ -16,6 +16,7 @@ import 'package:go_router/go_router.dart';
 
 class FitnessCategoryScreen extends StatefulWidget {
   final String id;
+
   const FitnessCategoryScreen({
     super.key,
     required this.id,
@@ -27,6 +28,7 @@ class FitnessCategoryScreen extends StatefulWidget {
 
 class _FitnessCategoryScreenState extends State<FitnessCategoryScreen> {
   late FitnessCategoryController controller;
+
   @override
   void initState() {
     controller = Get.put(FitnessCategoryController());
@@ -75,7 +77,6 @@ class _FitnessCategoryScreenState extends State<FitnessCategoryScreen> {
                   fontWeight: FontWeight.w800,
                 ),
                 SizedBox(height: height * 0.01),
-
                 MyManropeText(
                   text: controller.category.categorySubHeading ?? "",
                   //    text: AppStrings.fitzoneTitle,
@@ -93,8 +94,15 @@ class _FitnessCategoryScreenState extends State<FitnessCategoryScreen> {
                       controller.category.introduction?.subHeading ?? "Null",
                   onTap: () => context.push(
                     AppRoutes.introductionScreen,
-                    extra: widget.id,
+                    extra: {
+                      'from': "fitness",
+                      'id': widget.id.toString(),
+                    },
                   ),
+                  //     context.push(
+                  //   AppRoutes.introductionScreen,
+                  //   extra: widget.id,
+                  // ),
                   isDataNull: controller.category.introduction != null,
                 ),
                 SizedBox(height: height * 0.022),

@@ -22,6 +22,7 @@ class InfoCard extends StatelessWidget {
     final height = MediaQuery.of(context).size.height;
 
     return Container(
+      padding: EdgeInsets.symmetric(horizontal: width * 0.02),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(width * 0.025),
         border: Border.all(
@@ -46,7 +47,6 @@ class InfoCard extends StatelessWidget {
               fontWeight: FontWeight.w800,
               maxLines: 1,
             ),
-
             SizedBox(height: height * 0.001),
             SizedBox(
               width: width * 0.35,
@@ -55,7 +55,7 @@ class InfoCard extends StatelessWidget {
                 fontWeight: FontWeight.w600,
                 color: AppColor.greyTextColor,
                 fontSize: AppSizer.fontSize10,
-                maxLines: 3,
+                maxLines: 2,
                 textAlign: TextAlign.center,
               ),
             ),

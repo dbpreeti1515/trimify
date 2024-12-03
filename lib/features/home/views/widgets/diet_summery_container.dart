@@ -55,34 +55,41 @@ class DietSummaryContainer extends StatelessWidget {
         children: [
           Padding(
             padding: EdgeInsets.symmetric(vertical: AppSizer.vertical5),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-              children: [
-                MyManropeText(
-                  text: title,
-                  color: AppColor.greyTextColor,
-                  fontSize: AppSizer.fontSize13,
-                ),
-                MySofiaSansText(
-                  text: mainContent,
-                  color: AppColor.primaryColor1,
-                  fontWeight: FontWeight.w800,
-                  fontSize: AppSizer.fontSize26,
-                ),
-                MyManropeText(
-                  text: "Goals: $subtitle",
-                  color: AppColor.primaryColor2,
-                  fontWeight: FontWeight.w700,
-                  fontSize: AppSizer.fontSize11,
-                ),
-              ],
+            child: Container(
+              width: width * 0.3,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                children: [
+                  MyManropeText(
+                    text: title,
+                    color: AppColor.greyTextColor,
+                    fontSize: AppSizer.fontSize13,
+                    maxLines: 1,
+                  ),
+                  MySofiaSansText(
+                    text: mainContent,
+                    color: AppColor.primaryColor1,
+                    fontWeight: FontWeight.w800,
+                    fontSize: AppSizer.fontSize26,
+                    maxLines: 1,
+                  ),
+                  MyManropeText(
+                    text: "Goals: $subtitle",
+                    color: AppColor.primaryColor2,
+                    fontWeight: FontWeight.w700,
+                    fontSize: AppSizer.fontSize11,
+                    maxLines: 1,
+                  ),
+                ],
+              ),
             ),
           ),
           Container(
             width: width * 0.18,
             margin: EdgeInsets.only(top: height * 0.027),
             child: CircularProgressGauge(
+
               progress: progress, // Pass the progress as a decimal (0.0 to 1.0)
               backgroundColor: AppColor.greyTextColor,
               progressColor: progressColor,

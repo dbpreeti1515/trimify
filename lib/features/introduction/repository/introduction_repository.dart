@@ -18,4 +18,17 @@ class IntroductionRepository {
       rethrow;
     }
   }
+
+  Future<ResponseType> getIntroductionFromNutrition(String id) async {
+    try {
+      return await services.sendHttpRequestTrilok(
+        url: AppUrls.getIntroductionFromNutrition,
+        method: HttpMethod.get,
+        id: id
+      );
+    } catch (e) {
+      throw e;
+    }
+  }
+
 }

@@ -1,6 +1,7 @@
 import 'package:desa/features/home/controllers/discover_more_controller.dart';
 import 'package:desa/utils/components/dateFormater/date_formet.dart';
 import 'package:desa/utils/components/error_display/erroe_dispaly.dart';
+import 'package:desa/utils/components/expandableTextWidget/expandableTextWidget.dart';
 import 'package:desa/utils/components/headings/heading_subheading_widget.dart';
 import 'package:desa/utils/components/image/custome_network_image.dart';
 import 'package:desa/utils/components/text/app_text.dart';
@@ -176,6 +177,7 @@ class DiscoverMoreScreen extends StatelessWidget {
                                     fontSize: AppSizer.width * 0.04,
                                   ),
                                   SizedBox(height: AppSizer.height * 0.003),
+                                  // ExpandableText(description: blog.description??''),
                                   MyManropeText(
                                     text: blog.description ?? '',
                                     fontSize: AppSizer.width * 0.03,

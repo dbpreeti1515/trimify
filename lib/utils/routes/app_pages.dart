@@ -1,5 +1,7 @@
 import 'package:desa/features/home/views/screens/single_blog_by_id_screen.dart';
 import 'package:desa/features/profile/view/about_app.dart';
+import 'package:desa/features/progress/controllers/my_nutrition_diary_controller.dart';
+import 'package:desa/features/progress/view/screens/viewMoreScreen.dart';
 import 'package:desa/features/static/bottomNavigationBar/views/bottom_navigation_bar_view.dart';
 
 import 'package:desa/features/fitness/view/screens/fitness_categories_screen.dart';
@@ -27,6 +29,8 @@ import 'package:desa/features/nutrition/view/food_list_plan_screen.dart';
 import 'package:desa/features/nutrition/view/food_recipes_detail_screen.dart';
 import 'package:desa/features/nutrition/view/nutrition_program_screen.dart';
 import 'package:desa/features/nutrition/view/weak_diet_meal_plan_screen.dart';
+import 'package:desa/utils/components/error_display/erroe_dispaly.dart';
+import 'package:desa/utils/components/warning_dispaly.dart';
 import 'package:flutter/material.dart';
 
 import 'package:go_router/go_router.dart';
@@ -70,7 +74,8 @@ class AppGoRouter {
           return _buildTransitionPage(
             context,
             state,
-            ApproveNonApproveFoodScreen(isApprove: isApproved), // Pass the id to DiscoverMoreScreen
+            ApproveNonApproveFoodScreen(
+                isApprove: isApproved), // Pass the id to DiscoverMoreScreen
           );
         },
       ),
@@ -190,7 +195,8 @@ class AppGoRouter {
           return _buildTransitionPage(
             context,
             state,
-            FoodRecipesDetailScreen(id: id), // Pass the id to DiscoverMoreScreen
+            FoodRecipesDetailScreen(
+                id: id), // Pass the id to DiscoverMoreScreen
           );
         },
       ),
@@ -216,6 +222,34 @@ class AppGoRouter {
             context,
             state,
             DiscoverMoreScreen(id: id), // Pass the id to DiscoverMoreScreen
+          );
+        },
+      ),
+
+      GoRoute(
+        path: AppRoutes.VIEW_MORE_SCREEN,
+        pageBuilder: (context, state) {
+          final extra = state.extra as Map<String, dynamic>? ?? {};
+          final controller = extra['controller']
+              as MyNutritionDiaryController?; // Retrieve the controller directly
+
+          if (controller == null) {
+            // Handle the case where the controller is not passed or null
+            return _buildTransitionPage(
+              context,
+              state,
+              WarningDisplay(
+                  warningMessage:
+                      'Controller not found'), // Or any fallback page
+            );
+          }
+
+          return _buildTransitionPage(
+            context,
+            state,
+            ViewMoreScreen(
+                controller:
+                    controller), // Pass the controller to ViewMoreScreen
           );
         },
       ),
@@ -260,14 +294,31 @@ class AppGoRouter {
       GoRoute(
         path: AppRoutes.introductionScreen,
         pageBuilder: (context, state) {
-          final id = state.extra as String;
+          final extra = state.extra as Map<String, dynamic>? ?? {};
+          final id = extra['id'] as String? ?? 'Unknown ID'; // Retrieve the id
+          final from =
+              extra['from'] as String? ?? 'Unknown from'; // Retrieve the id
           return _buildTransitionPage(
             context,
             state,
-            IntroductionScreen(id: id),
+            IntroductionScreen(
+              id: id,
+              from: from,
+            ), // Pass the id to DiscoverMoreScreen
           );
         },
       ),
+      // GoRoute(
+      //   path: AppRoutes.introductionScreen,
+      //   pageBuilder: (context, state) {
+      //     final id = state.extra as String;
+      //     return _buildTransitionPage(
+      //       context,
+      //       state,
+      //       IntroductionScreen(id: id),
+      //     );
+      //   },
+      // ),
       GoRoute(
         path: AppRoutes.fitnessSessionsScreen,
         pageBuilder: (context, state) {
@@ -320,7 +371,6 @@ class AppGoRouter {
     );
   }
 }
-
 
 // class AppGoRouter {
 //   static GoRouter router = GoRouter(

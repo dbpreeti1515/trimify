@@ -115,6 +115,7 @@ class OnboardingScreenView extends StatelessWidget {
               height: screenHeight * 0.002,
               fontWeight: FontWeight.w700,
               fontSize: screenWidth * 0.035,
+              maxLines: 2,
             ),
             SizedBox(height: screenHeight * 0.018),
             SmoothPageIndicator(

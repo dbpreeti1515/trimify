@@ -64,6 +64,7 @@ class DietSummaryList extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.start,
                       mainAxisSize: MainAxisSize.min,
                       children: [
+
                         DietSummaryContainer(
                           title: summary.title,
                           mainContent: summary.mainContent,

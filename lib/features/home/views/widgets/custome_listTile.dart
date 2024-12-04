@@ -17,29 +17,31 @@ class CustomListTile extends StatelessWidget {
     required this.subtitle,
     required this.onTap,
   });
-
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
     final width = size.width;
-
     return Material(
       color: AppColor.transparent,
       child: InkWell(
         onTap: onTap,
         child: ListTile(
-          contentPadding: EdgeInsets.symmetric(horizontal: width*0.014),
-          leading:CircularIconContainer(iconPath: iconPath,),
+          contentPadding: EdgeInsets.symmetric(horizontal: width * 0.014),
+          leading: CircularIconContainer(
+            iconPath: iconPath,
+          ),
           title: MySofiaSansText(
             text: title,
             color: AppColor.primaryColor2,
             fontSize: AppSizer.fontSize15,
             fontWeight: FontWeight.w800,
+            maxLines: 1,
           ),
           subtitle: MyManropeText(
             text: subtitle,
             color: AppColor.greyTextColor,
             fontSize: AppSizer.fontSize11,
+            maxLines: 2,
           ),
           trailing: Icon(
             Icons.arrow_forward_ios,
@@ -82,4 +84,3 @@ class ActionListTile extends StatelessWidget {
     );
   }
 }
-

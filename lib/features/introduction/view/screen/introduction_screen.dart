@@ -2,8 +2,10 @@
 
 import 'package:desa/features/introduction/controllers/introduction_controller.dart';
 import 'package:desa/utils/components/background/custom_background_widget.dart';
+import 'package:desa/utils/components/error_display/erroe_dispaly.dart';
 import 'package:desa/utils/components/image/app_cache_image.dart';
 import 'package:desa/utils/components/text/app_text.dart';
+import 'package:desa/utils/components/warning_dispaly.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
 import 'package:desa/utils/constants/app_svg.dart';
 import 'package:flutter/material.dart';
@@ -12,8 +14,9 @@ import 'package:get/get.dart';
 
 class IntroductionScreen extends StatefulWidget {
   final String id;
+  final String from;
 
-  const IntroductionScreen({super.key, required this.id});
+  const IntroductionScreen({super.key, required this.id, required this.from});
 
   @override
   State<IntroductionScreen> createState() => _IntroductionScreenState();
@@ -26,9 +29,8 @@ class _IntroductionScreenState extends State<IntroductionScreen> {
   void initState() {
     controller = Get.put(IntroductionController());
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      controller.fetchIntroduction(context, widget.id);
+      controller.fetchIntroduction(context, widget.id, widget.from);
     });
-
     super.initState();
   }
 
@@ -53,23 +55,23 @@ class _IntroductionScreenState extends State<IntroductionScreen> {
               );
             }
             // ----  If Error
-            else if (controller.errorMessage.value != "") {
-              return Center(
-                  child: MyManropeText(
-                text: controller.errorMessage.value,
-                fontSize: AppSizer.fontSize16,
-                color: Colors.red,
-              ));
+            else if (controller.errorMessage.value.isNotEmpty) {
+              print(controller.errorMessage.value);
+              print("###################################");
+              return ErrorDisplay(
+                  boxHeight: height * 0.8,
+                  onTap: () {
+                    controller.fetchIntroduction(
+                        context, widget.id, widget.from);
+                  },
+                  errorMessage: controller.errorMessage.value);
             }
             // ----  If No Data Found
             else if (controller.introduction.html == null ||
                 controller.introduction.illustrators == null) {
-              return Center(
-                  child: MyManropeText(
-                text: "No data found",
-                fontSize: AppSizer.fontSize16,
-                color: Colors.red,
-              ));
+              return WarningDisplay(
+                boxHeight: height * 0.8,
+              );
             }
             // ----  If Data Found
             else {

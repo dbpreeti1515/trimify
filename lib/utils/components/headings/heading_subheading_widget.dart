@@ -1,3 +1,4 @@
+import 'package:desa/utils/components/expandableTextWidget/expandableTextWidget.dart';
 import 'package:desa/utils/components/text/app_text.dart';
 import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
@@ -6,6 +7,7 @@ import 'package:flutter/material.dart';
 
 class HeadingSubheadingWidget extends StatelessWidget {
   final String heading, subHeading;
+
   const HeadingSubheadingWidget(
       {super.key, required this.heading, required this.subHeading});
 
@@ -21,15 +23,18 @@ class HeadingSubheadingWidget extends StatelessWidget {
           text: heading,
           fontSize: AppSizer.fontSize30,
           fontWeight: FontWeight.w800,
+          maxLines: 2,
         ),
         SizedBox(height: height * 0.004),
-        MyManropeText(
-          text: subHeading,
-          color: AppColor.bodyTextColor,
-          height: width * 0.004,
-          fontWeight: FontWeight.w700,
-          fontSize: AppSizer.fontSize12,
-        ),
+        ExpandableText(description: subHeading ?? ''),
+
+        // MyManropeText(
+        //   text: subHeading,
+        //   color: AppColor.bodyTextColor,
+        //   height: width * 0.004,
+        //   fontWeight: FontWeight.w700,
+        //   fontSize: AppSizer.fontSize12,
+        // ),
       ],
     );
   }

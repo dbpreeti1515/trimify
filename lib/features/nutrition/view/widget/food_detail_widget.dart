@@ -1,5 +1,6 @@
 import 'package:desa/features/nutrition/models/food_detail_model.dart';
 import 'package:desa/utils/components/appbar/transparent_appBar.dart';
+import 'package:desa/utils/components/expandableTextWidget/expandableTextWidget.dart';
 import 'package:desa/utils/components/text/app_text.dart';
 import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
@@ -28,14 +29,16 @@ class FoodDetailWidget extends StatelessWidget {
           text: title,
           fontSize: AppSizer.fontSize22,
           fontWeight: FontWeight.w900,
+          maxLines: 2,
         ),
         SizedBox(height: AppSizer.height * 0.002),
-        MyManropeText(
-          text: description,
-          color: AppColor.greyTextColor,
-          fontWeight: FontWeight.w600,
-        ),
-        SizedBox(height: AppSizer.height * 0.005),
+        ExpandableText(description: description),
+        // MyManropeText(
+        //   text: description,
+        //   color: AppColor.greyTextColor,
+        //   fontWeight: FontWeight.w600,
+        // ),
+        SizedBox(height: AppSizer.height * 0.01),
 
         Table(
           border: TableBorder(

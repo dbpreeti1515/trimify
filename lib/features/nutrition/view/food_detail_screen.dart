@@ -44,6 +44,7 @@ class FoodDetailScreen extends StatelessWidget {
               // Display error message
               return ErrorDisplay(
                 errorMessage: controller.errorMessage.value,
+                boxHeight: AppSizer.height * 0.8,
                 onTap: () =>
                     controller.fetchFoodDetails(id, isApproved), // Retry logic
               );
@@ -51,7 +52,8 @@ class FoodDetailScreen extends StatelessWidget {
             } else if (controller.foodDetailDataList.value?.data == null ||
                 controller.foodDetailDataList.value!.data!.chart!.isEmpty) {
               // Handle no data case
-              return const WarningDisplay(
+              return WarningDisplay(
+                boxHeight: AppSizer.height * 0.8,
                 warningMessage: "No food details available.",
               );
             } else {
@@ -89,7 +91,6 @@ class FoodDetailScreen extends StatelessWidget {
         ),
         SizedBox(height: AppSizer.height * 0.005),
 
-
         // Shimmer effect for Description
         Shimmer.fromColors(
           baseColor: Colors.grey[300]!,
@@ -104,7 +105,6 @@ class FoodDetailScreen extends StatelessWidget {
           ),
         ),
 
-
         SizedBox(height: AppSizer.height * 0.03),
         // Shimmer effect for Table Header and Rows
         Shimmer.fromColors(
@@ -112,7 +112,7 @@ class FoodDetailScreen extends StatelessWidget {
           highlightColor: Colors.grey[100]!,
           child: Container(
             height: AppSizer.height * 0.2,
-            width: AppSizer.width ,
+            width: AppSizer.width,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(AppSizer.width * 0.015),
               color: Colors.white,

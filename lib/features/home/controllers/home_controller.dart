@@ -1,9 +1,14 @@
 import 'package:desa/data/datasources/remote/network_api_service.dart';
+import 'package:desa/features/home/controllers/home_water_controller.dart';
+import 'package:desa/features/home/controllers/quotes_controller.dart';
 import 'package:desa/features/home/model/blog_categpry_lsit_model.dart';
 import 'package:desa/features/home/model/dietSummeryModel.dart';
 import 'package:desa/features/home/model/session_model.dart';
 import 'package:desa/features/home/model/workOut_session_modal.dart';
 import 'package:desa/features/home/repository/home_repository.dart';
+import 'package:desa/features/progress/controllers/my_nutrition_diary_controller.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 
 class HomeController extends GetxController {
@@ -159,10 +164,6 @@ class HomeController extends GetxController {
     }
   }
 
-
-
-
-
   // session data call
   var sessionData = Rx<SessionModel?>(null);
   var isLoadingSession = false.obs;
@@ -187,7 +188,6 @@ class HomeController extends GetxController {
     }
   }
 
-
   var isExpanded = false.obs; // Observable to track expanded state
 
   var selectedIndex = (-1).obs;
@@ -198,5 +198,24 @@ class HomeController extends GetxController {
     } else {
       selectedIndex.value = index;
     }
+  }
+
+  RxBool viewLessForGridView = true.obs;
+
+
+
+
+
+  Future refreshMethod(BuildContext context)async{
+    QuotesController  qController = Get.put(QuotesController(context));
+    MyNutritionDiaryController  nController = Get.put(MyNutritionDiaryController());
+    HomeWaterController  wController = Get.put(HomeWaterController(context));
+
+  await qController.fetchQuotes();
+   await nController.fetchDietSummaryData();
+  await wController.fetchWaterGoal();
+  await fetchSessionData();
+await  fetchBlogsCategoryList();
+
   }
 }

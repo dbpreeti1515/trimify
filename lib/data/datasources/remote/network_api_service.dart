@@ -66,6 +66,13 @@ class NetworkApiServices {
       throw FetchDataException("Request timed out. Please try again later.");
     } catch (e) {
       // Log any other exceptions
+      print('Exception: $e'); // Log the exact error
+      // Log the type of error if possible
+      print("///////////////////////////////////////////");
+      if (e is FetchDataException) {
+        print(
+            'FetchDataException: ${e.message}'); // log the specific error message
+      }
       throw FetchDataException("An error occurred: $e");
     }
   }
@@ -110,15 +117,44 @@ class NetworkApiServices {
 // Helper function to handle response
   dynamic _handleResponse(http.Response response) {
     // Check if response status code indicates success
-    if (response.statusCode >= 200 && response.statusCode < 300) {
+    if (response.statusCode >= 200 && response.statusCode < 500) {
       return jsonDecode(response.body); // Assuming the response is JSON
     } else {
       // Handle error cases
       _logError(response);
+
+      // Attempt to extract error message from response body (if present)
+      try {
+        final responseJson = jsonDecode(response.body);
+        // Check if the response contains a 'status' of 'error' and a 'message'
+        if (responseJson['status'] == 'error' &&
+            responseJson['message'] != null) {
+          // Throw an exception with the error message from the response
+          throw FetchDataException(responseJson['message']);
+        }
+      } catch (e) {
+        // If decoding fails or message is not present, fallback to generic error message
+        throw FetchDataException(
+            "Failed to fetch data. Status code: ${response.statusCode}");
+      }
+
+      // If no specific message is found, throw a default exception
       throw FetchDataException(
           "Failed to fetch data. Status code: ${response.statusCode}");
     }
   }
+
+//   dynamic _handleResponse(http.Response response) {
+//     // Check if response status code indicates success
+//     if (response.statusCode >= 200 && response.statusCode < 300) {
+//       return jsonDecode(response.body); // Assuming the response is JSON
+//     } else {
+//       // Handle error cases
+//       _logError(response);
+//       throw FetchDataException(
+//           "Failed to fetch data. Status code: ${response.statusCode}");
+//     }
+//   }
 
 // Log error response for debugging purposes
   void _logError(http.Response response) {
@@ -313,7 +349,6 @@ class NetworkApiServices {
     }
   }
 }
-
 
 //
 //   Future sendHttpRequestTrilok({

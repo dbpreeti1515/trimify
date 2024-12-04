@@ -42,4 +42,6 @@ abstract class AppRoutes {
   static const progressCategoriesScreen = "/progressCategoriesScreen";
   static const myNutritionDiaryScreen = "/myNutritionDiaryScreen";
   static const waterMonitorScreen = "/waterMonitorScreen";
+  static const  VIEW_MORE_SCREEN = '/viewMoreScreen';
+
 }

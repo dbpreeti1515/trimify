@@ -20,6 +20,7 @@ class NutritionInsightsDetailScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+
                   ClipRRect(
                     borderRadius: BorderRadius.only(
                       topLeft: Radius.circular(width * 0.025),

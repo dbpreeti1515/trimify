@@ -60,9 +60,7 @@ class _FitnessSessionScreenState extends State<FitnessSessionScreen> {
                 children: [
                   const VideoPlayerBackButton(),
                   SizedBox(height: height * 0.04),
-                  WarningDisplay(
-                    boxHeight: height * 0.6,
-                  )
+                  WarningDisplay(boxHeight: height * 0.6)
                 ],
               );
             }

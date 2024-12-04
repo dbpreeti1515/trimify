@@ -16,25 +16,32 @@ class SplashScreenView extends StatefulWidget {
 
 class _SplashScreenViewState extends State<SplashScreenView> {
   @override
-  void initState() {
-    startTimer();
-    super.initState();
-  }
+  // void initState() {
+  //   startTimer();
+  //   super.initState();
+  // }
 
-  void startTimer() {
-    Get.put(NetworkManager(context));
-    Future.delayed(const Duration(seconds: 2), () {
-      final controller = Get.put(AuthController());
-      controller.screenRedirect(context);
-    });
-  }
+  // void startTimer() {
+  //   Get.put(NetworkManager(context));
+  //   Future.delayed(const Duration(seconds: 2), () {
+  //     final controller = Get.put(AuthController());
+  //     controller.screenRedirect(context);
+  //   });
+  // }
 
   @override
   Widget build(BuildContext context) {
+    final width = MediaQuery.sizeOf(context).width;
+    Get.put(AuthController(context));
+    Get.put(NetworkManager(context));
     return Scaffold(
       backgroundColor: AppColor.primaryColor3,
       body: Center(
-        child: Image.asset('assets/onbordingScreen/DC Logo.png'),
+        child: SizedBox(
+          width: width * 0.35,
+          height: width * 0.35,
+          child: Image.asset('assets/onbordingScreen/dc_logo.png'),
+        ),
       ),
     );
   }

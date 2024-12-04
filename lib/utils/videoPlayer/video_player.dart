@@ -88,26 +88,6 @@ class VideoPlayerScreen extends StatelessWidget {
             },
           );
         }),
-        // FutureBuilder(
-        //   future: controller.initializeVideoPlayerFuture.value,
-        //   builder: (context, snapshot) {
-        //     if (snapshot.connectionState == ConnectionState.done) {
-        //       return AspectRatio(
-        //         aspectRatio: 16 / 9,
-        //         child: Chewie(controller: controller.chewieController),
-        //       );
-        //     } else {
-        //       return SizedBox(
-        //         height: MediaQuery.of(context).size.height * 0.32,
-        //         child: const Center(
-        //           child: CircularProgressIndicator(
-        //             color: Colors.grey,
-        //           ),
-        //         ),
-        //       );
-        //     }
-        //   },
-        // ),
       ],
     );
   }

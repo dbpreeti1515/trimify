@@ -524,8 +524,9 @@ class _CustomControllerState extends State<CustomController>
             Navigator.pop(context);
             AppVideoPlayerController.instance.pauseVideo();
             Get.delete<AppVideoPlayerController>();
+          } else {
+            Navigator.pop(context);
           }
-          Navigator.pop(context);
         }
       },
       child: AnimatedOpacity(

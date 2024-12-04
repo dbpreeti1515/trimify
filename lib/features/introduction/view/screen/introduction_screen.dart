@@ -55,9 +55,16 @@ class _IntroductionScreenState extends State<IntroductionScreen> {
               );
             }
             // ----  If Error
+// <<<<<<< feature/rajat_api_integration
+//             else if (controller.errorMessage.value != "") {
+//               return ErrorDisplay(
+//                 onTap: () => controller.fetchIntroduction(context, widget.id),
+//                 errorMessage: controller.errorMessage.value,
+//                 boxHeight: height * 0.7,
+//               );
+// =======
             else if (controller.errorMessage.value.isNotEmpty) {
-              print(controller.errorMessage.value);
-              print("###################################");
+            
               return ErrorDisplay(
                   boxHeight: height * 0.8,
                   onTap: () {
@@ -65,13 +72,13 @@ class _IntroductionScreenState extends State<IntroductionScreen> {
                         context, widget.id, widget.from);
                   },
                   errorMessage: controller.errorMessage.value);
+
             }
             // ----  If No Data Found
             else if (controller.introduction.html == null ||
                 controller.introduction.illustrators == null) {
-              return WarningDisplay(
-                boxHeight: height * 0.8,
-              );
+              return WarningDisplay(boxHeight: height * 0.7);
+
             }
             // ----  If Data Found
             else {

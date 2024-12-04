@@ -9,6 +9,7 @@ import 'package:desa/utils/constants/app_images.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:lottie/lottie.dart';
 
 class WaterMonitorRecordWaterSection extends StatelessWidget {
   const WaterMonitorRecordWaterSection({super.key});
@@ -27,6 +28,9 @@ class WaterMonitorRecordWaterSection extends StatelessWidget {
           return Column(
             children: [
               if (controller.isGoalLoading) ...[
+                // const AnimatedLoading(
+                //   text: "Loading Water Intake...",
+                // )
                 SizedBox(
                   height: height * 0.5,
                   child: const Center(

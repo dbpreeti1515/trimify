@@ -66,12 +66,15 @@ class ConsumedMealCardWidget extends StatelessWidget {
                       ),
                     ),
                     SizedBox(width: width * 0.03),
-                    MyManropeText(
-                      text: title,
-                      color: AppColor.primaryColor1,
-                      fontWeight: FontWeight.w900,
-                      fontSize: AppSizer.fontSize14,
-                      maxLines: 1,
+                    SizedBox(
+                      width: width * 0.6,
+                      child: MyManropeText(
+                        text: title,
+                        color: AppColor.primaryColor1,
+                        fontWeight: FontWeight.w900,
+                        fontSize: AppSizer.fontSize14,
+                        maxLines: 1,
+                      ),
                     ),
                     SizedBox(width: width * 0.015),
                     if (onTap != null)
@@ -88,19 +91,18 @@ class ConsumedMealCardWidget extends StatelessWidget {
           Wrap(
             runSpacing: height * .014,
             children: [
+              _buildNutritionInfo(
+                  context, "Protein", protein, AppColor.primaryColor1),
               SizedBox(
-                width: width * 0.28,
-                child: _buildNutritionInfo(
-                    context, "Protein", protein, AppColor.primaryColor1),
+                width: width * 0.02,
               ),
+              _buildNutritionInfo(context, "Fats", fats, AppColor.cardOrange),
               SizedBox(
-                  width: width * 0.26,
-                  child: _buildNutritionInfo(
-                      context, "Fats", fats, AppColor.cardOrange)),
+                width: width * 0.02,
+              ),
+              _buildNutritionInfo(context, "Carbs", carbs, AppColor.cardYellow),
               SizedBox(
-                width: width * 0.26,
-                child: _buildNutritionInfo(
-                    context, "Carbs", carbs, AppColor.cardYellow),
+                width: width * 0.02,
               ),
               _buildNutritionInfo(
                   context, "Calories", calories, AppColor.cardGreen),
@@ -116,6 +118,7 @@ class ConsumedMealCardWidget extends StatelessWidget {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
     return Row(
+      mainAxisSize: MainAxisSize.min,
       children: [
         Container(
           width: width * 0.012,
@@ -136,11 +139,17 @@ class ConsumedMealCardWidget extends StatelessWidget {
           fontSize: AppSizer.fontSize12,
         ),
         SizedBox(width: width * 0.01),
-        MyManropeText(
-          text: value.toString(),
-          color: AppColor.greyTextColor,
-          fontWeight: FontWeight.w500,
-          fontSize: AppSizer.fontSize12,
+        Container(
+          constraints: BoxConstraints(
+            maxWidth: width*0.45
+          ),
+          child: MyManropeText(
+            text: value.toString(),
+            color: AppColor.greyTextColor,
+            fontWeight: FontWeight.w500,
+            fontSize: AppSizer.fontSize12,
+            maxLines: 1,
+          ),
         ),
       ],
     );

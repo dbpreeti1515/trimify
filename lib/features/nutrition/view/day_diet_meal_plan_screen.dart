@@ -15,6 +15,9 @@ class DayDietMealPlanScreen extends StatelessWidget {
   DayDietMealPlanScreen(
       {super.key, required this.id, required this.weak, required this.day});
 
+
+
+
   final List<Map<String, String>> dayDietList = [
     {
       'iconPath': 'assets/nutritionIcons/breakfastIcon.svg',
@@ -41,6 +44,7 @@ class DayDietMealPlanScreen extends StatelessWidget {
     print("Day /////////////////////////////////////////");
     print(id);
     print(day);
+    print(weak);
     return Scaffold(
       backgroundColor: AppColor.appBackgroundColor,
       appBar: const TransparentAppBar(),
@@ -57,6 +61,7 @@ class DayDietMealPlanScreen extends StatelessWidget {
                 text: "Let’s Configure Your Diet",
                 fontSize: AppSizer.fontSize22,
                 fontWeight: FontWeight.w900,
+                maxLines: 2,
               ),
               SizedBox(
                 height: height * 0.035,

@@ -24,6 +24,7 @@ class ReusableScreenStructure extends StatelessWidget {
     this.backgroundImage = 'assets/backGroundImages/forgotPassword.png',
     this.onBack,
   });
+
   @override
   Widget build(BuildContext context) {
     // SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
@@ -61,6 +62,7 @@ class ReusableScreenStructure extends StatelessWidget {
                   text: title,
                   fontSize: AppSizer.fontSize22,
                   fontWeight: FontWeight.w900,
+                  maxLines: 2,
                 ),
                 SizedBox(height: AppSizer.height * 0.01),
                 if (description != null)

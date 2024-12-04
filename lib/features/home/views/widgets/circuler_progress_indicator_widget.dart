@@ -71,6 +71,7 @@ class CircularProgressGauge extends StatelessWidget {
                     text: "${(progress).toInt()}%",
                     color: AppColor.primaryColor1,
                     fontSize: AppSizer.fontSize26,
+                        maxLines: 1,
                   )),
                 ],
               ),

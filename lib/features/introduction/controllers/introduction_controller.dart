@@ -16,6 +16,7 @@ class IntroductionController extends GetxController {
 
   // -- Getter
   IntroductionModel get introduction => _introduction.value;
+
   bool get isLoading => _isLoading.value;
 
   // -- Functions
@@ -34,7 +35,8 @@ class IntroductionController extends GetxController {
   }
 
   // -- API
-  Future<void> fetchIntroduction(BuildContext context, String id) async {
+  Future<void> fetchIntroduction(
+      BuildContext context, String id, String from) async {
     if (id.isEmpty) {
       errorMessage.value = "Invalid Introduction ID.";
       return;
@@ -42,10 +44,45 @@ class IntroductionController extends GetxController {
     resetIntroduction();
     await apiCallHandler.apiHandler(
       context: context,
-      apiCall: () => _repo.introduction(id),
-      onSuccess: (result) => setIntroduction(result),
+      apiCall: () {
+        if (from == 'fitness') {
+          return _repo.introduction(id);
+        } else {
+          return _repo.getIntroductionFromNutrition(id);
+        }
+      },
+      onSuccess: (result) {
+
+
+        if(result['status'] == 'success') {
+          setIntroduction(result);
+        }
+        else {
+          errorMessage.value  = result['message'];
+        }
+
+      },
       errorMessage: errorMessage,
       isLoading: _isLoading,
     );
   }
+
+// Future featchIntroductionFromNutrition()async{
+//   .value = null; // Reset FAQ data
+//   errorMessage.value = ''; // Reset error message
+//   try {
+//     isLoading.value = true;
+//     final ResponseType response = await NutritionRepository().getApproveNonApproveFood();
+//     if (response.isNotEmpty) {
+//       approveNonApproveFoodDataList.value = ApproveNonApproveFoodModel.fromJson(response);
+//     }
+//
+//     isLoading.value = false;
+//   } catch (e) {
+//     isLoading.value = false;
+//     errorMessage.value = '${e.toString()}  Please try again later.';
+//     print('Error fetching FAQs: $e');
+//   }
+// }
+// }
 }

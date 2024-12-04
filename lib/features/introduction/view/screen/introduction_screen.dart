@@ -14,8 +14,9 @@ import 'package:get/get.dart';
 
 class IntroductionScreen extends StatefulWidget {
   final String id;
+  final String from;
 
-  const IntroductionScreen({super.key, required this.id});
+  const IntroductionScreen({super.key, required this.id, required this.from});
 
   @override
   State<IntroductionScreen> createState() => _IntroductionScreenState();
@@ -28,9 +29,8 @@ class _IntroductionScreenState extends State<IntroductionScreen> {
   void initState() {
     controller = Get.put(IntroductionController());
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      controller.fetchIntroduction(context, widget.id);
+      controller.fetchIntroduction(context, widget.id, widget.from);
     });
-
     super.initState();
   }
 
@@ -55,17 +55,30 @@ class _IntroductionScreenState extends State<IntroductionScreen> {
               );
             }
             // ----  If Error
-            else if (controller.errorMessage.value != "") {
+// <<<<<<< feature/rajat_api_integration
+//             else if (controller.errorMessage.value != "") {
+//               return ErrorDisplay(
+//                 onTap: () => controller.fetchIntroduction(context, widget.id),
+//                 errorMessage: controller.errorMessage.value,
+//                 boxHeight: height * 0.7,
+//               );
+// =======
+            else if (controller.errorMessage.value.isNotEmpty) {
+            
               return ErrorDisplay(
-                onTap: () => controller.fetchIntroduction(context, widget.id),
-                errorMessage: controller.errorMessage.value,
-                boxHeight: height * 0.7,
-              );
+                  boxHeight: height * 0.8,
+                  onTap: () {
+                    controller.fetchIntroduction(
+                        context, widget.id, widget.from);
+                  },
+                  errorMessage: controller.errorMessage.value);
+
             }
             // ----  If No Data Found
             else if (controller.introduction.html == null ||
                 controller.introduction.illustrators == null) {
               return WarningDisplay(boxHeight: height * 0.7);
+
             }
             // ----  If Data Found
             else {

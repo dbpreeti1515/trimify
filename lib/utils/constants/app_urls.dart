@@ -49,6 +49,7 @@ class AppUrls {
   static Uri searchMealFromNutration = setUrls("/api/meal_search");
   static Uri getFoodDetailData = setUrls("/api/chart/");
   static Uri getRecipesFoodDetail = setUrls("/api/meal/");
+  static Uri getIntroductionFromNutrition = setUrls("/api/program-introduction/");
 
   // -- Profile
   static Uri getFAQ = setUrls("/api/faqs");

@@ -47,16 +47,21 @@ class ImageTitleCard extends StatelessWidget {
                           text: number!,
                           color: Colors.white,
                           fontSize: AppSizer.fontSize12,
+                          maxLines: 1,
                         ),
                       ),
                     ],
                   )
                 : _buildImage(width),
             SizedBox(width: width * 0.04),
-            MySofiaSansText(
-              text: heading,
-              fontSize: AppSizer.fontSize15,
-              fontWeight: FontWeight.w800,
+            SizedBox(
+              width: width * 0.65,
+              child: MySofiaSansText(
+                text: heading,
+                fontSize: AppSizer.fontSize15,
+                fontWeight: FontWeight.w800,
+                maxLines: 1,
+              ),
             ),
             const Spacer(),
             Icon(

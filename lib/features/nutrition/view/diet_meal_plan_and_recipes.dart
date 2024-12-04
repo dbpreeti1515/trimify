@@ -10,21 +10,13 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shimmer/shimmer.dart';
-
-import 'widget/about_food_widget.dart';
-
 class DietMealPlanAndRecipesScreen extends StatelessWidget {
-
-
-
-
   final String id;
   const DietMealPlanAndRecipesScreen({super.key, required this.id});
   @override
   Widget build(BuildContext context) {
-    print('Reciepe++++++++++++++++++++++++++++');
 
-    print(id);
+
     final DietMealPlanController controller = Get.put(DietMealPlanController());
     Future.microtask(() => controller.fetchDietMealPlan(id));
     return ReusableScreenStructure(

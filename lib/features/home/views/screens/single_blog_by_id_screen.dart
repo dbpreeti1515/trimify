@@ -1,4 +1,5 @@
 import 'package:desa/features/home/controllers/single_blog_by_id_controller.dart';
+import 'package:desa/utils/components/appbar/transparent_appBar.dart';
 import 'package:desa/utils/components/dateFormater/date_formet.dart';
 import 'package:desa/utils/components/error_display/erroe_dispaly.dart';
 import 'package:desa/utils/components/image/custome_network_image.dart';
@@ -29,98 +30,77 @@ class SingleBlogByIdScreen extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: AppColor.appBackgroundColor,
+      appBar: const TransparentAppBar(),
       body: SafeArea(
-        child: Stack(
-          children: [
-            Obx(() {
-              if (controller.isLoading.value) {
-                // Show shimmer effect while loading
-                return _buildShimmerLoading(width, height);
-              } else if (controller.errorMessage.isNotEmpty) {
-                // Show error message if an error occurs
-                return ErrorDisplay(
-                    onTap: () {
-                      controller.fetchSingleBlogsById(id);
-                    },
-                    errorMessage: controller.errorMessage.value);
-              } else if (controller.singleBlogByIdData.value?.data == null ||
-                  controller.singleBlogByIdData.value!.data == {}) {
-                // Show "No Data Found" message when no blog data is available
-                return const WarningDisplay(
-                  warningMessage: 'No blog details available.',
-                );
-              } else {
-                // Render actual blog details
-                final blogData = controller.singleBlogByIdData.value!.data!;
-                print("((((((((((((((((((((((((((((");
-                print(blogData.image);
-                return SingleChildScrollView(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      ClipRRect(
-                        borderRadius: BorderRadius.only(
-                          topLeft: Radius.circular(width * 0.025),
-                          topRight: Radius.circular(width * 0.025),
-                        ),
-                        child: CustomNetworkImage(
-                          imageUrl: blogData.image ?? '',
-                          height: AppSizer.height * 0.3,
-                          width: AppSizer.width,
-                          fit: BoxFit.contain,
-                        ),
-                      ),
-                      Padding(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: AppSizer.horizontal10,
-                          vertical: AppSizer.vertical8,
-                        ),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
+        child: Obx(() {
+          if (controller.isLoading.value) {
+            // Show shimmer effect while loading
+            return _buildShimmerLoading(width, height);
+          } else if (controller.errorMessage.isNotEmpty) {
+            // Show error message if an error occurs
+            return ErrorDisplay(
+                onTap: () {
+                  controller.fetchSingleBlogsById(id);
+                },
+                errorMessage: controller.errorMessage.value);
+          } else if (controller.singleBlogByIdData.value?.data == null ||
+              controller.singleBlogByIdData.value!.data == {}) {
+            // Show "No Data Found" message when no blog data is available
+            return const WarningDisplay(
+              warningMessage: 'No blog details available.',
+            );
+          } else {
+            // Render actual blog details
+            final blogData = controller.singleBlogByIdData.value!.data!;
+            print("((((((((((((((((((((((((((((");
+            print(blogData.image);
+            return SingleChildScrollView(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  ClipRRect(
+                    borderRadius: BorderRadius.only(
+                      topLeft: Radius.circular(width * 0.025),
+                      topRight: Radius.circular(width * 0.025),
+                    ),
+                    child: CustomNetworkImage(
+                      imageUrl: blogData.image ?? '',
+                      height: AppSizer.height * 0.3,
+                      width: AppSizer.width,
+                      fit: BoxFit.contain,
+                    ),
+                  ),
+                  Padding(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: AppSizer.horizontal10,
+                      vertical: AppSizer.vertical8,
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                Icon(Icons.calendar_month,
-                                    size: AppSizer.width * 0.05),
-                                SizedBox(width: AppSizer.width * 0.02),
-                                MyManropeText(
-                                  text: formatDate(blogData.createdDate ?? ''),
-                                  fontSize: AppSizer.width * 0.03,
-                                  fontWeight: FontWeight.w400,
-                                ),
-                              ],
+                            Icon(Icons.calendar_month,
+                                size: AppSizer.width * 0.05),
+                            SizedBox(width: AppSizer.width * 0.02),
+                            MyManropeText(
+                              text: formatDate(blogData.createdDate ?? ''),
+                              fontSize: AppSizer.width * 0.03,
+                              fontWeight: FontWeight.w400,
                             ),
-                            SizedBox(height: height * 0.02),
-                            Html(data: blogData.description ?? ''),
                           ],
                         ),
-                      ),
-                    ],
+                        SizedBox(height: height * 0.02),
+                        Html(data: blogData.description ?? ''),
+                      ],
+                    ),
                   ),
-                );
-              }
-            }),
-            Align(
-              alignment: Alignment.topLeft,
-              child: Padding(
-                padding: EdgeInsets.symmetric(
-                  vertical: AppSizer.vertical5,
-                  horizontal: AppSizer.horizontal10,
-                ),
-                child: IconButton(
-                  onPressed: () {
-                    context.pop();
-                  },
-                  icon: Icon(
-                    Icons.arrow_back_ios,
-                    size: width * 0.05,
-                  ),
-                ),
+                ],
               ),
-            ),
-          ],
-        ),
+            );
+          }
+        }),
       ),
     );
   }

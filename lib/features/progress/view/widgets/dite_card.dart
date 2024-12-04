@@ -6,10 +6,10 @@ import 'package:flutter/material.dart';
 class DietCard extends StatelessWidget {
   final String heading;
   final String heading2;
-
   final int value;
   final String value2;
   final Color color;
+
   const DietCard(
       {super.key,
       required this.heading,
@@ -42,19 +42,27 @@ class DietCard extends StatelessWidget {
       child: Column(
         children: [
           Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               MyManropeText(
                 text: heading,
                 color: AppColor.bodyTextColor,
                 fontWeight: FontWeight.w700,
                 fontSize: AppSizer.fontSize13,
+                maxLines: 1,
               ),
-              const Spacer(),
-              MyManropeText(
-                text: "${value.toString()}%",
-                color: AppColor.primaryColor1,
-                fontWeight: FontWeight.w900,
-                fontSize: AppSizer.fontSize14,
+              SizedBox(
+                width: AppSizer.width * 0.4,
+                child: Align(
+                  alignment: Alignment.centerRight,
+                  child: MyManropeText(
+                    text: "${value.toString()}%",
+                    color: AppColor.primaryColor1,
+                    fontWeight: FontWeight.w900,
+                    fontSize: AppSizer.fontSize14,
+                    maxLines: 1,
+                  ),
+                ),
               ),
             ],
           ),
@@ -72,21 +80,30 @@ class DietCard extends StatelessWidget {
             ),
           ),
           SizedBox(height: height * 0.01),
-
           Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              MyManropeText(
-                text: heading2,
-                color: AppColor.bodyTextColor,
-                fontWeight: FontWeight.w700,
-                fontSize: AppSizer.fontSize13,
+              SizedBox(
+                width: AppSizer.width * 0.41,
+                child: MyManropeText(
+                  text: heading2,
+                  color: AppColor.bodyTextColor,
+                  fontWeight: FontWeight.w700,
+                  fontSize: AppSizer.fontSize13,
+                  maxLines: 1,
+                ),
               ),
-              const Spacer(),
-              MyManropeText(
-                text: value2.toString(),
-                color: AppColor.primaryColor1,
-                fontWeight: FontWeight.w900,
-                fontSize: AppSizer.fontSize14,
+              SizedBox(
+                width: AppSizer.width * 0.41,
+                child: Align(
+                  alignment: Alignment.centerRight,
+                  child: MyManropeText(
+                    text: value2.toString(),
+                    color: AppColor.primaryColor1,
+                    fontWeight: FontWeight.w900,
+                    fontSize: AppSizer.fontSize14,
+                  ),
+                ),
               ),
             ],
           ),

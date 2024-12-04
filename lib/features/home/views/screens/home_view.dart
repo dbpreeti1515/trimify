@@ -12,6 +12,7 @@ import 'package:desa/features/static/bottomNavigationBar/controllers/bottom_navi
 import 'package:desa/utils/components/buttons/customeElevatedButton.dart';
 import 'package:desa/utils/components/container/customeContiner.dart';
 import 'package:desa/utils/components/error_display/erroe_dispaly.dart';
+import 'package:desa/utils/components/expandableTextWidget/expandableTextWidget.dart';
 import 'package:desa/utils/components/text/app_text.dart';
 import 'package:desa/utils/components/warning_dispaly.dart';
 import 'package:desa/utils/constants/app_colors.dart';
@@ -22,6 +23,7 @@ import 'package:desa/utils/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
+import 'package:get_storage/get_storage.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:google_fonts/google_fonts.dart';
@@ -29,6 +31,7 @@ import 'package:shimmer/shimmer.dart';
 
 class HomeView extends StatelessWidget {
   const HomeView({super.key});
+
   @override
   Widget build(BuildContext context) {
     final HomeController controller = Get.put(HomeController());
@@ -43,85 +46,35 @@ class HomeView extends StatelessWidget {
       appBar: PreferredSize(
         preferredSize: Size.fromHeight(AppSizer.appBarHeight),
         child: const HomeAppBar(),
-    ),
-      body: ListView(
-        padding: EdgeInsets.symmetric(
-          vertical: height * 0.02,
-          horizontal: AppSizer.horizontal15,
-        ),
-        physics: const BouncingScrollPhysics(),
-        children: [
-          const HomeQuotesSection(),
-          // _buildMotivationCard(width, height),
-          spacer,
-          _buildDietSummaryCard(width, height, context),
-          spacer,
-          const HomeWaterSection(),
-          spacer,
-          _buildExerciseRoutineCard(width, height, controller),
-          spacer,
-          _buildCalmCornerCard(width, height, context),
-          spacer,
-          _buildDiscoverMoreCard(width, height, controller),
-          spacer,
-        ],
       ),
-    );
-  }
-
-  AppBar _buildAppBar(double width, double height, BuildContext context) {
-    return AppBar(
-      elevation: 3,
-      backgroundColor: Colors.white,
-      surfaceTintColor: AppColor.appBackgroundColor,
-      shadowColor: Colors.grey.withOpacity(0.2),
-      automaticallyImplyLeading: false,
-      title: InkWell(
-        onTap: () {
-          Get.find<BottomNavigationBarController>().selectedIndex.value = 4;
+      body: RefreshIndicator(
+        color: AppColor.primaryColor1,
+        onRefresh: () async {
+          await controller.refreshMethod(context);
         },
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+        child: ListView(
+          padding: EdgeInsets.symmetric(
+            vertical: height * 0.02,
+            horizontal: AppSizer.horizontal15,
+          ),
+          physics: const BouncingScrollPhysics(),
           children: [
-            MySofiaSansText(
-              text: AppStrings.helloText.toUpperCase(),
-              fontSize: AppSizer.fontSize17,
-              height: height * 0.001,
-              fontWeight: FontWeight.w800,
-            ),
-            SizedBox(height: AppSizer.height * 0.005),
-            MyManropeText(
-              text: AppStrings.greeting,
-              color: AppColor.greyTextColor,
-              fontWeight: FontWeight.w600,
-              fontSize: AppSizer.fontSize12,
-            ),
+            const HomeQuotesSection(),
+            // _buildMotivationCard(width, height),
+            spacer,
+            _buildDietSummaryCard(width, height, context),
+            spacer,
+            const HomeWaterSection(),
+            spacer,
+            _buildExerciseRoutineCard(width, height, controller),
+            spacer,
+            // _buildCalmCornerCard(width, height, context),
+            // spacer,
+            _buildDiscoverMoreCard(width, height, controller),
+            spacer,
           ],
         ),
       ),
-      leadingWidth: width * 0.155,
-      toolbarHeight: AppSizer.appBarHeight,
-      leading: InkWell(
-        onTap: () {
-          Get.find<BottomNavigationBarController>().selectedIndex.value = 4;
-        },
-        child: Padding(
-          padding: EdgeInsets.only(left: width * 0.045),
-          child: SvgPicture.asset(
-            AppSvg.profileIcon,
-            fit: BoxFit.contain,
-          ),
-        ),
-      ),
-      actions: [
-        IconButton(
-          onPressed: () {
-            context.push(AppRoutes.NOTIFICATION_SCREEN);
-          },
-          icon: SvgPicture.asset(AppSvg.notificationIcon),
-        ),
-        SizedBox(width: width * 0.015),
-      ],
     );
   }
 
@@ -152,59 +105,6 @@ class HomeView extends StatelessWidget {
             ),
             SizedBox(height: height * 0.03),
             DietSummaryList(),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildWaterMonitorCard(
-      double width, double height, BuildContext context, var controller) {
-    return CustomContainer(
-      color: AppColor.cardBackGroundBlueColor,
-      child: Padding(
-        padding: EdgeInsets.symmetric(
-          horizontal: width * 0.04,
-          vertical: height * 0.02,
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            _buildSectionHeader(
-              AppStrings.waterMonitorTitle,
-              AppStrings.viewReport,
-              width,
-              () {
-                context.push(AppRoutes.waterMonitorScreen);
-              },
-            ),
-            SizedBox(height: height * 0.007),
-            SizedBox(
-              width: width * 0.8,
-              child: MyManropeText(
-                text: AppStrings.waterMonitorSubtitle,
-                color: AppColor.greyTextColor,
-                fontSize: AppSizer.fontSize13,
-              ),
-            ),
-            SizedBox(height: height * 0.03),
-            Obx(() => Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children:
-                      List.generate(controller.waterAmounts.length, (index) {
-                    return GestureDetector(
-                      onTap: () => controller.updateSelectedIndex(index),
-                      child: WaterIntakeCircle(
-                        waterAmount: controller.waterAmounts[index],
-                        isSelected: controller.selectedIndex.value == index,
-                      ),
-                    );
-                  }),
-                )),
-            SizedBox(height: height * 0.03),
-            const LinearProgressExample(),
-            SizedBox(height: height * 0.03),
-            _buildRecordWaterButton(width, controller),
           ],
         ),
       ),
@@ -265,13 +165,17 @@ class HomeView extends StatelessWidget {
                   text: controller.sessionData.value?.data?.heading ?? '',
                   fontWeight: FontWeight.w800,
                   fontSize: AppSizer.fontSize18,
+                  maxLines: 2,
                 ),
                 SizedBox(height: height * 0.007),
-                MyManropeText(
-                  text: controller.sessionData.value?.data?.subHeading ?? '',
-                  color: AppColor.greyTextColor,
-                  fontSize: AppSizer.fontSize13,
-                ),
+                ExpandableText(
+                    description:
+                        controller.sessionData.value?.data?.subHeading ?? ''),
+                // MyManropeText(
+                //   text: "" ?? '',
+                //   color: AppColor.greyTextColor,
+                //   fontSize: AppSizer.fontSize13,
+                // ),
                 SizedBox(height: height * 0.02),
                 ListView.builder(
                   physics: const NeverScrollableScrollPhysics(),
@@ -295,13 +199,12 @@ class HomeView extends StatelessWidget {
                         iconSize: width * 0.035,
                       );
                     }
-
                     // Display the workout session item
                     final session = workoutSessions[index];
                     return Column(
                       children: [
                         CustomListTile(
-                          iconPath: session.image ?? '',
+                          iconPath: session.image ?? 'https://pragya.dbtechserver.online/desaconsulting/public/error.svg',
                           // Fallback icon path
                           title: session.title ?? 'Untitled Session',
                           // Fallback text
@@ -383,6 +286,114 @@ class HomeView extends StatelessWidget {
       ],
     );
   }
+
+  // Widget _buildWaterMonitorCard(
+  //     double width, double height, BuildContext context, var controller) {
+  //   return CustomContainer(
+  //     color: AppColor.cardBackGroundBlueColor,
+  //     child: Padding(
+  //       padding: EdgeInsets.symmetric(
+  //         horizontal: width * 0.04,
+  //         vertical: height * 0.02,
+  //       ),
+  //       child: Column(
+  //         crossAxisAlignment: CrossAxisAlignment.start,
+  //         children: [
+  //           _buildSectionHeader(
+  //             AppStrings.waterMonitorTitle,
+  //             AppStrings.viewReport,
+  //             width,
+  //             () {
+  //               context.push(AppRoutes.waterMonitorScreen);
+  //             },
+  //           ),
+  //           SizedBox(height: height * 0.007),
+  //           SizedBox(
+  //             width: width * 0.8,
+  //             child: MyManropeText(
+  //               text: AppStrings.waterMonitorSubtitle,
+  //               color: AppColor.greyTextColor,
+  //               fontSize: AppSizer.fontSize13,
+  //             ),
+  //           ),
+  //           SizedBox(height: height * 0.03),
+  //           Obx(() => Row(
+  //                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
+  //                 children:
+  //                     List.generate(controller.waterAmounts.length, (index) {
+  //                   return GestureDetector(
+  //                     onTap: () => controller.updateSelectedIndex(index),
+  //                     child: WaterIntakeCircle(
+  //                       waterAmount: controller.waterAmounts[index],
+  //                       isSelected: controller.selectedIndex.value == index,
+  //                     ),
+  //                   );
+  //                 }),
+  //               )),
+  //           SizedBox(height: height * 0.03),
+  //           const LinearProgressExample(),
+  //           SizedBox(height: height * 0.03),
+  //           _buildRecordWaterButton(width, controller),
+  //         ],
+  //       ),
+  //     ),
+  //   );
+  // }
+  // AppBar _buildAppBar(double width, double height, BuildContext context) {
+  //   return AppBar(
+  //     elevation: 3,
+  //     backgroundColor: Colors.white,
+  //     surfaceTintColor: AppColor.appBackgroundColor,
+  //     shadowColor: Colors.grey.withOpacity(0.2),
+  //     automaticallyImplyLeading: false,
+  //     title: InkWell(
+  //       onTap: () {
+  //         Get.find<BottomNavigationBarController>().selectedIndex.value = 4;
+  //       },
+  //       child: Column(
+  //         crossAxisAlignment: CrossAxisAlignment.start,
+  //         children: [
+  //           MySofiaSansText(
+  //             text: AppStrings.helloText.toUpperCase(),
+  //             fontSize: AppSizer.fontSize17,
+  //             height: height * 0.001,
+  //             fontWeight: FontWeight.w800,
+  //           ),
+  //           SizedBox(height: AppSizer.height * 0.005),
+  //           MyManropeText(
+  //             text: AppStrings.greeting,
+  //             color: AppColor.greyTextColor,
+  //             fontWeight: FontWeight.w600,
+  //             fontSize: AppSizer.fontSize12,
+  //           ),
+  //         ],
+  //       ),
+  //     ),
+  //     leadingWidth: width * 0.155,
+  //     toolbarHeight: AppSizer.appBarHeight,
+  //     leading: InkWell(
+  //       onTap: () {
+  //         Get.find<BottomNavigationBarController>().selectedIndex.value = 4;
+  //       },
+  //       child: Padding(
+  //         padding: EdgeInsets.only(left: width * 0.045),
+  //         child: SvgPicture.asset(
+  //           AppSvg.profileIcon,
+  //           fit: BoxFit.contain,
+  //         ),
+  //       ),
+  //     ),
+  //     actions: [
+  //       IconButton(
+  //         onPressed: () {
+  //           context.push(AppRoutes.NOTIFICATION_SCREEN);
+  //         },
+  //         icon: SvgPicture.asset(AppSvg.notificationIcon),
+  //       ),
+  //       SizedBox(width: width * 0.015),
+  //     ],
+  //   );
+  // }
 
   // Widget _buildExerciseRoutineCard(
   //     double width, double height, HomeController controller) {
@@ -472,27 +483,27 @@ class HomeView extends StatelessWidget {
   //   );
   // }
 
-  Widget _buildCalmCornerCard(
-      double width, double height, BuildContext context) {
-    return Center(
-      child: CustomContainer(
-        color: AppColor.cardBackGroundBlueColor,
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            _buildCalmCornerDetails(width, height, context),
-            Image.asset(
-              AppSvg.homeBanner2,
-              width: width * 0.48,
-              // height: height * 0.185,
-              fit: BoxFit.cover,
-            ),
-          ],
-        ),
-      ),
-    );
-  }
+  // Widget _buildCalmCornerCard(
+  //     double width, double height, BuildContext context) {
+  //   return Center(
+  //     child: CustomContainer(
+  //       color: AppColor.cardBackGroundBlueColor,
+  //       child: Row(
+  //         crossAxisAlignment: CrossAxisAlignment.start,
+  //         mainAxisAlignment: MainAxisAlignment.spaceBetween,
+  //         children: [
+  //           _buildCalmCornerDetails(width, height, context),
+  //           Image.asset(
+  //             AppSvg.homeBanner2,
+  //             width: width * 0.48,
+  //             // height: height * 0.185,
+  //             fit: BoxFit.cover,
+  //           ),
+  //         ],
+  //       ),
+  //     ),
+  //   );
+  // }
 
   Widget _buildDiscoverMoreCard(double width, double height, var controller) {
     return CustomContainer(
@@ -508,6 +519,11 @@ class HomeView extends StatelessWidget {
               fontSize: AppSizer.fontSize18,
             ),
             SizedBox(height: height * 0.005),
+
+            // ExpandableText(
+            //   description:
+            //       ,
+            // ),
             MyManropeText(
               text: AppStrings.discoverMoreSubtitle,
               color: AppColor.greyTextColor,
@@ -608,9 +624,10 @@ class HomeView extends StatelessWidget {
       } else if (controller.errorMessage.isNotEmpty) {
         // Show error message if there's an error
         return ErrorDisplay(
-            onTap: controller.fetchBlogsCategoryList,
-            errorMessage: controller.errorMessage.value,
-            boxHeight: height * 0.25);
+          onTap: controller.fetchBlogsCategoryList,
+          errorMessage: controller.errorMessage.value,
+          boxHeight: height * 0.25,
+        );
       } else if (controller.blogCategoryList.value?.data == null ||
           controller.blogCategoryList.value!.data!.isEmpty) {
         // Show "No Data" message when the list is empty
@@ -619,39 +636,152 @@ class HomeView extends StatelessWidget {
         );
       } else {
         // Show actual grid when data is loaded
-        return GridView.builder(
-          physics: const NeverScrollableScrollPhysics(),
-          shrinkWrap: true,
-          padding: EdgeInsets.all(width * 0.02),
-          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: 2,
-            crossAxisSpacing: width * 0.045,
-            mainAxisSpacing: height * 0.02,
-            childAspectRatio: width / (height * 0.445),
-          ),
-          itemCount: controller.blogCategoryList.value!.data!.length,
-          itemBuilder: (context, index) {
-            final category = controller.blogCategoryList.value!.data![index];
-            return InkWell(
-              onTap: () {
-                context.push(
-                  AppRoutes.DISCOVER_MORE_SCREEN,
-                  extra: {
-                    'id': category.id.toString()
-                  }, // Pass the id as an extra argument
+        List categoryList = controller.blogCategoryList.value!.data!;
+
+        // Determine the number of items to display initially
+        // List visibleItems = categoryList.take(4).toList(); // Show first 4 items
+
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            GridView.builder(
+              physics: const NeverScrollableScrollPhysics(),
+              shrinkWrap: true,
+              padding: EdgeInsets.all(width * 0.02),
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 2,
+                crossAxisSpacing: width * 0.045,
+                mainAxisSpacing: height * 0.02,
+                childAspectRatio: width / (height * 0.445),
+              ),
+              itemCount: controller.viewLessForGridView.value
+                  ? 4
+                  : categoryList.length,
+              itemBuilder: (context, index) {
+                final category = categoryList[index];
+                return InkWell(
+                  onTap: () {
+                    context.push(
+                      AppRoutes.DISCOVER_MORE_SCREEN,
+                      extra: {
+                        'id': category.id.toString(),
+                      }, // Pass the id as an extra argument
+                    );
+                  },
+                  child: InfoCard(
+                    iconPath: category.image!,
+                    title: category.title!,
+                    description: category.description!,
+                  ),
                 );
               },
-              child: InfoCard(
-                iconPath: category.image!,
-                title: category.title!,
-                description: category.description!,
-              ),
-            );
-          },
+            ),
+            // Show "View more" button if there are more than 4 items
+            if (categoryList.length > 4)
+              TextButton(
+                  onPressed: () {
+                    controller.viewLessForGridView.value =
+                        !controller.viewLessForGridView.value;
+                  },
+                  child: MyManropeText(
+                    text: controller.viewLessForGridView.value
+                        ? "View more"
+                        : "View less",
+                  )
+
+                  // Text(
+                  //   "View more",
+                  //   style: GoogleFonts.manrope(
+                  //     color: Colors.blue,
+                  //     fontWeight: FontWeight.w900,
+                  //     fontSize: AppSizer.fontSize13,
+                  //   ),
+                  // ),
+                  ),
+          ],
         );
       }
     });
   }
+
+  // Widget _buildGridInfoCards(
+  //     double width, double height, HomeController controller) {
+  //   return Obx(() {
+  //     if (controller.isLoading.value) {
+  //       // Show shimmer effect while loading
+  //       return GridView.builder(
+  //         physics: const NeverScrollableScrollPhysics(),
+  //         shrinkWrap: true,
+  //         padding: EdgeInsets.all(width * 0.02),
+  //         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+  //           crossAxisCount: 2,
+  //           crossAxisSpacing: width * 0.045,
+  //           mainAxisSpacing: height * 0.02,
+  //           childAspectRatio: width / (height * 0.445),
+  //         ),
+  //         itemCount: 4,
+  //         // Number of shimmer placeholders
+  //         itemBuilder: (context, index) {
+  //           return Shimmer.fromColors(
+  //             baseColor: Colors.grey[300]!,
+  //             highlightColor: Colors.grey[100]!,
+  //             child: Container(
+  //               decoration: BoxDecoration(
+  //                 color: Colors.grey[300],
+  //                 borderRadius: BorderRadius.circular(8),
+  //               ),
+  //               margin: EdgeInsets.symmetric(horizontal: width * 0.01),
+  //             ),
+  //           );
+  //         },
+  //       );
+  //     } else if (controller.errorMessage.isNotEmpty) {
+  //       // Show error message if there's an error
+  //       return ErrorDisplay(
+  //           onTap: controller.fetchBlogsCategoryList,
+  //           errorMessage: controller.errorMessage.value,
+  //           boxHeight: height * 0.25);
+  //     } else if (controller.blogCategoryList.value?.data == null ||
+  //         controller.blogCategoryList.value!.data!.isEmpty) {
+  //       // Show "No Data" message when the list is empty
+  //       return WarningDisplay(
+  //         boxHeight: height * 0.2,
+  //       );
+  //     } else {
+  //       // Show actual grid when data is loaded
+  //       return GridView.builder(
+  //         physics: const NeverScrollableScrollPhysics(),
+  //         shrinkWrap: true,
+  //         padding: EdgeInsets.all(width * 0.02),
+  //         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+  //           crossAxisCount: 2,
+  //           crossAxisSpacing: width * 0.045,
+  //           mainAxisSpacing: height * 0.02,
+  //           childAspectRatio: width / (height * 0.445),
+  //         ),
+  //         itemCount: controller.blogCategoryList.value!.data!.length,
+  //         itemBuilder: (context, index) {
+  //           final category = controller.blogCategoryList.value!.data![index];
+  //           return InkWell(
+  //             onTap: () {
+  //               context.push(
+  //                 AppRoutes.DISCOVER_MORE_SCREEN,
+  //                 extra: {
+  //                   'id': category.id.toString()
+  //                 }, // Pass the id as an extra argument
+  //               );
+  //             },
+  //             child: InfoCard(
+  //               iconPath: category.image!,
+  //               title: category.title!,
+  //               description: category.description!,
+  //             ),
+  //           );
+  //         },
+  //       );
+  //     }
+  //   });
+  // }
 
   //
   // Widget _buildGridInfoCards(

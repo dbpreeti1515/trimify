@@ -241,6 +241,8 @@ class NutritionScreen extends StatelessWidget {
                                 controller.searchMealData.value!.data![index];
                             return ImageTitleSubtitleCard(
                               onTap: () {
+                                context.push(AppRoutes.FOOD_RECIPES_DETAIL_SCREEN,
+                                    extra: {'id': meal.id.toString()});
                                 // Handle item tap
                               },
                               heading: meal.mealName!,

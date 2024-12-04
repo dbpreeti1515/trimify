@@ -69,54 +69,54 @@ class WeakDietMealPlanScreen extends StatelessWidget {
                   text: controller.weakDietMealData.value!.data!.heading!,
                   fontSize: AppSizer.fontSize22,
                   fontWeight: FontWeight.w900,
+                  maxLines: 2,
                 ),
               ),
               Expanded(
                 child: ListView.builder(
                   itemCount: controller.days.length,
                   itemBuilder: (context, index) {
-                    // Extract responseDays from the controller's weakDietMealData
-                    List<String> responseDays = controller
-                            .weakDietMealData.value?.data?.days
-                            ?.map((day) => day.day ?? '')
-                            .toList() ??
-                        [];
-
-                    // Safely get 'day' value from weakDietMealData, fallback to null if out of range
-                    var day = index <
-                            int.parse((controller
-                                    .weakDietMealData.value?.data?.days!.length)
-                                .toString())
-                        ? controller
-                            .weakDietMealData.value!.data!.days![index].day
-                        : null;
-
-                    // Convert day to num (double) safely
-                    num dayValue = (day != null && day.isNotEmpty)
-                        ? (double.tryParse(day) ?? 0) // Parse string to num
-                        : 0; // If day is null or empty, fallback to 0
+                    // List<String> responseDays = controller
+                    //         .weakDietMealData.value?.data?.days
+                    //         ?.map((day) => day.day ?? '')
+                    //         .toList() ??
+                    //     [];
+                    //
+                    // // Safely get 'day' value from weakDietMealData, fallback to null if out of range
+                    // var day = index <
+                    //         int.parse((controller
+                    //                 .weakDietMealData.value?.data?.days!.length)
+                    //             .toString())
+                    //     ? controller
+                    //         .weakDietMealData.value!.data!.days![index].day
+                    //     : null;
+                    //
+                    // // Convert day to num (double) safely
+                    // num dayValue = (day != null && day.isNotEmpty)
+                    //     ? (double.tryParse(day) ?? 0) // Parse string to num
+                    //     : 0; // If day is null or empty, fallback to 0
                     return TitleCard(
                       heading: controller.days[index],
                       onTap: () {
-                        if (day != null) {
-                          // If day is available, navigate to the next screen
-                          context.push(
-                            AppRoutes.DAY_DIET_MEAL_PLAN_SCREEN,
-                            extra: {
-                              'id': id,
-                              'weak': weak,
-                              'day': dayValue.toString(),
-                              // Use the 'dayValue' (which is num) here
-                            },
-                          );
-                        } else {
-                          // If the day is NOT available in weakDietMealData, show a snackbar
-                          AppSnackBar.showSnackbar(
-                            context: context,
-                            title: "This day is not available.",
-                            type: SnackbarType.warning,
-                          );
-                        }
+                        /*   if (day != null) {*/
+                        // If day is available, navigate to the next screen
+                        context.push(
+                          AppRoutes.DAY_DIET_MEAL_PLAN_SCREEN,
+                          extra: {
+                            'id': id,
+                            'weak': weak,
+                            'day': controller.days[index],
+                            // Use the 'dayValue' (which is num) here
+                          },
+                        );
+                        // } else {
+                        //   // If the day is NOT available in weakDietMealData, show a snackbar
+                        //   AppSnackBar.showSnackbar(
+                        //     context: context,
+                        //     title: "This day is not available.",
+                        //     type: SnackbarType.warning,
+                        //   );
+                        // }
                       },
                     );
                   },

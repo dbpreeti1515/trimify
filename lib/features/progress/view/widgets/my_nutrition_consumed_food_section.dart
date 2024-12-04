@@ -11,14 +11,16 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shimmer/shimmer.dart';
+
 class MyNutritionConsumedFoodSection extends StatelessWidget {
   final MyNutritionDiaryController controller;
+
   const MyNutritionConsumedFoodSection({super.key, required this.controller});
+
   @override
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
-    final RxBool isExpanded = false.obs;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -32,25 +34,20 @@ class MyNutritionConsumedFoodSection extends StatelessWidget {
         SizedBox(height: height * 0.02),
         Obx(() {
           if (controller.isLoadingConsumedMeal.value) {
-            // Show shimmer effect while loading
             return _buildShimmerList(height);
           } else if (controller.errorMessageConsumedMeal.value.isNotEmpty) {
-            // Show error message if there's an error
-
             return ErrorDisplay(
               boxHeight: height * 0.424,
               errorMessage: controller.errorMessageConsumedMeal.value,
-              onTap: controller.fetchConsumedMealData, // Retry logic
+              onTap: controller.fetchConsumedMealData,
             );
           } else if (controller.consumedMealData.value?.data == null ||
               controller.consumedMealData.value!.data!.isEmpty) {
-            // Show "No Data" message when the list is empty
             return _buildNoDataMessage(width, height);
           } else {
-            // Show the actual consumed meal list
             final meals = controller.consumedMealData.value!.data!;
             final displayedMeals =
-                isExpanded.value ? meals : meals.take(2).toList();
+                meals.take(2).toList(); // Show first 2 meals initially
 
             return Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -75,21 +72,17 @@ class MyNutritionConsumedFoodSection extends StatelessWidget {
                     );
                   },
                 ),
-                if (meals.length >
-                    2) // Only show the toggle button if meals > 2
+                // View More Button
+                if (displayedMeals.length > 2)
                   TextButton(
-                    onPressed: () {
-                      isExpanded.value = !isExpanded.value;
-                    },
-                    child: Text(
-                      isExpanded.value ? "Show Less" : "Show Full",
-                      style: TextStyle(
-                        color: AppColor.primaryColor1,
-                        fontWeight: FontWeight.w700,
-                        fontSize: AppSizer.fontSize14,
-                      ),
-                    ),
-                  ),
+                      onPressed: () {
+                        context.push(AppRoutes.VIEW_MORE_SCREEN,
+                            extra: {'controller': controller});
+                      },
+                      child: MyManropeText(
+                        text: 'View More',
+                        fontWeight: FontWeight.w800,
+                      )),
               ],
             );
           }
@@ -98,12 +91,11 @@ class MyNutritionConsumedFoodSection extends StatelessWidget {
     );
   }
 
-  // Shimmer effect for loading state
   Widget _buildShimmerList(double height) {
     return SizedBox(
       height: height * 0.424,
       child: ListView.builder(
-        itemCount: 2, // Number of shimmer items
+        itemCount: 2,
         shrinkWrap: true,
         physics: const NeverScrollableScrollPhysics(),
         itemBuilder: (context, index) {
@@ -126,7 +118,6 @@ class MyNutritionConsumedFoodSection extends StatelessWidget {
     );
   }
 
-  // No Data Message
   Widget _buildNoDataMessage(double width, double height) {
     return Container(
       width: width,
@@ -157,6 +148,153 @@ class MyNutritionConsumedFoodSection extends StatelessWidget {
     );
   }
 }
+
+// class MyNutritionConsumedFoodSection extends StatelessWidget {
+//   final MyNutritionDiaryController controller;
+//   const MyNutritionConsumedFoodSection({super.key, required this.controller});
+//   @override
+//   Widget build(BuildContext context) {
+//     final height = MediaQuery.sizeOf(context).height;
+//     final width = MediaQuery.sizeOf(context).width;
+//     final RxBool isExpanded = false.obs;
+//     return Column(
+//       crossAxisAlignment: CrossAxisAlignment.start,
+//       children: [
+//         SizedBox(height: height * 0.02),
+//         MyManropeText(
+//           text: "Consumed Food",
+//           color: AppColor.primaryColor2,
+//           fontWeight: FontWeight.w900,
+//           fontSize: AppSizer.fontSize16,
+//         ),
+//         SizedBox(height: height * 0.02),
+//         Obx(() {
+//           if (controller.isLoadingConsumedMeal.value) {
+//             // Show shimmer effect while loading
+//             return _buildShimmerList(height);
+//           } else if (controller.errorMessageConsumedMeal.value.isNotEmpty) {
+//             // Show error message if there's an error
+//
+//             return ErrorDisplay(
+//               boxHeight: height * 0.424,
+//               errorMessage: controller.errorMessageConsumedMeal.value,
+//               onTap: controller.fetchConsumedMealData, // Retry logic
+//             );
+//           } else if (controller.consumedMealData.value?.data == null ||
+//               controller.consumedMealData.value!.data!.isEmpty) {
+//             // Show "No Data" message when the list is empty
+//             return _buildNoDataMessage(width, height);
+//           } else {
+//             // Show the actual consumed meal list
+//             final meals = controller.consumedMealData.value!.data!;
+//             final displayedMeals =
+//                 isExpanded.value ? meals : meals.take(2).toList();
+//
+//             return Column(
+//               crossAxisAlignment: CrossAxisAlignment.start,
+//               children: [
+//                 ListView.builder(
+//                   itemCount: displayedMeals.length,
+//                   shrinkWrap: true,
+//                   physics: const NeverScrollableScrollPhysics(),
+//                   itemBuilder: (context, index) {
+//                     final meal = displayedMeals[index];
+//                     return ConsumedMealCardWidget(
+//                       imageUrl: meal.image!,
+//                       title: meal.mealName!,
+//                       calories: meal.calories!.toString(),
+//                       carbs: meal.carbs!.toString(),
+//                       fats: meal.fat!.toString(),
+//                       protein: meal.protein!.toString(),
+//                       onTap: () {
+//                         context.push(AppRoutes.FOOD_RECIPES_DETAIL_SCREEN,
+//                             extra: {'id': meal.id.toString()});
+//                       },
+//                     );
+//                   },
+//                 ),
+//                 if (meals.length >
+//                     2) // Only show the toggle button if meals > 2
+//                   TextButton(
+//                     onPressed: () {
+//                       isExpanded.value = !isExpanded.value;
+//                     },
+//                     child: Text(
+//                       isExpanded.value ? "Show Less" : "Show Full",
+//                       style: TextStyle(
+//                         color: AppColor.primaryColor1,
+//                         fontWeight: FontWeight.w700,
+//                         fontSize: AppSizer.fontSize14,
+//                       ),
+//                     ),
+//                   ),
+//               ],
+//             );
+//           }
+//         }),
+//       ],
+//     );
+//   }
+//
+//   // Shimmer effect for loading state
+//   Widget _buildShimmerList(double height) {
+//     return SizedBox(
+//       height: height * 0.424,
+//       child: ListView.builder(
+//         itemCount: 2, // Number of shimmer items
+//         shrinkWrap: true,
+//         physics: const NeverScrollableScrollPhysics(),
+//         itemBuilder: (context, index) {
+//           return Padding(
+//             padding: EdgeInsets.symmetric(vertical: height * 0.01),
+//             child: Shimmer.fromColors(
+//               baseColor: Colors.grey[300]!,
+//               highlightColor: Colors.grey[100]!,
+//               child: Container(
+//                 height: height * 0.17,
+//                 decoration: BoxDecoration(
+//                   color: Colors.grey[300],
+//                   borderRadius: BorderRadius.circular(10),
+//                 ),
+//               ),
+//             ),
+//           );
+//         },
+//       ),
+//     );
+//   }
+//
+//   // No Data Message
+//   Widget _buildNoDataMessage(double width, double height) {
+//     return Container(
+//       width: width,
+//       padding: EdgeInsets.symmetric(
+//         vertical: AppSizer.vertical10,
+//         horizontal: width * 0.16,
+//       ),
+//       decoration: BoxDecoration(
+//         border: Border.all(
+//             color: const Color.fromARGB(255, 228, 98, 111), width: 1.6),
+//         borderRadius: BorderRadius.circular(8),
+//         color: const Color(0xFFFFDFE2),
+//       ),
+//       child: Column(
+//         children: [
+//           SvgPicture.asset(AppSvg.packetFood),
+//           SizedBox(height: height * 0.012),
+//           MyManropeText(
+//             text: "No Meals Logged Yet \nTime to Fuel Your Body!",
+//             color: AppColor.primaryColor1,
+//             height: width * 0.0044,
+//             fontWeight: FontWeight.w900,
+//             fontSize: AppSizer.fontSize15,
+//             textAlign: TextAlign.center,
+//           ),
+//         ],
+//       ),
+//     );
+//   }
+// }
 
 // class MyNutritionConsumedFoodSection extends StatelessWidget {
 //   final MyNutritionDiaryController controller;

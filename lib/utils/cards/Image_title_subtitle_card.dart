@@ -57,15 +57,20 @@ class ImageTitleSubtitleCard extends StatelessWidget {
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                MySofiaSansText(
-                  text: heading,
-                  fontSize: AppSizer.fontSize14,
-                  fontWeight: FontWeight.w900,
+                SizedBox(
+                  width: width * 0.65,
+                  child: MySofiaSansText(
+                    text: heading,
+                    fontSize: AppSizer.fontSize14,
+                    fontWeight: FontWeight.w900,
+                    maxLines: 2,
+                  ),
                 ),
                 SizedBox(height: height * 0.0025),
                 svg == null
                     ? Row(
                         mainAxisAlignment: MainAxisAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           SvgPicture.asset(
                             'assets/nutritionIcons/fire-line.svg',
@@ -75,13 +80,17 @@ class ImageTitleSubtitleCard extends StatelessWidget {
                           SizedBox(
                             width: width * 0.005,
                           ),
-                          MyManropeText(
-                            text: subHeading,
-                            color: AppColor.greyTextColor,
-                            height: width * 0.004,
-                            fontWeight: FontWeight.w700,
-                            fontSize: AppSizer.fontSize10,
-                            maxLines: 2,
+                          SizedBox(
+                            width: width * 0.72,
+                            child: MyManropeText(
+                              text:
+                                  subHeading,
+                              color: AppColor.greyTextColor,
+                              height: width * 0.004,
+                              fontWeight: FontWeight.w700,
+                              fontSize: AppSizer.fontSize10,
+                              maxLines: 2,
+                            ),
                           ),
                         ],
                       )

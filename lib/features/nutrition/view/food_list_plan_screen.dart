@@ -2,6 +2,7 @@ import 'package:desa/features/nutrition/controller/food_list_plan_controller.dar
 import 'package:desa/utils/cards/Image_title_subtitle_card.dart';
 import 'package:desa/utils/components/appbar/transparent_appBar.dart';
 import 'package:desa/utils/components/error_display/erroe_dispaly.dart';
+import 'package:desa/utils/components/expandableTextWidget/expandableTextWidget.dart';
 import 'package:desa/utils/components/text/app_text.dart';
 import 'package:desa/utils/components/warning_dispaly.dart';
 import 'package:desa/utils/constants/app_colors.dart';
@@ -35,6 +36,11 @@ class FoodListPlanScreen extends StatelessWidget {
 
     var height = MediaQuery.sizeOf(context).height;
 
+    print("Day //////////////////tttttttttttttttttttt///////////////////////");
+    print(id);
+    print(day);
+    print(weak);
+    print(mealType);
     return Scaffold(
       backgroundColor: AppColor.appBackgroundColor,
       appBar: const TransparentAppBar(),
@@ -50,20 +56,18 @@ class FoodListPlanScreen extends StatelessWidget {
               return _buildShimmerEffect(height);
             } else if (controller.errorMessage.isNotEmpty) {
               // Show error display
-              return Center(
-                child: ErrorDisplay(
-                  errorMessage: controller.errorMessage.value,
-                  onTap: () => controller.fetchFoodListPlanData(
-                      id, mealType, weak, day), // Retry logic
-                ),
+              return ErrorDisplay(
+                errorMessage: controller.errorMessage.value,
+                boxHeight: height * 0.75,
+                onTap: () => controller.fetchFoodListPlanData(
+                    id, mealType, weak, day), // Retry logic
               );
             } else if (controller.foodListPlanData.value?.data == null ||
                 controller.foodListPlanData.value!.data!.meals!.isEmpty) {
               // Show warning if no data is available
-              return const Center(
-                child: WarningDisplay(
-                  warningMessage: "No food plan data available.",
-                ),
+              return WarningDisplay(
+                warningMessage: "No food plan data available.",
+                boxHeight: height * 0.75,
               );
             } else {
               // Render the actual content
@@ -74,14 +78,18 @@ class FoodListPlanScreen extends StatelessWidget {
                     text: controller.foodListPlanData.value!.data!.heading!,
                     fontSize: AppSizer.fontSize20,
                     fontWeight: FontWeight.w900,
+                    maxLines: 2,
                   ),
                   SizedBox(height: height * 0.01),
-                  MyManropeText(
-                    text: controller.foodListPlanData.value!.data!.subheading!,
-                    fontSize: AppSizer.fontSize13,
-                    fontWeight: FontWeight.w500,
-                    color: AppColor.greyTextColor,
-                  ),
+                  ExpandableText(description: controller.foodListPlanData.value!.data!.subheading!)
+                  // MyManropeText(
+                  //   text: controller.foodListPlanData.value!.data!.subheading!,
+                  //   fontSize: AppSizer.fontSize13,
+                  //   fontWeight: FontWeight.w500,
+                  //   color: AppColor.greyTextColor,
+                  //
+                  // ),
+                  ,
                   SizedBox(height: height * 0.035),
                   ListView.builder(
                     shrinkWrap: true,

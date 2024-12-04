@@ -10,6 +10,7 @@ import 'package:desa/utils/constants/app_strings.dart';
 import 'package:desa/utils/loaders/shimmer/fitness_categories_shimmer.dart';
 import 'package:desa/utils/routes/app_pages.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 
@@ -41,6 +42,14 @@ class _FitnessCategoriesScreenState extends State<FitnessCategoriesScreen> {
     Future<void> refreshData() async {
       controller.fetchCategories(context);
     }
+
+    // SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
+    //   statusBarColor: Colors.green,
+    // ));
+    // SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
+    //   statusBarColor: AppColor.cardYellow,
+    //   statusBarIconBrightness: Brightness.light,
+    // ));
 
     return Scaffold(
       appBar: AppBar(

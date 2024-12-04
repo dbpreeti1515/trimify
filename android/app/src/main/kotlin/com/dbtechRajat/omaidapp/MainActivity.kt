@@ -1,4 +1,4 @@
-package com.desa_consulting.desa
+package com.dbtechRajat.omaidapp
 
 import io.flutter.embedding.android.FlutterActivity
 

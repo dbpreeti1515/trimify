@@ -21,6 +21,8 @@ class FoodDetailWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final height = MediaQuery.sizeOf(context).height;
+    final width = MediaQuery.sizeOf(context).width;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -31,14 +33,14 @@ class FoodDetailWidget extends StatelessWidget {
           fontWeight: FontWeight.w900,
           maxLines: 2,
         ),
-        SizedBox(height: AppSizer.height * 0.002),
+        SizedBox(height: height * 0.005),
         ExpandableText(description: description),
         // MyManropeText(
         //   text: description,
         //   color: AppColor.greyTextColor,
         //   fontWeight: FontWeight.w600,
         // ),
-        SizedBox(height: AppSizer.height * 0.01),
+        SizedBox(height: height * 0.03),
 
         Table(
           border: TableBorder(
@@ -56,40 +58,26 @@ class FoodDetailWidget extends StatelessWidget {
             ),
           ),
           columnWidths: {
-            0: FlexColumnWidth(1),
+            0: FlexColumnWidth(2),
             if (isApproved) 1: FlexColumnWidth(1),
             // Add column width only if approved
           },
           children: [
             // Header Row
             TableRow(
-              decoration: BoxDecoration(
-                color: AppColor.primaryColor1,
-              ),
+              decoration: const BoxDecoration(color: AppColor.primaryColor1),
               children: [
                 Padding(
-                  padding: EdgeInsets.symmetric(
+                    padding: EdgeInsets.symmetric(
                       vertical: AppSizer.vertical2,
-                      horizontal: AppSizer.vertical10),
-                  child: isApproved
-                      ? Center(
-                          child: MySofiaSansText(
-                            text: 'Name',
-                            color: Colors.white,
-                            fontWeight: FontWeight.w700,
-                            fontSize: AppSizer.fontSize14,
-                          ),
-                        )
-                      : Align(
-                          alignment: Alignment.centerLeft,
-                          child: MySofiaSansText(
-                            text: 'Name',
-                            color: Colors.white,
-                            fontWeight: FontWeight.w700,
-                            fontSize: AppSizer.fontSize14,
-                          ),
-                        ),
-                ),
+                      horizontal: AppSizer.horizontal20,
+                    ),
+                    child: MySofiaSansText(
+                      text: 'Name',
+                      color: Colors.white,
+                      fontWeight: FontWeight.w700,
+                      fontSize: AppSizer.fontSize14,
+                    )),
                 if (isApproved)
                   Center(
                     child: Padding(
@@ -113,26 +101,33 @@ class FoodDetailWidget extends StatelessWidget {
                 ),
                 children: [
                   Padding(
-                    padding: EdgeInsets.symmetric(
-                        vertical: AppSizer.vertical6,
-                        horizontal: AppSizer.horizontal20),
-                    child: isApproved
-                        ? Center(
-                            child: MyManropeText(
-                              text: food.foodName!,
-                              color: AppColor.primaryColor5,
-                              fontSize: AppSizer.fontSize12,
-                            ),
-                          )
-                        : Align(
-                            alignment: Alignment.centerLeft,
-                            child: MyManropeText(
-                              text: food.quantity ?? "0",
-                              color: AppColor.primaryColor5,
-                              fontSize: AppSizer.fontSize12,
-                            ),
-                          ),
-                  ),
+                      padding: EdgeInsets.symmetric(
+                          vertical: AppSizer.vertical6,
+                          horizontal: AppSizer.horizontal20),
+                      child: MyManropeText(
+                        text: food.foodName ?? "Null",
+                        color: AppColor.primaryColor5,
+                        fontSize: AppSizer.fontSize12,
+                        maxLines: 100,
+                      )
+
+                      // child: isApproved
+                      //     ? Center(
+                      //         child: MyManropeText(
+                      //           text: food.foodName ?? "Null",
+                      //           color: AppColor.primaryColor5,
+                      //           fontSize: AppSizer.fontSize12,
+                      //         ),
+                      //       )
+                      //     : Align(
+                      //         alignment: Alignment.centerLeft,
+                      //         child: MyManropeText(
+                      //           text: food.quantity ?? "0",
+                      //           color: AppColor.primaryColor5,
+                      //           fontSize: AppSizer.fontSize12,
+                      //         ),
+                      //       ),
+                      ),
                   if (isApproved)
                     Center(
                       child: Padding(
@@ -147,7 +142,7 @@ class FoodDetailWidget extends StatelessWidget {
                     ),
                 ],
               );
-            }).toList(),
+            }),
           ],
         ),
       ],

@@ -11,17 +11,19 @@ class FoodDetailController extends GetxController {
   var isLoading = false.obs;
   var errorMessage = ''.obs;
 
-
   // Fetch the food details (approved and non-approved food)
-  Future<void> fetchFoodDetails(String id, bool isApprove) async {
-    var body = {
-    "approved": isApprove.toString()
-  };
+  Future<void> fetchFoodDetails(
+      String id, bool isApprove, String programId) async {
     foodDetailDataList.value = null; // Reset data list
     errorMessage.value = ''; // Reset error message
+
+    var body = {
+      "approved": isApprove.toString(),
+      "program_id": programId,
+    };
     try {
       isLoading.value = true;
-      final ResponseType response = await NutritionRepository().getFoodDetailData(id, body);
+      final response = await NutritionRepository().getFoodDetailData(id, body);
       if (response.isNotEmpty) {
         foodDetailDataList.value = FoodDetailModel.fromJson(response);
       }

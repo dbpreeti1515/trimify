@@ -74,9 +74,7 @@ class NutritionProgramScreen extends StatelessWidget {
             ),
           ),
         ),
-        SizedBox(
-          height: height * 0.02,
-        ),
+        SizedBox(height: height * 0.02),
         // Shimmer for subheading
         ListView.builder(
           shrinkWrap: true,
@@ -108,17 +106,13 @@ class NutritionProgramScreen extends StatelessWidget {
     BuildContext context,
     NutritionProgramController controller,
   ) {
-    Widget space = SizedBox(height: AppSizer.height * 0.002);
-
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        SizedBox(height: AppSizer.height * 0.012),
         _buildIntroductionSection(context),
-        space,
         _buildApprovedFoodsSection(context),
-        space,
         _buildNonApprovedFoodsSection(context),
-        space,
         _buildDietMealPlanSection(context),
       ],
     );
@@ -152,7 +146,7 @@ class NutritionProgramScreen extends StatelessWidget {
       subHeading: AppStrings.approvedFoodsSubheading,
       onTap: () => context.push(
         AppRoutes.APPROVE_NON_APPROVE_FOOD_SCREEN,
-        extra: {'isApproved': true}, // Pass the id as an extra argument
+        extra: {'isApproved': true, "id": id.toString()},
       ),
     );
   }
@@ -164,7 +158,7 @@ class NutritionProgramScreen extends StatelessWidget {
       subHeading: AppStrings.nonApprovedFoodsSubheading,
       onTap: () => context.push(
         AppRoutes.APPROVE_NON_APPROVE_FOOD_SCREEN,
-        extra: {'isApproved': false}, // Pass the id as an extra argument
+        extra: {'isApproved': false, "id": id.toString()},
       ),
     );
   }

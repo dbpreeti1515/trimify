@@ -14,18 +14,23 @@ import 'package:desa/features/nutrition/controller/food_detail_controller.dart';
 class FoodDetailScreen extends StatelessWidget {
   final bool isApproved;
   final String id;
+  final String programId;
 
   const FoodDetailScreen({
     super.key,
     required this.isApproved,
     required this.id,
+    required this.programId,
   });
 
   @override
   Widget build(BuildContext context) {
     FoodDetailController controller = Get.put(FoodDetailController());
     controller.fetchFoodDetails(
-        id, isApproved); // Fetching data when the screen is loaded
+      id,
+      isApproved,
+      programId,
+    );
 
     return Scaffold(
       backgroundColor: AppColor.appBackgroundColor,
@@ -45,8 +50,11 @@ class FoodDetailScreen extends StatelessWidget {
               return ErrorDisplay(
                 errorMessage: controller.errorMessage.value,
                 boxHeight: AppSizer.height * 0.8,
-                onTap: () =>
-                    controller.fetchFoodDetails(id, isApproved), // Retry logic
+                onTap: () => controller.fetchFoodDetails(
+                  id,
+                  isApproved,
+                  programId,
+                ), // Retry logic
               );
               ;
             } else if (controller.foodDetailDataList.value?.data == null ||

@@ -12,7 +12,7 @@ class NutritionRepository {
         method: HttpMethod.get,
       );
     } catch (e) {
-      throw e;
+      rethrow;
     }
   }
 
@@ -21,18 +21,18 @@ class NutritionRepository {
       return await services.sendHttpRequestTrilok(
           url: AppUrls.getNutritionProgram, method: HttpMethod.get, id: id);
     } catch (e) {
-      throw e;
+      rethrow;
     }
   }
 
-  Future<ResponseType> getApproveNonApproveFood() async {
+  Future<ResponseType> getApproveNonApproveFood(MapSS body) async {
     try {
       return await services.sendHttpRequestTrilok(
-        url: AppUrls.getApproveNonApproveFood,
-        method: HttpMethod.get,
-      );
+          url: AppUrls.getApproveNonApproveFood,
+          method: HttpMethod.post,
+          body: body);
     } catch (e) {
-      throw e;
+      rethrow;
     }
   }
 
@@ -41,19 +41,20 @@ class NutritionRepository {
       return await services.sendHttpRequestTrilok(
           url: AppUrls.getRecipesFoodDetail, method: HttpMethod.get, id: id);
     } catch (e) {
-      throw e;
+      rethrow;
     }
   }
 
   Future<ResponseType> getFoodDetailData(String id, MapSS body) async {
     try {
       return await services.sendHttpRequestTrilok(
-          url: AppUrls.getFoodDetailData,
-          method: HttpMethod.post,
-          id: id,
-          body: body);
+        url: AppUrls.getFoodDetailData,
+        method: HttpMethod.post,
+        id: id,
+        body: body,
+      );
     } catch (e) {
-      throw e;
+      rethrow;
     }
   }
 
@@ -74,7 +75,7 @@ class NutritionRepository {
       return await services.sendHttpRequestTrilok(
           url: AppUrls.getDietMealPlanData, method: HttpMethod.get, id: id);
     } catch (e) {
-      throw e;
+      rethrow;
     }
   }
 
@@ -86,7 +87,7 @@ class NutritionRepository {
           id: id,
           body: body);
     } catch (e) {
-      throw e;
+      rethrow;
     }
   }
 
@@ -98,7 +99,7 @@ class NutritionRepository {
           id: id,
           body: body);
     } catch (e) {
-      throw e;
+      rethrow;
     }
   }
 
@@ -109,7 +110,7 @@ class NutritionRepository {
           method: HttpMethod.get,
           queryParams: query);
     } catch (e) {
-      throw e;
+      rethrow;
     }
   }
 }

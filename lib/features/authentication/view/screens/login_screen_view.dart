@@ -1,3 +1,4 @@
+import 'package:desa/features/authentication/controllers/auth_controller.dart';
 import 'package:desa/utils/components/buttons/customeElevatedButton.dart';
 import 'package:desa/utils/components/text/app_text.dart';
 import 'package:desa/utils/components/textfields/customeTextField.dart';
@@ -5,15 +6,14 @@ import 'package:desa/utils/components/widgets/forgot_password_widget.dart';
 import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
 import 'package:flutter/material.dart';
-
-import '../../controllers/auth_controller.dart';
+import 'package:get/get.dart';
 
 class LoginScreenView extends StatelessWidget {
   const LoginScreenView({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final controller = AuthController.instance;
+    final controller = Get.put(AuthController(context));
     final size = MediaQuery.of(context).size;
     final height = size.height;
     final width = size.width;
@@ -66,7 +66,6 @@ class LoginScreenView extends StatelessWidget {
               child: Image.asset(
                 'assets/onbordingScreen/Login.png',
                 width: width,
-                height: height * 0.42,
                 fit: BoxFit.fill,
               ),
             ),

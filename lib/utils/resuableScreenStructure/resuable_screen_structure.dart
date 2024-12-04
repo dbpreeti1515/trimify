@@ -28,7 +28,7 @@ class ReusableScreenStructure extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
-    //   statusBarColor: AppColor.transparent,
+    //   statusBarColor: AppColor.black,
     //   statusBarIconBrightness: Brightness.light,
     // ));
     return Stack(

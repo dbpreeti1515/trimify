@@ -10,13 +10,12 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shimmer/shimmer.dart';
+
 class DietMealPlanAndRecipesScreen extends StatelessWidget {
   final String id;
   const DietMealPlanAndRecipesScreen({super.key, required this.id});
   @override
   Widget build(BuildContext context) {
-
-
     final DietMealPlanController controller = Get.put(DietMealPlanController());
     Future.microtask(() => controller.fetchDietMealPlan(id));
     return ReusableScreenStructure(
@@ -49,25 +48,22 @@ class DietMealPlanAndRecipesScreen extends StatelessWidget {
             itemBuilder: (context, index) {
               final item = items[index];
               return ImageTitleCard(
-                onTap: () {
-                  context.push(
-                    AppRoutes.WEAK_DIET_MEAL_PLAN_SCREEN,
-                    extra: {
-                      'id':id,
-                      'weak':item.week
-                    },
-                  );
-                },
-                heading: item.week!,
-                svg:'assets/nutritionIcons/index_icon.svg',
-                number: (index + 1 ).toString()
-              );
+                  onTap: () {
+                    context.push(
+                      AppRoutes.WEAK_DIET_MEAL_PLAN_SCREEN,
+                      extra: {'id': id, 'weak': item.week},
+                    );
+                  },
+                  heading: "${item.week!} week",
+                  svg: 'assets/nutritionIcons/index_icon.svg',
+                  number: (index + 1).toString());
             },
           );
         }
       }),
     );
   }
+
   Widget _buildShimmerList() {
     return ListView.builder(
       physics: const NeverScrollableScrollPhysics(),
@@ -81,7 +77,7 @@ class DietMealPlanAndRecipesScreen extends StatelessWidget {
             baseColor: Colors.grey[300]!,
             highlightColor: Colors.grey[100]!,
             child: Container(
-              height: AppSizer.height*0.078,
+              height: AppSizer.height * 0.078,
               decoration: BoxDecoration(
                 color: Colors.grey[300],
                 borderRadius: BorderRadius.circular(10),

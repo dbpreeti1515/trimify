@@ -83,8 +83,7 @@ class ImageTitleSubtitleCard extends StatelessWidget {
                           SizedBox(
                             width: width * 0.72,
                             child: MyManropeText(
-                              text:
-                                  subHeading,
+                              text: subHeading,
                               color: AppColor.greyTextColor,
                               height: width * 0.004,
                               fontWeight: FontWeight.w700,

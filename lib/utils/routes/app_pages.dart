@@ -71,11 +71,15 @@ class AppGoRouter {
         pageBuilder: (context, state) {
           final extra = state.extra as Map<String, dynamic>? ?? {};
           final isApproved = extra['isApproved'] as bool? ?? true;
+          final id = extra['id'] as String;
+
           return _buildTransitionPage(
             context,
             state,
             ApproveNonApproveFoodScreen(
-                isApprove: isApproved), // Pass the id to DiscoverMoreScreen
+              isApprove: isApproved,
+              id: id,
+            ), // Pass the id to DiscoverMoreScreen
           );
         },
       ),
@@ -98,10 +102,15 @@ class AppGoRouter {
           final extra = state.extra as Map<String, dynamic>? ?? {};
           final isApproved = extra['isApproved'] as bool? ?? true;
           final id = extra['id'] as String? ?? 'Unknown ID';
+          final programId = extra['programId'] as String;
           return _buildTransitionPage(
             context,
             state,
-            FoodDetailScreen(isApproved: isApproved, id: id),
+            FoodDetailScreen(
+              isApproved: isApproved,
+              id: id,
+              programId: programId,
+            ),
           );
         },
       ),

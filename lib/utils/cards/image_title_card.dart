@@ -36,23 +36,21 @@ class ImageTitleCard extends StatelessWidget {
         decoration: ReusableDecoration.reusableBoxDecoration(context: context),
         child: Row(
           children: [
-            number != null
-                ? Stack(
-                    children: [
-                      _buildImage(width),
-                      Positioned(
-                        top: AppSizer.height * 0.006,
-                        left: width * .01,
-                        child: MyManropeText(
-                          text: number!,
-                          color: Colors.white,
-                          fontSize: AppSizer.fontSize12,
-                          maxLines: 1,
-                        ),
-                      ),
-                    ],
-                  )
-                : _buildImage(width),
+            Stack(
+              children: [
+                _buildImage(width),
+                Positioned(
+                  top: AppSizer.height * 0.006,
+                  left: (number?.length ?? 0) > 1 ? width * .01 : width * .018,
+                  child: MyManropeText(
+                    text: number ?? "",
+                    color: Colors.white,
+                    fontSize: AppSizer.fontSize12,
+                    maxLines: 1,
+                  ),
+                ),
+              ],
+            ),
             SizedBox(width: width * 0.04),
             SizedBox(
               width: width * 0.65,

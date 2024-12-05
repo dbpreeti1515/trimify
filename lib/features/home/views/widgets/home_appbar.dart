@@ -51,24 +51,36 @@ class HomeAppBar extends StatelessWidget {
           ],
         ),
       ),
-      leadingWidth: width * 0.16,
+      leadingWidth: width * 0.14,
+      titleSpacing: width * 0.03,
       toolbarHeight: AppSizer.appBarHeight,
       leading: InkWell(
         onTap: () {
           Get.find<BottomNavigationBarController>().selectedIndex.value = 4;
         },
         child: Padding(
-          padding: EdgeInsets.only(left: width * 0.03),
-          child: Center(
+          padding: EdgeInsets.only(
+            left: width * 0.02,
+            // top: width * 0.012,
+            // bottom: width * 0.012,
+          ),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(100),
+            child: Container(
+              //   color: AppColor.black,
+              // padding: EdgeInsets.all(width * 0.01),
               child: AppCacheImage(
-            image: authController.user.profileImage ?? "",
-            isCircular: true,
-            isNetworkImage: true,
-            errorWidget: SvgPicture.asset(
-              AppSvg.profileIcon,
-              fit: BoxFit.contain,
+                image: authController.user.profileImage ?? "",
+                isCircular: true,
+                isNetworkImage: true,
+                fit: BoxFit.contain,
+                errorWidget: SvgPicture.asset(
+                  AppSvg.profileIcon,
+                  fit: BoxFit.cover,
+                ),
+              ),
             ),
-          )),
+          ),
         ),
       ),
       actions: [

@@ -25,8 +25,12 @@ class IntroductionController extends GetxController {
   }
 
   void setIntroduction(Map<String, dynamic> data) {
-    final intro = IntroductionModel.fromJson(data['data']);
-    _introduction.value = intro;
+    if (data['status'] != 'success') {
+      errorMessage.value = data['message'];
+    } else {
+      final intro = IntroductionModel.fromJson(data['data']);
+      _introduction.value = intro;
+    }
   }
 
   void resetIntroduction() {
@@ -43,28 +47,17 @@ class IntroductionController extends GetxController {
     }
     resetIntroduction();
     await apiCallHandler.apiHandler(
-      context: context,
-      apiCall: () {
-        if (from == 'fitness') {
-          return _repo.introduction(id);
-        } else {
-          return _repo.getIntroductionFromNutrition(id);
-        }
-      },
-      onSuccess: (result) {
-
-
-        if(result['status'] == 'success') {
-          setIntroduction(result);
-        }
-        else {
-          errorMessage.value  = result['message'];
-        }
-
-      },
-      errorMessage: errorMessage,
-      isLoading: _isLoading,
-    );
+        context: context,
+        errorMessage: errorMessage,
+        isLoading: _isLoading,
+        apiCall: () {
+          if (from == 'fitness') {
+            return _repo.introduction(id);
+          } else {
+            return _repo.getIntroductionFromNutrition(id);
+          }
+        },
+        onSuccess: (result) => setIntroduction(result));
   }
 
 // Future featchIntroductionFromNutrition()async{

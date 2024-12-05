@@ -1,5 +1,4 @@
 import 'package:desa/utils/constants/app_colors.dart';
-import 'package:desa/utils/constants/app_sizer.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
@@ -12,7 +11,8 @@ class BottomNavigationBarView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final controller = Get.put(BottomNavigationBarController());
-
+    final height = MediaQuery.sizeOf(context).height;
+    final width = MediaQuery.sizeOf(context).width;
     return Scaffold(
       body: Obx(
         () => AnimatedSwitcher(
@@ -30,13 +30,14 @@ class BottomNavigationBarView extends StatelessWidget {
         () => Container(
           decoration: BoxDecoration(boxShadow: [
             BoxShadow(
-                color: AppColor.greyTextColor.withOpacity(0.2),
-                blurRadius: 20,
-                spreadRadius: 0.1)
+              color: AppColor.greyTextColor.withOpacity(0.2),
+              blurRadius: 20,
+              spreadRadius: 0.1,
+            )
           ]),
-          height: AppRes.height * 0.12,
+          height: height * 0.1,
           child: ClipRRect(
-            borderRadius: BorderRadius.circular(AppSizer.width * 0.025),
+            borderRadius: BorderRadius.circular(width * 0.025),
             child: BottomNavigationBar(
               currentIndex: controller.selectedIndex.value,
               onTap: (index) {
@@ -45,28 +46,34 @@ class BottomNavigationBarView extends StatelessWidget {
               elevation: 30,
               items: [
                 BottomNavigationBarItem(
-                  icon:
-                      _buildIcon('assets/bottomBarSvgIcons/home_active.svg', 0),
-                  label: '',
-                ),
-                BottomNavigationBarItem(
-                  icon:
-                      _buildIcon('assets/bottomBarSvgIcons/food_active.svg', 1),
+                  icon: _buildIcon(
+                      'assets/bottomBarSvgIcons/home_active.svg', 0, context),
                   label: '',
                 ),
                 BottomNavigationBarItem(
                   icon: _buildIcon(
-                      'assets/bottomBarSvgIcons/exercise_active.svg', 2),
+                      'assets/bottomBarSvgIcons/food_active.svg', 1, context),
                   label: '',
                 ),
                 BottomNavigationBarItem(
                   icon: _buildIcon(
-                      'assets/bottomBarSvgIcons/process_active.svg', 3),
+                      'assets/bottomBarSvgIcons/exercise_active.svg',
+                      2,
+                      context),
                   label: '',
                 ),
                 BottomNavigationBarItem(
                   icon: _buildIcon(
-                      'assets/bottomBarSvgIcons/profile_active.svg', 4),
+                      'assets/bottomBarSvgIcons/process_active.svg',
+                      3,
+                      context),
+                  label: '',
+                ),
+                BottomNavigationBarItem(
+                  icon: _buildIcon(
+                      'assets/bottomBarSvgIcons/profile_active.svg',
+                      4,
+                      context),
                   label: '',
                 ),
               ],
@@ -82,16 +89,16 @@ class BottomNavigationBarView extends StatelessWidget {
     );
   }
 
-  Widget _buildIcon(String assetPath, int index) {
+  Widget _buildIcon(String assetPath, int index, BuildContext context) {
     final controller = BottomNavigationBarController.instance;
+    final height = MediaQuery.sizeOf(context).height;
+    final width = MediaQuery.sizeOf(context).width;
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
         Padding(
           padding: EdgeInsets.only(
-            top: controller.selectedIndex.value == index
-                ? AppRes.height * 0.01
-                : 0.0,
+            top: controller.selectedIndex.value == index ? height * 0.01 : 0.0,
           ),
           child: SvgPicture.asset(
             assetPath,
@@ -103,9 +110,9 @@ class BottomNavigationBarView extends StatelessWidget {
         if (controller.selectedIndex.value == index)
           Column(
             children: [
-              SizedBox(height: AppRes.height * 0.005),
+              SizedBox(height: height * 0.005),
               CircleAvatar(
-                radius: AppSizer.width * 0.005,
+                radius: width * 0.005,
                 backgroundColor: AppColor.primaryColor1,
               ),
             ],

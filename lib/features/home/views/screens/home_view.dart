@@ -1,14 +1,10 @@
 import 'package:desa/features/home/controllers/home_controller.dart';
 import 'package:desa/features/home/views/widgets/Info_card.dart';
-import 'package:desa/features/home/views/widgets/LinearProgressIndicator.dart';
 import 'package:desa/features/home/views/widgets/custome_listTile.dart';
 import 'package:desa/features/home/views/widgets/dietSummeryList.dart';
 import 'package:desa/features/home/views/widgets/home_appbar.dart';
 import 'package:desa/features/home/views/widgets/home_quotes_section.dart';
 import 'package:desa/features/home/views/widgets/home_water_section.dart';
-import 'package:desa/features/home/views/widgets/water_intake_circle.dart';
-import 'package:desa/features/progress/controllers/my_nutrition_diary_controller.dart';
-import 'package:desa/features/static/bottomNavigationBar/controllers/bottom_navigation_bar_controller.dart';
 import 'package:desa/utils/components/buttons/customeElevatedButton.dart';
 import 'package:desa/utils/components/container/customeContiner.dart';
 import 'package:desa/utils/components/error_display/erroe_dispaly.dart';
@@ -18,15 +14,10 @@ import 'package:desa/utils/components/warning_dispaly.dart';
 import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
 import 'package:desa/utils/constants/app_strings.dart';
-import 'package:desa/utils/constants/app_svg.dart';
 import 'package:desa/utils/routes/app_pages.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
-import 'package:get_storage/get_storage.dart';
 import 'package:go_router/go_router.dart';
-
-import 'package:google_fonts/google_fonts.dart';
 import 'package:shimmer/shimmer.dart';
 
 class HomeView extends StatelessWidget {
@@ -204,7 +195,8 @@ class HomeView extends StatelessWidget {
                     return Column(
                       children: [
                         CustomListTile(
-                          iconPath: session.image ?? 'https://pragya.dbtechserver.online/desaconsulting/public/error.svg',
+                          iconPath: session.image ??
+                              'https://pragya.dbtechserver.online/desaconsulting/public/error.svg',
                           // Fallback icon path
                           title: session.title ?? 'Untitled Session',
                           // Fallback text

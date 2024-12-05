@@ -6,19 +6,31 @@ import 'package:desa/utils/constants/app_sizer.dart';
 import 'package:desa/utils/resuableScreenStructure/resuable_screen_structure.dart';
 import 'package:desa/utils/routes/app_pages.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shimmer/shimmer.dart';
+
+import '../../../utils/constants/app_colors.dart';
+
 class ApproveNonApproveFoodScreen extends StatelessWidget {
   final bool isApprove;
-  const ApproveNonApproveFoodScreen({super.key, required this.isApprove});
+  final String id;
+
+  const ApproveNonApproveFoodScreen({
+    super.key,
+    required this.isApprove,
+    required this.id,
+  });
+
   @override
   Widget build(BuildContext context) {
-    final ApproveNonApproveFoodController controller = Get.put(ApproveNonApproveFoodController());
-    Future.microtask(() => controller.fetchApproveNonApproveFood());
+    final controller = Get.put(ApproveNonApproveFoodController());
+    Future.microtask(
+        () => controller.fetchApproveNonApproveFood(id, isApprove));
 
     return ReusableScreenStructure(
-      title: isApprove?"Approve Food":"Non Approve Food",
+      title: isApprove ? "Approve Food" : "Non Approve Food",
       backgroundImage: 'assets/backGroundImages/Approved Foods.png',
       bodyContent: Obx(() {
         if (controller.isLoading.value) {
@@ -28,9 +40,11 @@ class ApproveNonApproveFoodScreen extends StatelessWidget {
           // Error state
           return ErrorDisplay(
             errorMessage: controller.errorMessage.value,
-            onTap: () => controller.fetchApproveNonApproveFood(), // Retry logic
+            onTap: () => controller.fetchApproveNonApproveFood(
+                id, isApprove), // Retry logic
           );
-        } else if (controller.approveNonApproveFoodDataList.value?.data == null ||
+        } else if (controller.approveNonApproveFoodDataList.value?.data ==
+                null ||
             controller.approveNonApproveFoodDataList.value!.data!.isEmpty) {
           // No data state
           return const WarningDisplay(
@@ -53,6 +67,7 @@ class ApproveNonApproveFoodScreen extends StatelessWidget {
                     extra: {
                       'isApproved': isApprove,
                       'id': item.id.toString(),
+                      'programId': id.toString(),
                     },
                   );
                 },
@@ -65,6 +80,7 @@ class ApproveNonApproveFoodScreen extends StatelessWidget {
       }),
     );
   }
+
   Widget _buildShimmerList() {
     return ListView.builder(
       physics: const NeverScrollableScrollPhysics(),
@@ -78,7 +94,7 @@ class ApproveNonApproveFoodScreen extends StatelessWidget {
             baseColor: Colors.grey[300]!,
             highlightColor: Colors.grey[100]!,
             child: Container(
-              height: AppSizer.height*0.078,
+              height: AppSizer.height * 0.078,
               decoration: BoxDecoration(
                 color: Colors.grey[300],
                 borderRadius: BorderRadius.circular(10),

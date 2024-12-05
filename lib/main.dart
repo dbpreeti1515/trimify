@@ -53,9 +53,9 @@ class MyApp extends StatelessWidget {
           ),
           scrollbarTheme: ScrollbarThemeData(
             thickness: WidgetStateProperty.all(4.0),
-            radius: const Radius.circular(12.0),
+            radius: const Radius.circular(100.0),
             minThumbLength: 30.0,
-            thumbColor: WidgetStateProperty.all(AppColor.primaryColor2),
+            thumbColor: WidgetStateProperty.all(AppColor.primaryColor1),
           ),
           textSelectionTheme: TextSelectionThemeData(
             cursorColor: AppColor.primaryColor3,

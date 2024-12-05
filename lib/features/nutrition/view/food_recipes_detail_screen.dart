@@ -1,13 +1,17 @@
 import 'package:desa/features/nutrition/controller/food_recieps_detail_controller.dart';
+import 'package:desa/features/progress/controllers/my_nutrition_diary_controller.dart';
 import 'package:desa/utils/components/appbar/transparent_appBar.dart';
 import 'package:desa/utils/components/error_display/erroe_dispaly.dart';
 import 'package:desa/utils/components/expandableTextWidget/expandableTextWidget.dart';
 import 'package:desa/utils/components/image/custome_network_image.dart';
+import 'package:desa/utils/components/snackbar/app_snackbar.dart';
 import 'package:desa/utils/components/text/app_text.dart';
 import 'package:desa/utils/components/warning_dispaly.dart';
 import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
+import 'package:desa/utils/constants/enum.dart';
 import 'package:desa/utils/constants/resuable_box_decoration.dart';
+import 'package:desa/utils/customeDropDown/search_meal_drop_down.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shimmer/shimmer.dart';
@@ -21,6 +25,7 @@ class FoodRecipesDetailScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     FoodRecipesDetailController controller =
         Get.put(FoodRecipesDetailController());
+
     controller.fetchFoodRecipesFood(id);
     var width = MediaQuery.sizeOf(context).width;
     var height = MediaQuery.sizeOf(context).height;
@@ -232,6 +237,50 @@ class FoodRecipesDetailScreen extends StatelessWidget {
                               ),
                             );
                           },
+                        ),
+                        SizedBox(
+                          height: height * 0.05,
+                        ),
+
+                        Center(
+                          child: SearchMealDropDown(
+                            items: const ['50 g', '100 g', '150 g', "200 g"],
+                            selectedValue: controller.selectedMeal.value,
+                            onSelected: (value) {
+                              controller.selectedMeal2.value = value;
+                              String quantity =
+                                  value.replaceAll(RegExp(r'\s|g'), '');
+
+                              // Check if the new quantity is the same as the previously selected quantity
+                              if (value == controller.selectedMeal.value) {
+                                // If the same quantity is selected, print a warning message
+                                AppSnackBar.showSnackbar(
+                                    type: SnackbarType.warning,
+                                    title:
+                                        "Warning: You have already selected this quantity.",
+                                    context: context);
+                                print(
+                                    'Warning: You have already selected this quantity.');
+                              } else {
+                                // If it's a new quantity, call the addMeal method
+                                controller
+                                    .addMeal(quantity, id, context)
+                                    .then((value) {
+                                  controller.selectedMeal.value =
+                                      controller.selectedMeal2.value;
+                                });
+                              }
+                              // controller.addMeal(value, id, context);
+
+                              // setState(() {
+                              //   selectedValue = value;
+                              //   widget.onChange(value);
+                              // });
+                            },
+                          ),
+                        ),
+                        SizedBox(
+                          height: height * 0.2,
                         ),
                       ],
                     ),

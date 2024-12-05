@@ -1,8 +1,8 @@
 import 'package:desa/utils/components/image/custome_network_image.dart';
 import 'package:desa/utils/components/text/app_text.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
+import 'package:desa/utils/customeDropDown/search_meal_drop_down.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../../utils/constants/app_colors.dart';
 
@@ -13,6 +13,8 @@ class ConsumedMealCardWidget extends StatelessWidget {
   final String fats;
   final String carbs;
   final String calories;
+  final String quantity;
+  final ValueChanged<String> onChange;
   final Function()? onTap; // Added onTap callback
 
   const ConsumedMealCardWidget(
@@ -22,7 +24,9 @@ class ConsumedMealCardWidget extends StatelessWidget {
       required this.protein,
       required this.fats,
       required this.carbs,
+      required this.quantity,
       required this.calories,
+      required this.onChange,
       this.onTap});
 
   @override
@@ -48,44 +52,36 @@ class ConsumedMealCardWidget extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          InkWell(
-            onTap: onTap,
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Row(
-                  children: [
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(8),
-                      child: Center(
-                        child: CustomNetworkImage(
-                          imageUrl: imageUrl,
-                          height: width * 0.11,
-                          width: width * 0.11,
-                        ),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Row(
+                children: [
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(8),
+                    child: Center(
+                      child: CustomNetworkImage(
+                        imageUrl: imageUrl,
+                        height: width * 0.11,
+                        width: width * 0.11,
                       ),
                     ),
-                    SizedBox(width: width * 0.03),
-                    SizedBox(
-                      width: width * 0.6,
-                      child: MyManropeText(
-                        text: title,
-                        color: AppColor.primaryColor1,
-                        fontWeight: FontWeight.w900,
-                        fontSize: AppSizer.fontSize14,
-                        maxLines: 1,
-                      ),
+                  ),
+                  SizedBox(width: width * 0.03),
+                  SizedBox(
+                    width: width * 0.6,
+                    child: MyManropeText(
+                      text: title,
+                      color: AppColor.primaryColor1,
+                      fontWeight: FontWeight.w900,
+                      fontSize: AppSizer.fontSize14,
+                      maxLines: 2,
                     ),
-                    SizedBox(width: width * 0.015),
-                    if (onTap != null)
-                      SvgPicture.asset(
-                        'assets/nutritionIcons/open_reciep_Icon.svg',
-                        width: width * 0.032,
-                      ),
-                  ],
-                ),
-              ],
-            ),
+                  ),
+                  SizedBox(width: width * 0.015),
+                ],
+              ),
+            ],
           ),
           SizedBox(height: height * 0.02),
           Wrap(
@@ -108,6 +104,42 @@ class ConsumedMealCardWidget extends StatelessWidget {
                   context, "Calories", calories, AppColor.cardGreen),
             ],
           ),
+          SizedBox(
+            height: height * 0.01,
+          ),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceAround,
+            children: [
+              SearchMealDropDown(
+                  items: const ['50 g', '100 g', '150 g', "200 g"],
+                  selectedValue: quantity,
+                  onSelected: onChange),
+              InkWell(
+                onTap: onTap,
+                child: Container(
+                  width: AppSizer.width * 0.28,
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
+                  decoration: BoxDecoration(
+                      border:
+                          Border.all(color: AppColor.cardBackGroundBlueColor),
+                      borderRadius: BorderRadius.circular(8),
+                      color: Colors
+                          .red // Change this to the desired color for selected
+
+                      ),
+                  child: Center(
+                    child: MyManropeText(
+                      text: 'Delete',
+                      color: Colors.white,
+                      fontWeight: FontWeight.w900,
+                      fontSize: AppSizer.fontSize12,
+                    ),
+                  ),
+                ),
+              )
+            ],
+          )
         ],
       ),
     );
@@ -140,9 +172,7 @@ class ConsumedMealCardWidget extends StatelessWidget {
         ),
         SizedBox(width: width * 0.01),
         Container(
-          constraints: BoxConstraints(
-            maxWidth: width*0.45
-          ),
+          constraints: BoxConstraints(maxWidth: width * 0.45),
           child: MyManropeText(
             text: value.toString(),
             color: AppColor.greyTextColor,

@@ -48,6 +48,7 @@ class NutritionScreen extends StatelessWidget {
     );
   }
 
+
   Widget _buildBackButton(NutritionController controller, double width) {
     return Obx(
       () => Padding(
@@ -220,8 +221,8 @@ class NutritionScreen extends StatelessWidget {
                                   text:
                                       'Unfortunately, we couldn\'t find any meals matching your search query. Please try again with different keywords.',
                                   textAlign: TextAlign.center,
-                                  fontSize: AppSizer
-                                      .fontSize13, // Slightly larger text for easier reading
+                                  fontSize: AppSizer.fontSize13,
+                                  // Slightly larger text for easier reading
                                   fontWeight: FontWeight.w500,
                                   color: AppColor
                                       .greyTextColor, // Subtle text color for the description
@@ -261,7 +262,8 @@ class NutritionScreen extends StatelessWidget {
     return ListView.builder(
       physics: const NeverScrollableScrollPhysics(),
       padding: EdgeInsets.zero,
-      itemCount: 3, // Number of shimmer items
+      itemCount: 3,
+      // Number of shimmer items
       shrinkWrap: true,
       itemBuilder: (context, index) {
         return Padding(
@@ -281,6 +283,7 @@ class NutritionScreen extends StatelessWidget {
       },
     );
   }
+
   // Widget _buildSearchResults(NutritionController controller) {
   //   return Obx(()=>Expanded(
   //     child: Padding(

@@ -89,7 +89,13 @@ class MyNutritionDiaryController extends GetxController
   Future<void> addMeal(
       String quantity, String mealId, BuildContext context) async {
     errorMessageForAddMeal.value = ''; // Reset error message
-    MapSS body = {"meal_id": mealId, "quantity": quantity};
+    print(quantity);
+    print(mealId);
+    print("((((((((((((((object))))))))))))))");
+  // MapSS body =   {"meal_id": "11", "quantity": "100"};
+
+
+    MapSS body = {"meal_id": mealId, "quantity": quantity.trim()};
     try {
       final ResponseType response =
           await NutritionDiaryRepository().addMeal(body);
@@ -111,6 +117,8 @@ class MyNutritionDiaryController extends GetxController
       }
     } catch (e) {
       errorMessageForAddMeal.value = '${e.toString()}  Please try again later.';
+      print(e);
+      print(e.toString());
       AppSnackBar.showSnackbar(
           type: SnackbarType.error,
           title: errorMessageForAddMeal.value,
@@ -150,6 +158,7 @@ class MyNutritionDiaryController extends GetxController
   var dietSummaryData = Rx<DietSummaryModel?>(null);
   var isLoadingDietSummary = false.obs;
   var errorMessageDietSummary = ''.obs;
+
   Future<void> fetchDietSummaryData() async {
     dietSummaryData.value = null; // Reset diet summary data
     errorMessageDietSummary.value = ''; // Reset error message
@@ -211,6 +220,31 @@ class MyNutritionDiaryController extends GetxController
       return double.tryParse(percentage.replaceAll('%', '')) ?? 0.0;
     }
     return 0.0;
+  }
+
+  var errorMessageForDeleteMeal = ''.obs;
+  var isDeleteMealMeal = false.obs;
+
+  Future<void> deleteConsumedMealData(String id, int index) async {
+    errorMessageForDeleteMeal.value = ''; // Reset error message
+
+    try {
+      isDeleteMealMeal.value = true;
+      final ResponseType response =
+          await NutritionDiaryRepository().deleteConsumedMeal(id);
+
+      consumedMealData.value!.data!.removeAt(index);
+      consumedMealData.refresh();
+      fetchDietSummaryData();
+      // fetchConsumedMealData();
+
+      isDeleteMealMeal.value = false;
+    } catch (e) {
+      isDeleteMealMeal.value = false;
+      errorMessageForDeleteMeal.value =
+          '${e.toString()}  Please try again later.';
+      print('Error fetching FAQs: $e');
+    }
   }
 }
 // class MyNutritionDiaryController extends GetxController with SingleGetTickerProviderMixin {

@@ -207,7 +207,7 @@ class HomeView extends StatelessWidget {
                             extra: session.id.toString(),
                           ),
                         ),
-                        Divider()
+                        if (index + 1 != workoutSessions.length) const Divider()
                       ],
                     );
                   },

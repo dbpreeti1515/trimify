@@ -1,10 +1,12 @@
 import 'package:desa/features/progress/controllers/my_nutrition_diary_controller.dart';
 import 'package:desa/features/progress/view/widgets/consumed_meal_card_widget.dart';
 import 'package:desa/utils/components/appbar/transparent_appBar.dart';
+import 'package:desa/utils/components/snackbar/app_snackbar.dart';
 import 'package:desa/utils/components/text/app_text.dart';
 import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
 import 'package:desa/utils/constants/app_svg.dart';
+import 'package:desa/utils/constants/enum.dart';
 import 'package:desa/utils/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -63,9 +65,34 @@ class ViewMoreScreen extends StatelessWidget {
                       carbs: meal.carbs!.toString(),
                       fats: meal.fat!.toString(),
                       protein: meal.protein!.toString(),
+                      quantity: meal.quantity!,
+                      onChange: (value) {
+                        // Remove spaces and 'g' from the selected value
+                        String quantity = value.replaceAll(RegExp(r'\s|g'), '');
+
+                        // Check if the new quantity is the same as the previously selected quantity
+                        if (quantity == meal.quantity.toString()) {
+                          // If the same quantity is selected, print a warning message
+                          AppSnackBar.showSnackbar(
+                              type: SnackbarType.warning,
+                              title:
+                                  "Warning: You have already selected this quantity.",
+                              context: context);
+                          print(
+                              'Warning: You have already selected this quantity.');
+                        } else {
+                          // If it's a new quantity, call the addMeal method
+                          controller
+                              .addMeal(quantity, meal.mealId.toString(), context)
+                              .then((value) {
+                            meal.quantity = quantity;
+                          });
+                        }
+                        // Handle any other onChange logic if needed
+                      },
                       onTap: () {
-                        context.push(AppRoutes.FOOD_RECIPES_DETAIL_SCREEN,
-                            extra: {'id': meal.id.toString()});
+                        controller.deleteConsumedMealData(
+                            meal.id.toString(), index);
                       },
                     ),
                   );

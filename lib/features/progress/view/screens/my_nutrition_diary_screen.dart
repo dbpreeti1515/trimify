@@ -20,11 +20,13 @@ import 'package:shimmer/shimmer.dart';
 
 class MyNutritionDiaryScreen extends StatelessWidget {
   const MyNutritionDiaryScreen({super.key});
+
   @override
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
     final controller = Get.put(MyNutritionDiaryController());
+    ScrollController scrollController = ScrollController();
     Future.microtask(() {
       controller.fetchConsumedMealData();
       controller.fetchDietSummaryData();
@@ -36,23 +38,23 @@ class MyNutritionDiaryScreen extends StatelessWidget {
       controller.fetchDietSummaryData();
     }
 
-    return Obx(
-      () => Scaffold(
-        appBar: _buildAppBar(context, controller),
-        body: SafeArea(
-          child: RefreshIndicator(
-            onRefresh: refreshData,
-            color: AppColor.primaryColor1,
-            child: SingleChildScrollView(
-              physics: _getScrollPhysics(controller),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  _buildHeadingSection(controller),
-                  _buildSearchField(controller, width, height),
-                  _buildContentSection(controller, width, height),
-                ],
-              ),
+    return Scaffold(
+      appBar: _buildAppBar(context, controller),
+      body: SafeArea(
+        child: RefreshIndicator(
+          onRefresh: refreshData,
+          color: AppColor.primaryColor1,
+          child: SingleChildScrollView(
+            controller: scrollController,
+            // physics: _getScrollPhysics(controller),
+            //  physics: NeverScrollableScrollPhysics(),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _buildHeadingSection(controller),
+                _buildSearchField(controller, width, height),
+                _buildContentSection(controller, width, height),
+              ],
             ),
           ),
         ),
@@ -237,7 +239,9 @@ class MyNutritionDiaryScreen extends StatelessWidget {
       } else {
         return ListView.builder(
           shrinkWrap: true,
-          padding: EdgeInsets.symmetric(horizontal: AppSizer.horizontal20),
+          padding: EdgeInsets.symmetric(
+            horizontal: AppSizer.horizontal20,
+          ),
           physics: const NeverScrollableScrollPhysics(),
           itemCount: controller.searchMealData.value?.data?.length ?? 0,
           itemBuilder: (context, index) {

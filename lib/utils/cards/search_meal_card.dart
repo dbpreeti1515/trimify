@@ -17,6 +17,7 @@ class SearchMealCard extends StatefulWidget {
   final String carbs;
   final String calories;
   final String? selectedValue;
+  final ScrollController? controller;
   final Function(String selectedValue) onChange; // Added onTap callback
   final Function()? onTap; // Added onTap callback
 
@@ -30,6 +31,7 @@ class SearchMealCard extends StatefulWidget {
       required this.carbs,
       required this.calories,
       required this.onChange, // Make onTap optional
+      this.controller,
       this.selectedValue, // Make onTap optional
       this.onTap});
 
@@ -105,6 +107,7 @@ class _SearchMealCardState extends State<SearchMealCard> {
                 SearchMealDropDown(
                   items: const ['50 g', '100 g', '150 g', "200 g"],
                   selectedValue: selectedValue,
+
                   onSelected: (value) {
                     setState(() {
                       selectedValue = value;
@@ -172,11 +175,13 @@ class _SearchMealCardState extends State<SearchMealCard> {
               SizedBox(
                 width: width * 0.02,
               ),
-              _buildNutritionInfo(context, "Fats", widget.fats, AppColor.cardOrange),
+              _buildNutritionInfo(
+                  context, "Fats", widget.fats, AppColor.cardOrange),
               SizedBox(
                 width: width * 0.02,
               ),
-              _buildNutritionInfo(context, "Carbs", widget.carbs, AppColor.cardYellow),
+              _buildNutritionInfo(
+                  context, "Carbs", widget.carbs, AppColor.cardYellow),
               SizedBox(
                 width: width * 0.02,
               ),
@@ -238,9 +243,7 @@ class _SearchMealCardState extends State<SearchMealCard> {
         ),
         SizedBox(width: width * 0.01),
         Container(
-          constraints: BoxConstraints(
-              maxWidth: width*0.45
-          ),
+          constraints: BoxConstraints(maxWidth: width * 0.45),
           child: MyManropeText(
             text: value.toString(),
             color: AppColor.greyTextColor,
@@ -253,38 +256,38 @@ class _SearchMealCardState extends State<SearchMealCard> {
     );
   }
 
-  // Widget _buildNutritionInfo(
-  //     BuildContext context, String label, String value, Color color) {
-  //   final height = MediaQuery.sizeOf(context).height;
-  //   final width = MediaQuery.sizeOf(context).width;
-  //   return Row(
-  //     children: [
-  //       Container(
-  //         width: width * 0.012,
-  //         height: height * .025,
-  //         margin: const EdgeInsets.only(right: 6),
-  //         decoration: BoxDecoration(
-  //           color: color,
-  //           borderRadius: const BorderRadius.only(
-  //             topLeft: Radius.circular(100),
-  //             bottomLeft: Radius.circular(100),
-  //           ),
-  //         ),
-  //       ),
-  //       MyManropeText(
-  //         text: "$label:",
-  //         color: AppColor.greyTextColor,
-  //         fontWeight: FontWeight.w800,
-  //         fontSize: AppSizer.fontSize12,
-  //       ),
-  //       SizedBox(width: width * 0.01),
-  //       MyManropeText(
-  //         text: value.toString(),
-  //         color: AppColor.greyTextColor,
-  //         fontWeight: FontWeight.w500,
-  //         fontSize: AppSizer.fontSize12,
-  //       ),
-  //     ],
-  //   );
-  // }
+// Widget _buildNutritionInfo(
+//     BuildContext context, String label, String value, Color color) {
+//   final height = MediaQuery.sizeOf(context).height;
+//   final width = MediaQuery.sizeOf(context).width;
+//   return Row(
+//     children: [
+//       Container(
+//         width: width * 0.012,
+//         height: height * .025,
+//         margin: const EdgeInsets.only(right: 6),
+//         decoration: BoxDecoration(
+//           color: color,
+//           borderRadius: const BorderRadius.only(
+//             topLeft: Radius.circular(100),
+//             bottomLeft: Radius.circular(100),
+//           ),
+//         ),
+//       ),
+//       MyManropeText(
+//         text: "$label:",
+//         color: AppColor.greyTextColor,
+//         fontWeight: FontWeight.w800,
+//         fontSize: AppSizer.fontSize12,
+//       ),
+//       SizedBox(width: width * 0.01),
+//       MyManropeText(
+//         text: value.toString(),
+//         color: AppColor.greyTextColor,
+//         fontWeight: FontWeight.w500,
+//         fontSize: AppSizer.fontSize12,
+//       ),
+//     ],
+//   );
+// }
 }

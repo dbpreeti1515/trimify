@@ -61,6 +61,7 @@ class AppUrls {
   static Uri getConsumedMeal = setUrls("/api/consumed-foods");
   static Uri addMeal = setUrls("/api/add-consumed-foods");
   static Uri getDietSummaryData = setUrls("/api/diet-summary");
+  static Uri deleteConsumedMeal = setUrls("/api/delete-consumed-food/");
 
   // -- Water
   static Uri waterGoal = setUrls("/api/water-goal");

@@ -1,10 +1,12 @@
 import 'package:desa/features/progress/controllers/my_nutrition_diary_controller.dart';
 import 'package:desa/features/progress/view/widgets/consumed_meal_card_widget.dart';
 import 'package:desa/utils/components/error_display/erroe_dispaly.dart';
+import 'package:desa/utils/components/snackbar/app_snackbar.dart';
 import 'package:desa/utils/components/text/app_text.dart';
 import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
 import 'package:desa/utils/constants/app_svg.dart';
+import 'package:desa/utils/constants/enum.dart';
 import 'package:desa/utils/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -46,18 +48,20 @@ class MyNutritionConsumedFoodSection extends StatelessWidget {
             return _buildNoDataMessage(width, height);
           } else {
             final meals = controller.consumedMealData.value!.data!;
-            final displayedMeals =
-                meals.take(2).toList(); // Show first 2 meals initially
+            // final displayedMeals =
+            //     meals.take(2).toList(); // Show first 2 meals initially
 
             return Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 ListView.builder(
-                  itemCount: displayedMeals.length,
+                  itemCount: controller.consumedMealData.value!.data!.length > 2
+                      ? 2
+                      : controller.consumedMealData.value!.data!.length,
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
                   itemBuilder: (context, index) {
-                    final meal = displayedMeals[index];
+                    final meal = meals[index];
                     return ConsumedMealCardWidget(
                       imageUrl: meal.image!,
                       title: meal.mealName!,
@@ -65,21 +69,52 @@ class MyNutritionConsumedFoodSection extends StatelessWidget {
                       carbs: meal.carbs!.toString(),
                       fats: meal.fat!.toString(),
                       protein: meal.protein!.toString(),
+                      quantity: meal.quantity!,
+                      onChange: (value) {
+                        print(value);
+                        // Remove spaces and 'g' from the selected value
+                        String quantity = value.replaceAll(RegExp(r'\s|g'), '');
+                        print(quantity);
+                        print("______________________________________");
+                        // Check if the new quantity is the same as the previously selected quantity
+                        if (quantity == meal.quantity.toString()) {
+                          // If the same quantity is selected, print a warning message
+                          AppSnackBar.showSnackbar(
+                              type: SnackbarType.warning,
+                              title:
+                                  "Warning: You have already selected this quantity.",
+                              context: context);
+                          print(
+                              'Warning: You have already selected this quantity.');
+                        } else {
+                          // If it's a new quantity, call the addMeal method
+                          print("****************************************");
+                          print(quantity);
+                          controller.addMeal(
+                              quantity, meal.mealId.toString(), context);
+                          //     .then((value) {
+                          //   meal.quantity = quantity;
+                          // });
+                        }
+                        // Handle any other onChange logic if needed
+                      },
                       onTap: () {
-                        context.push(AppRoutes.FOOD_RECIPES_DETAIL_SCREEN,
-                            extra: {'id': meal.id.toString()});
+                        controller.deleteConsumedMealData(
+                            meal.id.toString(), index);
+                        // context.push(AppRoutes.FOOD_RECIPES_DETAIL_SCREEN,
+                        //     extra: {'id': meal.id.toString()});
                       },
                     );
                   },
                 ),
                 // View More Button
-                if (displayedMeals.length > 2)
+                if (meals.length > 2)
                   TextButton(
                       onPressed: () {
                         context.push(AppRoutes.VIEW_MORE_SCREEN,
                             extra: {'controller': controller});
                       },
-                      child: MyManropeText(
+                      child: const MyManropeText(
                         text: 'View More',
                         fontWeight: FontWeight.w800,
                       )),
@@ -93,7 +128,7 @@ class MyNutritionConsumedFoodSection extends StatelessWidget {
 
   Widget _buildShimmerList(double height) {
     return SizedBox(
-      height: height * 0.424,
+      height: height * 0.522,
       child: ListView.builder(
         itemCount: 2,
         shrinkWrap: true,
@@ -105,7 +140,7 @@ class MyNutritionConsumedFoodSection extends StatelessWidget {
               baseColor: Colors.grey[300]!,
               highlightColor: Colors.grey[100]!,
               child: Container(
-                height: height * 0.17,
+                height: height * 0.22,
                 decoration: BoxDecoration(
                   color: Colors.grey[300],
                   borderRadius: BorderRadius.circular(10),

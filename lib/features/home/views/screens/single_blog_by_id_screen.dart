@@ -27,7 +27,6 @@ class SingleBlogByIdScreen extends StatelessWidget {
     final height = size.height;
     final width = size.width;
 
-
     return Scaffold(
       backgroundColor: AppColor.appBackgroundColor,
       appBar: const TransparentAppBar(),
@@ -52,8 +51,7 @@ class SingleBlogByIdScreen extends StatelessWidget {
           } else {
             // Render actual blog details
             final blogData = controller.singleBlogByIdData.value!.data!;
-            print("((((((((((((((((((((((((((((");
-            print(blogData.image);
+
             return SingleChildScrollView(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,

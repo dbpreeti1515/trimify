@@ -27,10 +27,6 @@ class ReusableScreenStructure extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
-    //   statusBarColor: AppColor.black,
-    //   statusBarIconBrightness: Brightness.light,
-    // ));
     return Stack(
       children: [
         // Background Image
@@ -44,6 +40,7 @@ class ReusableScreenStructure extends StatelessWidget {
           backgroundColor: Colors.transparent,
           appBar: AppBar(
             backgroundColor: Colors.transparent,
+            systemOverlayStyle: SystemUiOverlayStyle.dark,
             leading: IconButton(
               icon: Icon(
                 Icons.arrow_back_ios_new_sharp,

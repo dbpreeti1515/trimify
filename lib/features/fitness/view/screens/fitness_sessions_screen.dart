@@ -41,8 +41,9 @@ class _FitnessSessionsScreenState extends State<FitnessSessionsScreen> {
     final width = MediaQuery.sizeOf(context).width;
 
     return CustomWidgetFromBackGround(
-        backgroundImage: AppSvg.workoutSessionsBg,
-        child: Obx(() {
+      backgroundImage: AppSvg.workoutSessionsBg,
+      child: Obx(
+        () {
           // If loading
           if (controller.isLoading) {
             return const FitnessSessionsShimmer();
@@ -94,7 +95,9 @@ class _FitnessSessionsScreenState extends State<FitnessSessionsScreen> {
               ],
             );
           }
-        }));
+        },
+      ),
+    );
   }
 
   Widget buildSections({

@@ -22,7 +22,7 @@ class InfoCard extends StatelessWidget {
     final height = MediaQuery.of(context).size.height;
 
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: width * 0.02),
+      padding: EdgeInsets.symmetric(horizontal: width * 0.022),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(width * 0.025),
         border: Border.all(
@@ -41,11 +41,15 @@ class InfoCard extends StatelessWidget {
               backgroundColor: AppColor.cardBackGroundBlueColor,
             ),
             SizedBox(height: height * 0.01),
-            MySofiaSansText(
-              text: title,
-              fontSize: AppSizer.fontSize15,
-              fontWeight: FontWeight.w800,
-              maxLines: 1,
+            SizedBox(
+              width: width * 0.3,
+              child: MySofiaSansText(
+                text: title,
+                fontSize: AppSizer.fontSize15,
+                fontWeight: FontWeight.w800,
+                maxLines: 1,
+                textAlign: TextAlign.center,
+              ),
             ),
             SizedBox(height: height * 0.001),
             SizedBox(

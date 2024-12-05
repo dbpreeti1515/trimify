@@ -35,8 +35,8 @@ class _FitnessCategoriesScreenState extends State<FitnessCategoriesScreen> {
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
-    // print("Width ---- ${width - AppSizer.horizontal15}");
-    // print("Height ---- ${height * 0.25}");
+    // print("Width ---- ${width}");
+    // print("Height ---- ${height}");
 
     // Example refresh function
     Future<void> refreshData() async {

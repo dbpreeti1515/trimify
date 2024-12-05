@@ -11,7 +11,7 @@ class ForgotPasswordController extends GetxController {
   static ForgotPasswordController get instance => Get.find();
 
   // Variables
-  final email = TextEditingController(text: "dbradhikaraghuvanshi@gmail.com");
+  final email = TextEditingController(text: "");
   final _authRepo = AuthRepo();
 
   GlobalKey<FormState> formKey = GlobalKey<FormState>();

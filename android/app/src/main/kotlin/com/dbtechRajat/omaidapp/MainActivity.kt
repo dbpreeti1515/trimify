@@ -1,4 +1,4 @@
-package com.dbtechRajat.omaidapp
+package com.dbtechRajat.trimify
 
 import io.flutter.embedding.android.FlutterActivity
 

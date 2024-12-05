@@ -44,83 +44,86 @@ class _FitnessCategoryScreenState extends State<FitnessCategoryScreen> {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
 
-    return CustomWidgetFromBackGround(
-      backgroundImage: "assets/fitness/Exerise.svg",
-      child: Obx(
-        () {
-          // If loading
-          if (controller.isLoading) {
-            return const FitnessCategoryShimmer();
-          }
-          // If error
-          else if (controller.errorMessage != "") {
-            return ErrorDisplay(
-              onTap: () => controller.fetchCategory(context, widget.id),
-              errorMessage: controller.errorMessage,
-              boxHeight: height * 0.7,
-            );
-          }
-          // If No Data -- Managed Under Data
-          // if (!controller.isCategoriesLoading &&
-          //     controller.categories.isEmpty) {}
-          else {
-            // If Data
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                SizedBox(height: height * 0.18),
-                MySofiaSansText(
-                  text: controller.category.categoryHeading ?? "",
-                  // text: AppStrings.fitzone,
-                  fontSize: AppSizer.fontSize30,
-                  height: width * 0.0032,
-                  fontWeight: FontWeight.w800,
-                ),
-                SizedBox(height: height * 0.01),
-                MyManropeText(
-                  text: controller.category.categorySubHeading ?? "",
-                  //    text: AppStrings.fitzoneTitle,
-                  color: AppColor.bodyTextColor,
-                  height: width * 0.004,
-                  fontWeight: FontWeight.w700,
-                  fontSize: AppSizer.fontSize12,
-                ),
-                SizedBox(height: height * 0.04),
-                buildSections(
-                  context: context,
-                  svg: AppSvg.book,
-                  heading: controller.category.introduction?.heading ?? "Null",
-                  subHeading:
-                      controller.category.introduction?.subHeading ?? "Null",
-                  onTap: () => context.push(
-                    AppRoutes.introductionScreen,
-                    extra: {
-                      'from': "fitness",
-                      'id': widget.id.toString(),
-                    },
+    return Obx(
+      () => CustomWidgetFromBackGround(
+        isNetworkImage: true,
+        //   backgroundImage: "assets/fitness/Exerise.svg",
+        backgroundImage: controller.category.categoryBgImage ?? "",
+
+        child: Obx(
+          () {
+            // If loading
+            if (controller.isLoading) {
+              return const FitnessCategoryShimmer();
+            }
+            // If error
+            else if (controller.errorMessage != "") {
+              return ErrorDisplay(
+                onTap: () => controller.fetchCategory(context, widget.id),
+                errorMessage: controller.errorMessage,
+                boxHeight: height * 0.7,
+              );
+            }
+            // If No Data -- Managed Under Data
+            // if (!controller.isCategoriesLoading &&
+            //     controller.categories.isEmpty) {}
+            else {
+              // If Data
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  SizedBox(height: height * 0.18),
+                  MySofiaSansText(
+                    text: controller.category.categoryHeading ?? "",
+                    // text: AppStrings.fitzone,
+                    fontSize: AppSizer.fontSize30,
+                    height: width * 0.0032,
+                    fontWeight: FontWeight.w800,
                   ),
-                  //     context.push(
-                  //   AppRoutes.introductionScreen,
-                  //   extra: widget.id,
-                  // ),
-                  isDataNull: controller.category.introduction != null,
-                ),
-                SizedBox(height: height * 0.022),
-                buildSections(
-                  context: context,
-                  svg: AppSvg.play,
-                  heading: controller.category.session?.heading ?? "Null",
-                  subHeading: controller.category.session?.subHeading ?? "Null",
-                  onTap: () => context.push(
-                    AppRoutes.fitnessSessionsScreen,
-                    extra: widget.id,
+                  SizedBox(height: height * 0.01),
+                  MyManropeText(
+                    text: controller.category.categorySubHeading ?? "",
+                    //    text: AppStrings.fitzoneTitle,
+                    color: AppColor.bodyTextColor,
+                    height: width * 0.004,
+                    fontWeight: FontWeight.w700,
+                    fontSize: AppSizer.fontSize12,
                   ),
-                  isDataNull: controller.category.session != null,
-                ),
-              ],
-            );
-          }
-        },
+                  SizedBox(height: height * 0.04),
+                  buildSections(
+                    context: context,
+                    svg: AppSvg.book,
+                    heading:
+                        controller.category.introduction?.heading ?? "Null",
+                    subHeading:
+                        controller.category.introduction?.subHeading ?? "Null",
+                    onTap: () => context.push(
+                      AppRoutes.introductionScreen,
+                      extra: {
+                        'from': "fitness",
+                        'id': widget.id.toString(),
+                      },
+                    ),
+                    isDataNull: controller.category.introduction != null,
+                  ),
+                  SizedBox(height: height * 0.022),
+                  buildSections(
+                    context: context,
+                    svg: AppSvg.play,
+                    heading: controller.category.session?.heading ?? "Null",
+                    subHeading:
+                        controller.category.session?.subHeading ?? "Null",
+                    onTap: () => context.push(
+                      AppRoutes.fitnessSessionsScreen,
+                      extra: widget.id,
+                    ),
+                    isDataNull: controller.category.session != null,
+                  ),
+                ],
+              );
+            }
+          },
+        ),
       ),
     );
   }
@@ -169,10 +172,14 @@ class _FitnessCategoryScreenState extends State<FitnessCategoryScreen> {
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                MySofiaSansText(
-                  text: heading,
-                  fontSize: AppSizer.fontSize15,
-                  fontWeight: FontWeight.w900,
+                SizedBox(
+                  width: width * 0.6,
+                  child: MySofiaSansText(
+                    text: heading,
+                    fontSize: AppSizer.fontSize15,
+                    fontWeight: FontWeight.w900,
+                    maxLines: 1,
+                  ),
                 ),
                 SizedBox(height: height * 0.004),
                 SizedBox(

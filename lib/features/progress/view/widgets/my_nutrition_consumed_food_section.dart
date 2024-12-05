@@ -114,7 +114,7 @@ class MyNutritionConsumedFoodSection extends StatelessWidget {
                         context.push(AppRoutes.VIEW_MORE_SCREEN,
                             extra: {'controller': controller});
                       },
-                      child: MyManropeText(
+                      child: const MyManropeText(
                         text: 'View More',
                         fontWeight: FontWeight.w800,
                       )),

@@ -7,20 +7,14 @@ import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
 import 'package:desa/utils/constants/app_svg.dart';
 import 'package:desa/utils/constants/enum.dart';
-import 'package:desa/utils/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
-import 'package:go_router/go_router.dart';
 import 'package:shimmer/shimmer.dart';
-
 import '../../../../utils/components/error_display/erroe_dispaly.dart';
-
 class ViewMoreScreen extends StatelessWidget {
   final MyNutritionDiaryController controller;
-
   const ViewMoreScreen({super.key, required this.controller});
-
   @override
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
@@ -45,7 +39,7 @@ class ViewMoreScreen extends StatelessWidget {
             );
           } else if (controller.consumedMealData.value?.data == null ||
               controller.consumedMealData.value!.data!.isEmpty) {
-            return _buildNoDataMessage(width, height);
+            return Center(child: _buildNoDataMessage(width, height));
           } else {
             final meals = controller.consumedMealData.value!.data!;
             return Padding(
@@ -83,7 +77,8 @@ class ViewMoreScreen extends StatelessWidget {
                         } else {
                           // If it's a new quantity, call the addMeal method
                           controller
-                              .addMeal(quantity, meal.mealId.toString(), context)
+                              .addMeal(
+                                  quantity, meal.mealId.toString(), context)
                               .then((value) {
                             meal.quantity = quantity;
                           });
@@ -136,9 +131,10 @@ class ViewMoreScreen extends StatelessWidget {
   Widget _buildNoDataMessage(double width, double height) {
     return Container(
       width: width,
-      padding: EdgeInsets.symmetric(
+      height: height * 0.2,
+      margin: EdgeInsets.symmetric(
         vertical: AppSizer.vertical10,
-        horizontal: width * 0.16,
+        horizontal: AppSizer.horizontal15,
       ),
       decoration: BoxDecoration(
         border: Border.all(
@@ -147,6 +143,7 @@ class ViewMoreScreen extends StatelessWidget {
         color: const Color(0xFFFFDFE2),
       ),
       child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
         children: [
           SvgPicture.asset(AppSvg.packetFood),
           SizedBox(height: height * 0.012),

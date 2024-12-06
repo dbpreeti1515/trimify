@@ -21,6 +21,7 @@ class ProfileRepository {
       return await services.sendHttpRequest(
         url: AppUrls.getPages,
         method: HttpMethod.get,
+
       );
     } catch (e) {
       throw e;

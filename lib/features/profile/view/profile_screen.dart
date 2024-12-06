@@ -228,7 +228,11 @@ class ProfileScreen extends StatelessWidget {
                       ),
                       CustomeLogOutButton(
                           text: 'LogOut',
-                          onPressed: () => authController.logout(context),
+                          onPressed: () {
+                            // authController.logout(context),
+                            _showLogoutConfirmationDialog(
+                                context, authController);
+                          },
                           // onPressed: () => context.go(AppRoutes.LOGIN_SCREEN),
                           transparent: true,
                           icon: SvgPicture.asset(
@@ -246,6 +250,74 @@ class ProfileScreen extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+
+  void _showLogoutConfirmationDialog(
+      BuildContext context, AuthController authController) {
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      // The dialog can't be dismissed by tapping outside
+      builder: (BuildContext context) {
+        return AlertDialog(
+          contentPadding: EdgeInsets.symmetric(
+              horizontal: AppSizer.horizontal20, vertical: AppSizer.vertical10),
+          title: SvgPicture.asset(
+            'assets/profileIcons/logOutIcon.svg',
+            width: AppSizer.width * 0.12,
+          ),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              MyManropeText(
+                text: 'Are you sure you want to log out?',
+                fontWeight: FontWeight.w900,
+                fontSize: AppSizer.fontSize16,
+              ),
+              SizedBox(
+                height: AppSizer.height * 0.01,
+              ),
+              MyManropeText(
+                text:
+                    'Your progress will be saved, but you will need to log in again to continue.',
+                color: AppColor.greyTextColor,
+                textAlign: TextAlign.center,
+              ),
+            ],
+          ),
+          actions: <Widget>[
+            CustomeButton(
+                horizontalPadding: AppSizer.width * 0.1,
+                text: "Logout",
+                borderColor: Colors.white,
+                transparent: true,
+                colour: AppColor.logOutRed,
+                textColour: Colors.white,
+                onPressed: () {
+                  authController.logout(context);
+                  Navigator.of(context).pop(); // Close the dialog
+
+
+                }),
+            CustomeButton(
+                horizontalPadding: AppSizer.width * 0.1,
+                colour: AppColor.greyTextColor,
+                borderColor: Colors.white,
+                text: "Cancel",
+                onPressed: () {
+                  Navigator.of(context).pop(); // Close the dialog
+                }),
+
+            // TextButton(
+            //   child: Text('Logout'),
+            //   onPressed: () {
+            //     authController.logout(context); // Call logout function
+            //   },
+            // ),
+          ],
+        );
+      },
     );
   }
 }

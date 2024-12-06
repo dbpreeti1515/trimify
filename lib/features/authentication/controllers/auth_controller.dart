@@ -86,6 +86,7 @@ class AuthController extends GetxController {
     if (isAuth) {
       if (context.mounted) {
         context.pushReplacement(AppRoutes.BOTTOM_NAVIGATION_BAR);
+        // context.pushReplacement(AppRoutes.LOGIN_SCREEN);
       }
     } else {
       if (isFirstTime) {
@@ -93,7 +94,9 @@ class AuthController extends GetxController {
           context.pushReplacement(AppRoutes.ONBORDING_SCREEN);
         }
       } else {
-        if (context.mounted) context.pushReplacement(AppRoutes.LOGIN_SCREEN);
+        if (
+        context.mounted)
+          context.pushReplacement(AppRoutes.LOGIN_SCREEN);
         // context.pushReplacement(AppRoutes.BOTTOM_NAVIGATION_BAR);
       }
     }

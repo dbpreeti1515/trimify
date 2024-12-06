@@ -45,5 +45,10 @@
 			<string>UIInterfaceOrientationLandscapeLeft</string>
 			<string>UIInterfaceOrientationLandscapeRight</string>
 		</array>
+		<!-- Add the required purpose strings here -->
+		<key>NSPhotoLibraryUsageDescription</key>
+		<string>This app requires access to your photo library to upload and manage photos.</string>
+		<key>NSMicrophoneUsageDescription</key>
+		<string>This app requires access to the microphone for recording audio during workouts or sessions.</string>
 	</dict>
 </plist>

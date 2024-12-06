@@ -49,6 +49,7 @@ dependencies:
   screen_brightness: ^1.0.1
   loader_overlay: ^4.0.3
   fluttertoast: ^8.2.8
+  #fvp: ^0.28.0
 
   # Chart
   fl_chart: ^0.69.0

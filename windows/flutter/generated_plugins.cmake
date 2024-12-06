@@ -5,6 +5,7 @@
 list(APPEND FLUTTER_PLUGIN_LIST
   connectivity_plus
   file_selector_windows
+  fvp
   screen_brightness_windows
   url_launcher_windows
 )

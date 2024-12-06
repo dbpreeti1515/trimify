@@ -72,6 +72,7 @@ class _FitnessSessionsScreenState extends State<FitnessSessionsScreen> {
                   fontSize: AppSizer.fontSize30,
                   height: width * 0.0027,
                   fontWeight: FontWeight.w800,
+                  maxLines: 6,
                 ),
                 SizedBox(height: height * 0.04),
                 Expanded(
@@ -134,10 +135,13 @@ class _FitnessSessionsScreenState extends State<FitnessSessionsScreen> {
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                MySofiaSansText(
-                  text: heading,
-                  fontSize: AppSizer.fontSize15,
-                  fontWeight: FontWeight.w900,
+                SizedBox(
+                  width: width * 0.7,
+                  child: MySofiaSansText(
+                    text: heading,
+                    fontSize: AppSizer.fontSize15,
+                    fontWeight: FontWeight.w900,
+                  ),
                 ),
                 SizedBox(height: height * 0.004),
                 SizedBox(

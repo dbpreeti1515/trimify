@@ -95,6 +95,7 @@ class AppVideoPlayerController extends GetxController {
       _isChewieInitialized = true;
 
       _videoPlayerController.addListener(_videoPlayerListener);
+
       update();
     }).onError((error, stackTrace) {
       errorMessage.value = error.toString();

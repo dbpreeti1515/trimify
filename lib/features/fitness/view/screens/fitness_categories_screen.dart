@@ -150,7 +150,7 @@ class _FitnessCategoriesScreenState extends State<FitnessCategoriesScreen> {
         children: [
           Container(
             width: double.infinity,
-            height: height * 0.25,
+            height: height * 0.22,
             margin: EdgeInsets.only(bottom: height * 0.02),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(8),
@@ -185,7 +185,7 @@ class _FitnessCategoriesScreenState extends State<FitnessCategoriesScreen> {
           // -- Gradient
           Container(
             width: double.infinity,
-            height: height * 0.25,
+            height: height * 0.22,
             margin: EdgeInsets.only(bottom: height * 0.02),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(8),
@@ -207,12 +207,15 @@ class _FitnessCategoriesScreenState extends State<FitnessCategoriesScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
-                  MySofiaSansText(
-                    text: heading,
-                    fontSize: AppSizer.fontSize14,
-                    height: width * 0.0027,
-                    fontWeight: FontWeight.bold,
-                    color: AppColor.white,
+                  SizedBox(
+                    width: width * 0.8,
+                    child: MySofiaSansText(
+                      text: heading,
+                      fontSize: AppSizer.fontSize14,
+                      height: width * 0.0027,
+                      fontWeight: FontWeight.bold,
+                      color: AppColor.white,
+                    ),
                   ),
                   SizedBox(height: height * 0.005),
                   SizedBox(
@@ -223,6 +226,7 @@ class _FitnessCategoriesScreenState extends State<FitnessCategoriesScreen> {
                       fontWeight: FontWeight.w500,
                       fontSize: AppSizer.fontSize11,
                       color: AppColor.white.withOpacity(0.8),
+                      maxLines: 2,
                     ),
                   ),
                 ],

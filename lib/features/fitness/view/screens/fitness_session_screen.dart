@@ -1,5 +1,6 @@
 import 'package:desa/features/fitness/controllers/fitness_session_controller.dart';
 import 'package:desa/utils/components/error_display/erroe_dispaly.dart';
+import 'package:desa/utils/components/expandableTextWidget/expandableTextWidget.dart';
 import 'package:desa/utils/components/text/app_text.dart';
 import 'package:desa/utils/components/warning_dispaly.dart';
 import 'package:desa/utils/constants/app_colors.dart';
@@ -12,6 +13,10 @@ import 'package:desa/utils/videoPlayer/video_player_back_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
+import 'package:desa/utils/constants/app_colors.dart';
+import 'package:desa/utils/constants/app_sizer.dart';
+import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 class FitnessSessionScreen extends StatefulWidget {
   final String id;
@@ -99,11 +104,14 @@ class _FitnessSessionScreenState extends State<FitnessSessionScreen> {
                             // -- Heading and Time
                             Row(
                               children: [
-                                MyManropeText(
-                                  text: data.title ?? "",
-                                  color: AppColor.primaryColor1,
-                                  fontWeight: FontWeight.w900,
-                                  fontSize: AppSizer.fontSize17,
+                                SizedBox(
+                                  width: width * 0.7,
+                                  child: MyManropeText(
+                                    text: data.title ?? "",
+                                    color: AppColor.primaryColor1,
+                                    fontWeight: FontWeight.w900,
+                                    fontSize: AppSizer.fontSize17,
+                                  ),
                                 ),
                                 const Spacer(),
                                 Row(
@@ -125,14 +133,21 @@ class _FitnessSessionScreenState extends State<FitnessSessionScreen> {
                               ],
                             ),
                             SizedBox(height: height * 0.02),
-                            MyManropeText(
-                              text: data.description ?? "",
+                            ExpandableText(
+                              description: data.description ?? "",
                               color: AppColor.bodyTextColor,
                               height: height * 0.0022,
                               fontWeight: FontWeight.w400,
-                              fontSize: AppSizer.fontSize14,
-                              maxLines: 100,
+                              fontSize: AppSizer.fontSize13,
                             ),
+                            // MyManropeText(
+                            //   text: data.description ?? "",
+                            //   color: AppColor.bodyTextColor,
+                            //   height: height * 0.0022,
+                            //   fontWeight: FontWeight.w400,
+                            //   fontSize: AppSizer.fontSize14,
+                            //   maxLines: 100,
+                            // ),
                             SizedBox(height: height * 0.02),
                             Divider(
                               color: AppColor.black.withOpacity(0.15),
@@ -239,10 +254,14 @@ class _FitnessSessionScreenState extends State<FitnessSessionScreen> {
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                MySofiaSansText(
-                  text: heading,
-                  fontSize: AppSizer.fontSize14,
-                  fontWeight: FontWeight.w900,
+                SizedBox(
+                  width: width * 0.6,
+                  child: MySofiaSansText(
+                    text: heading,
+                    fontSize: AppSizer.fontSize14,
+                    fontWeight: FontWeight.w900,
+                    maxLines: 1,
+                  ),
                 ),
                 SizedBox(height: height * 0.004),
                 SizedBox(
@@ -264,10 +283,6 @@ class _FitnessSessionScreenState extends State<FitnessSessionScreen> {
                     color: AppColor.primaryColor1,
                     size: width * 0.05,
                   )
-                // SvgPicture.asset(
-                //     AppSvg.volumeUpIcon,
-                //     width: width * 0.055,
-                //   )
                 : SvgPicture.asset(AppSvg.arrow)
           ],
         ),

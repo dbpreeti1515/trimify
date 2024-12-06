@@ -1,5 +1,4 @@
 import 'package:desa/features/fitness/controllers/fitness_category_controller.dart';
-import 'package:desa/features/fitness/controllers/fitness_categories_controller.dart';
 import 'package:desa/utils/components/background/custom_background_widget.dart';
 import 'package:desa/utils/components/error_display/erroe_dispaly.dart';
 import 'package:desa/utils/components/snackbar/app_snackbar.dart';

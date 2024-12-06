@@ -1,5 +1,6 @@
 import 'package:desa/features/progress/controllers/my_nutrition_diary_controller.dart';
 import 'package:desa/features/progress/view/widgets/consumed_meal_card_widget.dart';
+import 'package:desa/utils/components/buttons/customeElevatedButton.dart';
 import 'package:desa/utils/components/error_display/erroe_dispaly.dart';
 import 'package:desa/utils/components/snackbar/app_snackbar.dart';
 import 'package:desa/utils/components/text/app_text.dart';
@@ -7,6 +8,7 @@ import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
 import 'package:desa/utils/constants/app_svg.dart';
 import 'package:desa/utils/constants/enum.dart';
+import 'package:desa/utils/constants/resuable_box_decoration.dart';
 import 'package:desa/utils/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -45,7 +47,7 @@ class MyNutritionConsumedFoodSection extends StatelessWidget {
             );
           } else if (controller.consumedMealData.value?.data == null ||
               controller.consumedMealData.value!.data!.isEmpty) {
-            return _buildNoDataMessage(width, height);
+            return _buildNoDataMessage(width, height, context);
           } else {
             final meals = controller.consumedMealData.value!.data!;
             // final displayedMeals =
@@ -153,31 +155,41 @@ class MyNutritionConsumedFoodSection extends StatelessWidget {
     );
   }
 
-  Widget _buildNoDataMessage(double width, double height) {
+  Widget _buildNoDataMessage(
+      double width, double height, BuildContext context) {
     return Container(
       width: width,
       padding: EdgeInsets.symmetric(
-        vertical: AppSizer.vertical10,
+        vertical: AppSizer.vertical6,
         horizontal: width * 0.16,
       ),
-      decoration: BoxDecoration(
-        border: Border.all(
-            color: const Color.fromARGB(255, 228, 98, 111), width: 1.6),
-        borderRadius: BorderRadius.circular(8),
-        color: const Color(0xFFFFDFE2),
-      ),
+      decoration: ReusableDecoration.reusableBoxDecoration(context: context),
       child: Column(
         children: [
-          SvgPicture.asset(AppSvg.packetFood),
+          SvgPicture.asset(
+            AppSvg.packetFood,
+            width: width * 0.11,
+          ),
           SizedBox(height: height * 0.012),
           MyManropeText(
-            text: "No Meals Logged Yet \nTime to Fuel Your Body!",
+            text: "No Meals Logged Yet\nTime to Fuel Your Body!",
             color: AppColor.primaryColor1,
             height: width * 0.0044,
             fontWeight: FontWeight.w900,
-            fontSize: AppSizer.fontSize15,
+            fontSize: AppSizer.fontSize12,
             textAlign: TextAlign.center,
           ),
+          SizedBox(
+            height: height * 0.01,
+          ),
+          CustomeButton(
+            text: "Add Meal",
+            onPressed: controller.onSearchTap,
+            colour: AppColor.cardBackGroundBlueColor,
+            borderColor: Colors.white,
+            horizontalPadding: width * 0.1,
+            textColour: Colors.black,
+          )
         ],
       ),
     );

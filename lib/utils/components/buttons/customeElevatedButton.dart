@@ -12,6 +12,7 @@ class CustomeButton extends StatelessWidget {
   final double verticalPadding;
   final Color colour;
   final Color textColour;
+  final Color? borderColor;
   final bool transparent;
   final double? borderRadius;
   final double? borderWidth;
@@ -26,6 +27,7 @@ class CustomeButton extends StatelessWidget {
     this.verticalPadding = 12.0,
     Color? colour,
     Color? textColour,
+    this.borderColor,
     this.transparent = false,
     this.borderRadius, // Optional user-defined border radius
     this.borderWidth, // Optional user-defined border width
@@ -52,7 +54,7 @@ class CustomeButton extends StatelessWidget {
             borderRadius ?? defaultBorderRadius, // Use user-defined or default
           ),
           side: BorderSide(
-            color: AppColor.primaryColor1,
+            color: borderColor != null ? borderColor! : AppColor.primaryColor1,
             width: borderWidth ??
                 defaultBorderWidth, // Use user-defined or default
           ),
@@ -205,15 +207,6 @@ class CustomeLogOutButton extends StatelessWidget {
 //     );
 //   }
 // }
-
-
-
-
-
-
-
-
-
 
 // class CustomeButton extends StatelessWidget {
 //   final String text;

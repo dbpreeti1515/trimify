@@ -1,5 +1,4 @@
 import 'package:desa/features/fitness/controllers/fitness_category_controller.dart';
-import 'package:desa/features/fitness/controllers/fitness_categories_controller.dart';
 import 'package:desa/utils/components/background/custom_background_widget.dart';
 import 'package:desa/utils/components/error_display/erroe_dispaly.dart';
 import 'package:desa/utils/components/snackbar/app_snackbar.dart';
@@ -13,43 +12,34 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-
 class FitnessCategoryScreen extends StatefulWidget {
   final String id;
-
   const FitnessCategoryScreen({
     super.key,
     required this.id,
   });
-
   @override
   State<FitnessCategoryScreen> createState() => _FitnessCategoryScreenState();
 }
-
 class _FitnessCategoryScreenState extends State<FitnessCategoryScreen> {
   late FitnessCategoryController controller;
-
   @override
   void initState() {
     controller = Get.put(FitnessCategoryController());
     WidgetsBinding.instance.addPostFrameCallback((_) {
       controller.fetchCategory(context, widget.id);
     });
-
     super.initState();
   }
-
   @override
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
-
     return Obx(
       () => CustomWidgetFromBackGround(
         isNetworkImage: true,
         //   backgroundImage: "assets/fitness/Exerise.svg",
         backgroundImage: controller.category.categoryBgImage ?? "",
-
         child: Obx(
           () {
             // If loading

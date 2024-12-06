@@ -35,10 +35,10 @@ class ConsumedMealCardWidget extends StatelessWidget {
     final width = MediaQuery.sizeOf(context).width;
     return Container(
       padding: EdgeInsets.symmetric(
-        horizontal: width * 0.04,
+        horizontal: width * 0.03,
         vertical: height * 0.014,
       ),
-      margin: EdgeInsets.symmetric(vertical: AppSizer.vertical2),
+      margin: EdgeInsets.symmetric(vertical: AppSizer.vertical1),
       decoration: BoxDecoration(
         color: Colors.white,
         boxShadow: [
@@ -55,32 +55,31 @@ class ConsumedMealCardWidget extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Row(
-                children: [
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(8),
-                    child: Center(
-                      child: CustomNetworkImage(
-                        imageUrl: imageUrl,
-                        height: width * 0.11,
-                        width: width * 0.11,
-                      ),
-                    ),
+              ClipRRect(
+                borderRadius: BorderRadius.circular(8),
+                child: Center(
+                  child: CustomNetworkImage(
+                    imageUrl: imageUrl,
+                    height: width * 0.11,
+                    width: width * 0.11,
                   ),
-                  SizedBox(width: width * 0.03),
-                  SizedBox(
-                    width: width * 0.6,
-                    child: MyManropeText(
-                      text: title,
-                      color: AppColor.primaryColor1,
-                      fontWeight: FontWeight.w900,
-                      fontSize: AppSizer.fontSize14,
-                      maxLines: 2,
-                    ),
-                  ),
-                  SizedBox(width: width * 0.015),
-                ],
+                ),
               ),
+              SizedBox(
+                width: width * 0.45,
+                child: MyManropeText(
+                  text: title,
+                  color: AppColor.primaryColor1,
+                  fontWeight: FontWeight.w900,
+                  fontSize: AppSizer.fontSize14,
+                  maxLines: 2,
+                ),
+              ),
+              SizedBox(width: width * 0.015),
+              SearchMealDropDown(
+                  items: const ['50 g', '100 g', '150 g', "200 g"],
+                  selectedValue: quantity,
+                  onSelected: onChange),
             ],
           ),
           SizedBox(height: height * 0.02),
@@ -104,40 +103,19 @@ class ConsumedMealCardWidget extends StatelessWidget {
                   context, "Calories", calories, AppColor.cardGreen),
             ],
           ),
-          SizedBox(
-            height: height * 0.01,
-          ),
           Row(
-            mainAxisAlignment: MainAxisAlignment.spaceAround,
+            // crossAxisAlignment: CrossAxisAlignment.end,
+            mainAxisAlignment: MainAxisAlignment.end,
             children: [
-              SearchMealDropDown(
-                  items: const ['50 g', '100 g', '150 g', "200 g"],
-                  selectedValue: quantity,
-                  onSelected: onChange),
               InkWell(
                 onTap: onTap,
-                child: Container(
-                  width: AppSizer.width * 0.28,
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
-                  decoration: BoxDecoration(
-                      border:
-                          Border.all(color: AppColor.cardBackGroundBlueColor),
-                      borderRadius: BorderRadius.circular(8),
-                      color: Colors
-                          .red // Change this to the desired color for selected
-
-                      ),
-                  child: Center(
-                    child: MyManropeText(
-                      text: 'Delete',
-                      color: Colors.white,
-                      fontWeight: FontWeight.w900,
-                      fontSize: AppSizer.fontSize12,
-                    ),
-                  ),
+                child: MyManropeText(
+                  text: 'Remove Meal',
+                  color: AppColor.logOutRed,
+                  fontWeight: FontWeight.w900,
+                  fontSize: AppSizer.fontSize12,
                 ),
-              )
+              ),
             ],
           )
         ],

@@ -57,7 +57,7 @@ class HomeWaterSection extends StatelessWidget {
               SizedBox(height: height * 0.03),
               if (waterGoalController.isGoalLoading) ...[
                 SizedBox(
-                  height: height * 0.5,
+                  height: height * 0.08,
                   child: const Center(
                     child: CircularProgressIndicator(),
                   ),

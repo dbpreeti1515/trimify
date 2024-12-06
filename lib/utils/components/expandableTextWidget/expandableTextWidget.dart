@@ -2,18 +2,24 @@ import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 class ExpandableText extends StatefulWidget {
   final String description;
   final int maxLength;
+  final double? fontSize;
+  final Color? color;
+  final double? height;
+  final FontWeight? fontWeight;
 
   const ExpandableText({
-    Key? key,
+    super.key,
     required this.description,
-    this.maxLength = 120, // Default length for truncation
-  }) : super(key: key);
+    this.maxLength = 120,
+    this.fontSize,
+    this.color,
+    this.height,
+    this.fontWeight, // Default length for truncation
+  });
 
   @override
   _ExpandableTextState createState() => _ExpandableTextState();
@@ -32,7 +38,6 @@ class _ExpandableTextState extends State<ExpandableText> {
     var width = MediaQuery.sizeOf(context).width;
     var height = MediaQuery.sizeOf(context).height;
 
-
     bool showToggle = _wordCount(widget.description) > 18;
 
     return SizedBox(
@@ -49,10 +54,10 @@ class _ExpandableTextState extends State<ExpandableText> {
                           ? widget.maxLength
                           : widget.description.length),
               style: GoogleFonts.manrope(
-                color: AppColor.greyTextColor,
-                height: height * 0.00156,
-                fontWeight: FontWeight.w600,
-                fontSize: AppSizer.fontSize13,
+                color: widget.color ?? AppColor.greyTextColor,
+                height: widget.height ?? height * 0.00156,
+                fontWeight: widget.fontWeight ?? FontWeight.w600,
+                fontSize: widget.fontSize ?? AppSizer.fontSize13,
               ),
             ),
             if (showToggle) // Only add the "View more" / "Show less" button if words > 50
@@ -78,7 +83,6 @@ class _ExpandableTextState extends State<ExpandableText> {
               ),
           ],
         ),
-
         maxLines: isExpanded ? 1000 : 3,
         overflow: TextOverflow.ellipsis,
       ),

@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shimmer/shimmer.dart';
+import 'package:http/http.dart' as http;
 
 class CustomWidgetFromBackGround extends StatelessWidget {
   final String backgroundImage;
@@ -35,31 +36,68 @@ class CustomWidgetFromBackGround extends StatelessWidget {
       child: Stack(
         children: [
           isNetworkImage ?? false
-              ? AppCacheImage(
-                  image: backgroundImage,
-                  isNetworkImage: true,
-                  width: width,
-                  height: height,
-                  errorWidget: SvgPicture.asset(
-                    AppSvg.meditationBg,
-                    fit: BoxFit.cover,
-                  ),
-                  // errorWidget: Image.asset(
-                  //   "assets/fitness/calmCorner.png",
-                  //   //   "assets/fitness/exercies_bg.png",
-                  //   width: width,
-                  //   height: height,
-                  // ),
-                  progressIndicatorWidget: Shimmer.fromColors(
-                    baseColor: Colors.grey[200]!,
-                    highlightColor: Colors.grey[300]!,
-                    child: Container(
-                      width: width,
-                      height: height,
-                      color: AppColor.black,
-                    ),
-                  ),
+              ? FutureBuilder(
+                  // Paste your image URL inside the htt.get method as a parameter
+                  future: http.get(Uri.parse(backgroundImage)),
+                  builder: (BuildContext context,
+                      AsyncSnapshot<http.Response> snapshot) {
+                    switch (snapshot.connectionState) {
+                      case ConnectionState.none:
+                        return Text('Press button to start.');
+                      case ConnectionState.active:
+                      case ConnectionState.waiting:
+                        return Center(child: CircularProgressIndicator());
+                      case ConnectionState.done:
+                        if (snapshot.hasError)
+                          return Text('Error: ${snapshot.error}');
+                        // when we get the data from the http call, we give the bodyBytes to Image.memory for showing the image
+                        return Image.memory(
+                          snapshot.data!.bodyBytes,
+                          width: width,
+                          height: height,
+                          fit: BoxFit.cover,
+                        );
+                    }
+                  },
                 )
+              // Image.network(
+              //     backgroundImage,
+              //     width: width,
+              //     height: height,
+              //     fit: BoxFit.cover,
+
+              //     errorBuilder: (context, error, stackTrace) =>
+              //         SvgPicture.asset(
+              //       AppSvg.meditationLibraryBg,
+              //       fit: BoxFit.cover,
+              //     ),
+              //   )
+
+              //  AppCacheImage(
+              //     image: backgroundImage,
+              //     isNetworkImage: true,
+              //     width: width,
+              //     height: height,
+              //     errorWidget: SvgPicture.asset(
+              //       AppSvg.meditationLibraryBg,
+              //       fit: BoxFit.cover,
+              //     ),
+              //     // errorWidget: Image.asset(
+              //     //   "assets/fitness/calmCorner.png",
+              //     //   //   "assets/fitness/exercies_bg.png",
+              //     //   width: width,
+              //     //   height: height,
+              //     // ),
+              //     progressIndicatorWidget: Shimmer.fromColors(
+              //       baseColor: Colors.grey[200]!,
+              //       highlightColor: Colors.grey[300]!,
+              //       child: Container(
+              //         width: width,
+              //         height: height,
+              //         color: AppColor.black,
+              //       ),
+              //     ),
+              //   )
               : SvgPicture.asset(
                   backgroundImage,
                   fit: BoxFit.cover,

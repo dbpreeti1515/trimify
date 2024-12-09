@@ -1,5 +1,4 @@
 import 'package:desa/features/nutrition/controller/food_recieps_detail_controller.dart';
-import 'package:desa/features/progress/controllers/my_nutrition_diary_controller.dart';
 import 'package:desa/utils/components/appbar/transparent_appBar.dart';
 import 'package:desa/utils/components/error_display/erroe_dispaly.dart';
 import 'package:desa/utils/components/expandableTextWidget/expandableTextWidget.dart';
@@ -10,7 +9,6 @@ import 'package:desa/utils/components/warning_dispaly.dart';
 import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
 import 'package:desa/utils/constants/enum.dart';
-import 'package:desa/utils/constants/resuable_box_decoration.dart';
 import 'package:desa/utils/customeDropDown/search_meal_drop_down.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -19,7 +17,7 @@ import 'package:shimmer/shimmer.dart';
 class FoodRecipesDetailScreen extends StatelessWidget {
   final String id;
 
-  const FoodRecipesDetailScreen({super.key, required this.id});
+  FoodRecipesDetailScreen({super.key, required this.id});
 
   @override
   Widget build(BuildContext context) {
@@ -29,6 +27,12 @@ class FoodRecipesDetailScreen extends StatelessWidget {
     controller.fetchFoodRecipesFood(id);
     var width = MediaQuery.sizeOf(context).width;
     var height = MediaQuery.sizeOf(context).height;
+    final List<Color> cardColors = [
+      AppColor.caloriesRed,
+      AppColor.proteinBlue,
+      AppColor.fatsYellow,
+      AppColor.carbsGreen,
+    ];
     return Scaffold(
       appBar: const TransparentAppBar(),
       body: SafeArea(
@@ -53,8 +57,8 @@ class FoodRecipesDetailScreen extends StatelessWidget {
 
               final gridData = [
                 {'title': 'Calories', 'value': foodData.mealCaloriesInGm ?? ''},
-                {'title': 'Fat', 'value': foodData.mealFatsInGm ?? ''},
                 {'title': 'Protein', 'value': foodData.mealProtienInGm ?? ''},
+                {'title': 'Fat', 'value': foodData.mealFatsInGm ?? ''},
                 {'title': 'Carbs', 'value': foodData.mealCarbsInGm ?? ''},
               ];
 
@@ -114,10 +118,11 @@ class FoodRecipesDetailScreen extends StatelessWidget {
                             return Container(
                               padding: EdgeInsets.symmetric(
                                   horizontal: AppSizer.horizontal10),
-                              decoration:
-                                  ReusableDecoration.reusableBoxDecoration(
-                                      context: context,
-                                      color: AppColor.cardBackGroundBlueColor2),
+                              decoration: BoxDecoration(
+                                  color: cardColors[index].withOpacity(0.2),
+                                  borderRadius:
+                                      BorderRadius.circular(width * 0.025),
+                                  border: Border.all(color: cardColors[index])),
                               child: Row(
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [

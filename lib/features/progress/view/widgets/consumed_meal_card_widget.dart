@@ -47,7 +47,7 @@ class ConsumedMealCardWidget extends StatelessWidget {
             blurRadius: 6,
           )
         ],
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(width * 0.025),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -56,12 +56,12 @@ class ConsumedMealCardWidget extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               ClipRRect(
-                borderRadius: BorderRadius.circular(8),
+                borderRadius: BorderRadius.circular(width * 0.025),
                 child: Center(
                   child: CustomNetworkImage(
                     imageUrl: imageUrl,
-                    height: width * 0.11,
-                    width: width * 0.11,
+                    height: width * 0.09,
+                    width: width * 0.09,
                   ),
                 ),
               ),
@@ -83,29 +83,67 @@ class ConsumedMealCardWidget extends StatelessWidget {
             ],
           ),
           SizedBox(height: height * 0.02),
-          Wrap(
-            runSpacing: height * .014,
+          Row(
+            mainAxisAlignment: MainAxisAlignment.start,
             children: [
-              _buildNutritionInfo(
-                  context, "Protein", protein, AppColor.primaryColor1),
               SizedBox(
-                width: width * 0.02,
+                width: width * 0.425,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    _buildNutritionInfo(
+                        context, "Calories", calories, AppColor.cardGreen),
+                    SizedBox(
+                      height: height * 0.01,
+                    ),
+                    _buildNutritionInfo(
+                        context, "Fats", fats, AppColor.cardOrange),
+                  ],
+                ),
               ),
-              _buildNutritionInfo(context, "Fats", fats, AppColor.cardOrange),
               SizedBox(
-                width: width * 0.02,
+                width: width * 0.425,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    _buildNutritionInfo(
+                        context, "Protein", protein, AppColor.primaryColor1),
+                    SizedBox(
+                      height: height * 0.01,
+                    ),
+                    _buildNutritionInfo(
+                        context, "Carbs", carbs, AppColor.cardYellow),
+                  ],
+                ),
               ),
-              _buildNutritionInfo(context, "Carbs", carbs, AppColor.cardYellow),
-              SizedBox(
-                width: width * 0.02,
-              ),
-              _buildNutritionInfo(
-                  context, "Calories", calories, AppColor.cardGreen),
             ],
           ),
+
+          SizedBox(height: height * 0.02),
+
+          // Wrap(
+          //   runSpacing: height * .014,
+          //   children: [
+          //     _buildNutritionInfo(
+          //         context, "Protein", protein, AppColor.primaryColor1),
+          //     SizedBox(
+          //       width: width * 0.02,
+          //     ),
+          //     _buildNutritionInfo(context, "Fats", fats, AppColor.cardOrange),
+          //     SizedBox(
+          //       width: width * 0.02,
+          //     ),
+          //     _buildNutritionInfo(context, "Carbs", carbs, AppColor.cardYellow),
+          //     SizedBox(
+          //       width: width * 0.02,
+          //     ),
+          //     _buildNutritionInfo(
+          //         context, "Calories", calories, AppColor.cardGreen),
+          //   ],
+          // ),
           Row(
             // crossAxisAlignment: CrossAxisAlignment.end,
-            mainAxisAlignment: MainAxisAlignment.end,
+            mainAxisAlignment: MainAxisAlignment.start,
             children: [
               InkWell(
                 onTap: onTap,
@@ -114,6 +152,8 @@ class ConsumedMealCardWidget extends StatelessWidget {
                   color: AppColor.logOutRed,
                   fontWeight: FontWeight.w900,
                   fontSize: AppSizer.fontSize12,
+                  textDecoration: TextDecoration.underline,
+                  decorationColor: AppColor.logOutRed,
                 ),
               ),
             ],

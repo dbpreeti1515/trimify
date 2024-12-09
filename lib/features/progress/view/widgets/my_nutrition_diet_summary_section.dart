@@ -118,7 +118,7 @@ class MyNutritionDietSummarySection extends StatelessWidget {
             ),
           ],
         ),
-        SizedBox(height: height * 0.024),
+        SizedBox(height: height * 0.015),
 
         // Dynamic content with Obx
         Obx(() {
@@ -146,30 +146,30 @@ class MyNutritionDietSummarySection extends StatelessWidget {
                 DietCard(
                   heading: "Calories Consumed:",
                   value: _parsePercentage(dietData.calories?.percentage ?? '0'),
-                  heading2: '${dietData.calories?.consumed ?? '0'} consumed',
-                  value2: '${dietData.calories?.goal ?? '0'} goal',
-                  color: AppColor.calories,
-                ),
-                DietCard(
-                  heading: "Carbs Consumed:",
-                  value: _parsePercentage(dietData.carbs?.percentage ?? '0'),
-                  heading2: '${dietData.carbs?.consumed ?? '0'} consumed',
-                  value2: '${dietData.carbs?.goal ?? '0'} goal',
-                  color: AppColor.cabs,
-                ),
-                DietCard(
-                  heading: "Fat Consumed:",
-                  value: _parsePercentage(dietData.fat?.percentage ?? '0'),
-                  heading2: '${dietData.fat?.consumed ?? '0'} consumed',
-                  value2: '${dietData.fat?.goal ?? '0'} goal',
-                  color: AppColor.fat,
+                  heading2: 'Consumed: ${dietData.calories?.consumed ?? '0'}',
+                  value2: 'Goal: ${dietData.calories?.goal ?? '0'}',
+                  color: AppColor.caloriesRed,
                 ),
                 DietCard(
                   heading: "Protein Consumed:",
                   value: _parsePercentage(dietData.protein?.percentage ?? '0'),
-                  heading2: '${dietData.protein?.consumed ?? '0'} consumed',
-                  value2: '${dietData.protein?.goal ?? '0'} goal',
-                  color: AppColor.primaryColor2,
+                  heading2: 'Consumed: ${dietData.protein?.consumed ?? '0'}',
+                  value2: 'Goal: ${dietData.protein?.goal ?? '0'}',
+                  color: AppColor.proteinBlue,
+                ),
+                DietCard(
+                  heading: "Fat Consumed:",
+                  value: _parsePercentage(dietData.fat?.percentage ?? '0'),
+                  heading2: 'Consumed: ${dietData.fat?.consumed ?? '0'}',
+                  value2: 'Goal: ${dietData.fat?.goal ?? '0'}',
+                  color: AppColor.fatsYellow,
+                ),
+                DietCard(
+                  heading: "Carbs Consumed:",
+                  value: _parsePercentage(dietData.carbs?.percentage ?? '0'),
+                  heading2: 'Consumed: ${dietData.carbs?.consumed ?? '0'}',
+                  value2: 'Goal: ${dietData.carbs?.goal ?? '0'} ',
+                  color: AppColor.carbsGreen,
                 ),
               ],
             );

@@ -349,10 +349,11 @@ class MyNutritionDiaryScreen extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          SizedBox(height: height*.01,),
           MyNutritionConsumedFoodSection(
             controller: controller,
           ),
-          SizedBox(height: height * 0.01),
+          SizedBox(height: height * 0.035),
           MyNutritionDietSummarySection(
             controller: controller,
           ),

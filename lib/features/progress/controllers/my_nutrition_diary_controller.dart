@@ -176,29 +176,30 @@ class MyNutritionDiaryController extends GetxController
           final data = dietSummaryData.value!.data;
           dietSummaries.value = [
             DietSummary(
+              title: 'Calories',
+              mainContent: '${data?.calories?.consumed}',
+              subtitle: '${data?.calories?.goal}',
+              progress: _parsePercentage(data?.calories!.percentage),
+            ),
+            DietSummary(
               title: 'Protein',
               mainContent: '${data!.protein?.consumed}',
-              subtitle: 'Goal: ${data.protein?.goal}',
+              subtitle: '${data.protein?.goal}',
               progress: _parsePercentage(data.protein!.percentage),
             ),
             DietSummary(
               title: 'Fat',
               mainContent: '${data.fat?.consumed}',
-              subtitle: 'Goal: ${data.fat?.goal}',
+              subtitle: '${data.fat?.goal}',
               progress: _parsePercentage(data.fat!.percentage),
             ),
             DietSummary(
               title: 'Carbs',
               mainContent: '${data.carbs?.consumed}',
-              subtitle: 'Goal: ${data.carbs?.goal}',
+              subtitle: '${data.carbs?.goal}',
               progress: _parsePercentage(data.carbs!.percentage),
             ),
-            DietSummary(
-              title: 'Calories',
-              mainContent: '${data.calories?.consumed}',
-              subtitle: 'Goal: ${data.calories?.goal}',
-              progress: _parsePercentage(data.calories!.percentage),
-            ),
+
           ];
         } else {
           // Handle failure or empty data scenario

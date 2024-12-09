@@ -35,7 +35,7 @@ class MyNutritionConsumedFoodSection extends StatelessWidget {
           fontWeight: FontWeight.w900,
           fontSize: AppSizer.fontSize16,
         ),
-        SizedBox(height: height * 0.02),
+        SizedBox(height: height * 0.005),
         Obx(() {
           if (controller.isLoadingConsumedMeal.value) {
             return _buildShimmerList(height);
@@ -73,25 +73,15 @@ class MyNutritionConsumedFoodSection extends StatelessWidget {
                       protein: meal.protein!.toString(),
                       quantity: meal.quantity!,
                       onChange: (value) {
-                        print(value);
-                        // Remove spaces and 'g' from the selected value
                         String quantity = value.replaceAll(RegExp(r'\s|g'), '');
-                        print(quantity);
-                        print("______________________________________");
-                        // Check if the new quantity is the same as the previously selected quantity
+
                         if (quantity == meal.quantity.toString()) {
-                          // If the same quantity is selected, print a warning message
                           AppSnackBar.showSnackbar(
                               type: SnackbarType.warning,
                               title:
                                   "Warning: You have already selected this quantity.",
                               context: context);
-                          print(
-                              'Warning: You have already selected this quantity.');
                         } else {
-                          // If it's a new quantity, call the addMeal method
-                          print("****************************************");
-                          print(quantity);
                           controller.addMeal(
                               quantity, meal.mealId.toString(), context);
                           //     .then((value) {

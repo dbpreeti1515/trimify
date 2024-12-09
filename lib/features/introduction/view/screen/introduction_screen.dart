@@ -8,6 +8,7 @@ import 'package:desa/utils/components/text/app_text.dart';
 import 'package:desa/utils/components/warning_dispaly.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
 import 'package:desa/utils/constants/app_svg.dart';
+import 'package:desa/utils/loaders/loader/animated_loader.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:flutter_widget_from_html/flutter_widget_from_html.dart';
@@ -17,7 +18,11 @@ class IntroductionScreen extends StatefulWidget {
   final String id;
   final String from;
 
-  const IntroductionScreen({super.key, required this.id, required this.from});
+  const IntroductionScreen({
+    super.key,
+    required this.id,
+    required this.from,
+  });
 
   @override
   State<IntroductionScreen> createState() => _IntroductionScreenState();
@@ -56,7 +61,9 @@ class _IntroductionScreenState extends State<IntroductionScreen> {
                 return SizedBox(
                   height: height * 0.8,
                   child: const Center(
-                    child: CircularProgressIndicator(),
+                    child: AnimatedLoading(
+                      text: "Loading Introduction",
+                    ),
                   ),
                 );
               }

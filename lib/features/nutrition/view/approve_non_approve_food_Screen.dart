@@ -91,12 +91,12 @@ class ApproveNonApproveFoodScreen extends StatelessWidget {
         return Padding(
           padding: EdgeInsets.symmetric(vertical: AppSizer.height * 0.012),
           child: Shimmer.fromColors(
-            baseColor: Colors.grey[300]!,
-            highlightColor: Colors.grey[100]!,
+            baseColor: AppColor.shimmerBaseColor,
+            highlightColor: AppColor.shimmerHighlightColor,
             child: Container(
               height: AppSizer.height * 0.078,
               decoration: BoxDecoration(
-                color: Colors.grey[300],
+                color: AppColor.shimmerContentColor,
                 borderRadius: BorderRadius.circular(10),
               ),
             ),

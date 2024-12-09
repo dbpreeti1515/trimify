@@ -48,7 +48,6 @@ class NutritionScreen extends StatelessWidget {
     );
   }
 
-
   Widget _buildBackButton(NutritionController controller, double width) {
     return Obx(
       () => Padding(
@@ -269,12 +268,12 @@ class NutritionScreen extends StatelessWidget {
         return Padding(
           padding: EdgeInsets.symmetric(vertical: AppSizer.height * 0.012),
           child: Shimmer.fromColors(
-            baseColor: Colors.grey[300]!,
-            highlightColor: Colors.grey[100]!,
+            baseColor: AppColor.shimmerBaseColor,
+            highlightColor: AppColor.shimmerHighlightColor,
             child: Container(
               height: AppSizer.height * 0.078,
               decoration: BoxDecoration(
-                color: Colors.grey[300],
+                color: AppColor.shimmerContentColor,
                 borderRadius: BorderRadius.circular(AppSizer.width * 0.025),
               ),
             ),
@@ -283,55 +282,6 @@ class NutritionScreen extends StatelessWidget {
       },
     );
   }
-
-  // Widget _buildSearchResults(NutritionController controller) {
-  //   return Obx(()=>Expanded(
-  //     child: Padding(
-  //       padding: EdgeInsets.symmetric(
-  //         horizontal: AppSizer.horizontal15,
-  //       ),
-  //       child: ListView.builder(
-  //         shrinkWrap: true,
-  //         physics: const NeverScrollableScrollPhysics(),
-  //         itemCount: controller.searchMealData.value!.data!.length,
-  //         // controller.foodListPlanData.value!.data!.meals!.length,
-  //         itemBuilder: (context, index) {
-  //           // final meal = controller
-  //           //     .foodListPlanData.value!.data!.meals![index];
-  //           return ImageTitleSubtitleCard(
-  //             onTap: () {
-  //               // context.push(AppRoutes.FOOD_RECIPES_DETAIL_SCREEN);
-  //             },
-  //             heading: controller.searchMealData.value!.data![index].mealName!,
-  //             subHeading:
-  //             "${controller.searchMealData.value!.data![index].mealName} kcal",
-  //           );
-  //         },
-  //       ),
-  //       // child: ListView.builder(
-  //       //   itemCount: 10,
-  //       //   itemBuilder: (context, index) {
-  //       //     return SearchMealCard(
-  //       //       title: 'trilok',
-  //       //       imageUrl: '',
-  //       //       calories: '20',
-  //       //       carbs: '20',
-  //       //       description:
-  //       //           'dfsdfdgggdgdgdfgddsfsd dsfdsds dssdfsdfdsfds sd fsddfgdfgsz s fd bdf bdfbdfb',
-  //       //       fats: '20',
-  //       //       protein: '20',
-  //       //       onTap: () {
-  //       //         context.push(AppRoutes.FOOD_RECIPES_DETAIL_SCREEN);
-  //       //       },
-  //       //       onChange: (value) {
-  //       //         print(value);
-  //       //       },
-  //       //     );
-  //       //   },
-  //       // ),
-  //     ),
-  //   ));
-  // }
 
   Widget _buildGridContent(
     NutritionController controller,
@@ -378,11 +328,11 @@ class NutritionScreen extends StatelessWidget {
           // Number of shimmer placeholders
           itemBuilder: (context, index) {
             return Shimmer.fromColors(
-              baseColor: Colors.grey[300]!,
-              highlightColor: Colors.grey[100]!,
+              baseColor: AppColor.shimmerBaseColor,
+              highlightColor: AppColor.shimmerHighlightColor,
               child: Container(
                 decoration: BoxDecoration(
-                  color: Colors.grey[300],
+                  color: AppColor.shimmerContentColor,
                   borderRadius: BorderRadius.circular(AppSizer.width * 0.025),
                 ),
                 // margin: EdgeInsets.symmetric(horizontal: width * 0.01),

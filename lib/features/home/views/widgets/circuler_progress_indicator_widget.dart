@@ -19,8 +19,6 @@ class CircularProgressGauge extends StatelessWidget {
   });
   @override
   Widget build(BuildContext context) {
-    print(progress);
-    print("+++++++++++++++++++++++++++++++++++++++++++++++++++++++");
     return SfRadialGauge(
       axes: <RadialAxis>[
         RadialAxis(
@@ -71,7 +69,7 @@ class CircularProgressGauge extends StatelessWidget {
                     text: "${(progress).toInt()}%",
                     color: AppColor.primaryColor1,
                     fontSize: AppSizer.fontSize26,
-                        maxLines: 1,
+                    maxLines: 1,
                   )),
                 ],
               ),

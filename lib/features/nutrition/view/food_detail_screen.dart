@@ -86,14 +86,15 @@ class FoodDetailScreen extends StatelessWidget {
       children: [
         // Shimmer effect for Title
         Shimmer.fromColors(
-          baseColor: Colors.grey[300]!,
-          highlightColor: Colors.grey[100]!,
+          baseColor: AppColor.shimmerBaseColor,
+          highlightColor: AppColor.shimmerHighlightColor,
+          //   color: AppColor.shimmerContentColor,
           child: Container(
             height: AppSizer.height * 0.035,
             width: AppSizer.width * 0.4,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(AppSizer.width * 0.015),
-              color: Colors.white,
+              color: AppColor.shimmerContentColor,
             ),
           ),
         ),
@@ -101,14 +102,14 @@ class FoodDetailScreen extends StatelessWidget {
 
         // Shimmer effect for Description
         Shimmer.fromColors(
-          baseColor: Colors.grey[300]!,
-          highlightColor: Colors.grey[100]!,
+          baseColor: AppColor.shimmerBaseColor,
+          highlightColor: AppColor.shimmerHighlightColor,
           child: Container(
             height: AppSizer.height * 0.022,
             width: AppSizer.width * 0.6,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(AppSizer.width * 0.015),
-              color: Colors.white,
+              color: AppColor.shimmerContentColor,
             ),
           ),
         ),
@@ -116,14 +117,15 @@ class FoodDetailScreen extends StatelessWidget {
         SizedBox(height: AppSizer.height * 0.03),
         // Shimmer effect for Table Header and Rows
         Shimmer.fromColors(
-          baseColor: Colors.grey[300]!,
-          highlightColor: Colors.grey[100]!,
+          baseColor: AppColor.shimmerBaseColor,
+          highlightColor: AppColor.shimmerHighlightColor,
+          //   color: AppColor.shimmerContentColor,
           child: Container(
             height: AppSizer.height * 0.2,
             width: AppSizer.width,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(AppSizer.width * 0.015),
-              color: Colors.white,
+              color: AppColor.shimmerContentColor,
             ),
           ),
         ),

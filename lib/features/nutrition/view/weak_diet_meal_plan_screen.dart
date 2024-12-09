@@ -5,6 +5,7 @@ import 'package:desa/utils/components/error_display/erroe_dispaly.dart';
 import 'package:desa/utils/components/snackbar/app_snackbar.dart';
 import 'package:desa/utils/components/text/app_text.dart';
 import 'package:desa/utils/components/warning_dispaly.dart';
+import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
 import 'package:desa/utils/constants/enum.dart';
 import 'package:desa/utils/routes/app_pages.dart';
@@ -22,9 +23,6 @@ class WeakDietMealPlanScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    print("***********************************************************");
-    print(id);
-    print(weak);
     final WeakDietMealController controller = Get.put(WeakDietMealController());
     // Fetch data on initialization
     Future.microtask(() => controller.fetchWeakDietMeal(id, weak));
@@ -211,13 +209,13 @@ class WeakDietMealPlanScreen extends StatelessWidget {
             vertical: AppSizer.vertical6,
           ),
           child: Shimmer.fromColors(
-            baseColor: Colors.grey[300]!,
-            highlightColor: Colors.grey[100]!,
+            baseColor: AppColor.shimmerBaseColor,
+            highlightColor: AppColor.shimmerHighlightColor,
             child: Container(
               height: height * 0.04,
               width: width * 0.6,
               decoration: BoxDecoration(
-                color: Colors.grey[300],
+                color: AppColor.shimmerContentColor,
                 borderRadius: BorderRadius.circular(width * 0.02),
               ),
             ),

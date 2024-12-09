@@ -13,10 +13,6 @@ import 'package:desa/utils/videoPlayer/video_player_back_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
-import 'package:desa/utils/constants/app_colors.dart';
-import 'package:desa/utils/constants/app_sizer.dart';
-import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 class FitnessSessionScreen extends StatefulWidget {
   final String id;
@@ -105,7 +101,7 @@ class _FitnessSessionScreenState extends State<FitnessSessionScreen> {
                             Row(
                               children: [
                                 SizedBox(
-                                  width: width * 0.7,
+                                  width: width * 0.6,
                                   child: MyManropeText(
                                     text: data.title ?? "",
                                     color: AppColor.primaryColor1,
@@ -260,7 +256,7 @@ class _FitnessSessionScreenState extends State<FitnessSessionScreen> {
                     text: heading,
                     fontSize: AppSizer.fontSize14,
                     fontWeight: FontWeight.w900,
-                    maxLines: 1,
+                    maxLines: 2,
                   ),
                 ),
                 SizedBox(height: height * 0.004),
@@ -271,7 +267,7 @@ class _FitnessSessionScreenState extends State<FitnessSessionScreen> {
                     color: AppColor.bodyTextColor,
                     fontWeight: FontWeight.w700,
                     fontSize: AppSizer.fontSize10,
-                    maxLines: 1,
+                    maxLines: 2,
                   ),
                 ),
               ],

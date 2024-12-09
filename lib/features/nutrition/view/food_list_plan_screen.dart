@@ -35,12 +35,6 @@ class FoodListPlanScreen extends StatelessWidget {
         () => controller.fetchFoodListPlanData(id, mealType, weak, day));
 
     var height = MediaQuery.sizeOf(context).height;
-
-    print("Day //////////////////tttttttttttttttttttt///////////////////////");
-    print(id);
-    print(day);
-    print(weak);
-    print(mealType);
     return Scaffold(
       backgroundColor: AppColor.appBackgroundColor,
       appBar: const TransparentAppBar(),
@@ -81,7 +75,9 @@ class FoodListPlanScreen extends StatelessWidget {
                     maxLines: 2,
                   ),
                   SizedBox(height: height * 0.01),
-                  ExpandableText(description: controller.foodListPlanData.value!.data!.subheading!)
+                  ExpandableText(
+                      description:
+                          controller.foodListPlanData.value!.data!.subheading!)
                   // MyManropeText(
                   //   text: controller.foodListPlanData.value!.data!.subheading!,
                   //   fontSize: AppSizer.fontSize13,
@@ -125,28 +121,28 @@ class FoodListPlanScreen extends StatelessWidget {
       children: [
         // Shimmer for heading
         Shimmer.fromColors(
-          baseColor: Colors.grey[300]!,
-          highlightColor: Colors.grey[100]!,
+          baseColor: AppColor.shimmerBaseColor,
+          highlightColor: AppColor.shimmerHighlightColor,
           child: Container(
             width: AppRes.width * 0.6, // Adjust width for heading
             height: height * 0.03,
             margin: EdgeInsets.only(bottom: height * 0.01),
             decoration: BoxDecoration(
-              color: Colors.grey[300],
+              color: AppColor.shimmerContentColor,
               borderRadius: BorderRadius.circular(10),
             ),
           ),
         ),
         // Shimmer for subheading
         Shimmer.fromColors(
-          baseColor: Colors.grey[300]!,
-          highlightColor: Colors.grey[100]!,
+          baseColor: AppColor.shimmerBaseColor,
+          highlightColor: AppColor.shimmerHighlightColor,
           child: Container(
             width: AppRes.width * 0.45, // Adjust width for heading
             height: height * 0.02,
             margin: EdgeInsets.only(bottom: height * 0.035),
             decoration: BoxDecoration(
-              color: Colors.grey[300],
+              color: AppColor.shimmerContentColor,
               borderRadius: BorderRadius.circular(10),
             ),
           ),
@@ -160,13 +156,13 @@ class FoodListPlanScreen extends StatelessWidget {
             return Padding(
               padding: EdgeInsets.only(bottom: height * 0.02),
               child: Shimmer.fromColors(
-                baseColor: Colors.grey[300]!,
-                highlightColor: Colors.grey[100]!,
+                baseColor: AppColor.shimmerBaseColor,
+                highlightColor: AppColor.shimmerHighlightColor,
                 child: Container(
                   width: AppSizer.width, // Adjust width for list item heading
                   height: height * 0.08,
                   decoration: BoxDecoration(
-                    color: Colors.grey[300],
+                    color: AppColor.shimmerContentColor,
                     borderRadius: BorderRadius.circular(10),
                   ),
                 ),
@@ -178,72 +174,3 @@ class FoodListPlanScreen extends StatelessWidget {
     );
   }
 }
-
-// class FoodListPlanScreen extends StatelessWidget {
-//   final String id;
-//   final String weak;
-//   final String mealType;
-//
-//
-//
-//
-//   const FoodListPlanScreen({super.key, required this.id, required this.weak, required this.mealType});
-//   @override
-//   Widget build(BuildContext context) {
-//
-//
-//
-//
-//     FoodListPlanController controller = Get.put(FoodListPlanController());
-//     controller.fetchFoodListPlanData(id, mealType, weak);
-//     var height = MediaQuery.sizeOf(context).height;
-//
-//     return Scaffold(
-//         backgroundColor: AppColor.appBackgroundColor,
-//         appBar: const TransparentAppBar(),
-//         body: SafeArea(
-//           child: Padding(
-//             padding: EdgeInsets.symmetric(
-//               horizontal: AppSizer.horizontal22,
-//               vertical: AppSizer.vertical10,
-//             ),
-//             child:Obx(()=> Column(
-//               crossAxisAlignment: CrossAxisAlignment.start,
-//               children: [
-//                 MyManropeText(
-//                   text: controller.foodListPlanData.value!.data!.heading!,
-//                   fontSize: AppSizer.fontSize20,
-//                   fontWeight: FontWeight.w900,
-//                 ),
-//                 SizedBox(
-//                   height: height * 0.01,
-//                 ),
-//                 MyManropeText(
-//                   text:controller.foodListPlanData.value!.data!.subheading!
-//                  ,
-//                   fontSize: AppSizer.fontSize13,
-//                   fontWeight: FontWeight.w500,
-//                   color: AppColor.greyTextColor,
-//                 ),
-//                 SizedBox(
-//                   height: height * 0.035,
-//                 ),
-//                 ListView.builder(
-//                   shrinkWrap: true,
-//                   itemCount:  controller.foodListPlanData.value!.data!.meals!.length,
-//                   itemBuilder: (context, index) {
-//                     return ImageTitleSubtitleCard(
-//                       onTap: () {
-//                         context.push(AppRoutes.FOOD_RECIPES_DETAIL_SCREEN);
-//                       },
-//                       heading: controller.foodListPlanData.value!.data!.meals![index].meal!,
-//                       subHeading: '${controller.foodListPlanData.value!.data!.meals![index].calories!} kcal',
-//                     );
-//                   },
-//                 )
-//               ],
-//             ),)
-//           ),
-//         ));
-//   }
-// }

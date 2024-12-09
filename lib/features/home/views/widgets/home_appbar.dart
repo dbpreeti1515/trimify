@@ -60,7 +60,7 @@ class HomeAppBar extends StatelessWidget {
         },
         child: Padding(
           padding: EdgeInsets.only(
-            left: width * 0.02,
+            left: width * 0.035,
             // top: width * 0.012,
             // bottom: width * 0.012,
           ),

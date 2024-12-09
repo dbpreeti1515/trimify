@@ -44,10 +44,10 @@ class FoodDetailWidget extends StatelessWidget {
 
         Table(
           border: TableBorder(
-            top: BorderSide(color: AppColor.primaryColor1, width: 1.5),
-            bottom: BorderSide(color: AppColor.primaryColor1, width: 1.5),
-            left: BorderSide(color: AppColor.primaryColor1, width: 1.5),
-            right: BorderSide(color: AppColor.primaryColor1, width: 1.5),
+            top: const BorderSide(color: AppColor.primaryColor1, width: 1.5),
+            bottom: const BorderSide(color: AppColor.primaryColor1, width: 1.5),
+            left: const BorderSide(color: AppColor.primaryColor1, width: 1.5),
+            right: const BorderSide(color: AppColor.primaryColor1, width: 1.5),
             horizontalInside: BorderSide(
               color: AppColor.primaryColor1.withOpacity(0.9),
               width: 1.5,
@@ -58,8 +58,8 @@ class FoodDetailWidget extends StatelessWidget {
             ),
           ),
           columnWidths: {
-            0: FlexColumnWidth(2),
-            if (isApproved) 1: FlexColumnWidth(1),
+            0: const FlexColumnWidth(2),
+            if (isApproved) 1: const FlexColumnWidth(1),
             // Add column width only if approved
           },
           children: [

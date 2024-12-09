@@ -12,11 +12,12 @@ class DayDietMealPlanScreen extends StatelessWidget {
   final String weak;
   final String day;
 
-  DayDietMealPlanScreen(
-      {super.key, required this.id, required this.weak, required this.day});
-
-
-
+  DayDietMealPlanScreen({
+    super.key,
+    required this.id,
+    required this.weak,
+    required this.day,
+  });
 
   final List<Map<String, String>> dayDietList = [
     {
@@ -41,10 +42,7 @@ class DayDietMealPlanScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     var width = MediaQuery.sizeOf(context).width;
     var height = MediaQuery.sizeOf(context).height;
-    print("Day /////////////////////////////////////////");
-    print(id);
-    print(day);
-    print(weak);
+
     return Scaffold(
       backgroundColor: AppColor.appBackgroundColor,
       appBar: const TransparentAppBar(),

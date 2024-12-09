@@ -43,14 +43,6 @@ class _FitnessCategoriesScreenState extends State<FitnessCategoriesScreen> {
       controller.fetchCategories(context);
     }
 
-    // SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
-    //   statusBarColor: Colors.green,
-    // ));
-    // SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
-    //   statusBarColor: AppColor.cardYellow,
-    //   statusBarIconBrightness: Brightness.light,
-    // ));
-
     return Scaffold(
       appBar: AppBar(
         toolbarHeight: 0,

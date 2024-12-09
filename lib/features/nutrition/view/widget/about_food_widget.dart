@@ -23,8 +23,7 @@ class AboutFoodWidget extends StatelessWidget {
     return ReusableScreenStructure(
       title: title,
       backgroundImage: 'assets/backGroundImages/Approved Foods.png',
-      bodyContent:
-      ListView.builder(
+      bodyContent: ListView.builder(
         physics: const NeverScrollableScrollPhysics(),
         padding: EdgeInsets.zero,
         itemCount: items.length,
@@ -40,65 +39,5 @@ class AboutFoodWidget extends StatelessWidget {
         },
       ),
     );
-
-    // return Stack(
-    //   children: [
-    //     Image.asset(
-    //       'assets/backGroundImages/Approved Foods.png', // Constant background image path
-    //       width: width,
-    //       height: height,
-    //       fit: BoxFit.cover,
-    //     ),
-    //
-    //     Scaffold(
-    //       backgroundColor: Colors.transparent,
-    //       appBar: AppBar(
-    //         backgroundColor: Colors.transparent,
-    //         surfaceTintColor: Colors.transparent,
-    //         leading: IconButton(
-    //           icon: Icon(
-    //             Icons.arrow_back_ios_new,
-    //             size: width * 0.04,
-    //           ),
-    //           onPressed: () {
-    //             Navigator.pop(context); // Constant back action
-    //           },
-    //         ),
-    //       ),
-    //       body: Column(
-    //         crossAxisAlignment: CrossAxisAlignment.start,
-    //         children: [
-    //           Padding(
-    //             padding: EdgeInsets.symmetric(
-    //               vertical: AppSizer.vertical10,
-    //               horizontal: AppSizer.horizontal20,
-    //             ),
-    //             child: MyManropeText(
-    //               text: title,
-    //               fontWeight: FontWeight.w900,
-    //               fontSize: AppSizer.fontSize22,
-    //             ),
-    //           ),
-    //           Expanded(
-    //             child: ListView.builder(
-    //               itemCount: items.length,
-    //               itemBuilder: (context, index) {
-    //                 final item = items[index];
-    //                 return ImageTitleCard(
-    //                   onTap: item.onTap,
-    //                   heading: item.heading,
-    //                   svg: item.svg,
-    //                   number: item.number,
-    //                 );
-    //               },
-    //             ),
-    //           ),
-    //         ],
-    //       ),
-    //     ),
-    //   ],
-    // );
   }
 }
-
-// Helper class to hold data for each item in the list

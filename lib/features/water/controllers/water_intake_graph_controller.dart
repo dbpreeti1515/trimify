@@ -57,12 +57,12 @@ class WaterIntakeGraphController extends GetxController {
   }
 
   void selectWeek() async {
-    final DateTime firstBlockDate = DateTime(2024, 11, 20);
+    final DateTime firstBlockDate = parseDateTime(user.createdAt!);
     final DateTime? pickedDate = await showAppDatePicker(
       context: context,
       initialDate: DateTime.now(),
       firstDate: firstBlockDate,
-      lastDate: DateTime(2100),
+      lastDate: DateTime.now(),
       builder: (BuildContext context, Widget? child) {
         return Theme(
           data: ThemeData.light().copyWith(
@@ -94,6 +94,14 @@ class WaterIntakeGraphController extends GetxController {
       setInitialWeek(pickedDate);
       fetchWaterIntake();
     }
+  }
+
+  DateTime parseDateTime(String createTime) {
+    // Parse the provided string into a DateTime object
+    DateTime parsedDate = DateTime.parse(createTime);
+
+    // Return a DateTime with the desired format
+    return DateTime(parsedDate.year, parsedDate.month, parsedDate.day);
   }
 
   // -- API Functions

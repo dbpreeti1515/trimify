@@ -37,4 +37,8 @@ class AppColor {
   static const calories = Color(0xFF15B097);
   static const fat = Color(0xFFDC6B1B);
   static const cabs = Color(0xFFEDA145);
+
+  static final shimmerBaseColor = Colors.grey.shade300;
+  static final shimmerHighlightColor = Colors.grey.shade100;
+  static final shimmerContentColor = Colors.grey.withOpacity(0.5);
 }

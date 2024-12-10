@@ -39,7 +39,7 @@ class CustomeButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
-    final defaultBorderRadius = size.width * 0.027;
+    final defaultBorderRadius = size.width * 0.02;
     final defaultBorderWidth = 2.0;
     final defaultTextSize = size.width * 0.035; // Default text size
 

@@ -419,6 +419,7 @@ class AppSnackBar {
         ),
       ),
       backgroundColor: Colors.white,
+
       duration: const Duration(seconds: 3),
       behavior: SnackBarBehavior.floating,
       shape: RoundedRectangleBorder(

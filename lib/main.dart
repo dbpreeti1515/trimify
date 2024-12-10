@@ -1,14 +1,10 @@
 import 'package:desa/data/datasources/local/storage_utility.dart';
 import 'package:desa/utils/constants/app_colors.dart';
-import 'package:desa/utils/constants/app_images.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
-import 'package:desa/utils/network/network_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:get/get.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 import 'utils/routes/app_pages.dart';
-// import 'package:fvp/fvp.dart' as fvp;
 
 void main() async {
   //fvp.registerWith();

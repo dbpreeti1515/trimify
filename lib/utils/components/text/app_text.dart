@@ -81,10 +81,11 @@ class MyManropeText extends StatelessWidget {
           color: color ?? AppColor.primaryColor1,
           height: height ?? (heights > 650 ? heights / 600 : heights / 600),
           decoration: textDecoration ?? TextDecoration.none,
-          decorationColor: decorationColor),
+          decorationColor: decorationColor,decorationThickness: width*0.008),
       textAlign: textAlign ?? TextAlign.start,
       maxLines: maxLines ?? 5,
       overflow: TextOverflow.ellipsis,
+
     );
 
   }

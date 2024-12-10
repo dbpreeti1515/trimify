@@ -1,8 +1,10 @@
+import 'package:desa/features/nutrition/controller/food_recieps_detail_controller.dart';
 import 'package:desa/features/progress/controllers/my_nutrition_diary_controller.dart';
 import 'package:desa/features/progress/view/widgets/my_nutrition_consumed_food_section.dart';
 import 'package:desa/features/progress/view/widgets/my_nutrition_diet_summary_section.dart';
 import 'package:desa/utils/cards/search_meal_card.dart';
 import 'package:desa/utils/components/appbar/transparent_appBar.dart';
+import 'package:desa/utils/components/customeBottomSheet/custome_bottom_sheet.dart';
 import 'package:desa/utils/components/error_display/erroe_dispaly.dart';
 import 'package:desa/utils/components/headings/heading_subheading_widget.dart';
 import 'package:desa/utils/components/snackbar/app_snackbar.dart';
@@ -257,34 +259,103 @@ class MyNutritionDiaryScreen extends StatelessWidget {
               selectedValue: (meal.quantity != 0 && meal.quantity != null)
                   ? '${meal.quantity}g'
                   : '',
-              onChange: (value) {
-                // Remove spaces and 'g' from the selected value
-                String quantity = value.replaceAll(RegExp(r'\s|g'), '');
-
-                // Check if the new quantity is the same as the previously selected quantity
-                if (quantity == meal.quantity.toString()) {
-                  // If the same quantity is selected, print a warning message
-                  AppSnackBar.showSnackbar(
-                      type: SnackbarType.warning,
-                      title:
-                          "Warning: You have already selected this quantity.",
-                      context: context);
-                  print('Warning: You have already selected this quantity.');
-                } else {
-                  // If it's a new quantity, call the addMeal method
-                  controller
-                      .addMeal(quantity, meal.id.toString(), context)
-                      .then((value) {
-                    meal.quantity = int.parse(quantity);
-                  });
-                }
-                // Handle any other onChange logic if needed
+              // onServingChange: (value) {
+              //   controller.numberOfServing.value = value;
+              //   // // Remove spaces and 'g' from the selected value
+              //   // String quantity = value.replaceAll(RegExp(r'\s|g'), '');
+              //   //
+              //   // // Check if the new quantity is the same as the previously selected quantity
+              //   // if (quantity == meal.quantity.toString()) {
+              //   //   // If the same quantity is selected, print a warning message
+              //   //   AppSnackBar.showSnackbar(
+              //   //       type: SnackbarType.warning,
+              //   //       title:
+              //   //           "Warning: You have already selected this quantity.",
+              //   //       context: context);
+              //   //   print('Warning: You have already selected this quantity.');
+              //   // } else {
+              //   //   // If it's a new quantity, call the addMeal method
+              //   //   controller
+              //   //       .addMeal(quantity, meal.id.toString(), context)
+              //   //       .then((value) {
+              //   //     meal.quantity = int.parse(quantity);
+              //   //   });
+              //   // }
+              //   // // Handle any other onChange logic if needed
+              // },
+              // onMealTypeChange: (value) {
+              //   controller.selectedMealType.value = value;
+              // },
+              // onQuantityChange: (value) {
+              //   controller.selectedQuantity.value = value;
+              // },
+              onTap: () {
+                controller.selectedQuantity.value = '';
+                controller.selectedMealType.value = '';
+                controller.numberOfServing.value = 1;
+                showAddMealBottomSheet(context, controller, meal.id.toString());
+                // showModalBottomSheet(
+                //   context: context,
+                //   shape: RoundedRectangleBorder(
+                //     borderRadius:
+                //         BorderRadius.vertical(top: Radius.circular(16)),
+                //   ),
+                //   builder: (BuildContext context) {
+                //     return AddMealBottomSheet(
+                //       mealTypes: ['Breakfast', 'Lunch', 'Dinner', 'Snack'],
+                //       quantities: ['50 g', '100 g', '150 g', '250 g'],
+                //       initialServings: 1,
+                //       onMealTypeSelected: (value) {},
+                //       onQuantitySelected: (value) {},
+                //       onServingsChanged: (value) {},
+                //       onTap: () {},
+                //     );
+                //   },
+                // );
               },
             );
           },
         );
       }
     });
+  }
+
+  void showAddMealBottomSheet(BuildContext contextt,
+      MyNutritionDiaryController controller, String mealId) {
+    showModalBottomSheet(
+      context: contextt,
+      backgroundColor: Colors.white,
+      shape: RoundedRectangleBorder(
+        borderRadius:
+            BorderRadius.vertical(top: Radius.circular(AppSizer.width * 0.05)),
+      ),
+      builder: (BuildContext context) {
+        return AddMealBottomSheet(
+          mealTypes: const ['Breakfast', 'Lunch', 'Dinner', 'Snack'],
+          quantities: const ['50 g', '100 g', '150 g', '250 g'],
+          initialServings: 1,
+          onMealTypeSelected: (selectedMeal) {
+            controller.selectedMealType.value = selectedMeal;
+          },
+          onQuantitySelected: (selectedQuantity) {
+            controller.selectedQuantity.value = selectedQuantity;
+          },
+          onServingsChanged: (newServings) {
+            controller.numberOfServing.value = newServings;
+          },
+          onTap: () {
+            // Handle any other onChange logic if needed
+
+            controller.addMeal(mealId, contextt);
+
+            print(controller.selectedQuantity.value);
+            print(controller.numberOfServing.value);
+            print(controller.selectedMealType.value);
+            context.pop();
+          },
+        );
+      },
+    );
   }
 
 // Shimmer Effect for Loading State
@@ -349,10 +420,13 @@ class MyNutritionDiaryScreen extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          SizedBox(
+            height: height * .01,
+          ),
           MyNutritionConsumedFoodSection(
             controller: controller,
           ),
-          SizedBox(height: height * 0.01),
+          SizedBox(height: height * 0.035),
           MyNutritionDietSummarySection(
             controller: controller,
           ),

@@ -54,19 +54,19 @@ class HomeAppBar extends StatelessWidget {
       leadingWidth: width * 0.14,
       titleSpacing: width * 0.03,
       toolbarHeight: AppSizer.appBarHeight,
-      leading: InkWell(
-        onTap: () {
-          Get.find<BottomNavigationBarController>().selectedIndex.value = 4;
-        },
-        child: Padding(
-          padding: EdgeInsets.only(
-            left: width * 0.035,
-            // top: width * 0.012,
-            // bottom: width * 0.012,
-          ),
+      leading: Padding(
+        padding: EdgeInsets.only(
+          left: width * 0.035,
+          // top: width * 0.012,
+          // bottom: width * 0.012,
+        ),
+        child: InkWell(
+          onTap: () {
+            Get.find<BottomNavigationBarController>().selectedIndex.value = 4;
+          },
           child: ClipRRect(
             borderRadius: BorderRadius.circular(100),
-            child: Container(
+            child: CircleAvatar(
               //   color: AppColor.black,
               // padding: EdgeInsets.all(width * 0.01),
               child: AppCacheImage(

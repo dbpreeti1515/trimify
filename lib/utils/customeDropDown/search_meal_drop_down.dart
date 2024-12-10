@@ -65,18 +65,18 @@ class _SearchMealDropDownState extends State<SearchMealDropDown> {
         child: CompositedTransformFollower(
           link: _layerLink,
           showWhenUnlinked: false,
-          offset: Offset(0, 30),
+          offset: const Offset(0, 30),
           // Adjust the position of the dropdown if needed
           child: Material(
             color: Colors.transparent,
             child: Container(
-              padding: const EdgeInsets.symmetric(vertical: 10.0),
+              padding: EdgeInsets.symmetric(vertical: AppRes.height * 0.01),
               width: AppSizer.width * 0.28,
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                 color: Colors.white,
                 borderRadius: BorderRadius.only(
-                  bottomLeft: Radius.circular(8),
-                  bottomRight: Radius.circular(8),
+                  bottomLeft: Radius.circular(AppSizer.width * 0.025),
+                  bottomRight: Radius.circular(AppSizer.width * 0.025),
                 ),
                 border: Border(
                   bottom: BorderSide(
@@ -106,7 +106,8 @@ class _SearchMealDropDownState extends State<SearchMealDropDown> {
                           },
                           child: Container(
                             alignment: Alignment.centerLeft,
-                            padding: const EdgeInsets.symmetric(vertical: 6.0),
+                            padding: EdgeInsets.symmetric(
+                                vertical: AppRes.height * 0.005),
                             child: Center(
                               child: MyManropeText(
                                 text: item,
@@ -152,31 +153,50 @@ class _SearchMealDropDownState extends State<SearchMealDropDown> {
         link: _layerLink, // Link for positioning the dropdown
         child: Container(
           width: AppSizer.width * 0.28,
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
+          padding: EdgeInsets.symmetric(
+              horizontal: AppSizer.horizontal10, vertical: AppSizer.vertical1),
           decoration: BoxDecoration(
             border: isDropdownOpen
                 ? Border.all(color: AppColor.cardBackGroundBlueColor)
                 : null,
             borderRadius: isDropdownOpen
-                ? const BorderRadius.only(
-                    topLeft: Radius.circular(8),
-                    topRight: Radius.circular(8),
+                ? BorderRadius.only(
+                    topLeft: Radius.circular(AppSizer.width * 0.025),
+                    topRight: Radius.circular(AppSizer.width * 0.025),
                   )
-                : BorderRadius.circular(8.0),
+                : BorderRadius.circular(AppSizer.width * 0.025),
             color: isValueSelected
                 ? AppColor.primaryColor1 // Selected color
                 : AppColor.cardBackGroundBlueColor,
           ),
           child: Center(
-            child: MyManropeText(
-              text: isValueSelected
-                  ? "${selectedValue!.replaceAll(" ", "")} Added"
-                  : "Add to Meal",
-              color: isValueSelected
-                  ? Colors.white // Adjust text color for better contrast
-                  : AppColor.primaryColor1,
-              fontWeight: FontWeight.w900,
-              fontSize: AppSizer.fontSize12,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                SizedBox(
+                  width: AppSizer.width * 0.18,
+                  child: MyManropeText(
+                    text: isValueSelected
+                        ? "${selectedValue!.replaceAll(" ", "")} Added"
+                        : "Add to Meal",
+                    color: isValueSelected
+                        ? Colors.white // Adjust text color for better contrast
+                        : AppColor.primaryColor1,
+                    fontWeight: FontWeight.w900,
+                    fontSize: AppSizer.fontSize11,
+                    maxLines: 1,
+                  ),
+                ),
+                Icon(
+                  size: AppSizer.width * 0.045,
+                  isDropdownOpen
+                      ? Icons.keyboard_arrow_up_rounded
+                      : Icons.keyboard_arrow_down_rounded,
+                  color: isValueSelected
+                      ? Colors.white // Adjust text color for better contrast
+                      : AppColor.primaryColor1,
+                )
+              ],
             ),
           ),
         ),

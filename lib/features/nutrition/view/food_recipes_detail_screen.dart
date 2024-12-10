@@ -1,6 +1,6 @@
 import 'package:desa/features/nutrition/controller/food_recieps_detail_controller.dart';
-import 'package:desa/features/progress/controllers/my_nutrition_diary_controller.dart';
 import 'package:desa/utils/components/appbar/transparent_appBar.dart';
+import 'package:desa/utils/components/buttons/customeElevatedButton.dart';
 import 'package:desa/utils/components/error_display/erroe_dispaly.dart';
 import 'package:desa/utils/components/expandableTextWidget/expandableTextWidget.dart';
 import 'package:desa/utils/components/image/custome_network_image.dart';
@@ -10,16 +10,17 @@ import 'package:desa/utils/components/warning_dispaly.dart';
 import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
 import 'package:desa/utils/constants/enum.dart';
-import 'package:desa/utils/constants/resuable_box_decoration.dart';
 import 'package:desa/utils/customeDropDown/search_meal_drop_down.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:get_storage/get_storage.dart';
 import 'package:shimmer/shimmer.dart';
 
 class FoodRecipesDetailScreen extends StatelessWidget {
   final String id;
 
-  const FoodRecipesDetailScreen({super.key, required this.id});
+  FoodRecipesDetailScreen({super.key, required this.id});
 
   @override
   Widget build(BuildContext context) {
@@ -29,6 +30,12 @@ class FoodRecipesDetailScreen extends StatelessWidget {
     controller.fetchFoodRecipesFood(id);
     var width = MediaQuery.sizeOf(context).width;
     var height = MediaQuery.sizeOf(context).height;
+    final List<Color> cardColors = [
+      AppColor.caloriesRed,
+      AppColor.proteinBlue,
+      AppColor.fatsYellow,
+      AppColor.carbsGreen,
+    ];
     return Scaffold(
       appBar: const TransparentAppBar(),
       body: SafeArea(
@@ -53,8 +60,8 @@ class FoodRecipesDetailScreen extends StatelessWidget {
 
               final gridData = [
                 {'title': 'Calories', 'value': foodData.mealCaloriesInGm ?? ''},
-                {'title': 'Fat', 'value': foodData.mealFatsInGm ?? ''},
                 {'title': 'Protein', 'value': foodData.mealProtienInGm ?? ''},
+                {'title': 'Fat', 'value': foodData.mealFatsInGm ?? ''},
                 {'title': 'Carbs', 'value': foodData.mealCarbsInGm ?? ''},
               ];
 
@@ -114,10 +121,11 @@ class FoodRecipesDetailScreen extends StatelessWidget {
                             return Container(
                               padding: EdgeInsets.symmetric(
                                   horizontal: AppSizer.horizontal10),
-                              decoration:
-                                  ReusableDecoration.reusableBoxDecoration(
-                                      context: context,
-                                      color: AppColor.cardBackGroundBlueColor2),
+                              decoration: BoxDecoration(
+                                  color: cardColors[index].withOpacity(0.2),
+                                  borderRadius:
+                                      BorderRadius.circular(width * 0.025),
+                                  border: Border.all(color: cardColors[index])),
                               child: Row(
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
@@ -243,42 +251,52 @@ class FoodRecipesDetailScreen extends StatelessWidget {
                         ),
 
                         Center(
-                          child: SearchMealDropDown(
-                            items: const ['50 g', '100 g', '150 g', "200 g"],
-                            selectedValue: controller.selectedMeal.value,
-                            onSelected: (value) {
-                              controller.selectedMeal2.value = value;
-                              String quantity =
-                                  value.replaceAll(RegExp(r'\s|g'), '');
+                            child: CustomeButton(
+                          text: "Add to Meal",
+                          onPressed: () {
+                            _showAddMealBottomSheet(context, controller, width,
+                                height); // Call the bottom sheet method
+                          },
+                          horizontalPadding: width * 0.35,
+                        )),
 
-                              // Check if the new quantity is the same as the previously selected quantity
-                              if (value == controller.selectedMeal.value) {
-                                // If the same quantity is selected, print a warning message
-                                AppSnackBar.showSnackbar(
-                                    type: SnackbarType.warning,
-                                    title:
-                                        "Warning: You have already selected this quantity.",
-                                    context: context);
-                                print(
-                                    'Warning: You have already selected this quantity.');
-                              } else {
-                                // If it's a new quantity, call the addMeal method
-                                controller
-                                    .addMeal(quantity, id, context)
-                                    .then((value) {
-                                  controller.selectedMeal.value =
-                                      controller.selectedMeal2.value;
-                                });
-                              }
-                              // controller.addMeal(value, id, context);
-
-                              // setState(() {
-                              //   selectedValue = value;
-                              //   widget.onChange(value);
-                              // });
-                            },
-                          ),
-                        ),
+                        // Center(
+                        //   child: SearchMealDropDown(
+                        //     items: const ['50 g', '100 g', '150 g', "200 g"],
+                        //     selectedValue: controller.selectedMeal.value,
+                        //     onSelected: (value) {
+                        //       controller.selectedMeal2.value = value;
+                        //       String quantity =
+                        //           value.replaceAll(RegExp(r'\s|g'), '');
+                        //
+                        //       // Check if the new quantity is the same as the previously selected quantity
+                        //       if (value == controller.selectedMeal.value) {
+                        //         // If the same quantity is selected, print a warning message
+                        //         AppSnackBar.showSnackbar(
+                        //             type: SnackbarType.warning,
+                        //             title:
+                        //                 "Warning: You have already selected this quantity.",
+                        //             context: context);
+                        //         print(
+                        //             'Warning: You have already selected this quantity.');
+                        //       } else {
+                        //         // If it's a new quantity, call the addMeal method
+                        //         controller
+                        //             .addMeal(quantity, id, context)
+                        //             .then((value) {
+                        //           controller.selectedMeal.value =
+                        //               controller.selectedMeal2.value;
+                        //         });
+                        //       }
+                        //       // controller.addMeal(value, id, context);
+                        //
+                        //       // setState(() {
+                        //       //   selectedValue = value;
+                        //       //   widget.onChange(value);
+                        //       // });
+                        //     },
+                        //   ),
+                        // ),
                         SizedBox(
                           height: height * 0.2,
                         ),
@@ -293,6 +311,265 @@ class FoodRecipesDetailScreen extends StatelessWidget {
       ),
     );
   }
+
+  void _showAddMealBottomSheet(BuildContext context,
+      FoodRecipesDetailController controller, double width, double height) {
+    showModalBottomSheet(
+      context: context,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
+      ),
+      builder: (BuildContext context) {
+        return Padding(
+          padding: EdgeInsets.all(16.0),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SizedBox(
+                width: AppSizer.width,
+              ),
+              MyManropeText(
+                text: 'Meal Type:',
+                color: AppColor.primaryColor2,
+                fontWeight: FontWeight.w700,
+                fontSize: AppSizer.width * 0.04,
+              ),
+              SizedBox(height: AppRes.height * 0.02),
+              Obx(
+                () => Wrap(
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  alignment: WrapAlignment.start,
+                  // spacing: 8.0,
+                  // runSpacing: 8.0,
+                  children: List.generate(
+                    controller.mealType.length,
+                    (index) {
+                      final meal = controller.mealType[index];
+                      final isSelected = controller.selectedMealType.isNotEmpty;
+
+
+                      return GestureDetector(
+                        onTap: () {
+                          if (isSelected) {
+                            controller.selectedMealType.value = '';
+                          } else {
+                            controller.selectedMealType.value = meal;
+                          }
+                          controller.selectedMealType.refresh();
+                        },
+                        child: CommonTagWidget(
+                          text: meal,
+                          isSelected: isSelected,
+                        ),
+                      );
+                    },
+                  ),
+                ),
+              ),
+              MyManropeText(
+                text: 'Add Qty :',
+                color: AppColor.primaryColor2,
+                fontWeight: FontWeight.w700,
+                fontSize: AppSizer.width * 0.04,
+              ),
+              SizedBox(height: AppRes.height * 0.02),
+              Obx(
+                () => Wrap(
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  alignment: WrapAlignment.start,
+                  // spacing: 8.0,
+                  // runSpacing: 8.0,
+                  children: List.generate(
+                    controller.quantity.length,
+                    (index) {
+                      final quantity = controller.quantity[index];
+                      final isSelected = controller.selectedQuantity.isNotEmpty;
+
+                      return GestureDetector(
+                        onTap: () {
+                          if (isSelected) {
+                            controller.selectedQuantity.value = '';
+                          } else {
+                            controller.selectedQuantity.value = quantity;
+                          }
+                          controller.selectedQuantity.refresh();
+                        },
+                        child: CommonTagWidget(
+                          text: quantity,
+                          isSelected: isSelected,
+                        ),
+                      );
+                    },
+                  ),
+                ),
+              ),
+              Row(
+                children: [
+                  MyManropeText(
+                    text: 'Servings :',
+                    color: AppColor.primaryColor2,
+                    fontWeight: FontWeight.w700,
+                    fontSize: AppSizer.width * 0.04,
+                  ),
+                  SizedBox(
+                    width: width * 0.025,
+                  ),
+                  Row(
+                    children: [
+                      // Decrease Button
+                      GestureDetector(
+                        onTap: () {
+                          controller.decreaseQuantity();
+                        },
+                        child: Container(
+                          alignment: Alignment.center,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: AppColor.greyTextColor.withOpacity(0.1),
+                            // borderRadius: BorderRadius.circular(2)
+                          ),
+                          child: Center(
+                              child: Icon(
+                            Icons.remove,
+                            size: width * 0.06,
+                          )),
+                        ),
+                      ),
+                      // Quantity Text
+                      Container(
+                        margin: EdgeInsets.symmetric(horizontal: width * 0.03),
+                        alignment: Alignment.center,
+                        child: Obx(() {
+                          return MyManropeText(
+                            text: controller.numberOfServing.value.toString(),
+                            fontSize: width * 0.04,
+                          );
+                        }),
+                      ),
+                      // Increase Button
+                      GestureDetector(
+                        onTap: () {
+                          controller.increaseQuantity();
+                        },
+                        child: Container(
+                          alignment: Alignment.center,
+                          decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: AppColor.greyTextColor.withOpacity(0.1)),
+                          child: Icon(
+                            Icons.add,
+                            size: width * 0.06,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+              SizedBox(height: AppRes.height * 0.02),
+              Center(
+                child: CustomeButton(
+                  text: "Add Meal",
+                  onPressed: () {},
+                  horizontalPadding: width * 0.35,
+                ),
+              )
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  // void _showAddMealBottomSheet(
+  //     BuildContext context, FoodRecipesDetailController controller) {
+  //   showModalBottomSheet(
+  //     context: context,
+  //     shape: RoundedRectangleBorder(
+  //       borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
+  //     ),
+  //     builder: (BuildContext context) {
+  //
+  //       return Padding(
+  //         padding: const EdgeInsets.all(16.0),
+  //         child: Column(
+  //           mainAxisSize: MainAxisSize.min,
+  //           crossAxisAlignment: CrossAxisAlignment.start,
+  //           children: [
+  //             MyManropeText(
+  //               text: 'Meal Type:',
+  //               color: AppColor.primaryColor2,
+  //               fontWeight: FontWeight.w700,
+  //               fontSize: AppSizer.width * 0.04,
+  //             ),
+  //             SizedBox(height: 12),
+  //             Obx(
+  //               () => Wrap(
+  //                 crossAxisAlignment: WrapCrossAlignment.center,
+  //                 alignment: WrapAlignment.center,
+  //                 children: [
+  //                   // Use the reactive hobbies list to build the UI
+  //                   ...List.generate(
+  //                     controller.mealType.length,
+  //                     (index) => GestureDetector(
+  //                       onTap: () {
+  //                         controller.selectedMealType.value
+  //                             .add(controller.mealType[index]);
+  //
+  //                       },
+  //                       child: CommonTagWidget(
+  //                         text: controller.mealType.value[index],
+  //                         isSelected: controller.selectedMealType.value
+  //                             .contains(controller.mealType.value[index]),
+  //                       ),
+  //                     ),
+  //                   ),
+  //                 ],
+  //               ),
+  //             ),
+  //
+  //             // Wrap(
+  //             //     children: List.generate(
+  //             //   5,
+  //             //   (index) {
+  //             //     return Padding(
+  //             //       padding:  EdgeInsets.symmetric(vertical: AppRes.height*0.005,horizontal: AppSizer.width*0.01),
+  //             //       child: Container(
+  //             //         padding:  EdgeInsets.symmetric(vertical: AppRes.height*0.005,horizontal: AppSizer.width*0.05),
+  //             //         height: AppRes.height * 0.03,
+  //             //         // width: AppSizer.width * 0.3,
+  //             //         child: MyManropeText(text: "Text",),
+  //             //         decoration: BoxDecoration(
+  //             //             border: Border.all(),
+  //             //
+  //             //             borderRadius: BorderRadius.circular(AppSizer.width * .025)),
+  //             //       ),
+  //             //     );
+  //             //   },
+  //             // )),
+  //             ListTile(
+  //               leading: Icon(Icons.lunch_dining),
+  //               title: Text("Lunch"),
+  //               onTap: () {
+  //                 // Handle lunch selection
+  //                 Navigator.pop(context);
+  //               },
+  //             ),
+  //             ListTile(
+  //               leading: Icon(Icons.dinner_dining),
+  //               title: Text("Dinner"),
+  //               onTap: () {
+  //                 // Handle dinner selection
+  //                 Navigator.pop(context);
+  //               },
+  //             ),
+  //           ],
+  //         ),
+  //       );
+  //     },
+  //   );
+  // }
 
   Widget _buildShimmerLoading(
       BuildContext context, double width, double height) {
@@ -390,6 +667,48 @@ class FoodRecipesDetailScreen extends StatelessWidget {
                 ),
               ],
             ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class CommonTagWidget extends StatelessWidget {
+  final bool? isSelected;
+  final String text;
+
+  const CommonTagWidget({
+    super.key,
+    this.isSelected = false,
+    required this.text,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    var width = MediaQuery.sizeOf(context).width;
+    return Container(
+      decoration: BoxDecoration(
+        border: Border.all(color: AppColor.primaryColor1, width: 1.0),
+        color: isSelected! ? AppColor.primaryColor1 : Colors.white,
+        borderRadius: BorderRadius.circular(width * 0.1),
+      ),
+      padding: EdgeInsets.symmetric(
+        horizontal: width * 0.03,
+        vertical: width * 0.012,
+      ),
+      margin: EdgeInsets.only(
+        right: width * 0.02,
+        bottom: width * 0.02,
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          MyManropeText(
+            text: text,
+            fontSize: width * 0.035,
+            fontWeight: FontWeight.w600,
+            color: isSelected! ? Colors.white : AppColor.primaryColor1,
           ),
         ],
       ),

@@ -15,6 +15,10 @@ class MyNutritionDiaryController extends GetxController
   static MyNutritionDiaryController get instance => Get.find();
   var isSearchFocused = false.obs;
   var selectedMealType = 'Meal Type'.obs;
+  RxString selectedQuantity = ''.obs;
+  RxInt numberOfServing = 1.obs;
+
+
   late AnimationController animationController;
   late Animation<double> fadeAnimation;
   late Animation<double> positionAnimation;
@@ -86,16 +90,21 @@ class MyNutritionDiaryController extends GetxController
 
   var errorMessageForAddMeal = ''.obs;
 
-  Future<void> addMeal(
-      String quantity, String mealId, BuildContext context) async {
+  Future<void> addMeal(String mealId, BuildContext context) async {
+    selectedQuantity.value = selectedQuantity.replaceAll(RegExp(r'\s|g'), '');
+
     errorMessageForAddMeal.value = ''; // Reset error message
-    print(quantity);
+    // print(quantity);
     print(mealId);
     print("((((((((((((((object))))))))))))))");
-  // MapSS body =   {"meal_id": "11", "quantity": "100"};
+    MapSS body = {
+      "meal_id": mealId,
+      "quantity": selectedQuantity.value.trim(),
+      "meal_type": selectedMealType.value.trim(),
+      "servings": numberOfServing.value.toString()
+    };
 
-
-    MapSS body = {"meal_id": mealId, "quantity": quantity.trim()};
+    // MapSS body = {"meal_id": mealId, "quantity": quantity.trim()};
     try {
       final ResponseType response =
           await NutritionDiaryRepository().addMeal(body);
@@ -119,6 +128,7 @@ class MyNutritionDiaryController extends GetxController
       errorMessageForAddMeal.value = '${e.toString()}  Please try again later.';
       print(e);
       print(e.toString());
+      print("_____________________________________");
       AppSnackBar.showSnackbar(
           type: SnackbarType.error,
           title: errorMessageForAddMeal.value,
@@ -176,28 +186,28 @@ class MyNutritionDiaryController extends GetxController
           final data = dietSummaryData.value!.data;
           dietSummaries.value = [
             DietSummary(
+              title: 'Calories',
+              mainContent: '${data?.calories?.consumed}',
+              subtitle: '${data?.calories?.goal}',
+              progress: _parsePercentage(data?.calories!.percentage),
+            ),
+            DietSummary(
               title: 'Protein',
               mainContent: '${data!.protein?.consumed}',
-              subtitle: 'Goal: ${data.protein?.goal}',
+              subtitle: '${data.protein?.goal}',
               progress: _parsePercentage(data.protein!.percentage),
             ),
             DietSummary(
               title: 'Fat',
               mainContent: '${data.fat?.consumed}',
-              subtitle: 'Goal: ${data.fat?.goal}',
+              subtitle: '${data.fat?.goal}',
               progress: _parsePercentage(data.fat!.percentage),
             ),
             DietSummary(
               title: 'Carbs',
               mainContent: '${data.carbs?.consumed}',
-              subtitle: 'Goal: ${data.carbs?.goal}',
+              subtitle: '${data.carbs?.goal}',
               progress: _parsePercentage(data.carbs!.percentage),
-            ),
-            DietSummary(
-              title: 'Calories',
-              mainContent: '${data.calories?.consumed}',
-              subtitle: 'Goal: ${data.calories?.goal}',
-              progress: _parsePercentage(data.calories!.percentage),
             ),
           ];
         } else {

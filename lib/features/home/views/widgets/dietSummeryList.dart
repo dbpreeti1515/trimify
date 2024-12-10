@@ -15,10 +15,10 @@ import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 class DietSummaryList extends StatelessWidget {
   final PageController _pageController = PageController(viewportFraction: 0.88);
   final List<Color> progressColors = [
-    AppColor.cardGreen,
-    AppColor.primaryColor1,
-    AppColor.cardOrange,
-    AppColor.cardYellow,
+    AppColor.caloriesRed,
+    AppColor.proteinBlue,
+    AppColor.fatsYellow,
+    AppColor.carbsGreen,
   ];
 
   DietSummaryList({super.key});

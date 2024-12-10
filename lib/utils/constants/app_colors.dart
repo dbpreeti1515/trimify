@@ -5,7 +5,6 @@ class AppColor {
   static const Color primaryColor1 =
       Color(0xFF002538); // H1 & Login Button Colour
   static const Color primaryColor2 = Color(0xFF007FC0); // H2 Colour
-
   static const Color primaryColor4 = Color(0xFFB9E9FF); // H2 Colour
   static const Color primaryColor5 = Color(0xF004365F); // H2 Colour
   static const Color appBackgroundColor =
@@ -15,6 +14,11 @@ class AppColor {
   static const Color cardGreen = Color(0xFF15B097); // App Background Colour
   static const Color cardYellow = Color(0xFFEDA145); // App Background Colour
   static const Color logOutRed = Color(0xFFC03744); // App Background Colour
+
+  static const Color caloriesRed = Color(0xFFFF5252); // App Background Colour
+  static const Color proteinBlue = Color(0xFF4A90E2); // App Background Colour
+  static const Color fatsYellow = Color(0xFFFFC107); // App Background Colour
+  static const Color carbsGreen = Color(0xFF8BC34A); // App Background Colour
 
   static const Color baseWhiteColor =
       Color(0xFFFFFFFF); // Base White Colour For Cards

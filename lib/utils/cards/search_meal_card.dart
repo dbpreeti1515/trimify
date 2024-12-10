@@ -1,3 +1,6 @@
+import 'package:desa/features/nutrition/controller/food_recieps_detail_controller.dart';
+import 'package:desa/utils/components/buttons/customeElevatedButton.dart';
+import 'package:desa/utils/components/customeBottomSheet/custome_bottom_sheet.dart';
 import 'package:desa/utils/components/expandableTextWidget/expandableTextWidget.dart';
 import 'package:desa/utils/components/image/custome_network_image.dart';
 import 'package:desa/utils/components/text/app_text.dart';
@@ -18,8 +21,10 @@ class SearchMealCard extends StatefulWidget {
   final String calories;
   final String? selectedValue;
   final ScrollController? controller;
-  final Function(String selectedValue) onChange; // Added onTap callback
-  final Function()? onTap; // Added onTap callback
+  // final Function(String selectedValue) onMealTypeChange; // Added onTap callback
+  // final Function(String selectedValue) onQuantityChange; // Added onTap callback
+  // final Function(int selectedValue) onServingChange; // Added onTap callback
+  final Function() onTap; // Added onTap callback
 
   const SearchMealCard(
       {super.key,
@@ -30,10 +35,12 @@ class SearchMealCard extends StatefulWidget {
       required this.fats,
       required this.carbs,
       required this.calories,
-      required this.onChange, // Make onTap optional
+      // required this.onMealTypeChange, // Make onTap optional
+      // required this.onQuantityChange, // Make onTap optional
+      // required this.onServingChange, // Make onTap optional
       this.controller,
       this.selectedValue, // Make onTap optional
-      this.onTap});
+      required this.onTap});
 
   @override
   _SearchMealCardState createState() => _SearchMealCardState();
@@ -70,52 +77,62 @@ class _SearchMealCardState extends State<SearchMealCard> {
           InkWell(
             onTap: widget.onTap,
             //   onTap: widget.onTap != null ? widget.onTap : null,
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Row(
-                  children: [
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(8),
-                      child: Center(
-                        child: CustomNetworkImage(
-                          imageUrl: widget.imageUrl,
-                          height: width * 0.11,
-                          width: width * 0.11,
+            child: Container(
+              height: height * 0.04,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Row(
+                    children: [
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(width * 0.025),
+                        child: Center(
+                          child: CustomNetworkImage(
+                            imageUrl: widget.imageUrl,
+                            height: width * 0.09,
+                            width: width * 0.09,
+                          ),
                         ),
                       ),
-                    ),
-                    SizedBox(width: width * 0.03),
-                    SizedBox(
-                      width: width * 0.35,
-                      child: MyManropeText(
-                        text: widget.title,
-                        color: AppColor.primaryColor1,
-                        fontWeight: FontWeight.w900,
-                        fontSize: AppSizer.fontSize14,
-                        maxLines: 1,
+                      SizedBox(width: width * 0.03),
+                      Container(
+                        width: width * 0.44,
+                        child: MyManropeText(
+                          text: widget.title,
+                          color: AppColor.primaryColor1,
+                          fontWeight: FontWeight.w900,
+                          fontSize: AppSizer.fontSize13,
+                          maxLines: 2,
+                        ),
                       ),
-                    ),
-                    SizedBox(width: width * 0.015),
-                    if (widget.onTap != null)
-                      SvgPicture.asset(
-                        'assets/nutritionIcons/open_reciep_Icon.svg',
-                        width: width * 0.032,
-                      ),
-                  ],
-                ),
-                SearchMealDropDown(
-                  items: const ['50 g', '100 g', '150 g', "200 g"],
-                  selectedValue: selectedValue,
+                      // SizedBox(width: width * 0.015),
+                      // if (widget.onTap != null)
+                      //   SvgPicture.asset(
+                      //     'assets/nutritionIcons/open_reciep_Icon.svg',
+                      //     width: width * 0.032,
+                      //   ),
+                    ],
+                  ),
 
-                  onSelected: (value) {
-                    setState(() {
-                      selectedValue = value;
-                      widget.onChange(value);
-                    });
-                  },
-                )
-              ],
+                  CustomeButton(
+                    text: "Add Meal",
+                    textSize: AppSizer.fontSize12,
+                    onPressed: widget.onTap,
+                    horizontalPadding: width * 0.05,
+                    verticalPadding: 0,
+                  )
+                  // SearchMealDropDown(
+                  //   items: const ['50 g', '100 g', '150 g', "200 g"],
+                  //   selectedValue: selectedValue,
+                  //   onSelected: (value) {
+                  //     setState(() {
+                  //       selectedValue = value;
+                  //       widget.onChange(value);
+                  //     });
+                  //   },
+                  // )
+                ],
+              ),
             ),
           ),
           SizedBox(height: height * 0.02),
@@ -167,28 +184,64 @@ class _SearchMealCardState extends State<SearchMealCard> {
           //   ),
           // ),
           SizedBox(height: height * 0.024),
-          Wrap(
-            runSpacing: height * .014,
+          Row(
+            mainAxisAlignment: MainAxisAlignment.start,
             children: [
-              _buildNutritionInfo(
-                  context, "Protein", widget.protein, AppColor.primaryColor1),
               SizedBox(
-                width: width * 0.02,
+                width: width * 0.41,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    _buildNutritionInfo(context, "Calories", widget.calories,
+                        AppColor.cardGreen),
+                    SizedBox(
+                      height: height * 0.01,
+                    ),
+                    _buildNutritionInfo(
+                        context, "Fats", widget.fats, AppColor.cardOrange),
+                  ],
+                ),
               ),
-              _buildNutritionInfo(
-                  context, "Fats", widget.fats, AppColor.cardOrange),
               SizedBox(
-                width: width * 0.02,
+                width: width * 0.41,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    _buildNutritionInfo(context, "Protein", widget.protein,
+                        AppColor.primaryColor1),
+                    SizedBox(
+                      height: height * 0.01,
+                    ),
+                    _buildNutritionInfo(
+                        context, "Carbs", widget.carbs, AppColor.cardYellow),
+                  ],
+                ),
               ),
-              _buildNutritionInfo(
-                  context, "Carbs", widget.carbs, AppColor.cardYellow),
-              SizedBox(
-                width: width * 0.02,
-              ),
-              _buildNutritionInfo(
-                  context, "Calories", widget.calories, AppColor.cardGreen),
             ],
           ),
+
+          // Wrap(
+          //   runSpacing: height * .014,
+          //   children: [
+          //     _buildNutritionInfo(
+          //         context, "Protein", widget.protein, AppColor.primaryColor1),
+          //     SizedBox(
+          //       width: width * 0.02,
+          //     ),
+          //     _buildNutritionInfo(
+          //         context, "Fats", widget.fats, AppColor.cardOrange),
+          //     SizedBox(
+          //       width: width * 0.02,
+          //     ),
+          //     _buildNutritionInfo(
+          //         context, "Carbs", widget.carbs, AppColor.cardYellow),
+          //     SizedBox(
+          //       width: width * 0.02,
+          //     ),
+          //     _buildNutritionInfo(
+          //         context, "Calories", widget.calories, AppColor.cardGreen),
+          //   ],
+          // ),
           // -- Wrap
           // Wrap(
           //   runSpacing: height * .014,
@@ -256,6 +309,33 @@ class _SearchMealCardState extends State<SearchMealCard> {
     );
   }
 
+  void showAddMealBottomSheet(
+    BuildContext context,
+  ) {
+    showModalBottomSheet(
+      context: context,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
+      ),
+      builder: (BuildContext context) {
+        return AddMealBottomSheet(
+          mealTypes: ['Breakfast', 'Lunch', 'Dinner', 'Snack'],
+          quantities: ['1', '2', '3', '4'],
+          initialServings: 1,
+          onMealTypeSelected: (selectedMeal) {
+            print('Selected Meal: $selectedMeal');
+          },
+          onQuantitySelected: (selectedQuantity) {
+            print('Selected Quantity: $selectedQuantity');
+          },
+          onServingsChanged: (newServings) {
+            print('Number of Servings: $newServings');
+          },
+          onTap: () {},
+        );
+      },
+    );
+
 // Widget _buildNutritionInfo(
 //     BuildContext context, String label, String value, Color color) {
 //   final height = MediaQuery.sizeOf(context).height;
@@ -290,4 +370,5 @@ class _SearchMealCardState extends State<SearchMealCard> {
 //     ],
 //   );
 // }
+  }
 }

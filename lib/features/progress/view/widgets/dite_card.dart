@@ -66,17 +66,17 @@ class DietCard extends StatelessWidget {
               ),
             ],
           ),
-          SizedBox(height: height * 0.02),
+          SizedBox(height: height * 0.015),
           ClipRRect(
-            borderRadius: BorderRadius.circular(25),
+            borderRadius: BorderRadius.circular(AppSizer.width * 0.025),
             child: LinearProgressIndicator(
               value: value / 100,
               minHeight: AppSizer.height * .013,
-              backgroundColor: color.withOpacity(0.2),
+              backgroundColor: color.withOpacity(0.3),
               // Background color of the bar
               color: color,
               // Color of the progress bar
-              borderRadius: BorderRadius.circular(25),
+              borderRadius: BorderRadius.circular(AppSizer.width * 0.025),
             ),
           ),
           SizedBox(height: height * 0.01),
@@ -87,7 +87,7 @@ class DietCard extends StatelessWidget {
                 width: AppSizer.width * 0.41,
                 child: MyManropeText(
                   text: heading2,
-                  color: AppColor.bodyTextColor,
+                  color: AppColor.primaryColor1,
                   fontWeight: FontWeight.w700,
                   fontSize: AppSizer.fontSize13,
                   maxLines: 1,
@@ -99,9 +99,9 @@ class DietCard extends StatelessWidget {
                   alignment: Alignment.centerRight,
                   child: MyManropeText(
                     text: value2.toString(),
-                    color: AppColor.primaryColor1,
-                    fontWeight: FontWeight.w900,
-                    fontSize: AppSizer.fontSize14,
+                    color: color,
+                    fontWeight: FontWeight.w700,
+                    fontSize: AppSizer.fontSize13,
                   ),
                 ),
               ),

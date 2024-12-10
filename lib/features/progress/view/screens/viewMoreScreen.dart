@@ -60,34 +60,38 @@ class ViewMoreScreen extends StatelessWidget {
                       fats: meal.fat!.toString(),
                       protein: meal.protein!.toString(),
                       quantity: meal.quantity!,
-                      onChange: (value) {
-                        // Remove spaces and 'g' from the selected value
-                        String quantity = value.replaceAll(RegExp(r'\s|g'), '');
-
-                        // Check if the new quantity is the same as the previously selected quantity
-                        if (quantity == meal.quantity.toString()) {
-                          // If the same quantity is selected, print a warning message
-                          AppSnackBar.showSnackbar(
-                              type: SnackbarType.warning,
-                              title:
-                                  "Warning: You have already selected this quantity.",
-                              context: context);
-                          print(
-                              'Warning: You have already selected this quantity.');
-                        } else {
-                          // If it's a new quantity, call the addMeal method
-                          controller
-                              .addMeal(
-                                  quantity, meal.mealId.toString(), context)
-                              .then((value) {
-                            meal.quantity = quantity;
-                          });
-                        }
-                        // Handle any other onChange logic if needed
-                      },
-                      onTap: () {
+                      onTapDelete: (){
                         controller.deleteConsumedMealData(
                             meal.id.toString(), index);
+                      },
+                      // onChange: (value) {
+                      //   // Remove spaces and 'g' from the selected value
+                      //   String quantity = value.replaceAll(RegExp(r'\s|g'), '');
+                      //
+                      //   // Check if the new quantity is the same as the previously selected quantity
+                      //   if (quantity == meal.quantity.toString()) {
+                      //     // If the same quantity is selected, print a warning message
+                      //     AppSnackBar.showSnackbar(
+                      //         type: SnackbarType.warning,
+                      //         title:
+                      //             "Warning: You have already selected this quantity.",
+                      //         context: context);
+                      //     print(
+                      //         'Warning: You have already selected this quantity.');
+                      //   } else {
+                      //     // If it's a new quantity, call the addMeal method
+                      //     // controller
+                      //     //     .addMeal(
+                      //     //         quantity, meal.mealId.toString(), context)
+                      //     //     .then((value) {
+                      //     //   meal.quantity = quantity;
+                      //     // });
+                      //   }
+                      //   // Handle any other onChange logic if needed
+                      // },
+                      onTap: () {
+                        // controller.deleteConsumedMealData(
+                        //     meal.id.toString(), index);
                       },
                     ),
                   );

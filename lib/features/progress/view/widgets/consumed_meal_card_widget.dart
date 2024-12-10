@@ -1,3 +1,4 @@
+import 'package:desa/utils/components/buttons/customeElevatedButton.dart';
 import 'package:desa/utils/components/image/custome_network_image.dart';
 import 'package:desa/utils/components/text/app_text.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
@@ -14,20 +15,24 @@ class ConsumedMealCardWidget extends StatelessWidget {
   final String carbs;
   final String calories;
   final String quantity;
-  final ValueChanged<String> onChange;
-  final Function()? onTap; // Added onTap callback
 
-  const ConsumedMealCardWidget(
-      {super.key,
-      required this.title,
-      required this.imageUrl,
-      required this.protein,
-      required this.fats,
-      required this.carbs,
-      required this.quantity,
-      required this.calories,
-      required this.onChange,
-      this.onTap});
+  // final ValueChanged<String> onChange;
+  final Function() onTap; // Added onTap callback
+  final Function() onTapDelete; // Added onTap callback
+
+  const ConsumedMealCardWidget({
+    super.key,
+    required this.title,
+    required this.imageUrl,
+    required this.protein,
+    required this.fats,
+    required this.carbs,
+    required this.quantity,
+    required this.calories,
+    // required this.onChange,
+    required this.onTap,
+    required this.onTapDelete,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -53,7 +58,7 @@ class ConsumedMealCardWidget extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            mainAxisAlignment: MainAxisAlignment.start,
             children: [
               ClipRRect(
                 borderRadius: BorderRadius.circular(width * 0.025),
@@ -66,7 +71,10 @@ class ConsumedMealCardWidget extends StatelessWidget {
                 ),
               ),
               SizedBox(
-                width: width * 0.45,
+                width: width * 0.025,
+              ),
+              SizedBox(
+                width: width * 0.73,
                 child: MyManropeText(
                   text: title,
                   color: AppColor.primaryColor1,
@@ -76,10 +84,10 @@ class ConsumedMealCardWidget extends StatelessWidget {
                 ),
               ),
               SizedBox(width: width * 0.015),
-              SearchMealDropDown(
-                  items: const ['50 g', '100 g', '150 g', "200 g"],
-                  selectedValue: quantity,
-                  onSelected: onChange),
+              // SearchMealDropDown(
+              //     items: const ['50 g', '100 g', '150 g', "200 g"],
+              //     selectedValue: quantity,
+              //     onSelected: onChange),
             ],
           ),
           SizedBox(height: height * 0.02),
@@ -141,22 +149,44 @@ class ConsumedMealCardWidget extends StatelessWidget {
           //         context, "Calories", calories, AppColor.cardGreen),
           //   ],
           // ),
-          Row(
-            // crossAxisAlignment: CrossAxisAlignment.end,
-            mainAxisAlignment: MainAxisAlignment.start,
-            children: [
-              InkWell(
-                onTap: onTap,
-                child: MyManropeText(
-                  text: 'Remove Meal',
-                  color: AppColor.logOutRed,
-                  fontWeight: FontWeight.w900,
-                  fontSize: AppSizer.fontSize12,
-                  textDecoration: TextDecoration.underline,
-                  decorationColor: AppColor.logOutRed,
+          SizedBox(
+            height: height * 0.04,
+            child: Row(
+              // crossAxisAlignment: CrossAxisAlignment.end,
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                CustomeButton(
+                  text: 'Edit Meal',
+                  onPressed: onTap,
+                  horizontalPadding: width * 0.125,
+                  verticalPadding: 0,
+                  borderRadius: width * 0.01,
                 ),
-              ),
-            ],
+                CustomeButton(
+                  text: 'Remove Meal',
+                  onPressed: onTapDelete,
+                  transparent: true,
+                  colour: Colors.white,
+                  textColour: AppColor.logOutRed,
+                  horizontalPadding: width * 0.085,
+                  verticalPadding: 0,
+                  borderWidth: 0.5,
+                  borderColor: AppColor.greyTextColor,
+                  borderRadius: width * 0.01,
+                ),
+                // InkWell(
+                //   onTap: onTapDelete,
+                //   child: MyManropeText(
+                //     text: 'Remove Meal',
+                //     color: AppColor.logOutRed,
+                //     fontWeight: FontWeight.w900,
+                //     fontSize: AppSizer.fontSize12,
+                //     textDecoration: TextDecoration.underline,
+                //     decorationColor: AppColor.logOutRed,
+                //   ),
+                // ),
+              ],
+            ),
           )
         ],
       ),

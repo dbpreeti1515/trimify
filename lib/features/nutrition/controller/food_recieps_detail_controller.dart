@@ -13,6 +13,23 @@ class FoodRecipesDetailController extends GetxController {
   var isLoading = false.obs;
   var errorMessage = ''.obs;
 
+  RxList<String> mealType = ['BrackFast', "Lunch", "Snacks", "Dinner"].obs;
+  RxList<String> quantity = ['50 g', "100 g", "150 g", "250 g"].obs;
+  RxString selectedMealType = ''.obs;
+  RxString selectedQuantity = ''.obs;
+  RxInt numberOfServing = 1.obs;
+
+  void increaseQuantity() {
+    numberOfServing.value++;
+  }
+
+  // Method to decrease quantity
+  void decreaseQuantity() {
+    if (numberOfServing.value > 1) {
+      numberOfServing.value--;
+    }
+  }
+
   Future<void> fetchFoodRecipesFood(String id) async {
     foodRecipesFoodData.value = null; // Reset FAQ data
     errorMessage.value = ''; // Reset error message

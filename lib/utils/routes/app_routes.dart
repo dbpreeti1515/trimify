@@ -12,7 +12,8 @@ abstract class AppRoutes {
   static const FORGOT_PASSWORD_SCREEN = '/forgot-password-screen';
 
   static const NUTRITION_PROGRAM_SCREEN = '/nutrition-program-screen';
-  static const APPROVE_NON_APPROVE_FOOD_SCREEN = '/approve-non-approve-food-screen';
+  static const APPROVE_NON_APPROVE_FOOD_SCREEN =
+      '/approve-non-approve-food-screen';
   // static const NON_APPROVE_FOOD_SCREEN = '/non-approve-food-screen';
   static const FOOD_DETAIL_SCREEN = '/food-detail-screen';
   static const DIET_MEAL_PLAN_RECIPES_SCREEN = '/diet-meal-plan-recipes-screen';
@@ -27,6 +28,9 @@ abstract class AppRoutes {
   static const PRIVACY_POLICY_SCREEN = '/privacy-policy-screen';
   static const TERMS_AND_CONDITION_SCREEN = '/terms-and-condition-screen';
   static const DISCOVER_MORE_SCREEN = '/discover-more-screen';
+  static const VIEW_DISCOVER_MORE_SCREEN = '/view-discover-more-screen';
+  static const VIEW_MORE_FITZONE_SCREEN = '/view-more-fitzone-screen';
+
   static const SINGLE_BLOG_BY_ID_SCREEN = '/single-blog-by-id-screen';
   static const NOTIFICATION_SCREEN = '/notification-screen';
   static const ABOUT_APP_SCREEN = '/about-app-screen';
@@ -42,6 +46,5 @@ abstract class AppRoutes {
   static const progressCategoriesScreen = "/progressCategoriesScreen";
   static const myNutritionDiaryScreen = "/myNutritionDiaryScreen";
   static const waterMonitorScreen = "/waterMonitorScreen";
-  static const  VIEW_MORE_SCREEN = '/viewMoreScreen';
-
+  static const VIEW_MORE_SCREEN = '/viewMoreScreen';
 }

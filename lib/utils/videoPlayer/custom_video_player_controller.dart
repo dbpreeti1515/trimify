@@ -12,6 +12,7 @@ import 'package:desa/utils/videoPlayer/app_video_player_controller.dart';
 import 'package:desa/utils/videoPlayer/draggable_volume_bar.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:provider/provider.dart';
 import 'package:screen_brightness/screen_brightness.dart';

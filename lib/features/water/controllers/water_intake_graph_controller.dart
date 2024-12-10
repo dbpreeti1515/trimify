@@ -57,42 +57,46 @@ class WaterIntakeGraphController extends GetxController {
   }
 
   void selectWeek() async {
-    final DateTime firstBlockDate = parseDateTime(user.createdAt!);
-    final DateTime? pickedDate = await showAppDatePicker(
-      context: context,
-      initialDate: DateTime.now(),
-      firstDate: firstBlockDate,
-      lastDate: DateTime.now(),
-      builder: (BuildContext context, Widget? child) {
-        return Theme(
-          data: ThemeData.light().copyWith(
-            colorScheme: const ColorScheme.light(
-              primary: Colors.blue,
-              onPrimary: Colors.white,
-              onSurface: Colors.black,
+    try {
+      final DateTime firstBlockDate = parseDateTime(user.createdAt!);
+      final DateTime? pickedDate = await showAppDatePicker(
+        context: context,
+        initialDate: DateTime.now(),
+        firstDate: firstBlockDate,
+        lastDate: DateTime.now(),
+        builder: (BuildContext context, Widget? child) {
+          return Theme(
+            data: ThemeData.light().copyWith(
+              colorScheme: const ColorScheme.light(
+                primary: Colors.blue,
+                onPrimary: Colors.white,
+                onSurface: Colors.black,
+              ),
+              dialogBackgroundColor: Colors.white,
             ),
-            dialogBackgroundColor: Colors.white,
-          ),
-          child: child!,
-        );
-      },
-    );
+            child: child!,
+          );
+        },
+      );
 
-    if (pickedDate != null) {
-      // Calculate the week range starting from the picked date
-      final DateTime startOfWeek = pickedDate;
+      if (pickedDate != null) {
+        // Calculate the week range starting from the picked date
+        final DateTime startOfWeek = pickedDate;
 
-      // Block selection of weeks that start before the allowed date
-      if (startOfWeek.isBefore(firstBlockDate)) {
-        AppSnackBar.customToast(
-          context,
-          message:
-              "Selected week starts before allowed date. Please pick another week.",
-        );
-        return;
+        // Block selection of weeks that start before the allowed date
+        if (startOfWeek.isBefore(firstBlockDate)) {
+          AppSnackBar.customToast(
+            context,
+            message:
+                "Selected week starts before allowed date. Please pick another week.",
+          );
+          return;
+        }
+        setInitialWeek(pickedDate);
+        fetchWaterIntake();
       }
-      setInitialWeek(pickedDate);
-      fetchWaterIntake();
+    } catch (e, s) {
+      print("Error $e -- StackTrace $s");
     }
   }
 

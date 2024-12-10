@@ -11,6 +11,7 @@ import 'package:desa/utils/videoPlayer/app_video_player_controller.dart';
 import 'package:desa/utils/videoPlayer/video_player.dart';
 import 'package:desa/utils/videoPlayer/video_player_back_button.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 
@@ -30,7 +31,23 @@ class _FitnessSessionScreenState extends State<FitnessSessionScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       controller.fetchSession(context, widget.id);
     });
+    SystemChrome.setPreferredOrientations([
+      DeviceOrientation.portraitUp,
+      DeviceOrientation.portraitDown,
+      DeviceOrientation.landscapeLeft,
+      DeviceOrientation.landscapeRight,
+    ]);
     super.initState();
+  }
+
+  @override
+  void dispose() {
+    // Restore orientation lock when leaving the screen
+    SystemChrome.setPreferredOrientations([
+      DeviceOrientation.portraitUp,
+      DeviceOrientation.portraitDown,
+    ]);
+    super.dispose();
   }
 
   @override
@@ -38,6 +55,12 @@ class _FitnessSessionScreenState extends State<FitnessSessionScreen> {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
     final controller = FitnessSessionController.instance;
+    // SystemChrome.setPreferredOrientations([
+    //   DeviceOrientation.portraitUp,
+    //   DeviceOrientation.portraitDown,
+    //   DeviceOrientation.landscapeLeft,
+    //   DeviceOrientation.landscapeRight,
+    // ]);
     return Scaffold(
       body: SafeArea(
         child: Obx(

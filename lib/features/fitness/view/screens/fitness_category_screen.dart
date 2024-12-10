@@ -1,7 +1,6 @@
 import 'package:desa/features/fitness/controllers/fitness_category_controller.dart';
 import 'package:desa/utils/components/error_display/erroe_dispaly.dart';
 import 'package:desa/utils/components/expandableTextWidget/expandableTextWidget.dart';
-import 'package:desa/utils/components/image/app_cache_image.dart';
 import 'package:desa/utils/components/snackbar/app_snackbar.dart';
 import 'package:desa/utils/components/text/app_text.dart';
 import 'package:desa/utils/constants/app_colors.dart';
@@ -13,7 +12,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:shimmer/shimmer.dart';
 
 class FitnessCategoryScreen extends StatefulWidget {
   final String id;
@@ -46,54 +44,30 @@ class _FitnessCategoryScreenState extends State<FitnessCategoryScreen> {
     final width = MediaQuery.sizeOf(context).width;
 
     return Scaffold(
-      body: Obx(
-        () {
-          // If loading
-          if (controller.isLoading) {
-            return const FitnessCategoryShimmer();
-          }
-          // If error
-          else if (controller.errorMessage != "") {
-            return ErrorDisplay(
-              onTap: () => controller.fetchCategory(context, widget.id),
-              errorMessage: controller.errorMessage,
-              boxHeight: height * 0.7,
-            );
-          }
-          // If No Data -- Managed Under Data
-          // if (!controller.isCategoriesLoading &&
-          //     controller.categories.isEmpty) {}
-          else {
-            // If Data
-            return SingleChildScrollView(
-              child: Stack(
-                children: [
-                  AppCacheImage(
-                    image: controller.category.categoryBgImage!,
-                    isNetworkImage: controller.category.categoryBgImage != "",
-                    width: width,
-                    height: height,
-                    errorWidget: SvgPicture.asset(
-                      AppSvg.meditationLibraryBg,
-                      fit: BoxFit.cover,
-                    ),
-                    // errorWidget: Image.asset(
-                    //   "assets/fitness/calmCorner.png",
-                    //   //   "assets/fitness/exercies_bg.png",
-                    //   width: width,
-                    //   height: height,
-                    // ),
-                    progressIndicatorWidget: Shimmer.fromColors(
-                      baseColor: Colors.grey[200]!,
-                      highlightColor: Colors.grey[300]!,
-                      child: Container(
-                        width: width,
-                        height: height,
-                        color: AppColor.black,
-                      ),
-                    ),
-                  ),
-                  Padding(
+      body: Stack(
+        children: [
+          SvgPicture.asset(
+            AppSvg.fitzoneCategoryBg,
+            fit: BoxFit.contain,
+          ),
+          Obx(
+            () {
+              // If loading
+              if (controller.isLoading) {
+                return const FitnessCategoryShimmer();
+              }
+              // If error
+              else if (controller.errorMessage != "") {
+                return ErrorDisplay(
+                  onTap: () => controller.fetchCategory(context, widget.id),
+                  errorMessage: controller.errorMessage,
+                  boxHeight: height * 0.7,
+                );
+              }
+              // If Data
+              else {
+                return SingleChildScrollView(
+                  child: Padding(
                     padding: EdgeInsets.symmetric(
                       horizontal: AppSizer.horizontal20,
                       vertical: AppSizer.vertical8,
@@ -101,7 +75,7 @@ class _FitnessCategoryScreenState extends State<FitnessCategoryScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        SizedBox(height: height * 0.04),
+                        SizedBox(height: height * 0.012),
                         InkWell(
                           onTap: () => context.pop(),
                           child: Padding(
@@ -116,8 +90,7 @@ class _FitnessCategoryScreenState extends State<FitnessCategoryScreen> {
                             ),
                           ),
                         ),
-
-                        SizedBox(height: height * 0.04),
+                        SizedBox(height: height * 0.16),
                         MySofiaSansText(
                           text: controller.category.categoryHeading ?? "",
                           // text: AppStrings.fitzone,
@@ -130,14 +103,6 @@ class _FitnessCategoryScreenState extends State<FitnessCategoryScreen> {
                           description:
                               controller.category.categorySubHeading ?? "",
                         ),
-                        // MyManropeText(
-                        //   text: controller.category.categorySubHeading ?? "",
-                        //   //    text: AppStrings.fitzoneTitle,
-                        //   color: AppColor.bodyTextColor,
-                        //   height: width * 0.004,
-                        //   fontWeight: FontWeight.w700,
-                        //   fontSize: AppSizer.fontSize12,
-                        // ),
                         SizedBox(height: height * 0.04),
                         buildSections(
                           context: context,
@@ -173,11 +138,11 @@ class _FitnessCategoryScreenState extends State<FitnessCategoryScreen> {
                       ],
                     ),
                   ),
-                ],
-              ),
-            );
-          }
-        },
+                );
+              }
+            },
+          ),
+        ],
       ),
     );
   }
@@ -244,6 +209,7 @@ class _FitnessCategoryScreenState extends State<FitnessCategoryScreen> {
                     height: width * 0.004,
                     fontWeight: FontWeight.w700,
                     fontSize: AppSizer.fontSize10,
+                    maxLines: 2,
                   ),
                 ),
               ],
@@ -259,3 +225,30 @@ class _FitnessCategoryScreenState extends State<FitnessCategoryScreen> {
     );
   }
 }
+
+
+      // AppCacheImage(
+                      //   image: controller.category.categoryBgImage!,
+                      //   isNetworkImage: controller.category.categoryBgImage != "",
+                      //   width: width,
+                      //   height: height,
+                      //   errorWidget: SvgPicture.asset(
+                      //     AppSvg.meditationLibraryBg,
+                      //     fit: BoxFit.cover,
+                      //   ),
+                      //   // errorWidget: Image.asset(
+                      //   //   "assets/fitness/calmCorner.png",
+                      //   //   //   "assets/fitness/exercies_bg.png",
+                      //   //   width: width,
+                      //   //   height: height,
+                      //   // ),
+                      //   progressIndicatorWidget: Shimmer.fromColors(
+                      //     baseColor: Colors.grey[200]!,
+                      //     highlightColor: Colors.grey[300]!,
+                      //     child: Container(
+                      //       width: width,
+                      //       height: height,
+                      //       color: AppColor.black,
+                      //     ),
+                      //   ),
+                      // ),

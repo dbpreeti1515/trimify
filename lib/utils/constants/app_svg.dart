@@ -17,9 +17,12 @@ class AppSvg {
   static const String tuneIcon = 'assets/homePageIcons/tuneicon.svg';
 
   // Exercises and Meditation
+  static const String fitzoneCategoryBg =
+      "assets/fitness/fitzone_category_bg.svg";
   static const String book = 'assets/fitness/book.svg';
   static const String play = 'assets/fitness/play.svg';
   static const String arrow = 'assets/fitness/arrow.svg';
+  static const String introImage01 = "assets/fitness/introduction_01.svg";
   static const String introExerciseBg =
       'assets/fitness/intro_for_Exercise_Bg.svg';
   static const String exercise_01 = 'assets/fitness/exercise_01.svg';

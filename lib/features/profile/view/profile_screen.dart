@@ -80,7 +80,15 @@ class ProfileScreen extends StatelessWidget {
                         //   width: AppSizer.width * 0.3,
                         // ),
                         SizedBox(height: AppSizer.height * 0.02),
-                        MySofiaSansText(text: user.name ?? ""),
+                        SizedBox(
+                          width: width * 0.8,
+                          child: Center(
+                            child: MySofiaSansText(
+                              text: user.name ?? "",
+                              maxLines: 1,
+                            ),
+                          ),
+                        ),
                         SizedBox(height: AppSizer.height * 0.005),
                         Row(
                           mainAxisAlignment: MainAxisAlignment.center,
@@ -97,9 +105,15 @@ class ProfileScreen extends StatelessWidget {
                           ],
                         ),
                         SizedBox(height: AppSizer.height * 0.01),
-                        MyManropeText(
-                          text: user.email ?? "",
-                          color: AppColor.greyTextColor,
+                        SizedBox(
+                          width: width * 0.8,
+                          child: Center(
+                            child: MyManropeText(
+                              text: user.email ?? "",
+                              color: AppColor.greyTextColor,
+                              maxLines: 1,
+                            ),
+                          ),
                         ),
                         SizedBox(height: AppSizer.height * 0.025),
                         Container(
@@ -114,6 +128,7 @@ class ProfileScreen extends StatelessWidget {
                                     vertical: AppSizer.vertical8),
                                 child: Row(
                                   children: [
+                                    // TODO : Add a logic for female get an icon from desginer
                                     SvgPicture.asset(
                                       'assets/profileIcons/maleIcon.svg',
                                       width: AppSizer.width * 0.05,
@@ -147,9 +162,15 @@ class ProfileScreen extends StatelessWidget {
                                     SizedBox(
                                       width: AppSizer.width * 0.015,
                                     ),
-                                    MyManropeText(
-                                      text: '${user.height} cm',
-                                      color: AppColor.primaryColor2,
+                                    SizedBox(
+                                      width: width * 0.18,
+                                      child: Center(
+                                        child: MyManropeText(
+                                          text: '${user.height} cm',
+                                          color: AppColor.primaryColor2,
+                                          maxLines: 1,
+                                        ),
+                                      ),
                                     ),
                                   ],
                                 ),
@@ -173,9 +194,15 @@ class ProfileScreen extends StatelessWidget {
                                     SizedBox(
                                       width: AppSizer.width * 0.015,
                                     ),
-                                    MyManropeText(
-                                      text: '${user.weight} kg',
-                                      color: AppColor.primaryColor2,
+                                    SizedBox(
+                                      width: width * 0.16,
+                                      child: Center(
+                                        child: MyManropeText(
+                                          text: '${user.weight} kg',
+                                          color: AppColor.primaryColor2,
+                                          maxLines: 1,
+                                        ),
+                                      ),
                                     ),
                                   ],
                                 ),
@@ -297,8 +324,6 @@ class ProfileScreen extends StatelessWidget {
                 onPressed: () {
                   authController.logout(context);
                   Navigator.of(context).pop(); // Close the dialog
-
-
                 }),
             CustomeButton(
                 horizontalPadding: AppSizer.width * 0.1,

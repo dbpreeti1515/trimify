@@ -182,11 +182,15 @@ class _FitnessCategoriesScreenState extends State<FitnessCategoriesScreen> {
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(8),
               gradient: LinearGradient(
-                begin: Alignment.bottomCenter,
-                end: Alignment.topCenter,
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
                 colors: [
-                  const Color(0xFF193167),
-                  const Color(0xFF193167).withOpacity(0.0),
+                  const Color(0xFF2D4854).withOpacity(0.0),
+                  const Color(0xFF203139).withOpacity(0.5),
+                  const Color(0xFF1B262C),
+                  // -- Previous Gradient
+                  // const Color(0xFF193167).withOpacity(0.0),
+                  // const Color(0xFF193167),
                 ],
               ),
             ),

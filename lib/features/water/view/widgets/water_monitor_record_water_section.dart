@@ -7,6 +7,7 @@ import 'package:desa/utils/components/text/app_text.dart';
 import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/utils/constants/app_images.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
+import 'package:desa/utils/loaders/loader/animated_loader.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:lottie/lottie.dart';
@@ -22,19 +23,22 @@ class WaterMonitorRecordWaterSection extends StatelessWidget {
     final waveController = Get.put(WaveController());
     return Padding(
       padding: EdgeInsets.symmetric(vertical: height * 0.04),
-      child: SizedBox(
-        height: height * 0.5,
-        child: Obx(() {
-          return Column(
+      child: Obx(() {
+        return SizedBox(
+          height: controller.isGoalLoading ? height * 0.8 : height * 0.5,
+          child: Column(
             children: [
               if (controller.isGoalLoading) ...[
                 // const AnimatedLoading(
                 //   text: "Loading Water Intake...",
                 // )
                 SizedBox(
-                  height: height * 0.5,
+                  height:
+                      controller.isGoalLoading ? height * 0.65 : height * 0.5,
                   child: const Center(
-                    child: CircularProgressIndicator(),
+                    child: AnimatedLoading(
+                      text: "Loading Water Intake",
+                    ),
                   ),
                 )
               ] else if (controller.waterGoalErrorMessage != "") ...[
@@ -142,9 +146,9 @@ class WaterMonitorRecordWaterSection extends StatelessWidget {
                   ),
                 ),
             ],
-          );
-        }),
-      ),
+          ),
+        );
+      }),
     );
   }
 

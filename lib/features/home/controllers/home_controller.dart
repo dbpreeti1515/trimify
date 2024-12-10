@@ -13,6 +13,14 @@ import 'package:get/get.dart';
 
 class HomeController extends GetxController {
   static HomeController get instance => Get.find();
+
+  @override
+  void onInit() {
+    fetchBlogsCategoryList();
+    fetchSessionData();
+    super.onInit();
+  }
+
   final List<String> waterAmounts = [
     '150 ml',
     '250 ml',
@@ -202,20 +210,15 @@ class HomeController extends GetxController {
 
   RxBool viewLessForGridView = true.obs;
 
+  Future refreshMethod(BuildContext context) async {
+    final qController = QuotesController.instance;
+    final nController = Get.put(MyNutritionDiaryController());
+    final wController = HomeWaterController.intance;
 
-
-
-
-  Future refreshMethod(BuildContext context)async{
-    QuotesController  qController = Get.put(QuotesController(context));
-    MyNutritionDiaryController  nController = Get.put(MyNutritionDiaryController());
-    HomeWaterController  wController = Get.put(HomeWaterController(context));
-
-  await qController.fetchQuotes();
-   await nController.fetchDietSummaryData();
-  await wController.fetchWaterGoal();
-  await fetchSessionData();
-await  fetchBlogsCategoryList();
-
+    await qController.fetchQuotes();
+    await nController.fetchDietSummaryData();
+    await wController.fetchWaterGoal();
+    await fetchSessionData();
+    await fetchBlogsCategoryList();
   }
 }

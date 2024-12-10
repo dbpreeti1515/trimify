@@ -34,15 +34,21 @@ class NutritionScreen extends StatelessWidget {
         surfaceTintColor: AppColor.appBackgroundColor,
       ),
       body: SafeArea(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            _buildBackButton(controller, width),
-            _buildHeadingSection(controller),
-            _buildSearchField(controller),
-            SizedBox(height: AppSizer.height * 0.01),
-            _buildMainContent(controller, width, context),
-          ],
+        child: RefreshIndicator(
+          onRefresh: () => controller.fetchNutritionAllPrograms(),
+          child: LayoutBuilder(builder: (context, constraints) {
+            return ListView(
+              physics: const AlwaysScrollableScrollPhysics(),
+              // crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _buildBackButton(controller, width),
+                _buildHeadingSection(controller),
+                _buildSearchField(controller),
+                SizedBox(height: AppSizer.height * 0.01),
+                _buildMainContent(controller, width, context),
+              ],
+            );
+          }),
         ),
       ),
     );
@@ -85,8 +91,9 @@ class NutritionScreen extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     const HeadingSubheadingWidget(
-                        heading: AppStrings.nutritionHeading,
-                        subHeading: AppStrings.nutritionSubHeading),
+                      heading: AppStrings.nutritionHeading,
+                      subHeading: AppStrings.nutritionSubHeading,
+                    ),
                     SizedBox(height: AppSizer.height * 0.03),
                   ],
                 ),
@@ -168,90 +175,86 @@ class NutritionScreen extends StatelessWidget {
 
   Widget _buildSearchResults(NutritionController controller) {
     return Obx(
-      () => Expanded(
-        child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: AppSizer.horizontal15),
-          child: controller.isLoadingSearch.value
-              // Show shimmer effect while loading
-              ? _buildShimmerList()
-              // Show error message if there's an error
-              : controller.errorMessageSearch.value.isNotEmpty
-                  ? ErrorDisplay(
-                      errorMessage: controller.errorMessageSearch.value,
-                      onTap: () {
-                        controller
-                            .fetchSearchMeal(controller.searchController.text);
-                      },
-                    )
-                  // Show warning message if no data available
-                  : controller.searchMealData.value?.data?.isEmpty ?? true
-                      ? SizedBox(
-                          width: AppSizer.width,
-                          child: Column(
-                            mainAxisSize: MainAxisSize.max,
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            crossAxisAlignment: CrossAxisAlignment.center,
-                            children: [
-                              SvgPicture.asset(
-                                'assets/homePageIcons/ChatIcon.svg',
-                                width: AppSizer.width *
-                                    0.18, // Slightly larger icon for better visibility
-                              ),
-                              SizedBox(
-                                height: AppSizer.height *
-                                    0.01, // Increased spacing between the icon and text
-                              ),
-                              MyManropeText(
-                                text: 'No Meals Available',
-                                fontWeight: FontWeight.w800,
-                                fontSize: AppSizer
-                                    .fontSize22, // Larger font size for the heading
+      () => Padding(
+        padding: EdgeInsets.symmetric(horizontal: AppSizer.horizontal15),
+        child: controller.isLoadingSearch.value
+            // Show shimmer effect while loading
+            ? _buildShimmerList()
+            // Show error message if there's an error
+            : controller.errorMessageSearch.value.isNotEmpty
+                ? ErrorDisplay(
+                    errorMessage: controller.errorMessageSearch.value,
+                    onTap: () {
+                      controller
+                          .fetchSearchMeal(controller.searchController.text);
+                    },
+                  )
+                // Show warning message if no data available
+                : controller.searchMealData.value?.data?.isEmpty ?? true
+                    ? SizedBox(
+                        width: AppSizer.width,
+                        height: AppSizer.height * 0.65,
+                        child: Column(
+                          mainAxisSize: MainAxisSize.max,
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            SvgPicture.asset(
+                              'assets/homePageIcons/ChatIcon.svg',
+                              width: AppSizer.width * 0.18,
+                            ),
+                            SizedBox(
+                              height: AppSizer.height *
+                                  0.01, // Increased spacing between the icon and text
+                            ),
+                            MyManropeText(
+                              text: 'No Meals Available',
+                              fontWeight: FontWeight.w800,
+                              fontSize: AppSizer
+                                  .fontSize22, // Larger font size for the heading
+                              color: AppColor
+                                  .primaryColor1, // Use a primary color to highlight the message
+                            ),
+                            SizedBox(
+                              height: AppSizer.height *
+                                  0.005, // Slightly larger spacing for readability
+                            ),
+                            SizedBox(
+                              width: AppSizer.width *
+                                  0.7, // Slightly wider for better layout
+                              child: MyManropeText(
+                                text:
+                                    'Unfortunately, we couldn\'t find any meals matching your search query. Please try again with different keywords.',
+                                textAlign: TextAlign.center,
+                                fontSize: AppSizer.fontSize13,
+                                // Slightly larger text for easier reading
+                                fontWeight: FontWeight.w500,
                                 color: AppColor
-                                    .primaryColor1, // Use a primary color to highlight the message
+                                    .greyTextColor, // Subtle text color for the description
                               ),
-                              SizedBox(
-                                height: AppSizer.height *
-                                    0.005, // Slightly larger spacing for readability
-                              ),
-                              SizedBox(
-                                width: AppSizer.width *
-                                    0.7, // Slightly wider for better layout
-                                child: MyManropeText(
-                                  text:
-                                      'Unfortunately, we couldn\'t find any meals matching your search query. Please try again with different keywords.',
-                                  textAlign: TextAlign.center,
-                                  fontSize: AppSizer.fontSize13,
-                                  // Slightly larger text for easier reading
-                                  fontWeight: FontWeight.w500,
-                                  color: AppColor
-                                      .greyTextColor, // Subtle text color for the description
-                                ),
-                              ),
-                            ],
-                          ),
-                        )
-                      : ListView.builder(
-                          shrinkWrap: true,
-                          physics: const NeverScrollableScrollPhysics(),
-                          itemCount:
-                              controller.searchMealData.value?.data?.length ??
-                                  0,
-                          itemBuilder: (context, index) {
-                            final meal =
-                                controller.searchMealData.value!.data![index];
-                            return ImageTitleSubtitleCard(
-                              onTap: () {
-                                context.push(
-                                    AppRoutes.FOOD_RECIPES_DETAIL_SCREEN,
-                                    extra: {'id': meal.id.toString()});
-                                // Handle item tap
-                              },
-                              heading: meal.mealName!,
-                              subHeading: "${meal.mealName} kcal",
-                            );
-                          },
+                            ),
+                          ],
                         ),
-        ),
+                      )
+                    : ListView.builder(
+                        shrinkWrap: true,
+                        physics: const NeverScrollableScrollPhysics(),
+                        itemCount:
+                            controller.searchMealData.value?.data?.length ?? 0,
+                        itemBuilder: (context, index) {
+                          final meal =
+                              controller.searchMealData.value!.data![index];
+                          return ImageTitleSubtitleCard(
+                            onTap: () {
+                              context.push(AppRoutes.FOOD_RECIPES_DETAIL_SCREEN,
+                                  extra: {'id': meal.id.toString()});
+                              // Handle item tap
+                            },
+                            heading: meal.mealName!,
+                            subHeading: "${meal.mealName} kcal",
+                          );
+                        },
+                      ),
       ),
     );
   }
@@ -288,21 +291,19 @@ class NutritionScreen extends StatelessWidget {
     double width,
     BuildContext context,
   ) {
-    return Expanded(
-      child: FadeTransition(
-        opacity: controller.fadeAnimation,
-        child: SingleChildScrollView(
-          child: Padding(
-            padding: EdgeInsets.symmetric(
-              vertical: AppSizer.vertical5,
-              horizontal: AppSizer.horizontal15,
-            ),
-            child: _buildGridInfoCards(
-              width,
-              AppSizer.height,
-              context,
-              controller,
-            ),
+    return FadeTransition(
+      opacity: controller.fadeAnimation,
+      child: SingleChildScrollView(
+        child: Padding(
+          padding: EdgeInsets.symmetric(
+            vertical: AppSizer.vertical5,
+            horizontal: AppSizer.horizontal15,
+          ),
+          child: _buildGridInfoCards(
+            width,
+            AppSizer.height,
+            context,
+            controller,
           ),
         ),
       ),
@@ -401,12 +402,15 @@ class NutritionScreen extends StatelessWidget {
                           borderRadius:
                               BorderRadius.circular(AppSizer.width * 0.025),
                           gradient: LinearGradient(
-                            begin: Alignment.bottomCenter,
-                            end: Alignment.topCenter,
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter,
                             colors: [
-                              const Color(0xFF193167),
-                              const Color(0xFF193167).withOpacity(0.5),
-                              const Color(0xFF193167).withOpacity(0.0),
+                              const Color(0xFF2D4854).withOpacity(0.0),
+                              const Color(0xFF203139).withOpacity(0.5),
+                              const Color(0xFF1B262C),
+                              // -- Previous Gradient
+                              // const Color(0xFF193167).withOpacity(0.0),
+                              // const Color(0xFF193167),
                             ],
                           ),
                         ),

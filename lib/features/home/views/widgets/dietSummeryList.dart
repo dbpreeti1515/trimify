@@ -132,6 +132,8 @@ class DietSummaryList extends StatelessWidget {
               // );
             } else {
               // Data rendering state
+              print("_____________________");
+              print(controller.dietSummaries[0].progress);
               return PageView.builder(
                 controller: _pageController,
                 padEnds: false,

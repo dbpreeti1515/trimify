@@ -27,7 +27,7 @@ class NutritionProgramScreen extends StatelessWidget {
         title: controller.isLoading.value
             ? ""
             : controller.nutritionProgramData.value?.data?.heading ?? "",
-        backgroundImage: AppSvg.leftRightGreenBackGround,
+        // backgroundImage: AppSvg.leftRightGreenBackGround,
         bodyContent: _buildBodyContent(context, controller),
       );
     });

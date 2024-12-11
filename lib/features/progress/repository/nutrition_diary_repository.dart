@@ -26,24 +26,20 @@ class NutritionDiaryRepository {
       throw e;
     }
   }
+
   Future<ResponseType> deleteConsumedMeal(String id) async {
     try {
       return await services.sendHttpRequestTrilok(
-        url: AppUrls.deleteConsumedMeal,
-        method: HttpMethod.delete,
-        id: id
-      );
+          url: AppUrls.deleteConsumedMeal, method: HttpMethod.delete, id: id);
     } catch (e) {
       throw e;
     }
   }
+
   Future<ResponseType> getDietSummaryData(MapSS body) async {
     try {
       return await services.sendHttpRequestTrilok(
-        url: AppUrls.getDietSummaryData,
-        method: HttpMethod.post,
-        body: body
-      );
+          url: AppUrls.getDietSummaryData, method: HttpMethod.post, body: body);
     } catch (e) {
       throw e;
     }
@@ -53,6 +49,15 @@ class NutritionDiaryRepository {
     try {
       return await services.sendHttpRequestTrilok(
           url: AppUrls.addMeal, method: HttpMethod.post, body: body);
+    } catch (e) {
+      throw e;
+    }
+  }
+
+  Future<ResponseType> editMeal(MapSS body, String id) async {
+    try {
+      return await services.sendHttpRequestTrilok(
+          id: id, url: AppUrls.editMeal, method: HttpMethod.put, body: body);
     } catch (e) {
       throw e;
     }

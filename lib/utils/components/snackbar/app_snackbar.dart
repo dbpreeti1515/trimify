@@ -431,7 +431,10 @@ class AppSnackBar {
     );
 
     _debouncer.run(() {
-      ScaffoldMessenger.of(context).showSnackBar(snackBar);
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(snackBar);
+      }
+      // ScaffoldMessenger.of(context).showSnackBar(snackBar);
     });
   }
 
@@ -445,7 +448,7 @@ class AppSnackBar {
           timeInSecForIosWeb: 1,
           backgroundColor: Colors.grey.shade900,
           textColor: Colors.white,
-          fontSize: Get.width * 0.03);
+          fontSize: AppSizer.width* 0.03);
     });
   }
 }

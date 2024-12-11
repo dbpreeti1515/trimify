@@ -1,5 +1,6 @@
 import 'package:desa/utils/components/text/app_text.dart';
 import 'package:desa/utils/constants/app_colors.dart';
+import 'package:desa/utils/constants/app_images.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
 import 'package:desa/utils/constants/app_svg.dart';
 import 'package:flutter/material.dart';
@@ -21,7 +22,7 @@ class ReusableScreenStructure extends StatelessWidget {
     this.description,
     required this.bodyContent,
     this.appBar,
-    this.backgroundImage = 'assets/backGroundImages/forgotPassword.png',
+    this.backgroundImage = AppImages.commonBackGround,
     this.onBack,
   });
 

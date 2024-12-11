@@ -17,8 +17,11 @@ class CircularProgressGauge extends StatelessWidget {
     this.progressColor = AppColor.cardGreen,
     this.shadowColor = AppColor.cardGreen,
   });
+
   @override
   Widget build(BuildContext context) {
+    print("__________************");
+    print(progress);
     return SfRadialGauge(
       axes: <RadialAxis>[
         RadialAxis(
@@ -65,12 +68,24 @@ class CircularProgressGauge extends StatelessWidget {
                     fontSize: AppSizer.fontSize8,
                   ),
                   Center(
-                      child: MyManropeText(
-                    text: "${(progress).toInt()}%",
-                    color: AppColor.primaryColor1,
-                    fontSize: AppSizer.fontSize26,
-                    maxLines: 1,
-                  )),
+                    child: MyManropeText(
+                      text: progress >= 100.0
+                          ? "100%"
+                          : "${progress.toStringAsFixed(1)}%",
+                      color: AppColor.primaryColor1,
+                      fontSize: AppSizer.fontSize22,
+                      maxLines: 1,
+                    ),
+                  ),
+
+                  // Center(
+                  //     child: MyManropeText(
+                  //       text: "${progress.toString()}%",
+                  // //  text: "${(progress)}%",
+                  //   color: AppColor.primaryColor1,
+                  //   fontSize: AppSizer.fontSize22,
+                  //   maxLines: 1,
+                  // )),
                 ],
               ),
               positionFactor: 0.02,

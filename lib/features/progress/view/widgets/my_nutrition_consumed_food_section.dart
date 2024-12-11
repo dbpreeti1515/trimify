@@ -96,8 +96,21 @@ class MyNutritionConsumedFoodSection extends StatelessWidget {
                       //   // Handle any other onChange logic if needed
                       // },
                       onTap: () {
+                        print(meal.quantity);
+                        controller.selectedMealType.value = meal.mealType ?? '';
+                        controller.selectedQuantity.value = meal.quantity ?? '';
+                        controller.numberOfServing.value =
+                            int.parse(meal.servings!);
+                        print(controller.selectedQuantity.value);
+                        print(controller.selectedMealType.value);
+                        print(controller.numberOfServing.value);
                         showAddMealBottomSheet(
-                            context, controller, meal.id.toString());
+                            context,
+                            controller,
+                            meal.id.toString(),
+                            meal.mealType!,
+                            meal.quantity!,
+                            int.parse(meal.servings!));
                         // controller.deleteConsumedMealData(
                         //     meal.id.toString(), index);
                         // context.push(AppRoutes.FOOD_RECIPES_DETAIL_SCREEN,
@@ -125,8 +138,13 @@ class MyNutritionConsumedFoodSection extends StatelessWidget {
     );
   }
 
-  void showAddMealBottomSheet(BuildContext contextt,
-      MyNutritionDiaryController controller, String mealId) {
+  void showAddMealBottomSheet(
+      BuildContext contextt,
+      MyNutritionDiaryController controller,
+      String mealId,
+      String getMealType,
+      String getMealQuantity,
+      int getNumberServing) {
     showModalBottomSheet(
       context: contextt,
       backgroundColor: Colors.white,
@@ -136,13 +154,12 @@ class MyNutritionConsumedFoodSection extends StatelessWidget {
       ),
       builder: (BuildContext context) {
         return AddMealBottomSheet(
-          mealTypes: const ['Breakfast', 'Lunch', 'Dinner', 'Snack'],
+          mealTypes: const ['Breakfast', 'Lunch', 'Dinner', 'Snacks'],
           quantities: const ['50 g', '100 g', '150 g', '250 g'],
           initialServings: 1,
-          selectedMealType: 'Breakfast',
-          selectedQuantity: '50 g',
-          selectedServings: 5,
-
+          selectedMealType: getMealType,
+          selectedQuantity: getMealQuantity,
+          selectedServings: getNumberServing,
           onMealTypeSelected: (selectedMeal) {
             controller.selectedMealType.value = selectedMeal;
           },
@@ -153,9 +170,7 @@ class MyNutritionConsumedFoodSection extends StatelessWidget {
             controller.numberOfServing.value = newServings;
           },
           onTap: () {
-            // Handle any other onChange logic if needed
-
-            // controller.addMeal(mealId, contextt);
+            controller.editMeal(mealId, contextt);
 
             print(controller.selectedQuantity.value);
             print(controller.numberOfServing.value);
@@ -167,9 +182,15 @@ class MyNutritionConsumedFoodSection extends StatelessWidget {
     );
   }
 
+
+
+
+
+
+
   Widget _buildShimmerList(double height) {
     return SizedBox(
-      height: height * 0.522,
+      height: height * 0.5134,
       child: ListView.builder(
         itemCount: 2,
         shrinkWrap: true,

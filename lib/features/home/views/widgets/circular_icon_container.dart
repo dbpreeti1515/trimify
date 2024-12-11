@@ -29,15 +29,9 @@ class CircularIconContainer extends StatelessWidget {
         ),
       ),
       
-      child: Padding(
-        padding: EdgeInsets.all(AppSizer.width * 0.02),
-        child: CustomNetworkImage(imageUrl: iconPath,)
-        // child: SvgPicture.asset(
-        //   iconPath,
-        //   height: AppSizer.height * 0.02,
-        //   fit: BoxFit.contain,
-        // ),
-      ),
+      child: ClipRRect(
+          borderRadius: BorderRadius.circular(360),
+          child: CustomNetworkImage(imageUrl: iconPath,)),
     );
   }
 }

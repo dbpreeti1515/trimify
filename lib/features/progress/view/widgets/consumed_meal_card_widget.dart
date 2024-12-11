@@ -2,7 +2,6 @@ import 'package:desa/utils/components/buttons/customeElevatedButton.dart';
 import 'package:desa/utils/components/image/custome_network_image.dart';
 import 'package:desa/utils/components/text/app_text.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
-import 'package:desa/utils/customeDropDown/search_meal_drop_down.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../utils/constants/app_colors.dart';
@@ -15,8 +14,6 @@ class ConsumedMealCardWidget extends StatelessWidget {
   final String carbs;
   final String calories;
   final String quantity;
-
-  // final ValueChanged<String> onChange;
   final Function() onTap; // Added onTap callback
   final Function() onTapDelete; // Added onTap callback
 
@@ -29,7 +26,6 @@ class ConsumedMealCardWidget extends StatelessWidget {
     required this.carbs,
     required this.quantity,
     required this.calories,
-    // required this.onChange,
     required this.onTap,
     required this.onTapDelete,
   });
@@ -156,13 +152,6 @@ class ConsumedMealCardWidget extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 CustomeButton(
-                  text: 'Edit Meal',
-                  onPressed: onTap,
-                  horizontalPadding: width * 0.125,
-                  verticalPadding: 0,
-                  borderRadius: width * 0.01,
-                ),
-                CustomeButton(
                   text: 'Remove Meal',
                   onPressed: onTapDelete,
                   transparent: true,
@@ -174,6 +163,14 @@ class ConsumedMealCardWidget extends StatelessWidget {
                   borderColor: AppColor.greyTextColor,
                   borderRadius: width * 0.01,
                 ),
+                CustomeButton(
+                  text: 'Edit Meal',
+                  onPressed: onTap,
+                  horizontalPadding: width * 0.125,
+                  verticalPadding: 0,
+                  borderRadius: width * 0.01,
+                ),
+
                 // InkWell(
                 //   onTap: onTapDelete,
                 //   child: MyManropeText(

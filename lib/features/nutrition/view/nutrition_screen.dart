@@ -1,6 +1,5 @@
 import 'package:desa/features/nutrition/controller/nutrition_controller.dart';
 import 'package:desa/utils/cards/Image_title_subtitle_card.dart';
-import 'package:desa/utils/cards/search_meal_card.dart';
 import 'package:desa/utils/components/error_display/erroe_dispaly.dart';
 import 'package:desa/utils/components/headings/heading_subheading_widget.dart';
 import 'package:desa/utils/components/image/custome_network_image.dart';

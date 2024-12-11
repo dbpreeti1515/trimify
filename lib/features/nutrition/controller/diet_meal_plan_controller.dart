@@ -1,6 +1,7 @@
 import 'package:desa/data/datasources/remote/network_api_service.dart';
 import 'package:desa/features/nutrition/models/diet_meal_model.dart';
 import 'package:desa/features/nutrition/repository/nutration_repository.dart';
+import 'package:desa/utils/components/snackbar/app_snackbar.dart';
 import 'package:get/get.dart';
 
 class DietMealPlanController extends GetxController {
@@ -18,7 +19,7 @@ class DietMealPlanController extends GetxController {
       if (response.isNotEmpty && response["status"] == "success") {
         dietMealPlanListData.value = DietMeaLModel.fromJson(response);
       } else {
-        errorMessage.value = response['message'];
+        AppSnackBar.showToast();
       }
       isLoading.value = false;
     } catch (e) {

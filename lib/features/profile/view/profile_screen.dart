@@ -281,9 +281,9 @@ class ProfileScreen extends StatelessWidget {
   }
 
   void _showLogoutConfirmationDialog(
-      BuildContext context, AuthController authController) {
+      BuildContext contextt, AuthController authController) {
     showDialog(
-      context: context,
+      context: contextt,
       barrierDismissible: false,
       // The dialog can't be dismissed by tapping outside
       builder: (BuildContext context) {
@@ -314,25 +314,31 @@ class ProfileScreen extends StatelessWidget {
             ],
           ),
           actions: <Widget>[
-            CustomeButton(
-                horizontalPadding: AppSizer.width * 0.1,
-                text: "Logout",
-                borderColor: Colors.white,
-                transparent: true,
-                colour: AppColor.logOutRed,
-                textColour: Colors.white,
-                onPressed: () {
-                  authController.logout(context);
-                  Navigator.of(context).pop(); // Close the dialog
-                }),
-            CustomeButton(
-                horizontalPadding: AppSizer.width * 0.1,
-                colour: AppColor.greyTextColor,
-                borderColor: Colors.white,
-                text: "Cancel",
-                onPressed: () {
-                  Navigator.of(context).pop(); // Close the dialog
-                }),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                CustomeButton(
+                    horizontalPadding: AppSizer.width * 0.1,
+                    text: "Logout",
+                    borderColor: Colors.white,
+                    transparent: true,
+                    colour: AppColor.logOutRed,
+                    textColour: Colors.white,
+                    onPressed: () {
+                      Navigator.of(contextt).pop(); // Close the dialog
+
+                      authController.logout(contextt);
+                    }),
+                CustomeButton(
+                    horizontalPadding: AppSizer.width * 0.1,
+                    colour: AppColor.greyTextColor,
+                    borderColor: Colors.white,
+                    text: "Cancel",
+                    onPressed: () {
+                      Navigator.of(contextt).pop(); // Close the dialog
+                    }),
+              ],
+            ),
 
             // TextButton(
             //   child: Text('Logout'),

@@ -17,13 +17,16 @@ import 'package:shimmer/shimmer.dart';
 
 class FoodRecipesDetailScreen extends StatelessWidget {
   final String id;
+  final String mealType;
 
-  const FoodRecipesDetailScreen({super.key, required this.id});
+  const FoodRecipesDetailScreen(
+      {super.key, required this.id, required this.mealType});
 
   @override
   Widget build(BuildContext context) {
     FoodRecipesDetailController controller =
         Get.put(FoodRecipesDetailController());
+
 
     controller.fetchFoodRecipesFood(id);
     var width = MediaQuery.sizeOf(context).width;
@@ -34,6 +37,8 @@ class FoodRecipesDetailScreen extends StatelessWidget {
       AppColor.fatsYellow,
       AppColor.carbsGreen,
     ];
+    print(mealType);
+    print("___________________");
     return Scaffold(
       appBar: const TransparentAppBar(),
       body: SafeArea(
@@ -191,6 +196,9 @@ class FoodRecipesDetailScreen extends StatelessWidget {
                             );
                           },
                         ),
+                        SizedBox(
+                          height: height * 0.02,
+                        ),
                         MyManropeText(
                           text: 'Instructions:',
                           color: AppColor.primaryColor2,
@@ -252,9 +260,10 @@ class FoodRecipesDetailScreen extends StatelessWidget {
                           text: "Add to Meal",
                           onPressed: () {
                             controller.selectedQuantity.value = '';
-                            controller.selectedMealType.value = '';
+                            controller.selectedMealType.value = mealType;
                             controller.numberOfServing.value = 1;
-                            showAddMealBottomSheet(context, controller, id);
+                            showAddMealBottomSheet(
+                                context, controller, id, mealType);
                             // _showAddMealBottomSheet(context, controller, width,
                             //     height); // Call the bottom sheet method
                           },
@@ -277,7 +286,7 @@ class FoodRecipesDetailScreen extends StatelessWidget {
   }
 
   void showAddMealBottomSheet(BuildContext contextt,
-      FoodRecipesDetailController controller, String mealId) {
+      FoodRecipesDetailController controller, String mealId, String mealType) {
     showModalBottomSheet(
       context: contextt,
       backgroundColor: Colors.white,
@@ -290,6 +299,7 @@ class FoodRecipesDetailScreen extends StatelessWidget {
           mealTypes: const ['Breakfast', 'Lunch', 'Dinner', 'Snacks'],
           quantities: const ['50 g', '100 g', '150 g', '250 g'],
           initialServings: 1,
+          selectedMealType: mealType,
           onMealTypeSelected: (selectedMeal) {
             controller.selectedMealType.value = selectedMeal;
           },

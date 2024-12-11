@@ -98,7 +98,10 @@ class FoodListPlanScreen extends StatelessWidget {
                       return ImageTitleSubtitleCard(
                         onTap: () {
                           context.push(AppRoutes.FOOD_RECIPES_DETAIL_SCREEN,
-                              extra: {'id': meal.id.toString()});
+                              extra: {
+                                'id': meal.id.toString(),
+                                'mealType': mealType
+                              });
                         },
                         heading: meal.meal!,
                         subHeading: '${meal.calories!} kcal',

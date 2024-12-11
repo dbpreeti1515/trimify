@@ -211,10 +211,12 @@ class AppGoRouter {
         pageBuilder: (context, state) {
           final extra = state.extra as Map<String, dynamic>? ?? {};
           final id = extra['id'] as String? ?? 'Unknown ID'; // Retrieve the id
+          final mealType = extra['mealType'] as String? ?? 'Unknown mealType'; // Retrieve the id
           return _buildTransitionPage(
             context,
             state,
             FoodRecipesDetailScreen(
+              mealType: mealType,
                 id: id), // Pass the id to DiscoverMoreScreen
           );
         },

@@ -46,6 +46,7 @@ class ImageTitleSubtitleCard extends StatelessWidget {
         //   ],
         // ),
         child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
             if (svg != null)
               SvgPicture.asset(
@@ -69,7 +70,7 @@ class ImageTitleSubtitleCard extends StatelessWidget {
                 SizedBox(height: height * 0.0025),
                 svg == null
                     ? Row(
-                        mainAxisAlignment: MainAxisAlignment.start,
+                        mainAxisAlignment: MainAxisAlignment.center,
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           SvgPicture.asset(

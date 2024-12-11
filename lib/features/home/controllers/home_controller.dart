@@ -151,6 +151,7 @@ class HomeController extends GetxController {
 
   var blogCategoryList = Rx<BlogCategoryListModel?>(null);
   var isLoading = false.obs;
+  var isLoadingAnimation = false.obs;
   var errorMessage = ''.obs;
 
   Future<void> fetchBlogsCategoryList() async {
@@ -163,9 +164,10 @@ class HomeController extends GetxController {
       if (response.isNotEmpty) {
         blogCategoryList.value = BlogCategoryListModel.fromJson(response);
       }
-
+      isLoadingAnimation.value = false;
       isLoading.value = false;
     } catch (e) {
+      isLoadingAnimation.value = false;
       isLoading.value = false;
       errorMessage.value = '${e.toString()}  Please try again later.';
       print('Error fetching FAQs: $e');
@@ -211,14 +213,15 @@ class HomeController extends GetxController {
   RxBool viewLessForGridView = true.obs;
 
   Future refreshMethod(BuildContext context) async {
+    isLoadingAnimation.value = true;
     final qController = QuotesController.instance;
     final nController = Get.put(MyNutritionDiaryController());
     final wController = HomeWaterController.intance;
-
     await qController.fetchQuotes();
-    await nController.fetchDietSummaryData();
-    await wController.fetchWaterGoal();
-    await fetchSessionData();
-    await fetchBlogsCategoryList();
+    isLoadingAnimation.value = false;
+    nController.fetchDietSummaryData();
+    wController.fetchWaterGoal();
+    fetchSessionData();
+    fetchBlogsCategoryList();
   }
 }

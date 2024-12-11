@@ -60,6 +60,7 @@ class AppSvg {
 
   // Nutrition Screen Icons
   static const String searchIcon = 'assets/nutritionIcons/searchIcon.svg';
+  static const String introductionScreenImage = 'assets/nutritionIcons/introduction_Screen_image.svg';
 }
 
 // class AppSvg {

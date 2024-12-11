@@ -4,6 +4,7 @@ import 'package:desa/utils/components/expandableTextWidget/expandableTextWidget.
 import 'package:desa/utils/components/snackbar/app_snackbar.dart';
 import 'package:desa/utils/components/text/app_text.dart';
 import 'package:desa/utils/constants/app_colors.dart';
+import 'package:desa/utils/constants/app_images.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
 import 'package:desa/utils/constants/app_svg.dart';
 import 'package:desa/utils/loaders/shimmer/fitness_category_shimmer.dart';
@@ -46,10 +47,18 @@ class _FitnessCategoryScreenState extends State<FitnessCategoryScreen> {
     return Scaffold(
       body: Stack(
         children: [
-          SvgPicture.asset(
-            AppSvg.fitzoneCategoryBg,
-            fit: BoxFit.contain,
+          Image.asset(
+            AppImages.commonBackGround,
+            fit: BoxFit.fill,
+            width: width,
+            height: height,
           ),
+          // SvgPicture.asset(
+          //   AppSvg.fitzoneCategoryBg,
+          //   fit: BoxFit.fill
+          //   ,
+          // ),
+
           Obx(
             () {
               // If loading
@@ -226,29 +235,28 @@ class _FitnessCategoryScreenState extends State<FitnessCategoryScreen> {
   }
 }
 
-
-      // AppCacheImage(
-                      //   image: controller.category.categoryBgImage!,
-                      //   isNetworkImage: controller.category.categoryBgImage != "",
-                      //   width: width,
-                      //   height: height,
-                      //   errorWidget: SvgPicture.asset(
-                      //     AppSvg.meditationLibraryBg,
-                      //     fit: BoxFit.cover,
-                      //   ),
-                      //   // errorWidget: Image.asset(
-                      //   //   "assets/fitness/calmCorner.png",
-                      //   //   //   "assets/fitness/exercies_bg.png",
-                      //   //   width: width,
-                      //   //   height: height,
-                      //   // ),
-                      //   progressIndicatorWidget: Shimmer.fromColors(
-                      //     baseColor: Colors.grey[200]!,
-                      //     highlightColor: Colors.grey[300]!,
-                      //     child: Container(
-                      //       width: width,
-                      //       height: height,
-                      //       color: AppColor.black,
-                      //     ),
-                      //   ),
-                      // ),
+// AppCacheImage(
+//   image: controller.category.categoryBgImage!,
+//   isNetworkImage: controller.category.categoryBgImage != "",
+//   width: width,
+//   height: height,
+//   errorWidget: SvgPicture.asset(
+//     AppSvg.meditationLibraryBg,
+//     fit: BoxFit.cover,
+//   ),
+//   // errorWidget: Image.asset(
+//   //   "assets/fitness/calmCorner.png",
+//   //   //   "assets/fitness/exercies_bg.png",
+//   //   width: width,
+//   //   height: height,
+//   // ),
+//   progressIndicatorWidget: Shimmer.fromColors(
+//     baseColor: Colors.grey[200]!,
+//     highlightColor: Colors.grey[300]!,
+//     child: Container(
+//       width: width,
+//       height: height,
+//       color: AppColor.black,
+//     ),
+//   ),
+// ),

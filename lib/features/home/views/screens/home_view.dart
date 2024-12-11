@@ -13,6 +13,7 @@ import 'package:desa/utils/components/warning_dispaly.dart';
 import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
 import 'package:desa/utils/constants/app_strings.dart';
+import 'package:desa/utils/loaders/loader/animated_loader.dart';
 import 'package:desa/utils/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -37,33 +38,40 @@ class HomeView extends StatelessWidget {
         child: const HomeAppBar(),
       ),
       body: RefreshIndicator(
-        color: AppColor.primaryColor1,
-        onRefresh: () async {
-          await controller.refreshMethod(context);
-        },
-        child: ListView(
-          padding: EdgeInsets.symmetric(
-            vertical: height * 0.02,
-            horizontal: AppSizer.horizontal15,
-          ),
-          physics: const BouncingScrollPhysics(),
-          children: [
-            const HomeQuotesSection(),
-            // _buildMotivationCard(width, height),
-            spacer,
-            _buildDietSummaryCard(width, height, context),
-            spacer,
-            const HomeWaterSection(),
-            spacer,
-            _buildExerciseRoutineCard(width, height, controller),
-            spacer,
-            // _buildCalmCornerCard(width, height, context),
-            // spacer,
-            _buildDiscoverMoreCard(width, height, controller, context),
-            spacer,
-          ],
-        ),
-      ),
+          color: AppColor.primaryColor1,
+          onRefresh: () async {
+            await controller.refreshMethod(context);
+          },
+          child: Obx(
+            () => controller.isLoadingAnimation.value
+                ? SizedBox(
+                    width: width,
+                    height: height * 0.9,
+                    child: const AnimatedLoading())
+                : ListView(
+                    padding: EdgeInsets.symmetric(
+                      vertical: height * 0.02,
+                      horizontal: AppSizer.horizontal15,
+                    ),
+                    physics: const BouncingScrollPhysics(),
+                    children: [
+                      const HomeQuotesSection(),
+                      // _buildMotivationCard(width, height),
+                      spacer,
+                      _buildDietSummaryCard(width, height, context),
+                      spacer,
+                      const HomeWaterSection(),
+                      spacer,
+                      _buildExerciseRoutineCard(width, height, controller),
+                      spacer,
+                      // _buildCalmCornerCard(width, height, context),
+                      // spacer,
+                      _buildDiscoverMoreCard(
+                          width, height, controller, context),
+                      spacer,
+                    ],
+                  ),
+          )),
     );
   }
 
@@ -432,16 +440,21 @@ class HomeView extends StatelessWidget {
               ),
               // Show "View more" button if there are more than 4 items
               if (categoryList.length > 4)
-                TextButton(
-                  onPressed: () {
-                    context.push(AppRoutes.VIEW_DISCOVER_MORE_SCREEN);
-                  },
-                  child: MyManropeText(
-                    text: controller.viewLessForGridView.value
-                        ? "View more"
-                        : "View less",
-                  ),
-                ),
+                ActionListTile(
+                    title: 'View More',
+                    onTap: () {
+                      context.push(AppRoutes.VIEW_DISCOVER_MORE_SCREEN);
+                    }),
+
+              // TextButton(
+              //   onPressed: () {
+              //   },
+              //   child: MyManropeText(
+              //     text: controller.viewLessForGridView.value
+              //         ? "View more"
+              //         : "View less",
+              //   ),
+              // ),
             ],
           );
         }

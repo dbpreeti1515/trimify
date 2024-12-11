@@ -17,7 +17,9 @@ import 'package:shimmer/shimmer.dart';
 
 class FoodRecipesDetailScreen extends StatelessWidget {
   final String id;
+
   const FoodRecipesDetailScreen({super.key, required this.id});
+
   @override
   Widget build(BuildContext context) {
     FoodRecipesDetailController controller =
@@ -228,12 +230,12 @@ class FoodRecipesDetailScreen extends StatelessWidget {
                                           color: AppColor.greyTextColor,
                                           fontWeight: FontWeight.w700,
                                         ),
-                                        MyManropeText(
-                                          text: item.description!,
-                                          fontSize: AppSizer.fontSize15,
-                                          color: AppColor.greyTextColor,
-                                          fontWeight: FontWeight.w500,
-                                        ),
+                                        // MyManropeText(
+                                        //   text: item.description!,
+                                        //   fontSize: AppSizer.fontSize15,
+                                        //   color: AppColor.greyTextColor,
+                                        //   fontWeight: FontWeight.w500,
+                                        // ),
                                       ],
                                     ),
                                   ),
@@ -243,9 +245,8 @@ class FoodRecipesDetailScreen extends StatelessWidget {
                           },
                         ),
                         SizedBox(
-                          height: height * 0.05,
+                          height: height * 0.04,
                         ),
-
                         Center(
                             child: CustomeButton(
                           text: "Add to Meal",
@@ -261,7 +262,7 @@ class FoodRecipesDetailScreen extends StatelessWidget {
                         )),
 
                         SizedBox(
-                          height: height * 0.2,
+                          height: height * 0.03,
                         ),
                       ],
                     ),

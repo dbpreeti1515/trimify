@@ -20,7 +20,7 @@ class DietMealPlanAndRecipesScreen extends StatelessWidget {
     Future.microtask(() => controller.fetchDietMealPlan(id));
     return ReusableScreenStructure(
       title: "Diet Meal Plan / Recipes",
-      backgroundImage: 'assets/backGroundImages/Approved Foods.png',
+      // backgroundImage: 'assets/backGroundImages/Approved Foods.png',
       bodyContent: Obx(() {
         if (controller.isLoading.value) {
           // Loading state

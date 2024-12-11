@@ -31,7 +31,7 @@ class ApproveNonApproveFoodScreen extends StatelessWidget {
 
     return ReusableScreenStructure(
       title: isApprove ? "Approve Food" : "Non Approve Food",
-      backgroundImage: 'assets/backGroundImages/Approved Foods.png',
+      // backgroundImage: 'assets/backGroundImages/Approved Foods.png',
       bodyContent: Obx(() {
         if (controller.isLoading.value) {
           // Loading state

@@ -3,13 +3,11 @@ import 'package:desa/utils/components/text/app_text.dart';
 import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
 import 'package:flutter/material.dart';
-
 class CustomListTile extends StatelessWidget {
   final String iconPath;
   final String title;
   final String subtitle;
   final VoidCallback onTap;
-
   const CustomListTile({
     super.key,
     required this.iconPath,
@@ -52,19 +50,16 @@ class CustomListTile extends StatelessWidget {
     );
   }
 }
-
 class ActionListTile extends StatelessWidget {
   final String title;
   final VoidCallback onTap;
   final double iconSize;
-
   const ActionListTile({
     super.key,
     required this.title,
     required this.onTap,
     this.iconSize = 16.0,
   });
-
   @override
   Widget build(BuildContext context) {
     return InkWell(
@@ -73,8 +68,8 @@ class ActionListTile extends StatelessWidget {
         contentPadding: EdgeInsets.zero,
         title: MySofiaSansText(
           text: title,
-          color: AppColor.greyTextColor,
-          fontSize: AppSizer.fontSize15,
+          color: AppColor.primaryColor1,
+          fontSize: AppSizer.fontSize13,
         ),
         trailing: Icon(
           Icons.arrow_forward_ios,

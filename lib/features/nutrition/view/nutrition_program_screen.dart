@@ -2,6 +2,7 @@ import 'package:desa/features/nutrition/controller/nutrition_program_controller.
 import 'package:desa/utils/cards/Image_title_subtitle_card.dart';
 import 'package:desa/utils/components/error_display/erroe_dispaly.dart';
 import 'package:desa/utils/constants/app_colors.dart';
+import 'package:desa/utils/constants/app_images.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
 import 'package:desa/utils/constants/app_strings.dart';
 import 'package:desa/utils/constants/app_svg.dart';
@@ -27,7 +28,7 @@ class NutritionProgramScreen extends StatelessWidget {
         title: controller.isLoading.value
             ? ""
             : controller.nutritionProgramData.value?.data?.heading ?? "",
-        // backgroundImage: AppSvg.leftRightGreenBackGround,
+        backgroundImage: AppImages.commonBackGround,
         bodyContent: _buildBodyContent(context, controller),
       );
     });

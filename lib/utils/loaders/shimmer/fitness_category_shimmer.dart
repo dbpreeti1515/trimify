@@ -19,7 +19,7 @@ class FitnessCategoryShimmer extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          SizedBox(height: height * 0.18),
+          SizedBox(height: height * 0.26),
           Shimmer.fromColors(
             baseColor: AppColor.shimmerBaseColor,
             highlightColor: AppColor.shimmerHighlightColor,

@@ -114,7 +114,7 @@ class WaterMoniterGraphSection extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Container(
-                        width: AppSizer.width * 0.26,
+                        width: AppSizer.width * 0.28,
                         padding: const EdgeInsets.symmetric(
                           horizontal: 14,
                           vertical: 7,
@@ -143,7 +143,7 @@ class WaterMoniterGraphSection extends StatelessWidget {
                         ),
                       ),
                       Container(
-                        width: AppSizer.width * 0.26,
+                        width: AppSizer.width * 0.28,
                         padding: const EdgeInsets.symmetric(
                             horizontal: 14, vertical: 7),
                         decoration: BoxDecoration(

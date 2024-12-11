@@ -29,7 +29,7 @@ class WaterMonitorScreen extends StatelessWidget {
         onRefresh: refreshData,
         color: AppColor.primaryColor1,
         child: SingleChildScrollView(
-          physics: const BouncingScrollPhysics(),
+          // physics: const BouncingScrollPhysics(),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [

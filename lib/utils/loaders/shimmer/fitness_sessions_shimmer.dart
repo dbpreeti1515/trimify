@@ -1,3 +1,4 @@
+import 'package:desa/utils/constants/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:shimmer/shimmer.dart';
 
@@ -14,12 +15,12 @@ class FitnessSessionsShimmer extends StatelessWidget {
       children: [
         SizedBox(height: height * 0.02),
         Shimmer.fromColors(
-          baseColor: Colors.grey.shade200,
-          highlightColor: Colors.grey.shade100,
+          baseColor: AppColor.shimmerBaseColor,
+          highlightColor: AppColor.shimmerHighlightColor,
           child: Container(
             width: width * 0.8, // Placeholder for the title
             height: height * 0.05,
-            color: Colors.white.withOpacity(0.5),
+            color: AppColor.shimmerContentColor,
           ),
         ),
         SizedBox(height: height * 0.04),
@@ -37,8 +38,9 @@ class FitnessSessionsShimmer extends StatelessWidget {
 
   Widget _buildSectionShimmer(double height, double width) {
     return Shimmer.fromColors(
-      baseColor: Colors.grey.shade200,
-      highlightColor: Colors.grey.shade100,
+      baseColor: AppColor.shimmerBaseColor,
+      highlightColor: AppColor.shimmerHighlightColor,
+      //  color: AppColor.shimmerContentColor,
       child: Container(
         padding: EdgeInsets.symmetric(
           horizontal: 15.0,
@@ -46,7 +48,7 @@ class FitnessSessionsShimmer extends StatelessWidget {
         ),
         margin: EdgeInsets.only(bottom: 10.0),
         decoration: BoxDecoration(
-          color: Colors.white.withOpacity(0.5),
+          color: AppColor.shimmerContentColor,
           borderRadius: BorderRadius.circular(8),
           boxShadow: [
             BoxShadow(

@@ -26,7 +26,7 @@ class HeadingSubheadingWidget extends StatelessWidget {
           maxLines: 2,
         ),
         SizedBox(height: height * 0.004),
-        ExpandableText(description: subHeading ?? ''),
+        ExpandableText(description: subHeading),
 
         // MyManropeText(
         //   text: subHeading,

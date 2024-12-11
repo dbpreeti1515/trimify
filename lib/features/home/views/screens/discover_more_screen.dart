@@ -137,7 +137,8 @@ class DiscoverMoreScreen extends StatelessWidget {
                           AppRoutes.SINGLE_BLOG_BY_ID_SCREEN,
                           extra: {
                             'id': controller.blogCategoryListByID.value!.data!
-                                .blogs![index].id.toString()
+                                .blogs![index].id
+                                .toString()
                           }, // Pass the id as an extra argument
                         );
                         // context.push(AppRoutes.SINGLE_BLOG_BY_ID_SCREEN);
@@ -190,7 +191,8 @@ class DiscoverMoreScreen extends StatelessWidget {
                                           size: AppSizer.width * 0.05),
                                       SizedBox(width: AppSizer.width * 0.02),
                                       MyManropeText(
-                                        text: formatDate(blog.createdDate ?? ''),
+                                        text:
+                                            formatDate(blog.createdDate ?? ''),
                                         fontSize: AppSizer.width * 0.03,
                                         fontWeight: FontWeight.w400,
                                       ),
@@ -213,136 +215,3 @@ class DiscoverMoreScreen extends StatelessWidget {
     );
   }
 }
-// class DiscoverMoreScreen extends StatelessWidget {
-//   final String id;
-//
-//   const DiscoverMoreScreen({super.key, required this.id});
-//
-//   @override
-//   Widget build(BuildContext context) {
-//     DiscoverMoreController controller = Get.put(DiscoverMoreController());
-//     print(id);
-//     controller.fetchBlogsCategoryListById(id);
-//     return Scaffold(
-//       backgroundColor: AppColor.appBackgroundColor,
-//       appBar: const TransparentAppBar(),
-//       body: SingleChildScrollView(
-//         child: Padding(
-//           padding: EdgeInsets.symmetric(
-//             vertical: AppSizer.vertical6,
-//             horizontal: AppSizer.horizontal20,
-//           ),
-//           child: Column(
-//             crossAxisAlignment: CrossAxisAlignment.start,
-//             children: [
-//
-//               Obx(
-//                 () => HeadingSubheadingWidget(
-//                   heading: controller
-//                       .blogCategoryListByID.value!.data!.categoryTitle!,
-//                   subHeading: controller
-//                       .blogCategoryListByID.value!.data!.categoryDescription!,
-//                 ),
-//               ),
-//               SizedBox(height: AppSizer.height * 0.012),
-//
-//               Obx(() => ListView.builder(
-//                     physics: const NeverScrollableScrollPhysics(),
-//                     shrinkWrap: true,
-//                     itemCount: controller
-//                         .blogCategoryListByID.value!.data!.blogs!.length,
-//                     itemBuilder: (context, index) {
-//                       return InkWell(
-//                         onTap: () {
-//                           context
-//                               .push(AppRoutes.NUTRITION_INSIGHTS_DETAIL_SCREEN);
-//                         },
-//                         child: Container(
-//                           margin: EdgeInsets.symmetric(
-//                               vertical: AppSizer.vertical5),
-//                           decoration: ReusableDecoration.reusableBoxDecoration(
-//                               context: context),
-//                           child: Column(
-//                             crossAxisAlignment: CrossAxisAlignment.start,
-//                             children: [
-//                               ClipRRect(
-//                                 borderRadius: BorderRadius.only(
-//                                   topLeft:
-//                                       Radius.circular(AppSizer.width * 0.025),
-//                                   topRight:
-//                                       Radius.circular(AppSizer.width * 0.025),
-//                                 ),
-//                                 child: CustomNetworkImage(
-//                                   imageUrl: controller.blogCategoryListByID
-//                                       .value!.data!.blogs![index].image!,
-//                                   height: AppSizer.height * 0.19,
-//                                   width: AppSizer.width,
-//                                   fit: BoxFit.cover,
-//                                 ),
-//                               ),
-//                               Padding(
-//                                 padding: EdgeInsets.symmetric(
-//                                     vertical: AppSizer.vertical8,
-//                                     horizontal: AppSizer.horizontal10),
-//                                 child: Column(
-//                                   crossAxisAlignment:
-//                                       CrossAxisAlignment.start,
-//                                   children: [
-//                                     MySofiaSansText(
-//                                       text: controller.blogCategoryListByID
-//                                           .value!.data!.blogs![index].title!,
-//                                       fontSize: AppSizer.width * 0.04,
-//                                     ),
-//                                     SizedBox(
-//                                       height: AppSizer.height * 0.003,
-//                                     ),
-//                                     MyManropeText(
-//                                       text: controller
-//                                           .blogCategoryListByID
-//                                           .value!
-//                                           .data!
-//                                           .blogs![index]
-//                                           .description!,
-//                                       fontSize: AppSizer.width * 0.03,
-//                                       fontWeight: FontWeight.w400,
-//                                     ),
-//                                     SizedBox(
-//                                       height: AppSizer.height * 0.01,
-//                                     ),
-//                                     Row(
-//                                       children: [
-//                                         Icon(
-//                                           Icons.calendar_month,
-//                                           size: AppSizer.width * 0.05,
-//                                         ),
-//                                         SizedBox(
-//                                             width: AppSizer.width * 0.02),
-//                                         MyManropeText(
-//                                           text: controller
-//                                               .blogCategoryListByID
-//                                               .value!
-//                                               .data!
-//                                               .blogs![index]
-//                                               .createdDate!,
-//                                           fontSize: AppSizer.width * 0.03,
-//                                           fontWeight: FontWeight.w400,
-//                                         )
-//                                       ],
-//                                     )
-//                                   ],
-//                                 ),
-//                               ),
-//                             ],
-//                           ),
-//                         ),
-//                       );
-//                     },
-//                   ))
-//               // Custom Table with Borders
-//             ],
-//           ),
-//         ),
-//       ),
-//     );
-//   }
-// }

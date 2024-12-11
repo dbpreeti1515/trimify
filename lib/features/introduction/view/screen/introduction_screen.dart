@@ -82,8 +82,7 @@ class _IntroductionScreenState extends State<IntroductionScreen> {
                 );
               }
               // ----  If No Data Found
-              else if (controller.introduction.html == null ||
-                  controller.introduction.illustrators == null) {
+              else if (controller.introduction.html == null) {
                 return WarningDisplay(boxHeight: height * 0.7);
               }
               // ----  If Data Found
@@ -91,23 +90,13 @@ class _IntroductionScreenState extends State<IntroductionScreen> {
                 return Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    if ((controller.introduction.illustrators?.length ?? 0) > 1)
-                      AppCacheImage(
-                        image:
-                            controller.introduction.illustrators?.first ?? "",
-                        isNetworkImage: true,
-                        width: width,
-                        height: height * 0.25,
-                        fit: BoxFit.contain,
-                      )
-                    else
-                      Align(
-                        alignment: Alignment.center,
-                        child: SvgPicture.asset(
-                          AppSvg.exercise_01,
-                          width: width * 0.8,
-                        ),
+                    Align(
+                      alignment: Alignment.center,
+                      child: SvgPicture.asset(
+                        AppSvg.introImage01,
+                        width: width * 0.6,
                       ),
+                    ),
                     if (controller.introduction.html != null &&
                         controller.introduction.html!.isNotEmpty)
                       // -- HTML Data render here
@@ -134,20 +123,20 @@ class _IntroductionScreenState extends State<IntroductionScreen> {
                           color: Colors.red,
                         )),
                       ),
-                    if (controller.introduction.html!.isNotEmpty &&
-                        controller.introduction.illustrators!.length > 1)
-                      AppCacheImage(
-                        image: controller.introduction.illustrators!.last,
-                        isNetworkImage: true,
-                        width: width,
-                        height: height * 0.25,
-                        fit: BoxFit.contain,
-                      )
-                    else
-                      SvgPicture.asset(
-                        AppSvg.exercise_02,
-                        fit: BoxFit.cover,
-                      ),
+                    // if (controller.introduction.html!.isNotEmpty &&
+                    //     controller.introduction.illustrators!.length > 1)
+                    //   AppCacheImage(
+                    //     image: controller.introduction.illustrators!.last,
+                    //     isNetworkImage: true,
+                    //     width: width,
+                    //     height: height * 0.25,
+                    //     fit: BoxFit.contain,
+                    //   )
+                    // else
+                    //   SvgPicture.asset(
+                    //     AppSvg.exercise_02,
+                    //     fit: BoxFit.cover,
+                    //   ),
                   ],
                 );
               }

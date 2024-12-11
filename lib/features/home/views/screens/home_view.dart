@@ -25,13 +25,12 @@ class HomeView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final HomeController controller = Get.put(HomeController());
-    controller.fetchBlogsCategoryList();
-    controller.fetchSessionData();
+
     final size = MediaQuery.of(context).size;
     final height = size.height;
     final width = size.width;
     final spacer = SizedBox(height: height * 0.03);
-    controller.fetchBlogsCategoryList();
+
     return Scaffold(
       appBar: PreferredSize(
         preferredSize: Size.fromHeight(AppSizer.appBarHeight),
@@ -60,7 +59,7 @@ class HomeView extends StatelessWidget {
             spacer,
             // _buildCalmCornerCard(width, height, context),
             // spacer,
-            _buildDiscoverMoreCard(width, height, controller),
+            _buildDiscoverMoreCard(width, height, controller, context),
             spacer,
           ],
         ),
@@ -102,7 +101,10 @@ class HomeView extends StatelessWidget {
   }
 
   Widget _buildExerciseRoutineCard(
-      double width, double height, HomeController controller) {
+    double width,
+    double height,
+    HomeController controller,
+  ) {
     return CustomContainer(
       child: Padding(
         padding: EdgeInsets.symmetric(
@@ -177,35 +179,38 @@ class HomeView extends StatelessWidget {
                     if (shouldShowViewMoreButton(index)) {
                       return ActionListTile(
                         title: '+ $remainingItemCount More Activities',
-                        onTap: () => controller.isExpanded.value = true,
+                        onTap: () =>
+                            context.push(AppRoutes.VIEW_MORE_FITZONE_SCREEN),
+                        //    onTap: () => controller.isExpanded.value = true,
                         iconSize: width * 0.035,
                       );
                     }
-                    // Display the "Show Less" button
-                    if (shouldShowShowLessButton(index)) {
-                      return ActionListTile(
-                        title: 'Show less',
-                        onTap: () => controller.isExpanded.value = false,
-                        iconSize: width * 0.035,
-                      );
-                    }
+                    // // Display the "Show Less" button
+                    // if (shouldShowShowLessButton(index)) {
+                    //   return ActionListTile(
+                    //     title: 'Show less',
+                    //     onTap: () => controller.isExpanded.value = false,
+                    //     iconSize: width * 0.035,
+                    //   );
+                    // }
                     // Display the workout session item
                     final session = workoutSessions[index];
                     return Column(
                       children: [
                         CustomListTile(
-                          iconPath: session.image ??
-                              'https://pragya.dbtechserver.online/desaconsulting/public/error.svg',
-                          // Fallback icon path
-                          title: session.title ?? 'Untitled Session',
-                          // Fallback text
-                          subtitle: session.description ??
-                              'No description available.',
-                          onTap: () => context.push(
-                            AppRoutes.fitnessSessionScreen,
-                            extra: session.id.toString(),
-                          ),
-                        ),
+                            iconPath: session.image ??
+                                'https://pragya.dbtechserver.online/desaconsulting/public/error.svg',
+                            // Fallback icon path
+                            title: session.title ?? 'Untitled Session',
+                            // Fallback text
+                            subtitle: session.description ??
+                                'No description available.',
+                            onTap: () {
+                              context.push(
+                                AppRoutes.fitnessSessionScreen,
+                                extra: session.id.toString(),
+                              );
+                            }),
                         if (index + 1 != workoutSessions.length) const Divider()
                       ],
                     );
@@ -278,7 +283,8 @@ class HomeView extends StatelessWidget {
     );
   }
 
-  Widget _buildDiscoverMoreCard(double width, double height, var controller) {
+  Widget _buildDiscoverMoreCard(
+      double width, double height, var controller, BuildContext context) {
     return CustomContainer(
       child: Padding(
         padding: EdgeInsets.symmetric(
@@ -303,7 +309,7 @@ class HomeView extends StatelessWidget {
               fontSize: AppSizer.fontSize13,
             ),
             SizedBox(height: height * 0.03),
-            _buildGridInfoCards(width, height, controller),
+            _buildGridInfoCards(width, height, controller, context),
           ],
         ),
       ),
@@ -337,8 +343,8 @@ class HomeView extends StatelessWidget {
     );
   }
 
-  Widget _buildGridInfoCards(
-      double width, double height, HomeController controller) {
+  Widget _buildGridInfoCards(double width, double height,
+      HomeController controller, BuildContext context) {
     return Obx(
       () {
         if (controller.isLoading.value) {
@@ -428,8 +434,7 @@ class HomeView extends StatelessWidget {
               if (categoryList.length > 4)
                 TextButton(
                   onPressed: () {
-                    controller.viewLessForGridView.value =
-                        !controller.viewLessForGridView.value;
+                    context.push(AppRoutes.VIEW_DISCOVER_MORE_SCREEN);
                   },
                   child: MyManropeText(
                     text: controller.viewLessForGridView.value

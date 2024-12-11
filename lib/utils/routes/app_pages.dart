@@ -1,3 +1,5 @@
+import 'package:desa/features/home/views/screens/home_discover_view_more.dart';
+import 'package:desa/features/home/views/screens/home_fitness_section_view_more.dart';
 import 'package:desa/features/home/views/screens/single_blog_by_id_screen.dart';
 import 'package:desa/features/profile/view/about_app.dart';
 import 'package:desa/features/progress/controllers/my_nutrition_diary_controller.dart';
@@ -126,6 +128,14 @@ class AppGoRouter {
                 id: id), // Pass the id to DiscoverMoreScreen
           );
         },
+      ),
+      _createRoute(
+        AppRoutes.VIEW_DISCOVER_MORE_SCREEN,
+        const HomeDiscoverViewMore(),
+      ),
+      _createRoute(
+        AppRoutes.VIEW_MORE_FITZONE_SCREEN,
+        const HomeFitnessSectionMore(),
       ),
 
       GoRoute(

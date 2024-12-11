@@ -99,7 +99,9 @@ class NetworkApiServices {
       case HttpMethod.put:
         request = http.Request('PUT', url);
         if (body != null) {
-          request.body = json.encode(body);
+          request.bodyFields = body;
+
+          // request.body = json.encode(body);
         }
         break;
       case HttpMethod.delete:

@@ -331,7 +331,7 @@ class MyNutritionDiaryScreen extends StatelessWidget {
       ),
       builder: (BuildContext context) {
         return AddMealBottomSheet(
-          mealTypes: const ['Breakfast', 'Lunch', 'Dinner', 'Snack'],
+          mealTypes: const ['Breakfast', 'Lunch', 'Dinner', 'Snacks'],
           quantities: const ['50 g', '100 g', '150 g', '250 g'],
           initialServings: 1,
           onMealTypeSelected: (selectedMeal) {

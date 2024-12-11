@@ -1,6 +1,7 @@
 import 'package:desa/features/progress/controllers/my_nutrition_diary_controller.dart';
 import 'package:desa/features/progress/view/widgets/consumed_meal_card_widget.dart';
 import 'package:desa/utils/components/appbar/transparent_appBar.dart';
+import 'package:desa/utils/components/customeBottomSheet/custome_bottom_sheet.dart';
 import 'package:desa/utils/components/snackbar/app_snackbar.dart';
 import 'package:desa/utils/components/text/app_text.dart';
 import 'package:desa/utils/constants/app_colors.dart';
@@ -10,6 +11,7 @@ import 'package:desa/utils/constants/enum.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:shimmer/shimmer.dart';
 import '../../../../utils/components/error_display/erroe_dispaly.dart';
 class ViewMoreScreen extends StatelessWidget {
@@ -90,8 +92,25 @@ class ViewMoreScreen extends StatelessWidget {
                       //   // Handle any other onChange logic if needed
                       // },
                       onTap: () {
+                        print(meal.quantity);
+                        controller.selectedMealType.value = meal.mealType ?? '';
+                        controller.selectedQuantity.value = meal.quantity ?? '';
+                        controller.numberOfServing.value =
+                            int.parse(meal.servings!);
+                        print(controller.selectedQuantity.value);
+                        print(controller.selectedMealType.value);
+                        print(controller.numberOfServing.value);
+                        showAddMealBottomSheet(
+                            context,
+                            controller,
+                            meal.id.toString(),
+                            meal.mealType!,
+                            meal.quantity!,
+                            int.parse(meal.servings!));
                         // controller.deleteConsumedMealData(
                         //     meal.id.toString(), index);
+                        // context.push(AppRoutes.FOOD_RECIPES_DETAIL_SCREEN,
+                        //     extra: {'id': meal.id.toString()});
                       },
                     ),
                   );
@@ -101,6 +120,54 @@ class ViewMoreScreen extends StatelessWidget {
           }
         }),
       ),
+    );
+  }
+
+  void showAddMealBottomSheet(
+      BuildContext contextt,
+      MyNutritionDiaryController controller,
+      String mealId,
+      String getMealType,
+      String getMealQuantity,
+      int getNumberServing) {
+    showModalBottomSheet(
+      context: contextt,
+      backgroundColor: Colors.white,
+      shape: RoundedRectangleBorder(
+        borderRadius:
+        BorderRadius.vertical(top: Radius.circular(AppSizer.width * 0.05)),
+      ),
+      builder: (BuildContext context) {
+        return AddMealBottomSheet(
+          mealTypes: const ['Breakfast', 'Lunch', 'Dinner', 'Snacks'],
+          quantities: const ['50 g', '100 g', '150 g', '250 g'],
+          initialServings: 1,
+          selectedMealType: getMealType,
+          selectedQuantity: getMealQuantity,
+          selectedServings: getNumberServing,
+          onMealTypeSelected: (selectedMeal) {
+            controller.selectedMealType.value = selectedMeal;
+          },
+          onQuantitySelected: (selectedQuantity) {
+            controller.selectedQuantity.value = selectedQuantity;
+          },
+          onServingsChanged: (newServings) {
+            controller.numberOfServing.value = newServings;
+          },
+          onTap: () {
+            // Handle any other onChange logic if needed
+
+            // controller.addMeal(mealId, contextt);
+
+            controller.editMeal(mealId, contextt);
+
+            print(controller.selectedQuantity.value);
+            print(controller.numberOfServing.value);
+            print(controller.selectedMealType.value);
+            context.pop();
+          },
+        );
+      },
     );
   }
 

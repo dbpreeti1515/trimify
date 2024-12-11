@@ -18,7 +18,6 @@ class MyNutritionDiaryController extends GetxController
   RxString selectedQuantity = ''.obs;
   RxInt numberOfServing = 1.obs;
 
-
   late AnimationController animationController;
   late Animation<double> fadeAnimation;
   late Animation<double> positionAnimation;
@@ -97,6 +96,7 @@ class MyNutritionDiaryController extends GetxController
     // print(quantity);
     print(mealId);
     print("((((((((((((((object))))))))))))))");
+    print(selectedMealType.value);
     MapSS body = {
       "meal_id": mealId,
       "quantity": selectedQuantity.value.trim(),
@@ -120,8 +120,64 @@ class MyNutritionDiaryController extends GetxController
           AppSnackBar.showSnackbar(
               type: SnackbarType.success, title: message, context: context);
 
-          fetchDietSummaryData();
-          fetchConsumedMealData();
+        await  fetchDietSummaryData();
+       await   fetchConsumedMealData();
+        }
+        else if (status == 'warning') {
+          AppSnackBar.showSnackbar(
+              type: SnackbarType.warning, title: message, context: context);
+        }
+      }
+    } catch (e) {
+      errorMessageForAddMeal.value = '${e.toString()}  Please try again later.';
+      print(e);
+      print(e.toString());
+      print("_____________________________________");
+      AppSnackBar.showSnackbar(
+          type: SnackbarType.error,
+          title: errorMessageForAddMeal.value,
+          context: context);
+    }
+  }
+
+  Future<void> editMeal(String mealId, BuildContext context) async {
+    selectedQuantity.value = selectedQuantity.replaceAll(RegExp(r'\s|g'), '');
+
+    errorMessageForAddMeal.value = ''; // Reset error message
+    // print(quantity);
+    print(mealId);
+    print("((((((((((((((object))))))))))))))");
+
+    // MapSS body = {
+    //   "quantity": "100",
+    //   "meal_type": "Breakfast", //"Breakfast","Lunch","Snacks","Dinner"
+    //   "servings" : "2"
+    // };
+    MapSS body = {
+      "quantity": selectedQuantity.value.trim(),
+      "meal_type": selectedMealType.value.trim(),
+      "servings": numberOfServing.value.toString()
+    };
+
+    print(body);
+    // MapSS body = {"meal_id": mealId, "quantity": quantity.trim()};
+    try {
+      final ResponseType response =
+          await NutritionDiaryRepository().editMeal(body, mealId);
+
+      if (response.isNotEmpty) {
+        String status = response['status']; // Check for the status
+        String message = response['message']; // Get the message
+
+        if (status == 'error') {
+          AppSnackBar.showSnackbar(
+              type: SnackbarType.error, title: message, context: context);
+        } else if (status == 'success') {
+          AppSnackBar.showSnackbar(
+              type: SnackbarType.success, title: message, context: context);
+          await fetchConsumedMealData();
+
+          await fetchDietSummaryData();
         }
       }
     } catch (e) {
@@ -184,6 +240,8 @@ class MyNutritionDiaryController extends GetxController
         if (dietSummaryData.value!.status == 'success' &&
             dietSummaryData.value!.data != null) {
           final data = dietSummaryData.value!.data;
+          print("^^^^^^^^^^^^^^^^^^^^^^^^^^");
+          print(data?.calories!.percentage);
           dietSummaries.value = [
             DietSummary(
               title: 'Calories',

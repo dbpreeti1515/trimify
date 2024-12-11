@@ -178,17 +178,29 @@ class MyNutritionDietSummarySection extends StatelessWidget {
       ],
     );
   }
-
-  int _parsePercentage(String percentage) {
+  double _parsePercentage(String percentage) {
     try {
-      // Remove '%' symbol and parse as a double, then convert to int
-      return double.parse(percentage.replaceAll('%', '')).round();
+      // Remove '%' symbol and parse as a double
+      return double.parse(percentage.replaceAll('%', '').trim());
     } catch (e) {
-      // Return 0 if parsing fails
+      // Return 0.0 if parsing fails
       print('Error parsing percentage: $e');
-      return 0;
+      return 0.0;
     }
   }
+
+  // double _parsePercentage(String percentage) {
+  //   try {
+  //     // Remove '%' symbol and parse as a double, then convert to int
+  //     return double.parse(percentage.replaceAll('%', '')).round();
+  //   } catch (e) {
+  //     // Return 0 if parsing fails
+  //     print('Error parsing percentage: $e');
+  //     return 0;
+  //   }
+  // }
+
+
 
   // Shimmer effect for loading state
   Widget _buildShimmerList(double height) {
@@ -203,7 +215,7 @@ class MyNutritionDietSummarySection extends StatelessWidget {
             baseColor: Colors.grey[300]!,
             highlightColor: Colors.grey[100]!,
             child: Container(
-              height: height * 0.1,
+              height: height * 0.155,
               decoration: BoxDecoration(
                 color: Colors.grey[300],
                 borderRadius: BorderRadius.circular(10),

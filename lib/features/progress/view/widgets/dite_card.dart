@@ -6,7 +6,7 @@ import 'package:flutter/material.dart';
 class DietCard extends StatelessWidget {
   final String heading;
   final String heading2;
-  final int value;
+  final double value;
   final String value2;
   final Color color;
 
@@ -56,12 +56,22 @@ class DietCard extends StatelessWidget {
                 child: Align(
                   alignment: Alignment.centerRight,
                   child: MyManropeText(
-                    text: "${value.toString()}%",
+                    text: value >= 100.0
+                        ? "100 %"
+                        : "${value.toStringAsFixed(1)} %",
                     color: AppColor.primaryColor1,
-                    fontWeight: FontWeight.w900,
                     fontSize: AppSizer.fontSize14,
+                    fontWeight: FontWeight.w900,
                     maxLines: 1,
                   ),
+
+                  // child: MyManropeText(
+                  //   text: "${value.toString()}%",
+                  //   color: AppColor.primaryColor1,
+                  //   fontWeight: FontWeight.w900,
+                  //   fontSize: AppSizer.fontSize14,
+                  //   maxLines: 1,
+                  // ),
                 ),
               ),
             ],

@@ -40,6 +40,7 @@ class InfoCard extends StatelessWidget {
               iconPath: iconPath,
               backgroundColor: AppColor.cardBackGroundBlueColor,
             ),
+
             SizedBox(height: height * 0.01),
             SizedBox(
               width: width * 0.3,

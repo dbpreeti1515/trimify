@@ -13,8 +13,8 @@ class FoodRecipesDetailController extends GetxController {
   var isLoading = false.obs;
   var errorMessage = ''.obs;
 
-  RxList<String> mealType = ['BrackFast', "Lunch", "Snacks", "Dinner"].obs;
-  RxList<String> quantity = ['50 g', "100 g", "150 g", "250 g"].obs;
+  // RxList<String> mealType = ['BrackFast', "Lunch", "Snacks", "Dinner"].obs;
+  // RxList<String> quantity = ['50 g', "100 g", "150 g", "250 g"].obs;
   RxString selectedMealType = ''.obs;
   RxString selectedQuantity = ''.obs;
   RxInt numberOfServing = 1.obs;
@@ -53,13 +53,25 @@ class FoodRecipesDetailController extends GetxController {
   RxString selectedMeal = ''.obs;
   RxString selectedMeal2 = ''.obs;
 
-  Future<void> addMeal(
-      String quantity, String mealId, BuildContext context) async {
+  Future<void> addMeal(String mealId, BuildContext context) async {
+    selectedQuantity.value = selectedQuantity.replaceAll(RegExp(r'\s|g'), '');
+
     errorMessageForAddMeal.value = ''; // Reset error message
-    MapSS body = {"meal_id": mealId, "quantity": quantity};
+    // print(quantity);
+    print(mealId);
+    print("((((((((((((((object))))))))))))))");
+    print(selectedMealType.value);
+    MapSS body = {
+      "meal_id": mealId,
+      "quantity": selectedQuantity.value.trim(),
+      "meal_type": selectedMealType.value.trim(),
+      "servings": numberOfServing.value.toString()
+    };
+
+    // MapSS body = {"meal_id": mealId, "quantity": quantity.trim()};
     try {
       final ResponseType response =
-          await NutritionDiaryRepository().addMeal(body);
+      await NutritionDiaryRepository().addMeal(body);
 
       if (response.isNotEmpty) {
         String status = response['status']; // Check for the status
@@ -71,14 +83,24 @@ class FoodRecipesDetailController extends GetxController {
         } else if (status == 'success') {
           AppSnackBar.showSnackbar(
               type: SnackbarType.success, title: message, context: context);
+
+
+        }
+        else if (status == 'warning') {
+          AppSnackBar.showSnackbar(
+              type: SnackbarType.warning, title: message, context: context);
         }
       }
     } catch (e) {
       errorMessageForAddMeal.value = '${e.toString()}  Please try again later.';
+      print(e);
+      print(e.toString());
+      print("_____________________________________");
       AppSnackBar.showSnackbar(
           type: SnackbarType.error,
           title: errorMessageForAddMeal.value,
           context: context);
     }
   }
+
 }

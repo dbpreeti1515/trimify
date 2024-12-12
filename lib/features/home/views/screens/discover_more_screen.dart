@@ -122,7 +122,12 @@ class DiscoverMoreScreen extends StatelessWidget {
                 final blogs =
                     controller.blogCategoryListByID.value?.data?.blogs ?? [];
                 if (blogs.isEmpty) {
-                  return const WarningDisplay();
+                  return const WarningDisplay(
+                    iconPath: 'assets/homePageIcons/no blog.svg',
+                    warningMessage: 'No Blog Found !',
+                    subWarningMessage: 'Stay tuned for upcoming blogs and articles.',
+                  );
+
                 }
 
                 return ListView.builder(

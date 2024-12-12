@@ -60,9 +60,12 @@ class FoodDetailScreen extends StatelessWidget {
             } else if (controller.foodDetailDataList.value?.data == null ||
                 controller.foodDetailDataList.value!.data!.chart!.isEmpty) {
               // Handle no data case
-              return WarningDisplay(
-                boxHeight: AppSizer.height * 0.8,
-                warningMessage: "No food details available.",
+              return  WarningDisplay(
+                boxHeight: AppSizer.height * 0.7,
+                iconPath: 'assets/nutritionIcons/noMealSvg.svg',
+                warningMessage: "No Meals Planned Yet!",
+                subWarningMessage:
+                'Start by adding your meals for the day to stay on track with your nutrition goals.',
               );
             } else {
               // Show the actual content once data is available

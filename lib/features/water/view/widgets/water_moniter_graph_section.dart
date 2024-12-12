@@ -103,7 +103,11 @@ class WaterMoniterGraphSection extends StatelessWidget {
                   controller.waterIntake.chartConfig!.data!.isEmpty) ...[
                 WarningDisplay(
                   boxHeight: height * 0.3,
-                )
+                  iconPath: 'assets/progress/svgs/noWaterYet.svg',
+                  warningMessage: 'No Water Data Yet!',
+                  subWarningMessage:
+                  'Track your daily water intake to maintain hydration.',
+                ),
               ]
               // -- Content
               else ...[

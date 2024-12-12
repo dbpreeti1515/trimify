@@ -135,8 +135,12 @@ class MyNutritionDietSummarySection extends StatelessWidget {
           } else if (controller.dietSummaryData.value?.data == null) {
             // Show "No Data" message when the data is null
             return WarningDisplay(
-                boxHeight: height * 0.4,
-                warningMessage: 'No data available for the selected date.');
+              boxHeight: height * 0.4,
+              iconPath: 'assets/nutritionIcons/dietPlanSvg.svg',
+              warningMessage: 'No Diet Summary Yet!',
+              subWarningMessage:
+                  'Create your nutrition plan to achieve your health goals.',
+            );
           } else {
             // Show actual diet summary data
             final dietData = controller.dietSummaryData.value!.data!;
@@ -178,6 +182,7 @@ class MyNutritionDietSummarySection extends StatelessWidget {
       ],
     );
   }
+
   double _parsePercentage(String percentage) {
     try {
       // Remove '%' symbol and parse as a double
@@ -199,8 +204,6 @@ class MyNutritionDietSummarySection extends StatelessWidget {
   //     return 0;
   //   }
   // }
-
-
 
   // Shimmer effect for loading state
   Widget _buildShimmerList(double height) {

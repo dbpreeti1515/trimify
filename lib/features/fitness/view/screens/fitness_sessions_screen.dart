@@ -1,5 +1,3 @@
-import 'package:desa/features/fitness/controllers/fitness_categories_controller.dart';
-import 'package:desa/features/fitness/controllers/fitness_session_controller.dart';
 import 'package:desa/features/fitness/controllers/fitness_sessions_controller.dart';
 import 'package:desa/utils/components/background/custom_background_widget.dart';
 import 'package:desa/utils/components/error_display/erroe_dispaly.dart';
@@ -17,6 +15,7 @@ import 'package:go_router/go_router.dart';
 
 class FitnessSessionsScreen extends StatefulWidget {
   final String id;
+
   const FitnessSessionsScreen({super.key, required this.id});
 
   @override
@@ -59,7 +58,13 @@ class _FitnessSessionsScreenState extends State<FitnessSessionsScreen> {
           // If No Data
           else if (controller.sessions.sessions == null ||
               controller.sessions.sessions!.isEmpty) {
-            return WarningDisplay(boxHeight: height * 0.7);
+            return WarningDisplay(
+              boxHeight: height * 0.75,
+              iconPath: 'assets/fitness/noFitness.svg',
+              warningMessage: 'Find Your Balance',
+              subWarningMessage:
+                  'No active sessions yet. Join a fitness or mindfulness program to begin your journey.',
+            );
           }
           // If Data
           else {

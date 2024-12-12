@@ -62,12 +62,18 @@ class HomeView extends StatelessWidget {
                       spacer,
                       const HomeWaterSection(),
                       spacer,
-                      _buildExerciseRoutineCard(width, height, controller),
-                      spacer,
+                      controller.showSessionCard.value
+                          ? _buildExerciseRoutineCard(width, height, controller)
+                          : const SizedBox(),
+                      controller.showSessionCard.value
+                          ? spacer
+                          : const SizedBox(),
                       // _buildCalmCornerCard(width, height, context),
                       // spacer,
-                      _buildDiscoverMoreCard(
-                          width, height, controller, context),
+                      controller.showBlogsCard.value
+                          ? _buildDiscoverMoreCard(
+                              width, height, controller, context)
+                          : const SizedBox(),
                       spacer,
                     ],
                   ),
@@ -125,19 +131,24 @@ class HomeView extends StatelessWidget {
             return _buildShimmerList(width, height);
           } else if (controller.errorMessageSession.value.isNotEmpty) {
             // Show error message if there's an error
-            return ErrorDisplay(
-              errorMessage: controller.errorMessageSession.value,
-              onTap: () => controller.fetchSessionData(),
-              boxHeight: height * 0.43,
-// Retry on tap
-            );
+            WidgetsBinding.instance.addPostFrameCallback((_) {
+              controller.showSessionCard.value = false;
+            });
+            return const SizedBox();
+//             return ErrorDisplay(
+//               errorMessage: controller.errorMessageSession.value,
+//               onTap: () => controller.fetchSessionData(),
+//               boxHeight: height * 0.43,
+// // Retry on tap
+//             );
           } else if (controller.sessionData.value?.data?.sessions == null ||
               controller.sessionData.value?.data?.sessions?.isEmpty == true) {
             // No data available
-            return WarningDisplay(
-              warningMessage: "No sessions available.",
-              boxHeight: height * 0.43,
-            );
+            // return SizedBox();
+            WidgetsBinding.instance.addPostFrameCallback((_) {
+              controller.showSessionCard.value = false;
+            });
+            return const SizedBox();
           } else {
             // Data rendering state
             final workoutSessions =
@@ -385,17 +396,21 @@ class HomeView extends StatelessWidget {
           );
         } else if (controller.errorMessage.isNotEmpty) {
           // Show error message if there's an error
-          return ErrorDisplay(
-            onTap: controller.fetchBlogsCategoryList,
-            errorMessage: controller.errorMessage.value,
-            boxHeight: height * 0.25,
-          );
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            controller.showBlogsCard.value = false;
+          });
+          return const SizedBox();
+          // return ErrorDisplay(
+          //   onTap: controller.fetchBlogsCategoryList,
+          //   errorMessage: controller.errorMessage.value,
+          //   boxHeight: height * 0.25,
+          // );
         } else if (controller.blogCategoryList.value?.data == null ||
             controller.blogCategoryList.value!.data!.isEmpty) {
-          // Show "No Data" message when the list is empty
-          return WarningDisplay(
-            boxHeight: height * 0.2,
-          );
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            controller.showBlogsCard.value = false;
+          });
+          return const SizedBox();
         } else {
           // Show actual grid when data is loaded
           List categoryList = controller.blogCategoryList.value!.data!;

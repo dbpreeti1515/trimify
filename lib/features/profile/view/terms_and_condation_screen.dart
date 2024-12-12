@@ -1,5 +1,6 @@
 import 'package:desa/features/profile/controllers/get_pages_controller.dart';
 import 'package:desa/utils/components/error_display/erroe_dispaly.dart';
+import 'package:desa/utils/components/warning_dispaly.dart';
 import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
 import 'package:desa/utils/loaders/loader/animated_loader.dart';
@@ -68,10 +69,7 @@ class TermsAndConditionScreen extends StatelessWidget {
           }
 
           // Default fallback if pagesData is null
-          return ErrorDisplay(
-            onTap: controller.fetchPages,
-            errorMessage: "No Data Found",
-          );
+          return WarningDisplay();
         }));
   }
 }

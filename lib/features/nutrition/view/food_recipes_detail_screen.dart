@@ -1,5 +1,4 @@
 import 'package:desa/features/nutrition/controller/food_recieps_detail_controller.dart';
-import 'package:desa/features/progress/controllers/my_nutrition_diary_controller.dart';
 import 'package:desa/utils/components/appbar/transparent_appBar.dart';
 import 'package:desa/utils/components/buttons/customeElevatedButton.dart';
 import 'package:desa/utils/components/customeBottomSheet/custome_bottom_sheet.dart';
@@ -26,7 +25,6 @@ class FoodRecipesDetailScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     FoodRecipesDetailController controller =
         Get.put(FoodRecipesDetailController());
-
 
     controller.fetchFoodRecipesFood(id);
     var width = MediaQuery.sizeOf(context).width;
@@ -58,7 +56,13 @@ class FoodRecipesDetailScreen extends StatelessWidget {
               }
               var foodData = controller.foodRecipesFoodData.value?.data;
               if (foodData == null) {
-                return const WarningDisplay();
+                return WarningDisplay(
+                  boxHeight: AppSizer.height * 0.7,
+                  iconPath: 'assets/nutritionIcons/dietPlanSvg.svg',
+                  warningMessage: "No Diet Plan Yet",
+                  subWarningMessage:
+                      'Create your nutrition plan to achieve your health goals.',
+                );
               }
 
               final gridData = [

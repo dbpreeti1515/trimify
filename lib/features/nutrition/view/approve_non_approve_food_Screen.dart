@@ -47,8 +47,12 @@ class ApproveNonApproveFoodScreen extends StatelessWidget {
                 null ||
             controller.approveNonApproveFoodDataList.value!.data!.isEmpty) {
           // No data state
-          return const WarningDisplay(
-            warningMessage: "No approved foods available.",
+          return   WarningDisplay(
+            boxHeight: AppSizer.height * 0.7,
+            iconPath: 'assets/nutritionIcons/noMealSvg.svg',
+            warningMessage: "No Meals Planned Yet!",
+            subWarningMessage:
+            'Start by adding your meals for the day to stay on track with your nutrition goals.',
           );
         } else {
           // Data rendering state

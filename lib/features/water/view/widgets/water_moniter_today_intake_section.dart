@@ -1,4 +1,5 @@
 import 'package:desa/features/water/controllers/water_intake_controller.dart';
+import 'package:desa/utils/components/container/customeContiner.dart';
 import 'package:desa/utils/components/error_display/erroe_dispaly.dart';
 import 'package:desa/utils/components/text/app_text.dart';
 import 'package:desa/utils/constants/app_colors.dart';
@@ -73,12 +74,9 @@ class WaterMoniterTodayIntakeSection extends StatelessWidget {
                     horizontal: width * 0.16,
                   ),
                   decoration: BoxDecoration(
-                    border: Border.all(
-                        color: const Color.fromARGB(255, 228, 98, 111),
-                        width: 1.6),
-                    borderRadius: BorderRadius.circular(8),
-                    color: const Color(0xFFFFDFE2),
-                  ),
+                      borderRadius: BorderRadius.circular(width * 0.02),
+                      border: Border.all(
+                          color: AppColor.greyTextColor.withOpacity(0.2))),
                   child: Column(
                     children: [
                       SvgPicture.asset(

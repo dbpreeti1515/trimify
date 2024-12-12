@@ -64,9 +64,9 @@ class NutritionController extends GetxController
 
       final ResponseType response = await NutritionRepository().getNutritionAllPrograms();
       if (response.isNotEmpty) {
-        nutritionAllProgramData.value = NutritionAllProgramModel.fromJson(response);
+        nutritionAllProgramData.value =
+            NutritionAllProgramModel.fromJson(response);
       }
-
       isLoading.value = false;
     } catch (e) {
       isLoading.value = false;

@@ -3,12 +3,10 @@ import 'package:desa/features/profile/models/get_pages_model.dart';
 import 'package:desa/features/profile/repository/profile_repository.dart';
 import 'package:get/get.dart';
 
-class GetPagesController extends GetxController{
-
+class GetPagesController extends GetxController {
   var pagesData = Rx<GetPagesModel?>(null);
   var isLoading = false.obs;
   var errorMessage = ''.obs;
-
 
   Future<void> fetchPages() async {
     pagesData.value = null; // Reset FAQ data
@@ -22,8 +20,6 @@ class GetPagesController extends GetxController{
         pagesData.value = GetPagesModel.fromJson(response);
       }
 
-
-
       isLoading.value = false;
     } catch (e) {
       isLoading.value = false;
@@ -31,8 +27,6 @@ class GetPagesController extends GetxController{
       print('Error fetching FAQs: $e');
     }
   }
-
-
 
   @override
   void onInit() {

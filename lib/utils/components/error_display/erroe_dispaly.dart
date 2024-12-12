@@ -29,7 +29,7 @@ class ErrorDisplay extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           SvgPicture.asset(
-            'assets/homePageIcons/error.svg',
+            'assets/homePageIcons/error (1).svg',
             width: width * 0.15,
           ),
           SizedBox(
@@ -62,11 +62,11 @@ class ErrorDisplay extends StatelessWidget {
           SizedBox(
             height: height * 0.04,
             child: CustomeButton(
-              text: "Try Again".toUpperCase(),
+              text: "Retry".toUpperCase(),
               colour: AppColor.primaryColor4,
               textColour: AppColor.primaryColor1,
-              onPressed: onTap, // Pass the onTap callback
-              horizontalPadding: width * 0.035,
+              onPressed: onTap,
+              horizontalPadding: width * 0.05,
               verticalPadding: height * 0.00,
               transparent: true,
               borderRadius: width * 0.012,

@@ -41,6 +41,7 @@ class FoodRecipesDetailController extends GetxController {
         foodRecipesFoodData.value = FoodRecipesDetailModel.fromJson(response);
       }
 
+
       isLoading.value = false;
     } catch (e) {
       isLoading.value = false;

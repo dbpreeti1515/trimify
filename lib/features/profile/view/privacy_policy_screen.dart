@@ -1,6 +1,7 @@
 import 'package:desa/features/profile/controllers/get_pages_controller.dart';
 import 'package:desa/utils/components/error_display/erroe_dispaly.dart';
 import 'package:desa/utils/components/text/app_text.dart';
+import 'package:desa/utils/components/warning_dispaly.dart';
 import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
 import 'package:desa/utils/loaders/loader/animated_loader.dart';
@@ -25,18 +26,15 @@ class PrivacyPolicyScreen extends StatelessWidget {
         title: 'Privacy Policy',
         description:
             'Your privacy is important to us. This policy outlines how we collect, use, and protect your information.',
-        bodyContent:
-
-        Obx(() {
+        bodyContent: Obx(() {
           if (controller.isLoading.value) {
             // Show loading indicator
             return SizedBox(
-              height: height * 0.6,
-              child:   SizedBox(
-                  width: width,
-                  height: height*0.9,
-                  child: const AnimatedLoading())
-            );
+                height: height * 0.6,
+                child: SizedBox(
+                    width: width,
+                    height: height * 0.9,
+                    child: const AnimatedLoading()));
           }
 
           if (controller.errorMessage.isNotEmpty) {
@@ -72,10 +70,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
           }
 
           // Default fallback if pagesData is null
-          return ErrorDisplay(
-            onTap: controller.fetchPages,
-            errorMessage: "No Data Found",
-          );
+          return WarningDisplay();
         }));
   }
 }

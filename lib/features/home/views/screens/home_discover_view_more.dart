@@ -73,7 +73,13 @@ class HomeDiscoverViewMore extends StatelessWidget {
               else if (controller.blogCategoryList.value?.data == null ||
                   controller.blogCategoryList.value!.data!.isEmpty)
                 // Show "No Data" message when the list is empty
-                WarningDisplay(boxHeight: height * 0.65)
+                WarningDisplay(
+                  boxHeight: height * 0.65,
+                  iconPath: 'assets/homePageIcons/no blog.svg',
+                  warningMessage: 'No Blog Found !',
+                  subWarningMessage:
+                      'Stay tuned for upcoming blogs and articles.',
+                )
               else
                 // Show actual grid when data is loaded
                 //     List categoryList = controller.blogCategoryList.value!.data!;

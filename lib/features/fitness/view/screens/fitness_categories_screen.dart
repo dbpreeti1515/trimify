@@ -24,6 +24,7 @@ class FitnessCategoriesScreen extends StatefulWidget {
 
 class _FitnessCategoriesScreenState extends State<FitnessCategoriesScreen> {
   late FitnessCategoriesController controller;
+
   @override
   void initState() {
     controller = Get.put(FitnessCategoriesController());
@@ -90,8 +91,13 @@ class _FitnessCategoriesScreenState extends State<FitnessCategoriesScreen> {
                               boxHeight: height * 0.55,
                             ),
                           ] else if (controller.categories.isEmpty) ...[
-                            WarningDisplay(boxHeight: height * 0.5),
-                            SizedBox(height: height * 0.2),
+                            WarningDisplay(
+                              boxHeight: height * 0.55,
+                              iconPath: 'assets/fitness/noFitness.svg',
+                              warningMessage: 'Find Your Balance',
+                              subWarningMessage:
+                                  'No active sessions yet. Join a fitness or mindfulness program to begin your journey.',
+                            ),
                           ] else
                             ListView.builder(
                               shrinkWrap: true,

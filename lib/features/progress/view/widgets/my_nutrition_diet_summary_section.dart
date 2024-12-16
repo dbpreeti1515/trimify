@@ -130,7 +130,8 @@ class MyNutritionDietSummarySection extends StatelessWidget {
             return ErrorDisplay(
               boxHeight: height * 0.4,
               errorMessage: controller.errorMessageDietSummary.value,
-              onTap: () => controller.fetchDietSummaryData(), // Retry logic
+              onTap: () => controller.fetchDietSummaryData(
+                 ), // Retry logic
             );
           } else if (controller.dietSummaryData.value?.data == null) {
             // Show "No Data" message when the data is null

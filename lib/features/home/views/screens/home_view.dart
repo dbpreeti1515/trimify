@@ -334,7 +334,6 @@ class HomeView extends StatelessWidget {
       ),
     );
   }
-
   Widget _buildSectionHeader(
       String title, String actionText, double width, VoidCallback ontap) {
     return Row(
@@ -361,7 +360,6 @@ class HomeView extends StatelessWidget {
       ],
     );
   }
-
   Widget _buildGridInfoCards(double width, double height,
       HomeController controller, BuildContext context) {
     return Obx(

@@ -224,7 +224,7 @@ class HomeController extends GetxController {
     final wController = HomeWaterController.intance;
     await qController.fetchQuotes();
     isLoadingAnimation.value = false;
-    nController.fetchDietSummaryData();
+    nController.fetchTodayDietSummaryData();
     wController.fetchWaterGoal();
     fetchSessionData();
     fetchBlogsCategoryList();

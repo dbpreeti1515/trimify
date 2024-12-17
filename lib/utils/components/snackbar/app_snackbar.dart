@@ -162,7 +162,10 @@ class AppSnackBar {
       elevation: 6, // Adds slight shadow for a clean UI
     );
     _debouncer.run(() {
-      ScaffoldMessenger.of(context).showSnackBar(snackBar);
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(snackBar);
+      }
+      // ScaffoldMessenger.of(context).showSnackBar(snackBar);
     });
   }
 

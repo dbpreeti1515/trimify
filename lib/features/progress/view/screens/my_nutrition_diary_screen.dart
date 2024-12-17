@@ -203,41 +203,51 @@ class MyNutritionDiaryScreen extends StatelessWidget {
       } else if (controller.searchMealData.value?.data?.isEmpty ?? true) {
         // Display a "no data" message if the list is empty
         return Center(
-          child: SizedBox(
-            height: height * 0.7,
-            width: AppSizer.width,
-            child: Column(
-              mainAxisSize: MainAxisSize.max,
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                SvgPicture.asset(
-                  'assets/homePageIcons/ChatIcon.svg',
-                  width: AppSizer.width * 0.18,
+            child: SizedBox(
+          width: AppSizer.width,
+          height: AppSizer.height * 0.65,
+          child: Column(
+            mainAxisSize: MainAxisSize.max,
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              SvgPicture.asset(
+                'assets/nutritionIcons/searchMealIcon.svg',
+                width: AppSizer.width * 0.12,
+              ),
+              SizedBox(
+                height: AppSizer.height *
+                    0.01, // Increased spacing between the icon and text
+              ),
+              MyManropeText(
+                text: 'No Meals Found!',
+                fontWeight: FontWeight.w800,
+                fontSize:
+                    AppSizer.fontSize18, // Larger font size for the heading
+                color: AppColor
+                    .primaryColor1, // Use a primary color to highlight the message
+              ),
+              SizedBox(
+                height: AppSizer.height *
+                    0.005, // Slightly larger spacing for readability
+              ),
+              SizedBox(
+                width: AppSizer.width * 0.7,
+                // Slightly wider for better layout
+                child: MyManropeText(
+                  text:
+                      'Try searching for a different meal or adjust your filters.',
+                  textAlign: TextAlign.center,
+                  fontSize: AppSizer.fontSize12,
+                  // Slightly larger text for easier reading
+                  fontWeight: FontWeight.w500,
+                  color: AppColor
+                      .greyTextColor, // Subtle text color for the description
                 ),
-                SizedBox(height: AppSizer.height * 0.01),
-                MyManropeText(
-                  text: 'No Meals Available',
-                  fontWeight: FontWeight.w800,
-                  fontSize: AppSizer.fontSize22,
-                  color: AppColor.primaryColor1,
-                ),
-                SizedBox(height: AppSizer.height * 0.005),
-                SizedBox(
-                  width: AppSizer.width * 0.7,
-                  child: MyManropeText(
-                    text:
-                        'Unfortunately, we couldn\'t find any meals matching your search query. Please try again with different keywords.',
-                    textAlign: TextAlign.center,
-                    fontSize: AppSizer.fontSize13,
-                    fontWeight: FontWeight.w500,
-                    color: AppColor.greyTextColor,
-                  ),
-                ),
-              ],
-            ),
+              ),
+            ],
           ),
-        );
+        ));
       } else {
         return ListView.builder(
           shrinkWrap: true,

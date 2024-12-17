@@ -15,7 +15,7 @@ class SingleBlogByIdController extends GetxController{
 
       final ResponseType response = await HomeRepository().getSingleBlogsByID(id);
       if (response.isNotEmpty) {
-        singleBlogByIdData.value = SingleBlogByIDModel.fromJson(response);
+        // singleBlogByIdData.value = SingleBlogByIDModel.fromJson(response);
       }
 
       print(singleBlogByIdData.value);

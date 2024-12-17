@@ -14,13 +14,11 @@ class NutritionProgramController extends GetxController {
     try {
       isLoading.value = true;
 
-
       final ResponseType response =
           await NutritionRepository().getNutritionProgram(id);
       if (response.isNotEmpty && response['data'].isNotEmpty) {
         nutritionProgramData.value = NutritionProgramModel.fromJson(response);
       }
-
       isLoading.value = false;
     } catch (e) {
       isLoading.value = false;

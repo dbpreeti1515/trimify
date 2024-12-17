@@ -1,7 +1,9 @@
 import 'package:desa/features/profile/controllers/get_pages_controller.dart';
 import 'package:desa/utils/components/error_display/erroe_dispaly.dart';
+import 'package:desa/utils/components/warning_dispaly.dart';
 import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
+import 'package:desa/utils/loaders/loader/animated_loader.dart';
 import 'package:desa/utils/resuableScreenStructure/resuable_screen_structure.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_html/flutter_html.dart';
@@ -15,6 +17,7 @@ class TermsAndConditionScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     var height = MediaQuery.sizeOf(context).height;
+    var width = MediaQuery.sizeOf(context).width;
     GetPagesController controller = Get.put(GetPagesController());
     controller.fetchPages();
     return ReusableScreenStructure(
@@ -26,11 +29,10 @@ class TermsAndConditionScreen extends StatelessWidget {
             // Show loading indicator
             return SizedBox(
               height: height * 0.6,
-              child: const Center(
-                child: CircularProgressIndicator(
-                  color: AppColor.primaryColor1,
-                ),
-              ),
+              child: SizedBox(
+                  width: width,
+                  height: height*0.9,
+                  child: const AnimatedLoading())
             );
           }
 
@@ -67,10 +69,7 @@ class TermsAndConditionScreen extends StatelessWidget {
           }
 
           // Default fallback if pagesData is null
-          return ErrorDisplay(
-            onTap: controller.fetchPages,
-            errorMessage: "No Data Found",
-          );
+          return WarningDisplay();
         }));
   }
 }

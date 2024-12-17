@@ -71,7 +71,9 @@ class CircularProgressGauge extends StatelessWidget {
                     child: MyManropeText(
                       text: progress >= 100.0
                           ? "100%"
-                          : "${progress.toStringAsFixed(1)}%",
+                          : progress == 0.0
+                              ? "0%"
+                              : "${progress.toStringAsFixed(1)}%",
                       color: AppColor.primaryColor1,
                       fontSize: AppSizer.fontSize22,
                       maxLines: 1,

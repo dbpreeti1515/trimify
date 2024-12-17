@@ -47,11 +47,12 @@ class WeakDietMealPlanScreen extends StatelessWidget {
           );
         } else if (controller.weakDietMealData.value?.data == null) {
           // Show warning if no data is available
-          return Center(
-            child: WarningDisplay(
-              warningMessage:
-                  "No data available for this week's diet meal plan.",
-            ),
+          return WarningDisplay(
+            boxHeight: AppSizer.height * 0.7,
+            iconPath: 'assets/nutritionIcons/dietPlanSvg.svg',
+            warningMessage: "No Diet Plan Yet",
+            subWarningMessage:
+            'Create your nutrition plan to achieve your health goals.',
           );
         } else {
           // Render actual content

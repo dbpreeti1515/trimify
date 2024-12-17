@@ -24,6 +24,8 @@ dependencies:
   go_router: ^14.2.0
   syncfusion_flutter_gauges:
   flutter_widget_from_html: ^0.15.3
+  url_launcher: ^6.2.6
+
 
   # State Management
   get: ^4.6.6

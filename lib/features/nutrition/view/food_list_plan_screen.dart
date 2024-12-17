@@ -60,8 +60,11 @@ class FoodListPlanScreen extends StatelessWidget {
                 controller.foodListPlanData.value!.data!.meals!.isEmpty) {
               // Show warning if no data is available
               return WarningDisplay(
-                warningMessage: "No food plan data available.",
-                boxHeight: height * 0.75,
+                boxHeight: AppSizer.height * 0.7,
+                iconPath: 'assets/nutritionIcons/dietPlanSvg.svg',
+                warningMessage: "No Diet Plan Yet",
+                subWarningMessage:
+                'Create your nutrition plan to achieve your health goals.',
               );
             } else {
               // Render the actual content
@@ -98,7 +101,10 @@ class FoodListPlanScreen extends StatelessWidget {
                       return ImageTitleSubtitleCard(
                         onTap: () {
                           context.push(AppRoutes.FOOD_RECIPES_DETAIL_SCREEN,
-                              extra: {'id': meal.id.toString()});
+                              extra: {
+                                'id': meal.id.toString(),
+                                'mealType': mealType
+                              });
                         },
                         heading: meal.meal!,
                         subHeading: '${meal.calories!} kcal',

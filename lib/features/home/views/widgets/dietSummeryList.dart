@@ -27,8 +27,7 @@ class DietSummaryList extends StatelessWidget {
   Widget build(BuildContext context) {
     MyNutritionDiaryController controller =
         Get.put(MyNutritionDiaryController());
-    Future.microtask(() => controller
-        .fetchDietSummaryData()); // Ensure data fetch starts immediately
+    Future.microtask(() => controller.fetchTodayDietSummaryData()); // Ensure data fetch starts immediately
     final height = MediaQuery.of(context).size.height;
     final width = MediaQuery.of(context).size.width;
     return Column(
@@ -37,10 +36,10 @@ class DietSummaryList extends StatelessWidget {
           width: width,
           height: height * 0.14,
           child: Obx(() {
-            if (controller.isLoadingDietSummary.value) {
+            if (controller.isLoadingTodayDietSummary.value) {
               // Shimmer effect for loading
               return _buildShimmerEffect(width, height);
-            } else if (controller.errorMessageDietSummary.isNotEmpty) {
+            } else if (controller.errorMessageTodayDietSummary.isNotEmpty) {
               // Error state with retry logic
               return Column(
                 crossAxisAlignment: CrossAxisAlignment.center,
@@ -58,7 +57,7 @@ class DietSummaryList extends StatelessWidget {
                   SizedBox(
                     width: width * 0.6,
                     child: MyManropeText(
-                      text: controller.errorMessageDietSummary.value,
+                      text: controller.errorMessageTodayDietSummary.value,
                       textAlign: TextAlign.center,
                       fontSize: AppSizer.fontSize11,
                       fontWeight: FontWeight.w600,
@@ -77,7 +76,7 @@ class DietSummaryList extends StatelessWidget {
                       colour: AppColor.primaryColor4,
                       textColour: AppColor.primaryColor1,
                       onPressed: () {
-                        controller.fetchDietSummaryData();
+                        controller.fetchTodayDietSummaryData();
                       },
                       // Pass the onTap callback
                       horizontalPadding: width * 0.035,
@@ -132,8 +131,7 @@ class DietSummaryList extends StatelessWidget {
               // );
             } else {
               // Data rendering state
-              print("_____________________");
-              print(controller.dietSummaries[0].progress);
+
               return PageView.builder(
                 controller: _pageController,
                 padEnds: false,
@@ -180,7 +178,7 @@ class DietSummaryList extends StatelessWidget {
           // Ensure itemCount is not NaN or Infinity
           itemCount = itemCount.isFinite ? itemCount : 0;
 
-          return controller.isLoadingDietSummary.value
+          return controller.isLoadingTodayDietSummary.value
               ? SizedBox()
               : SmoothPageIndicator(
                   controller: _pageController,

@@ -13,14 +13,16 @@ import 'package:shimmer/shimmer.dart';
 
 class DietMealPlanAndRecipesScreen extends StatelessWidget {
   final String id;
+
   const DietMealPlanAndRecipesScreen({super.key, required this.id});
+
   @override
   Widget build(BuildContext context) {
     final DietMealPlanController controller = Get.put(DietMealPlanController());
     Future.microtask(() => controller.fetchDietMealPlan(id));
     return ReusableScreenStructure(
       title: "Diet Meal Plan / Recipes",
-      backgroundImage: 'assets/backGroundImages/Approved Foods.png',
+      // backgroundImage: 'assets/backGroundImages/Approved Foods.png',
       bodyContent: Obx(() {
         if (controller.isLoading.value) {
           // Loading state
@@ -34,8 +36,12 @@ class DietMealPlanAndRecipesScreen extends StatelessWidget {
         } else if (controller.dietMealPlanListData.value?.data == null ||
             controller.dietMealPlanListData.value!.data!.isEmpty) {
           // No data state
-          return const WarningDisplay(
-            warningMessage: "No Diet Meal Plan / Recipes available.",
+          return WarningDisplay(
+            boxHeight: AppSizer.height * 0.7,
+            iconPath: 'assets/nutritionIcons/dietPlanSvg.svg',
+            warningMessage: "No Diet Plan Yet",
+            subWarningMessage:
+                'Create your nutrition plan to achieve your health goals.',
           );
         } else {
           // Data rendering state
@@ -88,23 +94,23 @@ class DietMealPlanAndRecipesScreen extends StatelessWidget {
       },
     );
   }
-  // const DietMealPlanAndRecipesScreen({super.key});
-  //
-  // @override
-  // Widget build(BuildContext context) {
-  //   return AboutFoodWidget(
-  //     title: "Diet Meal Plan / Recipes",
-  //     items: List.generate(
-  //       50,
-  //       (index) => ImageTitleCardData(
-  //         heading: "First Weak",
-  //         svg: "assets/nutritionIcons/index_icon.svg",
-  //         number: (index + 1).toString(),
-  //         onTap: () {
-  //           context.push(AppRoutes.WEAK_DIET_MEAL_PLAN_SCREEN);
-  //         },
-  //       ),
-  //     ),
-  //   );
-  // }
+// const DietMealPlanAndRecipesScreen({super.key});
+//
+// @override
+// Widget build(BuildContext context) {
+//   return AboutFoodWidget(
+//     title: "Diet Meal Plan / Recipes",
+//     items: List.generate(
+//       50,
+//       (index) => ImageTitleCardData(
+//         heading: "First Weak",
+//         svg: "assets/nutritionIcons/index_icon.svg",
+//         number: (index + 1).toString(),
+//         onTap: () {
+//           context.push(AppRoutes.WEAK_DIET_MEAL_PLAN_SCREEN);
+//         },
+//       ),
+//     ),
+//   );
+// }
 }

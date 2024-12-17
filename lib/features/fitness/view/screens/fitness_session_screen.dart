@@ -17,6 +17,7 @@ import 'package:get/get.dart';
 
 class FitnessSessionScreen extends StatefulWidget {
   final String id;
+
   const FitnessSessionScreen({super.key, required this.id});
 
   @override
@@ -84,7 +85,17 @@ class _FitnessSessionScreenState extends State<FitnessSessionScreen> {
                 children: [
                   const VideoPlayerBackButton(),
                   SizedBox(height: height * 0.04),
-                  WarningDisplay(boxHeight: height * 0.6)
+                  Padding(
+                    padding:
+                        EdgeInsets.symmetric(horizontal: AppSizer.horizontal15),
+                    child: WarningDisplay(
+                      boxHeight: height * 0.72,
+                      iconPath: 'assets/fitness/noFitness.svg',
+                      warningMessage: 'Find Your Balance',
+                      subWarningMessage:
+                          'No active sessions yet. Join a fitness or mindfulness program to begin your journey.',
+                    ),
+                  ),
                 ],
               );
             }

@@ -16,7 +16,9 @@ class FitnessCategoriesController extends GetxController {
 
   // -- Getters
   List<FitnessCategories> get categories => _categories;
+
   String get errorMessage => _errorMessage.value;
+
   bool get isLoading => _isLoading.value;
 
   // -- Reset Methods

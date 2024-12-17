@@ -13,6 +13,7 @@ import 'package:desa/utils/components/warning_dispaly.dart';
 import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
 import 'package:desa/utils/constants/app_strings.dart';
+import 'package:desa/utils/loaders/loader/animated_loader.dart';
 import 'package:desa/utils/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -37,33 +38,46 @@ class HomeView extends StatelessWidget {
         child: const HomeAppBar(),
       ),
       body: RefreshIndicator(
-        color: AppColor.primaryColor1,
-        onRefresh: () async {
-          await controller.refreshMethod(context);
-        },
-        child: ListView(
-          padding: EdgeInsets.symmetric(
-            vertical: height * 0.02,
-            horizontal: AppSizer.horizontal15,
-          ),
-          physics: const BouncingScrollPhysics(),
-          children: [
-            const HomeQuotesSection(),
-            // _buildMotivationCard(width, height),
-            spacer,
-            _buildDietSummaryCard(width, height, context),
-            spacer,
-            const HomeWaterSection(),
-            spacer,
-            _buildExerciseRoutineCard(width, height, controller),
-            spacer,
-            // _buildCalmCornerCard(width, height, context),
-            // spacer,
-            _buildDiscoverMoreCard(width, height, controller, context),
-            spacer,
-          ],
-        ),
-      ),
+          color: AppColor.primaryColor1,
+          onRefresh: () async {
+            await controller.refreshMethod(context);
+          },
+          child: Obx(
+            () => controller.isLoadingAnimation.value
+                ? SizedBox(
+                    width: width,
+                    height: height * 0.9,
+                    child: const AnimatedLoading())
+                : ListView(
+                    padding: EdgeInsets.symmetric(
+                      vertical: height * 0.02,
+                      horizontal: AppSizer.horizontal15,
+                    ),
+                    physics: const BouncingScrollPhysics(),
+                    children: [
+                      const HomeQuotesSection(),
+                      // _buildMotivationCard(width, height),
+                      spacer,
+                      _buildDietSummaryCard(width, height, context),
+                      spacer,
+                      const HomeWaterSection(),
+                      spacer,
+                      controller.showSessionCard.value
+                          ? _buildExerciseRoutineCard(width, height, controller)
+                          : const SizedBox(),
+                      controller.showSessionCard.value
+                          ? spacer
+                          : const SizedBox(),
+                      // _buildCalmCornerCard(width, height, context),
+                      // spacer,
+                      controller.showBlogsCard.value
+                          ? _buildDiscoverMoreCard(
+                              width, height, controller, context)
+                          : const SizedBox(),
+                      spacer,
+                    ],
+                  ),
+          )),
     );
   }
 
@@ -117,19 +131,24 @@ class HomeView extends StatelessWidget {
             return _buildShimmerList(width, height);
           } else if (controller.errorMessageSession.value.isNotEmpty) {
             // Show error message if there's an error
-            return ErrorDisplay(
-              errorMessage: controller.errorMessageSession.value,
-              onTap: () => controller.fetchSessionData(),
-              boxHeight: height * 0.43,
-// Retry on tap
-            );
+            WidgetsBinding.instance.addPostFrameCallback((_) {
+              controller.showSessionCard.value = false;
+            });
+            return const SizedBox();
+//             return ErrorDisplay(
+//               errorMessage: controller.errorMessageSession.value,
+//               onTap: () => controller.fetchSessionData(),
+//               boxHeight: height * 0.43,
+// // Retry on tap
+//             );
           } else if (controller.sessionData.value?.data?.sessions == null ||
               controller.sessionData.value?.data?.sessions?.isEmpty == true) {
             // No data available
-            return WarningDisplay(
-              warningMessage: "No sessions available.",
-              boxHeight: height * 0.43,
-            );
+            // return SizedBox();
+            WidgetsBinding.instance.addPostFrameCallback((_) {
+              controller.showSessionCard.value = false;
+            });
+            return const SizedBox();
           } else {
             // Data rendering state
             final workoutSessions =
@@ -315,7 +334,6 @@ class HomeView extends StatelessWidget {
       ),
     );
   }
-
   Widget _buildSectionHeader(
       String title, String actionText, double width, VoidCallback ontap) {
     return Row(
@@ -342,7 +360,6 @@ class HomeView extends StatelessWidget {
       ],
     );
   }
-
   Widget _buildGridInfoCards(double width, double height,
       HomeController controller, BuildContext context) {
     return Obx(
@@ -377,17 +394,21 @@ class HomeView extends StatelessWidget {
           );
         } else if (controller.errorMessage.isNotEmpty) {
           // Show error message if there's an error
-          return ErrorDisplay(
-            onTap: controller.fetchBlogsCategoryList,
-            errorMessage: controller.errorMessage.value,
-            boxHeight: height * 0.25,
-          );
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            controller.showBlogsCard.value = false;
+          });
+          return const SizedBox();
+          // return ErrorDisplay(
+          //   onTap: controller.fetchBlogsCategoryList,
+          //   errorMessage: controller.errorMessage.value,
+          //   boxHeight: height * 0.25,
+          // );
         } else if (controller.blogCategoryList.value?.data == null ||
             controller.blogCategoryList.value!.data!.isEmpty) {
-          // Show "No Data" message when the list is empty
-          return WarningDisplay(
-            boxHeight: height * 0.2,
-          );
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            controller.showBlogsCard.value = false;
+          });
+          return const SizedBox();
         } else {
           // Show actual grid when data is loaded
           List categoryList = controller.blogCategoryList.value!.data!;
@@ -432,16 +453,21 @@ class HomeView extends StatelessWidget {
               ),
               // Show "View more" button if there are more than 4 items
               if (categoryList.length > 4)
-                TextButton(
-                  onPressed: () {
-                    context.push(AppRoutes.VIEW_DISCOVER_MORE_SCREEN);
-                  },
-                  child: MyManropeText(
-                    text: controller.viewLessForGridView.value
-                        ? "View more"
-                        : "View less",
-                  ),
-                ),
+                ActionListTile(
+                    title: 'View More',
+                    onTap: () {
+                      context.push(AppRoutes.VIEW_DISCOVER_MORE_SCREEN);
+                    }),
+
+              // TextButton(
+              //   onPressed: () {
+              //   },
+              //   child: MyManropeText(
+              //     text: controller.viewLessForGridView.value
+              //         ? "View more"
+              //         : "View less",
+              //   ),
+              // ),
             ],
           );
         }

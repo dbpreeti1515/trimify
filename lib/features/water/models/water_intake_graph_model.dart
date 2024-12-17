@@ -2,9 +2,7 @@ class WaterIntakeGraphModel {
   String? status;
   String? message;
   ChartConfig? chartConfig;
-
   WaterIntakeGraphModel({this.status, this.message, this.chartConfig});
-
   WaterIntakeGraphModel.fromJson(Map<String, dynamic> json) {
     status = json['status'];
     message = json['message'];
@@ -12,7 +10,6 @@ class WaterIntakeGraphModel {
         ? ChartConfig.fromJson(json['chartConfig'])
         : null;
   }
-
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
     data['status'] = status;

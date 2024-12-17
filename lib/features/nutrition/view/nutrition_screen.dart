@@ -199,18 +199,18 @@ class NutritionScreen extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
                             SvgPicture.asset(
-                              'assets/homePageIcons/ChatIcon.svg',
-                              width: AppSizer.width * 0.18,
+                              'assets/nutritionIcons/searchMealIcon.svg',
+                              width: AppSizer.width * 0.12,
                             ),
                             SizedBox(
                               height: AppSizer.height *
                                   0.01, // Increased spacing between the icon and text
                             ),
                             MyManropeText(
-                              text: 'No Meals Available',
+                              text: 'No Meals Found!',
                               fontWeight: FontWeight.w800,
                               fontSize: AppSizer
-                                  .fontSize22, // Larger font size for the heading
+                                  .fontSize18, // Larger font size for the heading
                               color: AppColor
                                   .primaryColor1, // Use a primary color to highlight the message
                             ),
@@ -223,9 +223,9 @@ class NutritionScreen extends StatelessWidget {
                                   0.7, // Slightly wider for better layout
                               child: MyManropeText(
                                 text:
-                                    'Unfortunately, we couldn\'t find any meals matching your search query. Please try again with different keywords.',
+                                    'Try searching for a different meal or adjust your filters.',
                                 textAlign: TextAlign.center,
-                                fontSize: AppSizer.fontSize13,
+                                fontSize: AppSizer.fontSize12,
                                 // Slightly larger text for easier reading
                                 fontWeight: FontWeight.w500,
                                 color: AppColor
@@ -350,7 +350,13 @@ class NutritionScreen extends StatelessWidget {
       } else if (controller.nutritionAllProgramData.value?.data == null ||
           controller.nutritionAllProgramData.value!.data!.isEmpty) {
         // Show "No Data" message when the list is empty
-        return WarningDisplay();
+        return WarningDisplay(
+          boxHeight: height*0.55,
+          iconPath: 'assets/nutritionIcons/no programs.svg',
+          warningMessage: 'No Programs Enrolled Yet!',
+          subWarningMessage:
+              'Explore our programs and start your journey to wellness.',
+        );
       } else {
         // Show actual grid when data is loaded
         return GridView.builder(

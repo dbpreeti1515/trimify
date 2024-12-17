@@ -21,6 +21,9 @@ class HomeController extends GetxController {
     super.onInit();
   }
 
+  RxBool showSessionCard = true.obs;
+  RxBool showBlogsCard = true.obs;
+
   final List<String> waterAmounts = [
     '150 ml',
     '250 ml',
@@ -30,74 +33,74 @@ class HomeController extends GetxController {
     '1000 ml'
   ];
 
-  var workoutSessions = <WorkoutSession>[
-    WorkoutSession(
-      iconPath: "assets/tempicons/Group.svg",
-      title: 'Strength & Conditioning',
-      time: '30 mins',
-      kcal: '182 kcal',
-    ),
-    WorkoutSession(
-      iconPath: "assets/tempicons/Group.svg",
-      title: 'Cardio Blast',
-      time: '45 mins',
-      kcal: '300 kcal',
-    ),
-    WorkoutSession(
-      iconPath: "assets/tempicons/Group.svg",
-      title: 'Yoga Flow',
-      time: '60 mins',
-      kcal: '150 kcal',
-    ),
-    WorkoutSession(
-      iconPath: "assets/tempicons/Group.svg",
-      title: 'HIIT Workout',
-      time: '20 mins',
-      kcal: '250 kcal',
-    ),
-    WorkoutSession(
-      iconPath: "assets/tempicons/Group.svg",
-      title: 'HIIT Workout',
-      time: '20 mins',
-      kcal: '250 kcal',
-    ),
-    WorkoutSession(
-      iconPath: "assets/tempicons/Group.svg",
-      title: 'HIIT Workout',
-      time: '20 mins',
-      kcal: '250 kcal',
-    ),
-    WorkoutSession(
-      iconPath: "assets/tempicons/Group.svg",
-      title: 'HIIT Workout',
-      time: '20 mins',
-      kcal: '250 kcal',
-    ),
-    WorkoutSession(
-      iconPath: "assets/tempicons/Group.svg",
-      title: 'HIIT Workout',
-      time: '20 mins',
-      kcal: '250 kcal',
-    ),
-    WorkoutSession(
-      iconPath: "assets/tempicons/Group.svg",
-      title: 'HIIT Workout',
-      time: '20 mins',
-      kcal: '250 kcal',
-    ),
-    WorkoutSession(
-      iconPath: "assets/tempicons/Group.svg",
-      title: 'HIIT Workout',
-      time: '20 mins',
-      kcal: '250 kcal',
-    ),
-    WorkoutSession(
-      iconPath: "assets/tempicons/Group.svg",
-      title: 'HIIT Workout',
-      time: '20 mins',
-      kcal: '250 kcal',
-    ),
-  ].obs;
+  // var workoutSessions = <WorkoutSession>[
+  //   WorkoutSession(
+  //     iconPath: "assets/tempicons/Group.svg",
+  //     title: 'Strength & Conditioning',
+  //     time: '30 mins',
+  //     kcal: '182 kcal',
+  //   ),
+  //   WorkoutSession(
+  //     iconPath: "assets/tempicons/Group.svg",
+  //     title: 'Cardio Blast',
+  //     time: '45 mins',
+  //     kcal: '300 kcal',
+  //   ),
+  //   WorkoutSession(
+  //     iconPath: "assets/tempicons/Group.svg",
+  //     title: 'Yoga Flow',
+  //     time: '60 mins',
+  //     kcal: '150 kcal',
+  //   ),
+  //   WorkoutSession(
+  //     iconPath: "assets/tempicons/Group.svg",
+  //     title: 'HIIT Workout',
+  //     time: '20 mins',
+  //     kcal: '250 kcal',
+  //   ),
+  //   WorkoutSession(
+  //     iconPath: "assets/tempicons/Group.svg",
+  //     title: 'HIIT Workout',
+  //     time: '20 mins',
+  //     kcal: '250 kcal',
+  //   ),
+  //   WorkoutSession(
+  //     iconPath: "assets/tempicons/Group.svg",
+  //     title: 'HIIT Workout',
+  //     time: '20 mins',
+  //     kcal: '250 kcal',
+  //   ),
+  //   WorkoutSession(
+  //     iconPath: "assets/tempicons/Group.svg",
+  //     title: 'HIIT Workout',
+  //     time: '20 mins',
+  //     kcal: '250 kcal',
+  //   ),
+  //   WorkoutSession(
+  //     iconPath: "assets/tempicons/Group.svg",
+  //     title: 'HIIT Workout',
+  //     time: '20 mins',
+  //     kcal: '250 kcal',
+  //   ),
+  //   WorkoutSession(
+  //     iconPath: "assets/tempicons/Group.svg",
+  //     title: 'HIIT Workout',
+  //     time: '20 mins',
+  //     kcal: '250 kcal',
+  //   ),
+  //   WorkoutSession(
+  //     iconPath: "assets/tempicons/Group.svg",
+  //     title: 'HIIT Workout',
+  //     time: '20 mins',
+  //     kcal: '250 kcal',
+  //   ),
+  //   WorkoutSession(
+  //     iconPath: "assets/tempicons/Group.svg",
+  //     title: 'HIIT Workout',
+  //     time: '20 mins',
+  //     kcal: '250 kcal',
+  //   ),
+  // ].obs;
 
   final List<Map<String, String>> infoCardData = [
     {
@@ -151,6 +154,7 @@ class HomeController extends GetxController {
 
   var blogCategoryList = Rx<BlogCategoryListModel?>(null);
   var isLoading = false.obs;
+  var isLoadingAnimation = false.obs;
   var errorMessage = ''.obs;
 
   Future<void> fetchBlogsCategoryList() async {
@@ -163,9 +167,10 @@ class HomeController extends GetxController {
       if (response.isNotEmpty) {
         blogCategoryList.value = BlogCategoryListModel.fromJson(response);
       }
-
+      isLoadingAnimation.value = false;
       isLoading.value = false;
     } catch (e) {
+      isLoadingAnimation.value = false;
       isLoading.value = false;
       errorMessage.value = '${e.toString()}  Please try again later.';
       print('Error fetching FAQs: $e');
@@ -211,14 +216,17 @@ class HomeController extends GetxController {
   RxBool viewLessForGridView = true.obs;
 
   Future refreshMethod(BuildContext context) async {
+    isLoadingAnimation.value = true;
+    showSessionCard.value = true;
+    showBlogsCard.value = true;
     final qController = QuotesController.instance;
     final nController = Get.put(MyNutritionDiaryController());
     final wController = HomeWaterController.intance;
-
     await qController.fetchQuotes();
-    await nController.fetchDietSummaryData();
-    await wController.fetchWaterGoal();
-    await fetchSessionData();
-    await fetchBlogsCategoryList();
+    isLoadingAnimation.value = false;
+    nController.fetchTodayDietSummaryData();
+    wController.fetchWaterGoal();
+    fetchSessionData();
+    fetchBlogsCategoryList();
   }
 }

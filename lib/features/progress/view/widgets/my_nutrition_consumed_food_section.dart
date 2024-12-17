@@ -36,7 +36,7 @@ class MyNutritionConsumedFoodSection extends StatelessWidget {
           fontWeight: FontWeight.w900,
           fontSize: AppSizer.fontSize16,
         ),
-        SizedBox(height: height * 0.005),
+        SizedBox(height: height * 0.015),
         Obx(() {
           if (controller.isLoadingConsumedMeal.value) {
             return _buildShimmerList(height);
@@ -182,31 +182,23 @@ class MyNutritionConsumedFoodSection extends StatelessWidget {
     );
   }
 
-
-
-
-
-
-
   Widget _buildShimmerList(double height) {
     return SizedBox(
-      height: height * 0.5134,
+      height: height * 0.513,
       child: ListView.builder(
         itemCount: 2,
         shrinkWrap: true,
         physics: const NeverScrollableScrollPhysics(),
         itemBuilder: (context, index) {
-          return Padding(
-            padding: EdgeInsets.symmetric(vertical: height * 0.01),
-            child: Shimmer.fromColors(
-              baseColor: Colors.grey[300]!,
-              highlightColor: Colors.grey[100]!,
-              child: Container(
-                height: height * 0.22,
-                decoration: BoxDecoration(
-                  color: Colors.grey[300],
-                  borderRadius: BorderRadius.circular(10),
-                ),
+          return Shimmer.fromColors(
+            baseColor: Colors.grey[300]!,
+            highlightColor: Colors.grey[100]!,
+            child: Container(
+              height: height * 0.22,
+              margin: EdgeInsets.only(bottom: height * 0.012),
+              decoration: BoxDecoration(
+                color: Colors.grey[300],
+                borderRadius: BorderRadius.circular(10),
               ),
             ),
           );

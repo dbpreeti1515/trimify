@@ -35,7 +35,7 @@ class BottomNavigationBarView extends StatelessWidget {
               spreadRadius: 0.1,
             )
           ]),
-          height: height * 0.1,
+          // height: height * 0.1,
           child: ClipRRect(
             borderRadius: BorderRadius.circular(width * 0.025),
             child: BottomNavigationBar(
@@ -43,6 +43,7 @@ class BottomNavigationBarView extends StatelessWidget {
               onTap: (index) {
                 controller.changeTabIndex(index);
               },
+
               elevation: 30,
               items: [
                 BottomNavigationBarItem(

@@ -25,6 +25,7 @@ class ApproveNonApproveFoodController extends GetxController {
             ApproveNonApproveFoodModel.fromJson(response);
       }
 
+
       isLoading.value = false;
     } catch (e) {
       isLoading.value = false;

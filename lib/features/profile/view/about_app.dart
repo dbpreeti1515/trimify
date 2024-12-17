@@ -1,6 +1,8 @@
 import 'package:desa/features/profile/controllers/get_pages_controller.dart';
 import 'package:desa/utils/components/error_display/erroe_dispaly.dart';
+import 'package:desa/utils/components/warning_dispaly.dart';
 import 'package:desa/utils/constants/app_colors.dart';
+import 'package:desa/utils/loaders/loader/animated_loader.dart';
 import 'package:desa/utils/resuableScreenStructure/resuable_screen_structure.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_html/flutter_html.dart';
@@ -27,10 +29,11 @@ class AboutAppScreen extends StatelessWidget {
             // Show loading indicator
             return SizedBox(
               height: height * 0.6,
-              child: const Center(
-                child: CircularProgressIndicator(
-                  color: AppColor.primaryColor1,
-                ),
+              child:  Center(
+                child: SizedBox(
+                    width: width,
+                    height: height*0.9,
+                    child: const AnimatedLoading())
               ),
             );
           }
@@ -54,9 +57,11 @@ class AboutAppScreen extends StatelessWidget {
 
             if (description != null && description.isNotEmpty) {
               // Show the HTML content if description exists
-              return Html(
-                data: description,
-                shrinkWrap: true,
+              return Center(
+                child: Html(
+                  data: description,
+                  shrinkWrap: true,
+                ),
               );
             } else {
               // Show "No Data Found" if description is empty
@@ -68,10 +73,7 @@ class AboutAppScreen extends StatelessWidget {
           }
 
           // Default fallback if pagesData is null
-          return ErrorDisplay(
-            onTap: controller.fetchPages,
-            errorMessage: "No Data Found",
-          );
+          return WarningDisplay();
         }));
   }
 }

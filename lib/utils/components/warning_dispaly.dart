@@ -8,13 +8,16 @@ import 'package:flutter_svg/flutter_svg.dart';
 
 class WarningDisplay extends StatelessWidget {
   final String warningMessage;
+  final String subWarningMessage;
   final double? boxHeight;
+  final String iconPath;
 
-  const WarningDisplay({
-    super.key,
-    this.warningMessage = 'No data available at the moment.',
-    this.boxHeight,
-  });
+  const WarningDisplay(
+      {super.key,
+      this.warningMessage = 'No data available at the moment.',
+      this.subWarningMessage = 'Please check back later or try again..',
+      this.boxHeight,
+      this.iconPath = "assets/homePageIcons/data not found.svg"});
 
   @override
   Widget build(BuildContext context) {
@@ -29,24 +32,23 @@ class WarningDisplay extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           SvgPicture.asset(
-            AppSvg.warningIcon,
+            iconPath,
             width: width * 0.15,
           ),
           SizedBox(
-            height: height * 0.01,
+            height: height * 0.015,
           ),
           MyManropeText(
             text: warningMessage,
             fontWeight: FontWeight.w800,
             fontSize: AppSizer.fontSize16,
             maxLines: 3,
-
           ),
           SizedBox(
-            height: height * 0.01,
+            height: height * 0.005,
           ),
           MyManropeText(
-            text: 'Please check back later or try again.',
+            text: subWarningMessage,
             textAlign: TextAlign.center,
             fontSize: AppSizer.fontSize12,
             fontWeight: FontWeight.w600,

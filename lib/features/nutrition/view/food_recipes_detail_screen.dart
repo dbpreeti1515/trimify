@@ -1,5 +1,4 @@
 import 'package:desa/features/nutrition/controller/food_recieps_detail_controller.dart';
-import 'package:desa/features/progress/controllers/my_nutrition_diary_controller.dart';
 import 'package:desa/utils/components/appbar/transparent_appBar.dart';
 import 'package:desa/utils/components/buttons/customeElevatedButton.dart';
 import 'package:desa/utils/components/customeBottomSheet/custome_bottom_sheet.dart';
@@ -17,7 +16,11 @@ import 'package:shimmer/shimmer.dart';
 
 class FoodRecipesDetailScreen extends StatelessWidget {
   final String id;
-  const FoodRecipesDetailScreen({super.key, required this.id});
+  final String mealType;
+
+  const FoodRecipesDetailScreen(
+      {super.key, required this.id, required this.mealType});
+
   @override
   Widget build(BuildContext context) {
     FoodRecipesDetailController controller =
@@ -32,6 +35,8 @@ class FoodRecipesDetailScreen extends StatelessWidget {
       AppColor.fatsYellow,
       AppColor.carbsGreen,
     ];
+    print(mealType);
+    print("___________________");
     return Scaffold(
       appBar: const TransparentAppBar(),
       body: SafeArea(
@@ -51,7 +56,13 @@ class FoodRecipesDetailScreen extends StatelessWidget {
               }
               var foodData = controller.foodRecipesFoodData.value?.data;
               if (foodData == null) {
-                return const WarningDisplay();
+                return WarningDisplay(
+                  boxHeight: AppSizer.height * 0.7,
+                  iconPath: 'assets/nutritionIcons/dietPlanSvg.svg',
+                  warningMessage: "No Diet Plan Yet",
+                  subWarningMessage:
+                      'Create your nutrition plan to achieve your health goals.',
+                );
               }
 
               final gridData = [
@@ -189,6 +200,9 @@ class FoodRecipesDetailScreen extends StatelessWidget {
                             );
                           },
                         ),
+                        SizedBox(
+                          height: height * 0.02,
+                        ),
                         MyManropeText(
                           text: 'Instructions:',
                           color: AppColor.primaryColor2,
@@ -228,12 +242,12 @@ class FoodRecipesDetailScreen extends StatelessWidget {
                                           color: AppColor.greyTextColor,
                                           fontWeight: FontWeight.w700,
                                         ),
-                                        MyManropeText(
-                                          text: item.description!,
-                                          fontSize: AppSizer.fontSize15,
-                                          color: AppColor.greyTextColor,
-                                          fontWeight: FontWeight.w500,
-                                        ),
+                                        // MyManropeText(
+                                        //   text: item.description!,
+                                        //   fontSize: AppSizer.fontSize15,
+                                        //   color: AppColor.greyTextColor,
+                                        //   fontWeight: FontWeight.w500,
+                                        // ),
                                       ],
                                     ),
                                   ),
@@ -243,17 +257,17 @@ class FoodRecipesDetailScreen extends StatelessWidget {
                           },
                         ),
                         SizedBox(
-                          height: height * 0.05,
+                          height: height * 0.04,
                         ),
-
                         Center(
                             child: CustomeButton(
                           text: "Add to Meal",
                           onPressed: () {
                             controller.selectedQuantity.value = '';
-                            controller.selectedMealType.value = '';
+                            controller.selectedMealType.value = mealType;
                             controller.numberOfServing.value = 1;
-                            showAddMealBottomSheet(context, controller, id);
+                            showAddMealBottomSheet(
+                                context, controller, id, mealType);
                             // _showAddMealBottomSheet(context, controller, width,
                             //     height); // Call the bottom sheet method
                           },
@@ -261,7 +275,7 @@ class FoodRecipesDetailScreen extends StatelessWidget {
                         )),
 
                         SizedBox(
-                          height: height * 0.2,
+                          height: height * 0.03,
                         ),
                       ],
                     ),
@@ -276,7 +290,7 @@ class FoodRecipesDetailScreen extends StatelessWidget {
   }
 
   void showAddMealBottomSheet(BuildContext contextt,
-      FoodRecipesDetailController controller, String mealId) {
+      FoodRecipesDetailController controller, String mealId, String mealType) {
     showModalBottomSheet(
       context: contextt,
       backgroundColor: Colors.white,
@@ -289,6 +303,7 @@ class FoodRecipesDetailScreen extends StatelessWidget {
           mealTypes: const ['Breakfast', 'Lunch', 'Dinner', 'Snacks'],
           quantities: const ['50 g', '100 g', '150 g', '250 g'],
           initialServings: 1,
+          selectedMealType: mealType,
           onMealTypeSelected: (selectedMeal) {
             controller.selectedMealType.value = selectedMeal;
           },

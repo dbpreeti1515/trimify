@@ -13,6 +13,7 @@ import 'package:intl/intl.dart';
 class MyNutritionDiaryController extends GetxController
     with SingleGetTickerProviderMixin {
   static MyNutritionDiaryController get instance => Get.find();
+
   var isSearchFocused = false.obs;
   var selectedMealType = 'Meal Type'.obs;
   RxString selectedQuantity = ''.obs;
@@ -120,10 +121,9 @@ class MyNutritionDiaryController extends GetxController
           AppSnackBar.showSnackbar(
               type: SnackbarType.success, title: message, context: context);
 
-        await  fetchDietSummaryData();
-       await   fetchConsumedMealData();
-        }
-        else if (status == 'warning') {
+          await fetchDietSummaryData();
+          await fetchConsumedMealData();
+        } else if (status == 'warning') {
           AppSnackBar.showSnackbar(
               type: SnackbarType.warning, title: message, context: context);
         }
@@ -219,8 +219,9 @@ class MyNutritionDiaryController extends GetxController
 
   final RxString selectedDate =
       DateFormat('yyyy-MM-dd').format(DateTime.now()).obs;
+  final RxString todayDate =
+      DateFormat('yyyy-MM-dd').format(DateTime.now()).obs;
 
-  RxList<DietSummary> dietSummaries = <DietSummary>[].obs;
   var dietSummaryData = Rx<DietSummaryModel?>(null);
   var isLoadingDietSummary = false.obs;
   var errorMessageDietSummary = ''.obs;
@@ -228,11 +229,10 @@ class MyNutritionDiaryController extends GetxController
   Future<void> fetchDietSummaryData() async {
     dietSummaryData.value = null; // Reset diet summary data
     errorMessageDietSummary.value = ''; // Reset error message
-    dietSummaries.clear();
     try {
-      print(selectedDate.value);
       isLoadingDietSummary.value = true;
       MapSS body = {"date": selectedDate.value};
+
       final ResponseType response =
           await NutritionDiaryRepository().getDietSummaryData(body);
       if (response.isNotEmpty) {
@@ -240,6 +240,39 @@ class MyNutritionDiaryController extends GetxController
         if (dietSummaryData.value!.status == 'success' &&
             dietSummaryData.value!.data != null) {
           final data = dietSummaryData.value!.data;
+        } else {
+          // Handle failure or empty data scenario
+        }
+      }
+
+      isLoadingDietSummary.value = false;
+    } catch (e) {
+      isLoadingDietSummary.value = false;
+      errorMessageDietSummary.value = '${e.toString()} Please try again later.';
+      print('Error fetching diet summary: $e');
+    }
+  }
+
+  var errorMessageTodayDietSummary = ''.obs;
+  var isLoadingTodayDietSummary = false.obs;
+
+  RxList<DietSummary> dietSummaries = <DietSummary>[].obs;
+
+  Future<void> fetchTodayDietSummaryData() async {
+    var dietTodaySummaryData = Rx<DietSummaryModel?>(null);
+    errorMessageTodayDietSummary.value = ''; // Reset error message
+    dietSummaries.clear();
+    try {
+      isLoadingTodayDietSummary.value = true;
+      MapSS body = {"date": todayDate.value};
+
+      final ResponseType response =
+          await NutritionDiaryRepository().getDietSummaryData(body);
+      if (response.isNotEmpty) {
+        dietTodaySummaryData.value = DietSummaryModel.fromJson(response);
+        if (dietTodaySummaryData.value!.status == 'success' &&
+            dietTodaySummaryData.value!.data != null) {
+          final data = dietTodaySummaryData.value!.data;
           print("^^^^^^^^^^^^^^^^^^^^^^^^^^");
           print(data?.calories!.percentage);
           dietSummaries.value = [
@@ -273,14 +306,14 @@ class MyNutritionDiaryController extends GetxController
         }
       }
 
-      isLoadingDietSummary.value = false;
+      isLoadingTodayDietSummary.value = false;
     } catch (e) {
-      isLoadingDietSummary.value = false;
-      errorMessageDietSummary.value = '${e.toString()} Please try again later.';
+      isLoadingTodayDietSummary.value = false;
+      errorMessageTodayDietSummary.value =
+          '${e.toString()} Please try again later.';
       print('Error fetching diet summary: $e');
     }
   }
-
 // Helper function to remove the percentage sign and convert to double
   double _parsePercentage(String? percentage) {
     if (percentage != null && percentage.isNotEmpty) {
@@ -288,9 +321,7 @@ class MyNutritionDiaryController extends GetxController
       return double.tryParse(percentage.replaceAll('%', '')) ?? 0.0;
     }
     return 0.0;
-  }
-
-  var errorMessageForDeleteMeal = ''.obs;
+  }var errorMessageForDeleteMeal = ''.obs;
   var isDeleteMealMeal = false.obs;
 
   Future<void> deleteConsumedMealData(String id, int index) async {

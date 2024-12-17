@@ -8,10 +8,8 @@ import 'package:desa/utils/validators/validators.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-
 class ChangePasswordScreen extends StatelessWidget {
   const ChangePasswordScreen({super.key});
-
   @override
   Widget build(BuildContext context) {
     final controller = Get.put(ChangePasswordController());
@@ -32,8 +30,8 @@ class ChangePasswordScreen extends StatelessWidget {
                   NewMyTextFeild(
                     hintText: 'Enter Old Password',
                     controller: controller.oldPassword,
-                    validator: Validator.validatePassword,
-                    isPasswordField: true,
+                    // validator: Validator.validatePassword,
+                    // isPasswordField: true,
                   ),
                   SizedBox(
                     height: AppSizer.height * 0.02,

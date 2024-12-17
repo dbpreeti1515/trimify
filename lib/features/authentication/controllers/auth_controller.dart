@@ -17,6 +17,7 @@ class AuthController extends GetxController {
   static AuthController get instance => Get.find();
 
   BuildContext context;
+
   AuthController(this.context);
 
   @override
@@ -94,9 +95,7 @@ class AuthController extends GetxController {
           context.pushReplacement(AppRoutes.ONBORDING_SCREEN);
         }
       } else {
-        if (
-        context.mounted)
-          context.pushReplacement(AppRoutes.LOGIN_SCREEN);
+        if (context.mounted) context.pushReplacement(AppRoutes.LOGIN_SCREEN);
         // context.pushReplacement(AppRoutes.BOTTOM_NAVIGATION_BAR);
       }
     }
@@ -183,13 +182,6 @@ class AuthController extends GetxController {
       await prefs.clearAll().then((val) {
         ("Local Cleared").log("Logut Auth Controller");
       }); // Clear All Local Data
-      // -- Remove the Navigation Menu Controller
-      // -- Bcause after logout if we again sign it was not having initial values
-      if (Get.isRegistered<BottomNavigationBarController>()) {
-        Get.delete<BottomNavigationBarController>();
-      }
-
-      if (context.mounted) context.pushReplacement(AppRoutes.LOGIN_SCREEN);
       if (context.mounted) {
         AppSnackBar.showSuccess(
           context: context,
@@ -197,6 +189,12 @@ class AuthController extends GetxController {
           message: "User Logged Out Successfully",
         );
       }
+      if (Get.isRegistered<BottomNavigationBarController>()) {
+        Get.delete<BottomNavigationBarController>();
+      }
+
+      if (context.mounted) context.pushReplacement(AppRoutes.LOGIN_SCREEN);
+
     } catch (error, stackTrace) {
       printError(info: "Catch Error: $error");
       onErrorHandler(error, stackTrace);

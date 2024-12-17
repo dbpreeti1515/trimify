@@ -45,8 +45,11 @@ class SingleBlogByIdScreen extends StatelessWidget {
           } else if (controller.singleBlogByIdData.value?.data == null ||
               controller.singleBlogByIdData.value!.data == {}) {
             // Show "No Data Found" message when no blog data is available
-            return const WarningDisplay(
-              warningMessage: 'No blog details available.',
+            return WarningDisplay(
+              boxHeight: height * 0.75,
+              iconPath: 'assets/homePageIcons/no blog.svg',
+              warningMessage: 'No Blog Found !',
+              subWarningMessage: 'Stay tuned for upcoming blogs and articles.',
             );
           } else {
             // Render actual blog details

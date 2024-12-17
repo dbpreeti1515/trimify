@@ -830,7 +830,6 @@ class _CustomControllerState extends State<CustomController>
   void _onExpandCollapse() {
     setState(() {
       notifier.hideStuff = true;
-
       chewieController.toggleFullScreen();
       _expandCollapseTimer = Timer(const Duration(milliseconds: 300), () {
         setState(() {

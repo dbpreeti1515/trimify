@@ -1,10 +1,12 @@
 import 'package:desa/data/datasources/remote/api_call_handler.dart';
+import 'package:desa/features/profile/controllers/notification_controller.dart';
 import 'package:desa/features/water/controllers/water_intake_controller.dart';
 import 'package:desa/features/water/controllers/water_intake_graph_controller.dart';
 import 'package:desa/features/water/controllers/wave_animation_controller.dart';
 import 'package:desa/features/water/models/water_goal_model.dart';
 import 'package:desa/features/water/repositories/water_progress_repository.dart';
 import 'package:desa/utils/components/snackbar/app_snackbar.dart';
+import 'package:desa/utils/extensions/extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -21,7 +23,7 @@ class WaterGoalController extends GetxController {
   }
 
   // -- Variables
-  final waveController = Get.put(WaveController());
+
   final _repo = WaterProgressRepository();
   final apiCallHandler = ApiCallHandler();
   final Rx<WaterGoalModel> _waterGoal = WaterGoalModel().obs;
@@ -66,6 +68,14 @@ class WaterGoalController extends GetxController {
     WaterIntakeGraphController.intance.fetchWaterIntake();
   }
 
+  // -- Update the Water Intake And Graph
+  void updateRemaningSection(String ml) {
+    final waterIntakeController = WaterIntakeController.intance;
+    waterIntakeController.addNewRecord(int.parse(ml));
+    final waterIntakeGraphController = WaterIntakeGraphController.intance;
+    waterIntakeGraphController.fetchWaterIntake();
+  }
+
   // -- API Functions
   Future<void> fetchWaterGoal() async {
     await apiCallHandler.apiHandler(
@@ -75,6 +85,7 @@ class WaterGoalController extends GetxController {
       errorMessage: _watergoalErrorMessage,
       isLoading: _isGoalLoading,
     );
+    final waveController = Get.put(WaveController(context));
     waveController.initializeGoal(
       double.parse(waterGoal.data?.totalGoal?.toString() ?? "0.0"),
       double.parse(waterGoal.data?.completedGoal?.toString() ?? "0.0"),
@@ -84,36 +95,41 @@ class WaterGoalController extends GetxController {
 
   // -- Record Water
   Future<void> recordWater() async {
-    if (selectedIndex.value == -1) {
-      AppSnackBar.customToast(
-        context,
-        message: "Select the size of glass to record the water",
+    try {
+      if (selectedIndex.value == -1) {
+        AppSnackBar.customToast(
+          context,
+          message: "Select the size of glass to record the water",
+        );
+        return;
+      }
+
+      // -- Build Body
+      final selectedGlassSize = waterGlassSize[selectedIndex.value];
+      final body = {"glass_size": selectedGlassSize};
+
+      // -- Main API Handler
+      await apiCallHandler.apiHandler(
+        context: context,
+        apiCall: () => _repo.recordWater(body),
+        onSuccess: (result) => setWaterGoal(result),
+        errorMessage: _waterRecordErrorMessage,
+        isLoading: _isRecordingWater,
       );
-      return;
+      final waveController = Get.put(WaveController(context));
+
+      // -- Update the Water Level
+      waveController.recordWaterLevel(
+        double.parse(waterGoal.data?.completedGoal?.toString() ?? "0.0"),
+        //context,
+      );
+      // Reset Selected Glass
+      selectedIndex.value = -1;
+
+      // -- Add The New Water Record
+      updateRemaningSection(selectedGlassSize);
+    } catch (e, s) {
+      "Error $e StackTrace $s".log();
     }
-
-    // -- Build Body
-    final selectedGlassSize = waterGlassSize[selectedIndex.value];
-    final body = {"glass_size": selectedGlassSize};
-
-    // -- Main API Handler
-    await apiCallHandler.apiHandler(
-      context: context,
-      apiCall: () => _repo.recordWater(body),
-      onSuccess: (result) => setWaterGoal(result),
-      errorMessage: _waterRecordErrorMessage,
-      isLoading: _isRecordingWater,
-    );
-    // -- Update the Water Level
-    waveController.recordWaterLevel(
-      double.parse(waterGoal.data?.completedGoal?.toString() ?? "0.0"),
-      context,
-    );
-    // Reset Selected Glass
-    selectedIndex.value = -1;
-
-    // -- Add The New Water Record
-    final waterIntakeController = WaterIntakeController.intance;
-    waterIntakeController.addNewRecord(int.parse(selectedGlassSize));
   }
 }

@@ -273,8 +273,7 @@ class MyNutritionDiaryController extends GetxController
         if (dietTodaySummaryData.value!.status == 'success' &&
             dietTodaySummaryData.value!.data != null) {
           final data = dietTodaySummaryData.value!.data;
-          print("^^^^^^^^^^^^^^^^^^^^^^^^^^");
-          print(data?.calories!.percentage);
+
           dietSummaries.value = [
             DietSummary(
               title: 'Calories',
@@ -314,6 +313,7 @@ class MyNutritionDiaryController extends GetxController
       print('Error fetching diet summary: $e');
     }
   }
+
 // Helper function to remove the percentage sign and convert to double
   double _parsePercentage(String? percentage) {
     if (percentage != null && percentage.isNotEmpty) {
@@ -321,7 +321,9 @@ class MyNutritionDiaryController extends GetxController
       return double.tryParse(percentage.replaceAll('%', '')) ?? 0.0;
     }
     return 0.0;
-  }var errorMessageForDeleteMeal = ''.obs;
+  }
+
+  var errorMessageForDeleteMeal = ''.obs;
   var isDeleteMealMeal = false.obs;
 
   Future<void> deleteConsumedMealData(String id, int index) async {

@@ -19,8 +19,9 @@ class WaterMonitorRecordWaterSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
-    final controller = Get.put(WaterGoalController(context));
-    final waveController = Get.put(WaveController());
+    // final controller = Get.put(WaterGoalController(context));
+    final controller = WaterGoalController.intance;
+    final waveController = Get.put(WaveController(context));
     return Padding(
       padding: EdgeInsets.symmetric(vertical: height * 0.04),
       child: Obx(() {

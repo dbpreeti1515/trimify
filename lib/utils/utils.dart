@@ -67,7 +67,7 @@ class Utils {
 
   /// Converts a string value in milliliters (ml) to liters (L).
   /// Example: "2500" -> 2.5, "500" -> 0.5
-  static double mlToLiters(int mlValue) {
+  static double mlToLiters(num mlValue) {
     // Convert ml to liters (1 liter = 1000 ml)
     return mlValue / 1000.0;
   }
@@ -79,7 +79,7 @@ class Utils {
   }
 
   // Formate Progress
-  static String formateProgress(int value) {
+  static String formateProgress(num value) {
     if (value <= 100) {
       return value.toString();
     } else {

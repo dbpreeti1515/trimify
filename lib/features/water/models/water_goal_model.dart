@@ -23,9 +23,9 @@ class WaterGoalModel {
 }
 
 class Data {
-  int? totalGoal;
-  int? completedGoal;
-  int? percentage;
+  num? totalGoal;
+  num? completedGoal;
+  num? percentage;
 
   Data({this.totalGoal, this.completedGoal, this.percentage});
 

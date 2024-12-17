@@ -1,6 +1,7 @@
 import 'package:desa/features/authentication/controllers/auth_controller.dart';
 import 'package:desa/features/static/bottomNavigationBar/controllers/bottom_navigation_bar_controller.dart';
 import 'package:desa/utils/components/image/app_cache_image.dart';
+import 'package:desa/utils/components/shimmer/app_shimmer_effect.dart';
 import 'package:desa/utils/components/text/app_text.dart';
 import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
@@ -11,6 +12,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:shimmer/shimmer.dart';
 
 class HomeAppBar extends StatelessWidget {
   const HomeAppBar({super.key});
@@ -66,18 +68,24 @@ class HomeAppBar extends StatelessWidget {
           },
           child: ClipRRect(
             borderRadius: BorderRadius.circular(100),
-            child: CircleAvatar(
-              //   color: AppColor.black,
-              // padding: EdgeInsets.all(width * 0.01),
-              child: AppCacheImage(
-                image: authController.user.profileImage ?? "",
-                isCircular: true,
-                isNetworkImage: true,
-                fit: BoxFit.contain,
-                errorWidget: SvgPicture.asset(
-                  AppSvg.profileIcon,
-                  fit: BoxFit.cover,
+            child: AppCacheImage(
+              image: authController.user.profileImage ?? "",
+              isCircular: true,
+              isNetworkImage: true,
+              fit: BoxFit.contain,
+              progressIndicatorWidget: Shimmer.fromColors(
+                baseColor: AppColor.shimmerBaseColor,
+                highlightColor: AppColor.shimmerHighlightColor,
+                child: Container(
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: AppColor.shimmerContentColor,
+                  ),
                 ),
+              ),
+              errorWidget: SvgPicture.asset(
+                AppSvg.profileIcon,
+                fit: BoxFit.contain,
               ),
             ),
           ),

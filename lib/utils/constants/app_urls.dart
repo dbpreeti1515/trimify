@@ -1,6 +1,6 @@
 class AppUrls {
   static const String _baseUrl =
-      "https://pragya.dbtechserver.online/desaconsulting";
+      "https://seashell-app-wgz2u.ondigitalocean.app";
 
   static Uri setUrls(String uri) {
     return Uri.parse("$_baseUrl$uri");

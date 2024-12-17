@@ -167,8 +167,8 @@ class _FitnessCategoryScreenState extends State<FitnessCategoryScreen> {
               onTap: () => context.pop(),
               child: Padding(
                 padding: EdgeInsets.only(
-                  top: AppSizer.vertical25,
-                  left: AppSizer.horizontal22,
+                  top: height * .09,
+                  left: width * 0.05,
                 ),
                 child: Icon(
                   Icons.arrow_back_ios_new,

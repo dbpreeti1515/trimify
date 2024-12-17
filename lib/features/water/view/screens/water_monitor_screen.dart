@@ -7,7 +7,9 @@ import 'package:desa/utils/components/text/app_text.dart';
 import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
 import 'package:desa/utils/constants/app_strings.dart';
+import 'package:desa/utils/loaders/loader/animated_loader.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
 class WaterMonitorScreen extends StatelessWidget {
   const WaterMonitorScreen({super.key});
@@ -16,10 +18,10 @@ class WaterMonitorScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
+    final waterGoalController = Get.put(WaterGoalController(context));
 
     // Example refresh function
     Future<void> refreshData() async {
-      final waterGoalController = WaterGoalController.intance;
       waterGoalController.refershAllData();
     }
 
@@ -30,41 +32,58 @@ class WaterMonitorScreen extends StatelessWidget {
         color: AppColor.primaryColor1,
         child: SingleChildScrollView(
           // physics: const BouncingScrollPhysics(),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // -- Headings
-              Padding(
-                padding: EdgeInsets.symmetric(
-                  horizontal: AppSizer.horizontal15,
+          child: Obx(() {
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // -- Headings
+                Padding(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: AppSizer.horizontal15,
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      MySofiaSansText(
+                        text: AppStrings.waterMoniter,
+                        fontSize: AppSizer.fontSize30,
+                        fontWeight: FontWeight.w800,
+                      ),
+                      SizedBox(height: height * 0.01),
+                      MyManropeText(
+                        text: AppStrings.waterMoniterSubHeading,
+                        color: AppColor.bodyTextColor,
+                        height: width * 0.004,
+                        fontWeight: FontWeight.w700,
+                        fontSize: AppSizer.fontSize12,
+                      ),
+                    ],
+                  ),
                 ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    MySofiaSansText(
-                      text: AppStrings.waterMoniter,
-                      fontSize: AppSizer.fontSize30,
-                      fontWeight: FontWeight.w800,
+                if (waterGoalController.isGoalLoading) ...[
+                  SizedBox(
+                    height: height * 0.75,
+                    child: const Center(
+                      child: AnimatedLoading(
+                        text: "Loading Water Intake",
+                      ),
                     ),
-                    SizedBox(height: height * 0.01),
-                    MyManropeText(
-                      text: AppStrings.waterMoniterSubHeading,
-                      color: AppColor.bodyTextColor,
-                      height: width * 0.004,
-                      fontWeight: FontWeight.w700,
-                      fontSize: AppSizer.fontSize12,
-                    ),
-                  ],
-                ),
-              ),
-              // -- Water Monitor
-              const WaterMonitorRecordWaterSection(),
-              // -- Today Intake
-              const WaterMoniterTodayIntakeSection(),
-              // -- Graph Section
-              const WaterMoniterGraphSection(),
-            ],
-          ),
+                  )
+                ] else
+                  const Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      // -- Water Monitor
+                      WaterMonitorRecordWaterSection(),
+                      // -- Today Intake
+                      WaterMoniterTodayIntakeSection(),
+                      // -- Graph Section
+                      WaterMoniterGraphSection(),
+                    ],
+                  )
+              ],
+            );
+          }),
         ),
       ),
     );

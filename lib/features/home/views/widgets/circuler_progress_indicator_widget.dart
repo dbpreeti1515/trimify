@@ -20,8 +20,6 @@ class CircularProgressGauge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    print("__________************");
-    print(progress);
     return SfRadialGauge(
       axes: <RadialAxis>[
         RadialAxis(

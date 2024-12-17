@@ -4,6 +4,9 @@ import 'package:get/get.dart';
 class WaveController extends GetxController with GetTickerProviderStateMixin {
   static WaveController get instance => Get.find();
 
+  BuildContext context;
+  WaveController(this.context);
+
   @override
   void onInit() {
     super.onInit();
@@ -52,7 +55,7 @@ class WaveController extends GetxController with GetTickerProviderStateMixin {
   }
 
   /// Update the water level dynamically
-  void recordWaterLevel(double newValue, BuildContext context) {
+  void recordWaterLevel(double newValue) {
     if (newValue > maxGoal) {
       newValue = maxGoal; // Ensure it doesn't exceed the maximum goal
     }
@@ -81,7 +84,7 @@ class WaveController extends GetxController with GetTickerProviderStateMixin {
 
   /// Shortcut to set an initial water level
   void updateWaterLevel(double initialValue, BuildContext context) {
-    recordWaterLevel(initialValue, context);
+    recordWaterLevel(initialValue);
   }
 
   @override

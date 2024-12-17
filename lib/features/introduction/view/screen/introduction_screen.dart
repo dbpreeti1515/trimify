@@ -66,9 +66,9 @@ class _IntroductionScreenState extends State<IntroductionScreen> {
                 Align(
                   alignment: Alignment.topLeft,
                   child: Padding(
-                    padding: EdgeInsets.symmetric(
-                      vertical: height * 0.04,
-                      horizontal: AppSizer.horizontal10,
+                    padding: EdgeInsets.only(
+                      top: height * .073,
+                      left: width * 0.018,
                     ),
                     child: IconButton(
                       onPressed: () {

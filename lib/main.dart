@@ -3,18 +3,39 @@ import 'package:desa/data/notificationSection/NotificationService.dart';
 import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:go_router/go_router.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 import 'utils/routes/app_pages.dart';
 
+final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
+
+@pragma('vm:entry-point')
+Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message)async {
+  await Firebase.initializeApp();
+
+
+  final context = navigatorKey.currentContext; // Access the context
+  if (context != null) {
+    print("Navigating to the notification screen");
+    GoRouter.of(context).go(AppRoutes.NOTIFICATION_SCREEN);
+  } else {
+    print("Navigator context is null, can't navigate");
+  }
+  // complete the background notification handler
+}
 void main() async {
   //fvp.registerWith();
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp();
-  final notificationService = NotificationService();
-  await notificationService.initialize();
-  notificationService.getToken();
+  FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
+// Check if the app was launched from a notification
+
+  // final notificationService = NotificationService();
+  // await notificationService.initialize();
+  // notificationService.getToken();
   await AppLocalStorage.init("user_pref");
   SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,
@@ -23,11 +44,24 @@ void main() async {
     runApp(MyApp());
   });
 }
-
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
   @override
   Widget build(BuildContext context) {
+    final notificationService = NotificationService();
+    notificationService.initialize();
+    FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {
+      print('App launched from notification: ${message.messageId}');
+      final context = navigatorKey.currentContext; // Access the context
+      if (context != null) {
+        print("Navigating to the notification screen");
+        GoRouter.of(context).go(AppRoutes.NOTIFICATION_SCREEN);
+      } else {
+        print("Navigator context is null, can't navigate");
+      }
+      // notificationService.navigateToNotificationScreen();
+    });
+
     // -- Initialize the network manager
     // SystemChrome.setPreferredOrientations([
     //   DeviceOrientation.portraitUp,
@@ -73,15 +107,16 @@ class MyApp extends StatelessWidget {
             selectionHandleColor: AppColor.primaryColor1,
           ),
         ),
+
         // home: AnimateDualImageSection(),
-        routeInformationProvider: AppGoRouter.router.routeInformationProvider,
-        routeInformationParser: AppGoRouter.router.routeInformationParser,
-        routerDelegate: AppGoRouter.router.routerDelegate,
+        // routeInformationProvider: AppGoRouter.router.routeInformationProvider,
+        // routeInformationParser: AppGoRouter.router.routeInformationParser,
+        // routerDelegate: AppGoRouter.router.routerDelegate,
+        routerConfig: AppGoRouter.router, // Your GoRouter instance
       ),
     );
   }
 }
-
 
 // https:\/\/pragya.dbtechserver.online\/desaconsulting-admin\/public\/videos\/session\/vid_1733394047_67517e7fe7523.mp4
 // https:\/\/pragya.dbtechserver.online\/desaconsulting-admin\/public\/videos\/session\/vid_1733466515_675299939aa90.mp4

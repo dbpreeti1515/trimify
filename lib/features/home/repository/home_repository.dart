@@ -48,6 +48,16 @@ class HomeRepository {
       throw e;
     }
   }
+  Future<ResponseType> getNotification() async {
+    try {
+      return await services.sendHttpRequestTrilok(
+        url: AppUrls.getNotification,
+        method: HttpMethod.get,
+      );
+    } catch (e) {
+      throw e;
+    }
+  }
 
 
 }

@@ -180,7 +180,8 @@ class AuthController extends GetxController {
   // ----------------- Logout ---------------------
   Future<void> logout(BuildContext context) async {
 
-    String deviceToken = await prefs.getDeviceToken() ?? "";
+    String deviceToken = await prefs.getDeviceToken() ?? "text";
+
     try {
       final body = {"device_token": deviceToken};
       context.loaderOverlay.show();

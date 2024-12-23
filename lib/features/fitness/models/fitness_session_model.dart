@@ -109,7 +109,7 @@ class StepsPrograms {
   String? heading;
   String? subHeading;
   String? video;
-  String? duration;
+  dynamic duration;
 
   StepsPrograms(
       {this.id, this.heading, this.subHeading, this.video, this.duration});

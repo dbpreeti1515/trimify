@@ -72,10 +72,16 @@ class _FitnessSessionScreenState extends State<FitnessSessionScreen> {
             }
             // If error
             else if (controller.sessionErrorMesssage != "") {
-              return ErrorDisplay(
-                onTap: () => controller.fetchSession(context, widget.id),
-                errorMessage: controller.sessionErrorMesssage,
-                boxHeight: height * 0.7,
+              return Column(
+                children: [
+                  const VideoPlayerBackButton(),
+                  SizedBox(height: height * 0.04),
+                  ErrorDisplay(
+                    onTap: () => controller.fetchSession(context, widget.id),
+                    errorMessage: controller.sessionErrorMesssage,
+                    boxHeight: height * 0.7,
+                  ),
+                ],
               );
             }
             // If No Data

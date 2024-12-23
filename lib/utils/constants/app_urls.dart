@@ -1,6 +1,5 @@
 class AppUrls {
-  static const String _baseUrl =
-      "https://seashell-app-wgz2u.ondigitalocean.app";
+  static const String _baseUrl = "https://apibackend.trimify.com.au";
 
   static Uri setUrls(String uri) {
     return Uri.parse("$_baseUrl$uri");

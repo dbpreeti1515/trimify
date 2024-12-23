@@ -87,7 +87,7 @@ class FitnessSessionController extends GetxController {
   // -- Get the Video Duration
   String getCurrentVideoDuration() {
     final duration = session.steps?.stepsPrograms?[selectedStep.value].duration;
-    return Utils.parseDurationToHourMinute(duration ?? "0");
+    return Utils.parseDurationToHourMinute(duration.toString() ?? "0");
   }
 
   // -- API Calls

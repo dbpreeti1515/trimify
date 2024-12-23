@@ -28,6 +28,7 @@ class NutritionProgramScreen extends StatelessWidget {
         title: controller.isLoading.value
             ? ""
             : controller.nutritionProgramData.value?.data?.heading ?? "",
+        isHeadingVisible: controller.isLoading.value == false,
         backgroundImage: AppImages.commonBackGround,
         bodyContent: _buildBodyContent(context, controller),
       );
@@ -80,6 +81,7 @@ class NutritionProgramScreen extends StatelessWidget {
         // Shimmer for subheading
         ListView.builder(
           shrinkWrap: true,
+          padding: EdgeInsets.zero,
           physics: const NeverScrollableScrollPhysics(),
           itemCount: 4, // Simulate three list items
           itemBuilder: (context, index) {

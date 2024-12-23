@@ -7,6 +7,7 @@ import 'package:desa/utils/components/warning_dispaly.dart';
 import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
 import 'package:desa/utils/constants/app_strings.dart';
+import 'package:desa/utils/extensions/extensions.dart';
 import 'package:desa/utils/loaders/shimmer/fitness_categories_shimmer.dart';
 import 'package:desa/utils/routes/app_pages.dart';
 import 'package:flutter/material.dart';
@@ -212,7 +213,7 @@ class _FitnessCategoriesScreenState extends State<FitnessCategoriesScreen> {
                   SizedBox(
                     width: width * 0.8,
                     child: MySofiaSansText(
-                      text: heading,
+                      text: heading.appCapitalize,
                       fontSize: AppSizer.fontSize14,
                       height: width * 0.0027,
                       fontWeight: FontWeight.bold,
@@ -223,7 +224,7 @@ class _FitnessCategoriesScreenState extends State<FitnessCategoriesScreen> {
                   SizedBox(
                     width: width * 0.8,
                     child: MyManropeText(
-                      text: subHeading,
+                      text: subHeading.appCapitalize,
                       height: width * 0.0036,
                       fontWeight: FontWeight.w500,
                       fontSize: AppSizer.fontSize11,

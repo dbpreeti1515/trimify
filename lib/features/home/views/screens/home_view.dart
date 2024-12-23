@@ -13,6 +13,7 @@ import 'package:desa/utils/components/warning_dispaly.dart';
 import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
 import 'package:desa/utils/constants/app_strings.dart';
+import 'package:desa/utils/extensions/extensions.dart';
 import 'package:desa/utils/loaders/loader/animated_loader.dart';
 import 'package:desa/utils/routes/app_pages.dart';
 import 'package:flutter/material.dart';
@@ -173,15 +174,18 @@ class HomeView extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 MyManropeText(
-                  text: controller.sessionData.value?.data?.heading ?? '',
+                  text: controller
+                          .sessionData.value?.data?.heading?.appCapitalize ??
+                      '',
                   fontWeight: FontWeight.w800,
                   fontSize: AppSizer.fontSize18,
                   maxLines: 2,
                 ),
                 SizedBox(height: height * 0.007),
                 ExpandableText(
-                    description:
-                        controller.sessionData.value?.data?.subHeading ?? ''),
+                    description: controller.sessionData.value?.data?.subHeading
+                            ?.appCapitalize ??
+                        ''),
                 // MyManropeText(
                 //   text: "" ?? '',
                 //   color: AppColor.greyTextColor,
@@ -220,9 +224,10 @@ class HomeView extends StatelessWidget {
                             iconPath: session.image ??
                                 'https://pragya.dbtechserver.online/desaconsulting/public/error.svg',
                             // Fallback icon path
-                            title: session.title ?? 'Untitled Session',
+                            title: session.title?.appCapitalize ??
+                                'Untitled Session',
                             // Fallback text
-                            subtitle: session.description ??
+                            subtitle: session.description?.appCapitalize ??
                                 'No description available.',
                             onTap: () {
                               context.push(
@@ -334,6 +339,7 @@ class HomeView extends StatelessWidget {
       ),
     );
   }
+
   Widget _buildSectionHeader(
       String title, String actionText, double width, VoidCallback ontap) {
     return Row(
@@ -360,6 +366,7 @@ class HomeView extends StatelessWidget {
       ],
     );
   }
+
   Widget _buildGridInfoCards(double width, double height,
       HomeController controller, BuildContext context) {
     return Obx(

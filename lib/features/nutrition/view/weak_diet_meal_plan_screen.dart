@@ -8,6 +8,7 @@ import 'package:desa/utils/components/warning_dispaly.dart';
 import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
 import 'package:desa/utils/constants/enum.dart';
+import 'package:desa/utils/extensions/extensions.dart';
 import 'package:desa/utils/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -52,7 +53,7 @@ class WeakDietMealPlanScreen extends StatelessWidget {
             iconPath: 'assets/nutritionIcons/dietPlanSvg.svg',
             warningMessage: "No Diet Plan Yet",
             subWarningMessage:
-            'Create your nutrition plan to achieve your health goals.',
+                'Create your nutrition plan to achieve your health goals.',
           );
         } else {
           // Render actual content
@@ -65,7 +66,8 @@ class WeakDietMealPlanScreen extends StatelessWidget {
                   vertical: AppSizer.vertical10,
                 ),
                 child: MyManropeText(
-                  text: controller.weakDietMealData.value!.data!.heading!,
+                  text: controller
+                      .weakDietMealData.value!.data!.heading!.appCapitalize,
                   fontSize: AppSizer.fontSize22,
                   fontWeight: FontWeight.w900,
                   maxLines: 2,

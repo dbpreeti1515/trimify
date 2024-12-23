@@ -23,51 +23,51 @@ class LoginScreenView extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: AppColor.appBackgroundColor,
-      body: SingleChildScrollView(
-        child: Column(
-          children: [
-            Padding(
-              padding: EdgeInsets.symmetric(
-                vertical: AppSizer.vertical10,
-                horizontal: AppSizer.horizontal20,
-              ),
-              child: Column(
-                children: [
-                  SizedBox(height: height * 0.075),
-                  _buildHeaderText(width),
-                  SizedBox(height: height * 0.04),
-                  Form(
-                    key: controller.formkey,
-                    child: Column(
-                      children: [
-                        MyTextFeild(
-                          controller: controller.emailController,
-                          hintText: 'Enter Email',
-                          validator: 'Email',
-                        ),
-                        const SizedBox(height: 20),
-                        MyTextFeild(
-                          controller: controller.passwordController,
-                          hintText: 'Enter Password',
-                          validator: 'Password',
-                        ),
-                      ],
-                    ),
-                  ),
-                  SizedBox(height: height * 0.015),
-                  const ForgotPasswordWidget(),
-                  SizedBox(height: height * 0.01),
-                  CustomeButton(
-                    text: 'Login',
-                    onPressed: () => controller.signIn(context),
-                  ),
-                  SizedBox(height: height * 0.02),
-                  // Spacing before terms and conditions
-                  _buildTermsAndConditionsText(context),
-                ],
-              ),
+      body: Column(
+        children: [
+          Padding(
+            padding: EdgeInsets.symmetric(
+              vertical: AppSizer.vertical10,
+              horizontal: AppSizer.horizontal20,
             ),
-            Align(
+            child: Column(
+              children: [
+                SizedBox(height: height * 0.075),
+                _buildHeaderText(width),
+                SizedBox(height: height * 0.04),
+                Form(
+                  key: controller.formkey,
+                  child: Column(
+                    children: [
+                      MyTextFeild(
+                        controller: controller.emailController,
+                        hintText: 'Enter Email',
+                        validator: 'Email',
+                      ),
+                      const SizedBox(height: 20),
+                      MyTextFeild(
+                        controller: controller.passwordController,
+                        hintText: 'Enter Password',
+                        validator: 'Password',
+                      ),
+                    ],
+                  ),
+                ),
+                SizedBox(height: height * 0.015),
+                const ForgotPasswordWidget(),
+                SizedBox(height: height * 0.01),
+                CustomeButton(
+                  text: 'Login',
+                  onPressed: () => controller.signIn(context),
+                ),
+                SizedBox(height: height * 0.02),
+                // Spacing before terms and conditions
+                _buildTermsAndConditionsText(context),
+              ],
+            ),
+          ),
+          Expanded(
+            child: Align(
               alignment: Alignment.bottomCenter,
               child: Image.asset(
                 'assets/onbordingScreen/Login.png',
@@ -75,8 +75,8 @@ class LoginScreenView extends StatelessWidget {
                 fit: BoxFit.fill,
               ),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

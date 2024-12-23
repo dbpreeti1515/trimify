@@ -9,6 +9,7 @@ import 'package:desa/utils/components/warning_dispaly.dart';
 import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
 import 'package:desa/utils/constants/resuable_box_decoration.dart';
+import 'package:desa/utils/extensions/extensions.dart';
 import 'package:desa/utils/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -75,11 +76,11 @@ class DiscoverMoreScreen extends StatelessWidget {
                 }
 
                 return HeadingSubheadingWidget(
-                  heading: controller
-                          .blogCategoryListByID.value?.data?.categoryTitle ??
+                  heading: controller.blogCategoryListByID.value?.data
+                          ?.categoryTitle?.appCapitalize ??
                       '',
                   subHeading: controller.blogCategoryListByID.value?.data
-                          ?.categoryDescription ??
+                          ?.categoryDescription?.appCapitalize ??
                       '',
                 );
               }),
@@ -125,9 +126,9 @@ class DiscoverMoreScreen extends StatelessWidget {
                   return const WarningDisplay(
                     iconPath: 'assets/homePageIcons/no blog.svg',
                     warningMessage: 'No Blog Found !',
-                    subWarningMessage: 'Stay tuned for upcoming blogs and articles.',
+                    subWarningMessage:
+                        'Stay tuned for upcoming blogs and articles.',
                   );
-
                 }
 
                 return ListView.builder(
@@ -179,13 +180,13 @@ class DiscoverMoreScreen extends StatelessWidget {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   MySofiaSansText(
-                                    text: blog.title ?? '',
+                                    text: blog.title?.appCapitalize ?? '',
                                     fontSize: AppSizer.width * 0.04,
                                   ),
                                   SizedBox(height: AppSizer.height * 0.003),
                                   // ExpandableText(description: blog.description??''),
                                   MyManropeText(
-                                    text: blog.description ?? '',
+                                    text: blog.description?.appCapitalize ?? '',
                                     fontSize: AppSizer.width * 0.03,
                                     fontWeight: FontWeight.w400,
                                   ),

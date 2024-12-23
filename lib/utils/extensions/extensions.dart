@@ -29,9 +29,6 @@ extension NavigationExtension on NavigatorState {
 
 // -- This extension is used to Capitalize the first letter of a string
 extension StringExtension on String {
-  // String appCapitalize() {
-  //   return "${this[0].toUpperCase()}${substring(1)}";
-  // }
   String get appCapitalize {
     if (isEmpty) return this;
     return this[0].toUpperCase() + substring(1);

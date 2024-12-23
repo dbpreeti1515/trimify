@@ -11,6 +11,7 @@ import 'package:desa/utils/components/text/app_text.dart';
 import 'package:desa/utils/components/textfields/search_text_fielt.dart';
 import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
+import 'package:desa/utils/extensions/extensions.dart';
 import 'package:desa/utils/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -44,7 +45,8 @@ class NutritionScreen extends StatelessWidget {
                 _buildHeadingSection(controller),
                 _buildSearchField(controller),
                 SizedBox(height: AppSizer.height * 0.01),
-                _buildMainContent(controller, width, context),
+                SingleChildScrollView(
+                    child: _buildMainContent(controller, width, context)),
               ],
             );
           }),
@@ -249,8 +251,8 @@ class NutritionScreen extends StatelessWidget {
                                   extra: {'id': meal.id.toString()});
                               // Handle item tap
                             },
-                            heading: meal.mealName!,
-                            subHeading: "${meal.mealName} kcal",
+                            heading: meal.mealName!.appCapitalize,
+                            subHeading: "${meal.mealName?.appCapitalize} kcal",
                           );
                         },
                       ),
@@ -351,7 +353,7 @@ class NutritionScreen extends StatelessWidget {
           controller.nutritionAllProgramData.value!.data!.isEmpty) {
         // Show "No Data" message when the list is empty
         return WarningDisplay(
-          boxHeight: height*0.55,
+          boxHeight: height * 0.55,
           iconPath: 'assets/nutritionIcons/no programs.svg',
           warningMessage: 'No Programs Enrolled Yet!',
           subWarningMessage:
@@ -427,7 +429,7 @@ class NutritionScreen extends StatelessWidget {
                         child: SizedBox(
                           width: width * 0.4,
                           child: MySofiaSansText(
-                            text: program.heading ?? '',
+                            text: program.heading?.appCapitalize ?? '',
                             color: Colors.white,
                             maxLines: 2,
                             fontSize: AppSizer.fontSize14,

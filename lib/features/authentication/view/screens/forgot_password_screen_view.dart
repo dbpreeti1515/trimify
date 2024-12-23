@@ -4,6 +4,7 @@ import 'package:desa/utils/resuableScreenStructure/resuable_screen_structure.dar
 import 'package:desa/utils/validators/validators.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../controllers/forgot_password_screen_controller.dart';
 
@@ -16,29 +17,34 @@ class ForgotPasswordScreenView extends StatelessWidget {
     final width = MediaQuery.sizeOf(context).width;
     final controller = Get.put(ForgotPasswordController());
     return ReusableScreenStructure(
-        title: "Reset Password",
-        description:
-            'Enter your email to receive instructions for resetting your password.',
-        bodyContent: Column(
-          children: [
-            Form(
-              key: controller.formKey,
-              child: NewMyTextFeild(
-                controller: controller.email,
-                hintText: 'Enter Email',
-                validator: Validator.validateEmail,
-              ),
+      title: "Reset Password",
+      description:
+          'Enter your email to receive instructions for resetting your password.',
+      onBack: () {
+        Get.delete<ForgotPasswordController>();
+        context.pop();
+      },
+      bodyContent: Column(
+        children: [
+          Form(
+            key: controller.formKey,
+            child: NewMyTextFeild(
+              controller: controller.email,
+              hintText: 'Enter Email',
+              validator: Validator.validateEmail,
             ),
-            SizedBox(height: height * 0.035),
-            Center(
-              child: CustomeButton(
-                text: 'Send Reset Link',
-                onPressed: () => controller.resetPassword(context),
-                horizontalPadding: width * 0.1,
-              ),
+          ),
+          SizedBox(height: height * 0.035),
+          Center(
+            child: CustomeButton(
+              text: 'Send Reset Link',
+              onPressed: () => controller.resetPassword(context),
+              horizontalPadding: width * 0.1,
             ),
-          ],
-        ));
+          ),
+        ],
+      ),
+    );
   }
 }
 

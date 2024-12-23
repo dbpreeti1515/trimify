@@ -38,7 +38,8 @@ class FaqScreen extends StatelessWidget {
         }
         return ListView.builder(
           shrinkWrap: true,
-          padding: EdgeInsets.symmetric(vertical: AppSizer.vertical10),
+          padding: EdgeInsets.zero,
+          //  padding: EdgeInsets.symmetric(vertical: AppSizer.vertical10),
           physics: const NeverScrollableScrollPhysics(),
           itemCount: controller.expandedTile.length,
           itemBuilder: (context, index) {

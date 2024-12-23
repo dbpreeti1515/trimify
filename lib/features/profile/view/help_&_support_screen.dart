@@ -59,11 +59,11 @@ class HelpAndSupportScreen extends StatelessWidget {
               context.push(AppRoutes.TERMS_AND_CONDITION_SCREEN);
             },
           ),
-          ImageTitleCard(
-            svg: "assets/profileIcons/star-half-line.svg",
-            heading: "Rate Us",
-            onTap: () {},
-          ),
+          // ImageTitleCard(
+          //   svg: "assets/profileIcons/star-half-line.svg",
+          //   heading: "Rate Us",
+          //   onTap: () {},
+          // ),
         ],
       ),
     );

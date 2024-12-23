@@ -86,6 +86,4 @@ class Utils {
       return "100";
     }
   }
-
-  //
 }

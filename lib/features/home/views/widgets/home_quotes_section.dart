@@ -24,7 +24,7 @@ class HomeQuotesSection extends StatelessWidget {
     final size = MediaQuery.of(context).size;
     final height = size.height;
     final width = size.width;
-    return  CustomContainer(
+    return CustomContainer(
       color: AppColor.cardBackGroundBlueColor,
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -36,9 +36,9 @@ class HomeQuotesSection extends StatelessWidget {
               children: [
                 Padding(
                   padding:
-                  EdgeInsets.only(top: height * 0.04, left: width * 0.06),
+                      EdgeInsets.only(top: height * 0.04, left: width * 0.055),
                   child: Obx(
-                        () {
+                    () {
                       return Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -53,7 +53,7 @@ class HomeQuotesSection extends StatelessWidget {
                             textAlign: TextAlign.start,
                             overflow: TextOverflow.ellipsis,
                           ),
-                          SizedBox(height: height * 0.015),
+                          SizedBox(height: height * 0.028),
                           if (controller.errorMessage != "")
                             MyManropeText(
                               text: controller.errorMessage,
@@ -71,15 +71,13 @@ class HomeQuotesSection extends StatelessWidget {
                           //     fontWeight: FontWeight.w600,
                           //   )
                           else
-                            Obx(() => controller.isLoading
-                                ? QuotesShimmer()
-                                : MyManropeText(
+                            MyManropeText(
                               text: controller.quote,
                               color: AppColor.darkGreyColor,
-                              fontSize: AppSizer.fontSize15,
+                              fontSize: AppSizer.fontSize13,
                               fontWeight: FontWeight.w600,
                               maxLines: 3,
-                            ))
+                            ),
                         ],
                       );
                     },
@@ -135,8 +133,8 @@ class QuotesShimmer extends StatelessWidget {
         ),
         SizedBox(height: height * 0.01),
         Shimmer.fromColors(
-          baseColor: Colors.blue.shade300,
-          highlightColor: Colors.blue.shade100,
+          baseColor: AppColor.shimmerBaseColor,
+          highlightColor: AppColor.shimmerHighlightColor,
           child: Container(
             width: width * 0.4,
             height: height * 0.015,
@@ -149,8 +147,8 @@ class QuotesShimmer extends StatelessWidget {
         ),
         SizedBox(height: height * 0.01),
         Shimmer.fromColors(
-          baseColor: Colors.blue.shade300,
-          highlightColor: Colors.blue.shade100,
+          baseColor: AppColor.shimmerBaseColor,
+          highlightColor: AppColor.shimmerHighlightColor,
           child: Container(
             width: width * 0.2,
             height: height * 0.018,

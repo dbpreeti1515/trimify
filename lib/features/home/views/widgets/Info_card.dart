@@ -2,6 +2,7 @@ import 'package:desa/features/home/views/widgets/circular_icon_container.dart';
 import 'package:desa/utils/components/text/app_text.dart';
 import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
+import 'package:desa/utils/extensions/extensions.dart';
 import 'package:flutter/material.dart';
 
 class InfoCard extends StatelessWidget {
@@ -40,12 +41,11 @@ class InfoCard extends StatelessWidget {
               iconPath: iconPath,
               backgroundColor: AppColor.cardBackGroundBlueColor,
             ),
-
             SizedBox(height: height * 0.01),
             SizedBox(
               width: width * 0.3,
               child: MySofiaSansText(
-                text: title,
+                text: title.appCapitalize,
                 fontSize: AppSizer.fontSize15,
                 fontWeight: FontWeight.w800,
                 maxLines: 1,
@@ -56,7 +56,7 @@ class InfoCard extends StatelessWidget {
             SizedBox(
               width: width * 0.35,
               child: MyManropeText(
-                text: description,
+                text: description.appCapitalize,
                 fontWeight: FontWeight.w600,
                 color: AppColor.greyTextColor,
                 fontSize: AppSizer.fontSize10,

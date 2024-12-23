@@ -3,6 +3,8 @@ import UIKit
 import UserNotifications
 import FirebaseCore
 import FirebaseMessaging
+import Firebase
+
 
 @main
 @objc class AppDelegate: FlutterAppDelegate {

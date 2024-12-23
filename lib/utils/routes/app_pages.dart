@@ -31,6 +31,7 @@ import 'package:desa/features/nutrition/view/food_list_plan_screen.dart';
 import 'package:desa/features/nutrition/view/food_recipes_detail_screen.dart';
 import 'package:desa/features/nutrition/view/nutrition_program_screen.dart';
 import 'package:desa/features/nutrition/view/weak_diet_meal_plan_screen.dart';
+import 'package:desa/main.dart';
 import 'package:desa/utils/components/error_display/erroe_dispaly.dart';
 import 'package:desa/utils/components/warning_dispaly.dart';
 import 'package:flutter/material.dart';
@@ -46,6 +47,7 @@ part 'app_routes.dart';
 
 class AppGoRouter {
   static GoRouter router = GoRouter(
+    navigatorKey: navigatorKey,
     routes: [
       _createRoute('/', SplashScreenView()),
       _createRoute(AppRoutes.ONBORDING_SCREEN, OnboardingScreenView()),
@@ -287,7 +289,7 @@ class AppGoRouter {
           );
         },
       ),
-      _createRoute(AppRoutes.NOTIFICATION_SCREEN, const NotificationScreen()),
+      _createRoute(AppRoutes.NOTIFICATION_SCREEN,  NotificationScreen()),
       _createRoute(AppRoutes.ABOUT_APP_SCREEN, const AboutAppScreen()),
 
       _createRoute(

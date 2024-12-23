@@ -37,6 +37,7 @@ class AppUrls {
   static Uri getBlogCategoryListByID = setUrls("/api/blog/");
   static Uri getSingleBlogById = setUrls("/api/single-blog/");
   static Uri getSessionData = setUrls("/api/fitzone-sessions-dashboard");
+  static Uri getNotification = setUrls("/api/notifications");
 
   // -- nutrition
   static Uri getNutationAllPrograms = setUrls("/api/programs");

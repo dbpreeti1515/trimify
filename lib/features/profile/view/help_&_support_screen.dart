@@ -22,7 +22,6 @@ class HelpAndSupportScreen extends StatelessWidget {
       AppSnackBar.showToast(message: 'No Email Client Found');
     }
   }
-
   @override
   Widget build(BuildContext context) {
     return ReusableScreenStructure(

@@ -18,13 +18,18 @@ dependencies:
 
   # Utility Packages
   http: ^1.1.0
-  intl: ^0.17.0
+  intl: ^0.19.0
   smooth_page_indicator: ^1.2.0
   connectivity_plus: ^5.0.2
   go_router: ^14.2.0
   syncfusion_flutter_gauges:
   flutter_widget_from_html: ^0.15.3
   url_launcher: ^6.2.6
+  firebase_core: ^3.9.0
+  firebase_messaging:
+#  awesome_notifications: ^0.10.0
+  flutter_local_notifications: ^18.0.1
+
 
 
   # State Management

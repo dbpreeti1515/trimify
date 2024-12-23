@@ -49,5 +49,25 @@
 		<string>UIInterfaceOrientationPortrait</string>
 		<string>UIInterfaceOrientationPortraitUpsideDown</string>
 	</array>
+
+	<!-- Push Notification Permissions -->
+    	<key>UIBackgroundModes</key>
+    	<array>
+    		<string>fetch</string>
+    		<string>remote-notification</string>
+    	</array>
+    	<key>UIUserNotificationSettings</key>
+    	<dict>
+    		<key>UIUserNotificationType</key>
+    		<integer>1</integer>
+    	</dict>
+    	<key>UIRequiredDeviceCapabilities</key>
+    	<array>
+    		<string>armv7</string>
+    	</array>
+    	<key>UIAppFonts</key>
+    	<array>
+    		<string>PushNotificationFont.ttf</string>
+    	</array>
 </dict>
 </plist>

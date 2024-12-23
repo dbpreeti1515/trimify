@@ -1,6 +1,8 @@
 import 'package:desa/data/datasources/local/storage_utility.dart';
+import 'package:desa/data/notificationSection/NotificationService.dart';
 import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:loader_overlay/loader_overlay.dart';
@@ -9,6 +11,10 @@ import 'utils/routes/app_pages.dart';
 void main() async {
   //fvp.registerWith();
   WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp();
+  final notificationService = NotificationService();
+  await notificationService.initialize();
+  notificationService.getToken();
   await AppLocalStorage.init("user_pref");
   SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,

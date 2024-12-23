@@ -69,4 +69,18 @@ class AuthRepo {
       rethrow;
     }
   }
+
+
+
+  Future<ResponseType> refreshToken(MapSS body) async {
+    try {
+      return await services.sendHttpRequestTrilok(
+          url: AppUrls.refreshToken,
+        method: HttpMethod.post,
+        body: body,
+      );
+    } catch (e) {
+      rethrow;
+    }
+  }
 }

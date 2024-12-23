@@ -11,7 +11,7 @@ class HelpAndSupportScreen extends StatelessWidget {
   const HelpAndSupportScreen({super.key});
 
   void _sendEmail() async {
-    const String email = 'dbtrilok@gmail.com';
+    const String email = 'app@trimify.com.au';
     final String subject = Uri.encodeComponent('Help & Support Request');
     final String body = Uri.encodeComponent('Hello, I need assistance with...');
     final Uri emailUri = Uri.parse('mailto:$email?subject=$subject&body=$body');

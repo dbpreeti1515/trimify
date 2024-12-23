@@ -1,4 +1,5 @@
 import 'package:desa/data/datasources/local/user_prefrence.dart';
+import 'package:desa/data/notificationSection/NotificationService.dart';
 import 'package:desa/features/authentication/models/user_model.dart';
 import 'package:desa/features/authentication/repositories/auth_repo.dart';
 import 'package:desa/features/static/bottomNavigationBar/controllers/bottom_navigation_bar_controller.dart';
@@ -125,6 +126,8 @@ class AuthController extends GetxController {
 
   // --------------------- Sign In ------------------------------
   Future<void> signIn(BuildContext context) async {
+    String? deviceToken = await NotificationService().getToken();
+
     try {
       // -- Form Validation
       if (!formkey.currentState!.validate()) {
@@ -138,13 +141,14 @@ class AuthController extends GetxController {
       final body = {
         "email": emailController.text,
         "password": passwordController.text,
-        "device_token": "test1",
+        "device_token": deviceToken ?? "",
       };
 
       // -- Calling API for Sign In
       await _authRepo.login(body).then((value) async {
         setUser(User.fromJson(value['data'])); // Set User Data
         await prefs.setToken(value['token']); // Save Token
+        await prefs.setDeviceToken(deviceToken ?? ""); // Save Device Token
         await prefs.setUserId(value['data']['id'].toString());
       });
 
@@ -175,8 +179,10 @@ class AuthController extends GetxController {
 
   // ----------------- Logout ---------------------
   Future<void> logout(BuildContext context) async {
+
+    String deviceToken = await prefs.getDeviceToken() ?? "";
     try {
-      final body = {"device_token": "test"};
+      final body = {"device_token": deviceToken};
       context.loaderOverlay.show();
       await _authRepo.logout(body);
       await prefs.clearAll().then((val) {
@@ -194,7 +200,6 @@ class AuthController extends GetxController {
       }
 
       if (context.mounted) context.pushReplacement(AppRoutes.LOGIN_SCREEN);
-
     } catch (error, stackTrace) {
       printError(info: "Catch Error: $error");
       onErrorHandler(error, stackTrace);

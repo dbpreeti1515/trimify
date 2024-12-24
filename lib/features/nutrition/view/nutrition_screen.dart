@@ -28,31 +28,49 @@ class NutritionScreen extends StatelessWidget {
     final width = MediaQuery.sizeOf(context).width;
     controller.fetchNutritionAllPrograms();
     return Scaffold(
-      appBar: AppBar(
-        toolbarHeight: 0,
-        backgroundColor: AppColor.appBackgroundColor,
-        surfaceTintColor: AppColor.appBackgroundColor,
-      ),
-      body: SafeArea(
-        child: RefreshIndicator(
-          onRefresh: () => controller.fetchNutritionAllPrograms(),
-          child: LayoutBuilder(builder: (context, constraints) {
-            return ListView(
-              physics: const AlwaysScrollableScrollPhysics(),
-              // crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                _buildBackButton(controller, width),
-                _buildHeadingSection(controller),
-                _buildSearchField(controller),
-                SizedBox(height: AppSizer.height * 0.01),
-                SingleChildScrollView(
-                    child: _buildMainContent(controller, width, context)),
-              ],
-            );
-          }),
+        appBar: AppBar(
+          toolbarHeight: 0,
+          backgroundColor: AppColor.appBackgroundColor,
+          surfaceTintColor: AppColor.appBackgroundColor,
         ),
-      ),
-    );
+        body: Column(
+          children: [
+            _buildBackButton(controller, width),
+            _buildHeadingSection(controller),
+            _buildSearchField(controller),
+            SizedBox(height: AppSizer.height * 0.01),
+            Expanded(
+              child: RefreshIndicator(
+                onRefresh: () => controller.fetchNutritionAllPrograms(),
+                child: ListView(
+                  children: [
+                    _buildMainContent(controller, width, context),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        )
+        // SafeArea(
+        //   child: RefreshIndicator(
+        //     onRefresh: () => controller.fetchNutritionAllPrograms(),
+        //     child: LayoutBuilder(builder: (context, constraints) {
+        //       return ListView(
+        //         physics: const AlwaysScrollableScrollPhysics(),
+        //         // crossAxisAlignment: CrossAxisAlignment.start,
+        //         children: [
+        //           _buildBackButton(controller, width),
+        //           _buildHeadingSection(controller),
+        //           _buildSearchField(controller),
+        //           SizedBox(height: AppSizer.height * 0.01),
+        //           SingleChildScrollView(
+        //               child: _buildMainContent(controller, width, context)),
+        //         ],
+        //       );
+        //     }),
+        //   ),
+        // ),
+        );
   }
 
   Widget _buildBackButton(NutritionController controller, double width) {

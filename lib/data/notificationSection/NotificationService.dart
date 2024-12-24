@@ -11,8 +11,10 @@ import 'package:go_router/go_router.dart';
 class NotificationService {
   final FirebaseMessaging _firebaseMessaging = FirebaseMessaging.instance;
   final FlutterLocalNotificationsPlugin _flutterLocalNotificationsPlugin =
+
   FlutterLocalNotificationsPlugin();
   static const platform = MethodChannel('com.example.app/notification');
+
 
   Future<void> initialize() async {
     await Firebase.initializeApp();
@@ -60,10 +62,10 @@ class NotificationService {
 
   Future<void> _initializeLocalNotifications() async {
     const AndroidInitializationSettings androidInitializationSettings =
-    AndroidInitializationSettings('@mipmap/ic_launcher');
+        AndroidInitializationSettings('@mipmap/ic_launcher');
 
     const DarwinInitializationSettings iosInitializationSettings =
-    DarwinInitializationSettings(
+        DarwinInitializationSettings(
       requestAlertPermission: true,
       requestBadgePermission: true,
       requestSoundPermission: true,
@@ -73,7 +75,9 @@ class NotificationService {
     );
 
     const InitializationSettings initializationSettings =
+
     InitializationSettings(
+
       android: androidInitializationSettings,
       iOS: iosInitializationSettings,
     );
@@ -107,7 +111,9 @@ class NotificationService {
 
   Future<void> _showNotification(RemoteMessage message) async {
     const AndroidNotificationDetails androidDetails =
+
     AndroidNotificationDetails(
+
       'default_channel',
       'Default',
       importance: Importance.max,

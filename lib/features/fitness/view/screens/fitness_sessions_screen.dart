@@ -6,6 +6,7 @@ import 'package:desa/utils/components/warning_dispaly.dart';
 import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
 import 'package:desa/utils/constants/app_svg.dart';
+import 'package:desa/utils/extensions/extensions.dart';
 import 'package:desa/utils/loaders/shimmer/fitness_sessions_shimmer.dart';
 import 'package:desa/utils/routes/app_pages.dart';
 import 'package:flutter/material.dart';
@@ -71,15 +72,15 @@ class _FitnessSessionsScreenState extends State<FitnessSessionsScreen> {
             return Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                SizedBox(height: height * 0.02),
+                SizedBox(height: height * 0.012),
                 MySofiaSansText(
-                  text: controller.sessions.heading ?? "",
-                  fontSize: AppSizer.fontSize30,
+                  text: controller.sessions.heading?.appCapitalize ?? "",
+                  fontSize: AppSizer.fontSize20,
                   height: width * 0.0027,
                   fontWeight: FontWeight.w800,
                   maxLines: 6,
                 ),
-                SizedBox(height: height * 0.04),
+                SizedBox(height: height * 0.03),
                 Expanded(
                   child: ListView.builder(
                     itemCount: controller.sessions.sessions?.length ?? 0,

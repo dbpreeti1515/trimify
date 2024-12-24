@@ -90,6 +90,7 @@ flutter:
     - assets/progress/svgs/
     - assets/json/
     - assets/logo/
+    - assets/svgs/
 
   #--------------- LOCAL FONTS ------------------#
 # fonts:

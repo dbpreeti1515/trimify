@@ -7,6 +7,7 @@ import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/utils/constants/app_images.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
 import 'package:desa/utils/constants/app_svg.dart';
+import 'package:desa/utils/extensions/extensions.dart';
 import 'package:desa/utils/loaders/shimmer/fitness_category_shimmer.dart';
 import 'package:desa/utils/routes/app_pages.dart';
 import 'package:flutter/material.dart';
@@ -49,117 +50,126 @@ class _FitnessCategoryScreenState extends State<FitnessCategoryScreen> {
     return Scaffold(
       body: Stack(
         children: [
-          Image.asset(
-            AppImages.commonBackGround,
+          // Image.asset(
+          //   AppImages.commonBackGround,
+          //   fit: BoxFit.fill,
+          //   width: width,
+          //   height: height,
+          // ),
+          SvgPicture.asset(
+            AppSvg.fitnessCategoryBg,
             fit: BoxFit.fill,
             width: width,
             height: height,
           ),
-          // SvgPicture.asset(
-          //   AppSvg.fitzoneCategoryBg,
-          //   fit: BoxFit.fill
-          //   ,
-          // ),
 
-          Center(
-            child: Obx(
-              () {
-                // If loading
-                if (controller.isLoading) {
-                  return const FitnessCategoryShimmer();
-                }
-                // If error
-                else if (controller.errorMessage != "") {
-                  return Padding(
-                    padding:
-                        EdgeInsets.symmetric(horizontal: AppSizer.horizontal15),
-                    child: ErrorDisplay(
-                      onTap: () => controller.fetchCategory(context, widget.id),
-                      errorMessage: controller.errorMessage,
-                      boxHeight: height * 0.7,
-                    ),
-                  );
-                } else if (controller.category.categoryHeading == null ||
-                    controller.category.categoryHeading == '') {
-                  return Padding(
-                    padding:
-                        EdgeInsets.symmetric(horizontal: AppSizer.horizontal15),
-                    child: WarningDisplay(
-                      boxHeight: height * 0.9,
-                      iconPath: 'assets/fitness/noFitness.svg',
-                      warningMessage: 'Find Your Balance',
-                      subWarningMessage:
-                          'No active sessions yet. Join a fitness or mindfulness program to begin your journey.',
-                    ),
-                  );
-                }
+          Obx(
+            () {
+              // If loading
+              if (controller.isLoading) {
+                return const FitnessCategoryShimmer();
+              }
+              // If error
+              else if (controller.errorMessage != "") {
+                return Padding(
+                  padding:
+                      EdgeInsets.symmetric(horizontal: AppSizer.horizontal15),
+                  child: ErrorDisplay(
+                    onTap: () => controller.fetchCategory(context, widget.id),
+                    errorMessage: controller.errorMessage,
+                    boxHeight: height * 0.7,
+                  ),
+                );
+              } else if (controller.category.categoryHeading == null ||
+                  controller.category.categoryHeading == '') {
+                return Padding(
+                  padding:
+                      EdgeInsets.symmetric(horizontal: AppSizer.horizontal15),
+                  child: WarningDisplay(
+                    boxHeight: height * 0.9,
+                    iconPath: 'assets/fitness/noFitness.svg',
+                    warningMessage: 'Find Your Balance',
+                    subWarningMessage:
+                        'No active sessions yet. Join a fitness or mindfulness program to begin your journey.',
+                  ),
+                );
+              }
 
-                // If Data
-                else {
-                  return SingleChildScrollView(
-                    child: Padding(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: AppSizer.horizontal20,
-                        vertical: AppSizer.vertical8,
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          MySofiaSansText(
-                            text: controller.category.categoryHeading ?? "",
-                            // text: AppStrings.fitzone,
-                            fontSize: AppSizer.fontSize30,
-                            height: width * 0.0032,
-                            fontWeight: FontWeight.w800,
-                          ),
-                          SizedBox(height: height * 0.01),
-                          ExpandableText(
-                            description:
-                                controller.category.categorySubHeading ?? "",
-                          ),
-                          SizedBox(height: height * 0.04),
-                          buildSections(
-                            context: context,
-                            svg: AppSvg.book,
-                            heading:
-                                controller.category.introduction?.heading ??
-                                    "Null",
-                            subHeading:
-                                controller.category.introduction?.subHeading ??
-                                    "Null",
-                            onTap: () => context.push(
-                              AppRoutes.introductionScreen,
-                              extra: {
-                                'from': "fitness",
-                                'id': widget.id.toString(),
-                              },
+              // If Data
+              else {
+                return Column(
+                  children: [
+                    SizedBox(height: height * 0.12),
+                    SingleChildScrollView(
+                      child: Padding(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: AppSizer.horizontal20,
+                          vertical: AppSizer.vertical8,
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            MySofiaSansText(
+                              text: controller.category.categoryHeading
+                                      ?.appCapitalize ??
+                                  "",
+                              // text: AppStrings.fitzone,
+                              fontSize: AppSizer.fontSize20,
+                              height: width * 0.0032,
+                              fontWeight: FontWeight.w800,
+                              maxLines: 4,
                             ),
-                            isDataNull:
-                                controller.category.introduction != null,
-                          ),
-                          SizedBox(height: height * 0.022),
-                          buildSections(
-                            context: context,
-                            svg: AppSvg.play,
-                            heading:
-                                controller.category.session?.heading ?? "Null",
-                            subHeading:
-                                controller.category.session?.subHeading ??
-                                    "Null",
-                            onTap: () => context.push(
-                              AppRoutes.fitnessSessionsScreen,
-                              extra: widget.id,
+                            SizedBox(height: height * 0.01),
+                            ExpandableText(
+                              description: controller.category
+                                      .categorySubHeading?.appCapitalize ??
+                                  "",
                             ),
-                            isDataNull: controller.category.session != null,
-                          ),
-                        ],
+                            SizedBox(height: height * 0.04),
+                            buildSections(
+                              context: context,
+                              svg: AppSvg.book,
+                              heading: controller.category.introduction?.heading
+                                      ?.appCapitalize ??
+                                  "Null",
+                              subHeading: controller.category.introduction
+                                      ?.subHeading?.appCapitalize ??
+                                  "Null",
+                              onTap: () => context.push(
+                                AppRoutes.introductionScreen,
+                                extra: {
+                                  'from': "fitness",
+                                  'id': widget.id.toString(),
+                                },
+                              ),
+                              isDataNull:
+                                  controller.category.introduction != null,
+                            ),
+                            SizedBox(height: height * 0.022),
+                            buildSections(
+                              context: context,
+                              svg: AppSvg.play,
+                              heading: controller.category.session?.heading
+                                      ?.appCapitalize ??
+                                  "Null",
+                              subHeading: controller.category.session
+                                      ?.subHeading?.appCapitalize ??
+                                  "Null",
+                              onTap: () => context.push(
+                                AppRoutes.fitnessSessionsScreen,
+                                extra: widget.id,
+                              ),
+                              isDataNull: controller.category.session != null,
+                            ),
+                          ],
+                        ),
                       ),
                     ),
-                  );
-                }
-              },
-            ),
+                  ],
+                );
+              }
+            },
           ),
           Align(
             alignment: Alignment.topLeft,

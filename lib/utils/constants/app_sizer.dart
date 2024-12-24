@@ -11,25 +11,15 @@ class AppRes {
     appContext = context;
   }
 }
+
 class AppSizer {
   static final width = AppRes.width;
   static final height = AppRes.height;
   static final context = AppRes.appContext;
 
-  // Padding and margin sizes
-  static const double xs = 4.0;
-  static const double sm = 8.0;
-  static const double md = 16.0;
-  static const double lg = 24.0;
-  static const double xl = 32.0;
-
-
   static double horizontal22 = width * 0.06;
   static double horizontal20 = width * 0.05;
-
   static double horizontal15 = width * 0.04;
-
-
   static double horizontal10 = width * 0.025;
   static double horizontal5 = width * 0.0125;
   static double horizontal1 = width * 0.01;
@@ -40,17 +30,11 @@ class AppSizer {
   static double vertical20 = height * 0.05;
   static double vertical15 = height * 0.0375;
   static double vertical10 = height * 0.025;
-  static double vertical8= height * 0.02;
+  static double vertical8 = height * 0.02;
   static double vertical6 = height * 0.015;
   static double vertical5 = height * 0.0125;
   static double vertical2 = height * 0.01;
   static double vertical1 = height * 0.008;
-
-  // Icon sizes
-  static const double iconXs = 12.0;
-  static const double iconSm = 16.0;
-  static const double iconMd = 24.0;
-  static const double iconLg = 32.0;
 
   // Font sizes
   // Calculate scaled font sizes based on screen width
@@ -88,6 +72,19 @@ class AppSizer {
 
   // AppBar height
   static double appBarHeight = height * 0.085;
+
+  // --------------- NOT IN USE ---------------
+  // Padding and margin sizes
+  static const double xs = 4.0;
+  static const double sm = 8.0;
+  static const double md = 16.0;
+  static const double lg = 24.0;
+  static const double xl = 32.0;
+  // Icon sizes
+  static const double iconXs = 12.0;
+  static const double iconSm = 16.0;
+  static const double iconMd = 24.0;
+  static const double iconLg = 32.0;
 
   // Image sizes
   static const double imageThumbSize = 80.0;

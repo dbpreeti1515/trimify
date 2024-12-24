@@ -17,8 +17,8 @@ class AppSvg {
   static const String tuneIcon = 'assets/homePageIcons/tuneicon.svg';
 
   // Exercises and Meditation
-  static const String fitzoneCategoryBg =
-      "assets/fitness/fitzone_category_bg.svg";
+  // static const String fitzoneCategoryBg =
+  //     "assets/fitness/fitzone_category_bg.svg";
   static const String book = 'assets/fitness/book.svg';
   static const String play = 'assets/fitness/play.svg';
   static const String arrow = 'assets/fitness/arrow.svg';
@@ -40,6 +40,7 @@ class AppSvg {
   static const String indexIcon = 'assets/fitness/index_icon.svg';
   static const String clockIcon = 'assets/fitness/time-line.svg';
   static const String volumeUpIcon = 'assets/fitness/volume-up-fill.svg';
+  static const String fitnessCategoryBg = "assets/svgs/fitzone_category_bg.svg";
 
   // Progress
   static const String calenderIcon = 'assets/progress/svgs/calendar.svg';
@@ -60,7 +61,8 @@ class AppSvg {
 
   // Nutrition Screen Icons
   static const String searchIcon = 'assets/nutritionIcons/searchIcon.svg';
-  static const String introductionScreenImage = 'assets/nutritionIcons/introduction_Screen_image.svg';
+  static const String introductionScreenImage =
+      'assets/nutritionIcons/introduction_Screen_image.svg';
 }
 
 // class AppSvg {
@@ -102,4 +104,3 @@ class AppSvg {
 //   static const String glassIcon = "assets/progress/svgs/water.svg";
 //   static const String drop = "assets/progress/svgs/drop.svg";
 // }
-

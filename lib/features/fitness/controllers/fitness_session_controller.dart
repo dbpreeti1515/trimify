@@ -1,6 +1,8 @@
 import 'package:desa/data/datasources/remote/api_call_handler.dart';
 import 'package:desa/features/fitness/models/fitness_session_model.dart';
 import 'package:desa/features/fitness/repositories/fitness_repository.dart';
+import 'package:desa/utils/components/snackbar/app_snackbar.dart';
+import 'package:desa/utils/constants/enum.dart';
 import 'package:desa/utils/extensions/extensions.dart';
 import 'package:desa/utils/utils.dart';
 import 'package:desa/utils/videoPlayer/app_video_player_controller.dart';
@@ -86,19 +88,28 @@ class FitnessSessionController extends GetxController {
 
   // -- Get the Video Duration
   String getCurrentVideoDuration() {
-    final duration = session.steps?.stepsPrograms?[selectedStep.value].duration;
-    return Utils.parseDurationToHourMinute(duration.toString() ?? "0");
+    String? duration =
+        session.steps?.stepsPrograms?[selectedStep.value].duration ?? "0";
+    return Utils.parseDurationToHourMinute(duration ?? "0");
   }
 
   // -- API Calls
   Future<void> fetchSession(BuildContext context, String id) async {
     try {
-      if (id.isEmpty) {
+      if (id.isEmpty || id == "") {
         _sessionErrorMessage.value = "Invalid Session ID.";
+        AppSnackBar.showSnackbar(
+          context: context,
+          type: SnackbarType.error,
+          title: "Error",
+          message: _sessionErrorMessage.value,
+        );
         return;
       }
+
       resetSession();
       setLoading(true);
+
       await apiCallHandler.apiHandler(
         context: context,
         apiCall: () => _repo.session(id),
@@ -106,9 +117,19 @@ class FitnessSessionController extends GetxController {
         errorMessage: _sessionErrorMessage,
         isLoading: loading,
       );
+
       final vc = Get.put(AppVideoPlayerController());
       vc.init(session.steps?.stepsPrograms?[selectedStep.value].video ?? "");
-    } catch (_) {
+    } catch (error, stackTrace) {
+      error.toString().log("fetchSession()");
+      stackTrace.toString().log("fetchSession()");
+      _sessionErrorMessage.value = "An error occurred. Please try again later.";
+      AppSnackBar.showSnackbar(
+        context: context,
+        type: SnackbarType.error,
+        title: "Error",
+        message: _sessionErrorMessage.value,
+      );
     } finally {
       setLoading(false);
     }

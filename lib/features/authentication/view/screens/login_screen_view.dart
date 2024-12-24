@@ -66,15 +66,11 @@ class LoginScreenView extends StatelessWidget {
               ],
             ),
           ),
-          Expanded(
-            child: Align(
-              alignment: Alignment.bottomCenter,
-              child: Image.asset(
-                'assets/onbordingScreen/Login.png',
-                width: width,
-                fit: BoxFit.fill,
-              ),
-            ),
+          Image.asset(
+            'assets/onbordingScreen/Login.png',
+            width: width,
+            // height: height * 0.34,
+            fit: BoxFit.fill,
           ),
         ],
       ),

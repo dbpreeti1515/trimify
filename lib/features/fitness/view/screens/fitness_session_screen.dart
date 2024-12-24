@@ -6,6 +6,7 @@ import 'package:desa/utils/components/warning_dispaly.dart';
 import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
 import 'package:desa/utils/constants/app_svg.dart';
+import 'package:desa/utils/extensions/extensions.dart';
 import 'package:desa/utils/loaders/shimmer/fitness_session_shimmer.dart';
 import 'package:desa/utils/videoPlayer/app_video_player_controller.dart';
 import 'package:desa/utils/videoPlayer/video_player.dart';
@@ -56,6 +57,7 @@ class _FitnessSessionScreenState extends State<FitnessSessionScreen> {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
     final controller = FitnessSessionController.instance;
+
     // SystemChrome.setPreferredOrientations([
     //   DeviceOrientation.portraitUp,
     //   DeviceOrientation.portraitDown,
@@ -143,7 +145,7 @@ class _FitnessSessionScreenState extends State<FitnessSessionScreen> {
                                 SizedBox(
                                   width: width * 0.6,
                                   child: MyManropeText(
-                                    text: data.title ?? "",
+                                    text: data.title?.appCapitalize ?? "",
                                     color: AppColor.primaryColor1,
                                     fontWeight: FontWeight.w900,
                                     fontSize: AppSizer.fontSize17,
@@ -212,7 +214,7 @@ class _FitnessSessionScreenState extends State<FitnessSessionScreen> {
                                     context: context,
                                     index: "${index + 1}",
                                     isSelected: index == selectedStep,
-                                    heading: step?.heading ?? "",
+                                    heading: step?.heading?.appCapitalize ?? "",
                                     subHeading: step?.subHeading ?? "",
                                     onTap: () => controller.changeVideo(index),
                                   );

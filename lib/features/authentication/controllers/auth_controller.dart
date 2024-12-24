@@ -18,7 +18,6 @@ class AuthController extends GetxController {
   static AuthController get instance => Get.find();
 
   BuildContext context;
-
   AuthController(this.context);
 
   @override
@@ -179,7 +178,6 @@ class AuthController extends GetxController {
 
   // ----------------- Logout ---------------------
   Future<void> logout(BuildContext context) async {
-
     String deviceToken = await prefs.getDeviceToken() ?? "text";
 
     try {

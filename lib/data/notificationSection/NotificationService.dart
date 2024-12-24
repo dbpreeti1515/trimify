@@ -1,4 +1,3 @@
-
 import 'dart:io';
 
 import 'package:desa/main.dart';
@@ -12,7 +11,7 @@ import 'package:go_router/go_router.dart';
 class NotificationService {
   final FirebaseMessaging _firebaseMessaging = FirebaseMessaging.instance;
   final FlutterLocalNotificationsPlugin _flutterLocalNotificationsPlugin =
-  FlutterLocalNotificationsPlugin();
+      FlutterLocalNotificationsPlugin();
 
   Future<void> initialize() async {
     await Firebase.initializeApp();
@@ -39,10 +38,10 @@ class NotificationService {
 
   Future<void> _initializeLocalNotifications() async {
     const AndroidInitializationSettings androidInitializationSettings =
-    AndroidInitializationSettings('@mipmap/ic_launcher');
+        AndroidInitializationSettings('@mipmap/ic_launcher');
 
     const DarwinInitializationSettings iosInitializationSettings =
-    DarwinInitializationSettings(
+        DarwinInitializationSettings(
       requestAlertPermission: true,
       requestBadgePermission: true,
       requestSoundPermission: true,
@@ -51,7 +50,8 @@ class NotificationService {
       defaultPresentSound: true,
     );
 
-    const InitializationSettings initializationSettings = InitializationSettings(
+    const InitializationSettings initializationSettings =
+        InitializationSettings(
       android: androidInitializationSettings,
       iOS: iosInitializationSettings,
     );
@@ -67,9 +67,7 @@ class NotificationService {
 
   void _setupForegroundNotificationHandler() {
     FirebaseMessaging.onMessage.listen((RemoteMessage message) {
-
-      if(Platform.isIOS){
-      }
+      if (Platform.isIOS) {}
       _showNotification(message);
     });
   }
@@ -85,7 +83,8 @@ class NotificationService {
   }
 
   Future<void> _showNotification(RemoteMessage message) async {
-    const AndroidNotificationDetails androidDetails = AndroidNotificationDetails(
+    const AndroidNotificationDetails androidDetails =
+        AndroidNotificationDetails(
       'default_channel',
       'Default',
       importance: Importance.max,
@@ -118,7 +117,8 @@ class NotificationService {
     final context = navigatorKey.currentContext; // Access the context
     if (context != null) {
       print("Navigating to the notification screen");
-      GoRouter.of(context).go(AppRoutes.NOTIFICATION_SCREEN);
+      context.push(AppRoutes.NOTIFICATION_SCREEN);
+      // GoRouter.of(context).go(AppRoutes.NOTIFICATION_SCREEN);
     } else {
       print("Navigator context is null, can't navigate");
     }

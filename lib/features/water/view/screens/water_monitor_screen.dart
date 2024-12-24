@@ -10,6 +10,7 @@ import 'package:desa/utils/constants/app_strings.dart';
 import 'package:desa/utils/loaders/loader/animated_loader.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 class WaterMonitorScreen extends StatelessWidget {
   const WaterMonitorScreen({super.key});
@@ -70,15 +71,56 @@ class WaterMonitorScreen extends StatelessWidget {
                     ),
                   )
                 ] else
-                  const Column(
+                  Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       // -- Water Monitor
-                      WaterMonitorRecordWaterSection(),
+                      const WaterMonitorRecordWaterSection(),
                       // -- Today Intake
-                      WaterMoniterTodayIntakeSection(),
+                      const WaterMoniterTodayIntakeSection(),
+
+                      Container(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: AppSizer.horizontal15,
+                          vertical: AppSizer.vertical6,
+                        ),
+                        margin: EdgeInsets.symmetric(
+                          horizontal: AppSizer.horizontal15,
+                          // vertical: AppSizer.vertical8,
+                        ),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFC0C0C0).withOpacity(0.12),
+                          border: Border.all(
+                            color: const Color(0xFFC0C0C0).withOpacity(0.5),
+                            width: 2,
+                          ),
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                        child: RichText(
+                          text: TextSpan(
+                            style: GoogleFonts.manrope(
+                              fontSize: AppSizer.fontSize13,
+                              fontWeight: FontWeight.w400,
+                              color: Colors.black87, // Matches text color
+                            ),
+                            children: [
+                              TextSpan(
+                                text: 'Disclaimer: ',
+                                style: GoogleFonts.manrope(
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: AppSizer.fontSize13,
+                                ),
+                              ),
+                              const TextSpan(
+                                text:
+                                    'If on any fluid restrictions due to other medical conditions follow those guides',
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
                       // -- Graph Section
-                      WaterMoniterGraphSection(),
+                      const WaterMoniterGraphSection(),
                     ],
                   )
               ],

@@ -13,19 +13,19 @@ import 'utils/routes/app_pages.dart';
 final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 
 @pragma('vm:entry-point')
-Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message)async {
+Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   await Firebase.initializeApp();
-
 
   final context = navigatorKey.currentContext; // Access the context
   if (context != null) {
     print("Navigating to the notification screen");
-    GoRouter.of(context).go(AppRoutes.NOTIFICATION_SCREEN);
+    context.push(AppRoutes.NOTIFICATION_SCREEN);
   } else {
     print("Navigator context is null, can't navigate");
   }
   // complete the background notification handler
 }
+
 void main() async {
   //fvp.registerWith();
   WidgetsFlutterBinding.ensureInitialized();
@@ -44,23 +44,14 @@ void main() async {
     runApp(MyApp());
   });
 }
+
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
+
   @override
   Widget build(BuildContext context) {
     final notificationService = NotificationService();
     notificationService.initialize();
-    FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {
-      print('App launched from notification: ${message.messageId}');
-      final context = navigatorKey.currentContext; // Access the context
-      if (context != null) {
-        print("Navigating to the notification screen");
-        GoRouter.of(context).go(AppRoutes.NOTIFICATION_SCREEN);
-      } else {
-        print("Navigator context is null, can't navigate");
-      }
-      // notificationService.navigateToNotificationScreen();
-    });
 
     // -- Initialize the network manager
     // SystemChrome.setPreferredOrientations([

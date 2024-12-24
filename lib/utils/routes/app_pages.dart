@@ -291,12 +291,10 @@ class AppGoRouter {
       ),
       _createRoute(AppRoutes.NOTIFICATION_SCREEN,  NotificationScreen()),
       _createRoute(AppRoutes.ABOUT_APP_SCREEN, const AboutAppScreen()),
-
       _createRoute(
           AppRoutes.progressCategoriesScreen, const ProgressCategoriesScreen()),
       _createRoute(
           AppRoutes.TERMS_AND_CONDITION_SCREEN, TermsAndConditionScreen()),
-
       // _createRoute(AppRoutes.NUTRITION_INSIGHTS_DETAIL_SCREEN,
       //     NutritionInsightsDetailScreen()),
       _createRoute(AppRoutes.NOTIFICATION_SCREEN, NotificationScreen()),
@@ -371,7 +369,6 @@ class AppGoRouter {
       _createRoute(AppRoutes.waterMonitorScreen, const WaterMonitorScreen()),
     ],
   );
-
   static GoRoute _createRoute(String path, Widget child) {
     return GoRoute(
       path: path,
@@ -379,7 +376,6 @@ class AppGoRouter {
           _buildTransitionPage(context, state, child),
     );
   }
-
   static Page _buildTransitionPage(
       BuildContext context, GoRouterState state, Widget child) {
     return CustomTransitionPage(

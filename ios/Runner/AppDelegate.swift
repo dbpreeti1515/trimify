@@ -70,10 +70,17 @@ import Firebase
     withCompletionHandler completionHandler: @escaping () -> Void
   ) {
     // Handle user tapping on the notification
-    print("User tapped on notification: \(response.notification.request.content.body)")
+    print("User tappedttt on notification: \(response.notification.request.content.body)")
+    if let appDelegate = UIApplication.shared.delegate as? AppDelegate {
+      let channel = FlutterMethodChannel(name: "com.example.app/notification", binaryMessenger: appDelegate.window?.rootViewController as! FlutterBinaryMessenger)
+
+      // Send a message to Flutter to handle the navigation
+      channel.invokeMethod("navigateToNotificationScreen", arguments: response.notification.request.content.body)
+    }
     completionHandler()
   }
 }
+
 
 // Extend AppDelegate to conform to MessagingDelegate
 extension AppDelegate: MessagingDelegate {

@@ -57,27 +57,28 @@ class HomeQuotesSection extends StatelessWidget {
                           if (controller.errorMessage != "")
                             MyManropeText(
                               text: controller.errorMessage,
-                              //  text: "${AppStrings.motivationText} Error",
                               color: AppColor.darkGreyColor,
                               fontSize: AppSizer.fontSize15,
                               fontWeight: FontWeight.w600,
                               maxLines: 3,
                             )
-                          // else if (controller.quote == "")
-                          //   MyManropeText(
-                          //     text: AppStrings.motivationText,
-                          //     color: AppColor.darkGreyColor,
-                          //     fontSize: AppSizer.fontSize15,
-                          //     fontWeight: FontWeight.w600,
-                          //   )
                           else
-                            MyManropeText(
-                              text: controller.quote,
-                              color: AppColor.darkGreyColor,
-                              fontSize: AppSizer.fontSize13,
-                              fontWeight: FontWeight.w600,
-                              maxLines: 3,
-                            ),
+                            Obx(() => controller.isLoading
+                                ? const QuotesShimmer()
+                                : MyManropeText(
+                                    text: controller.quote,
+                                    color: AppColor.darkGreyColor,
+                                    fontSize: AppSizer.fontSize13,
+                                    fontWeight: FontWeight.w600,
+                                    maxLines: 3,
+                                  ))
+                          // MyManropeText(
+                          //   text: controller.quote,
+                          //   color: AppColor.darkGreyColor,
+                          //   fontSize: AppSizer.fontSize13,
+                          //   fontWeight: FontWeight.w600,
+                          //   maxLines: 3,
+                          // ),
                         ],
                       );
                     },

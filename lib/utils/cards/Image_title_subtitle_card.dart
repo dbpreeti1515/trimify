@@ -32,19 +32,19 @@ class ImageTitleSubtitleCard extends StatelessWidget {
           vertical: AppSizer.vertical6,
         ),
         margin: EdgeInsets.symmetric(vertical: AppSizer.vertical5),
-        decoration: ReusableDecoration.reusableBoxDecoration(context: context),
-        // decoration: BoxDecoration(
-        //   color: AppColor.white,
-        //   borderRadius: BorderRadius.circular(8),
-        //   boxShadow: [
-        //     BoxShadow(
-        //       color: AppColor.black.withOpacity(0.1),
-        //       offset: Offset.zero,
-        //       blurRadius: 3.0,
-        //       spreadRadius: 0.0,
-        //     ),
-        //   ],
-        // ),
+        //  decoration: ReusableDecoration.reusableBoxDecoration(context: context),
+        decoration: BoxDecoration(
+          color: AppColor.white,
+          borderRadius: BorderRadius.circular(8),
+          boxShadow: [
+            BoxShadow(
+              color: AppColor.black.withOpacity(0.1),
+              offset: Offset.zero,
+              blurRadius: 4.0,
+              spreadRadius: 0.5,
+            ),
+          ],
+        ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [

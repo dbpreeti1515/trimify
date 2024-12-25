@@ -38,10 +38,7 @@ class ChangePasswordController extends GetxController {
           title: "Same Password",
           message: "New Password should be different from the old password",
         );
-        // AppSnackBar.customToast(
-        //   context,
-        //   message: "New Password should be different from the old password",
-        // );
+
         return;
       }
 
@@ -56,7 +53,7 @@ class ChangePasswordController extends GetxController {
       await _authRepo.changePassword(body);
 
       if (context.mounted) {
-        AppSnackBar.showSuccess(
+        AppSnackBar.showSnackbar(
           context: context,
           title: 'Password Changed!',
           message:
@@ -66,7 +63,8 @@ class ChangePasswordController extends GetxController {
       clearAll();
     } catch (e) {
       if (context.mounted) {
-        AppSnackBar.showError(
+        AppSnackBar.showSnackbar(
+          type: SnackbarType.error,
           context: context,
           title: "Oh Snap",
           message: e.toString(),

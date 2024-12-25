@@ -7,6 +7,7 @@ import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/utils/constants/app_images.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
 import 'package:desa/utils/constants/app_svg.dart';
+import 'package:desa/utils/constants/enum.dart';
 import 'package:desa/utils/extensions/extensions.dart';
 import 'package:desa/utils/loaders/shimmer/fitness_category_shimmer.dart';
 import 'package:desa/utils/routes/app_pages.dart';
@@ -99,7 +100,7 @@ class _FitnessCategoryScreenState extends State<FitnessCategoryScreen> {
               else {
                 return Column(
                   children: [
-                    SizedBox(height: height * 0.12),
+                    SizedBox(height: height * 0.14),
                     SingleChildScrollView(
                       child: Padding(
                         padding: EdgeInsets.symmetric(
@@ -205,7 +206,8 @@ class _FitnessCategoryScreenState extends State<FitnessCategoryScreen> {
     return GestureDetector(
       onTap: !isDataNull
           ? () {
-              AppSnackBar.showWarning(
+              AppSnackBar.showSnackbar(
+                type: SnackbarType.warning,
                 context: context,
                 title: "OnSnap!",
                 message: "Data is Null",

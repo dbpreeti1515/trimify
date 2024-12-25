@@ -3,6 +3,7 @@
 import 'package:desa/features/introduction/controllers/introduction_controller.dart';
 import 'package:desa/utils/components/error_display/erroe_dispaly.dart';
 import 'package:desa/utils/components/warning_dispaly.dart';
+import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
 import 'package:desa/utils/constants/app_svg.dart';
 import 'package:desa/utils/loaders/loader/animated_loader.dart';
@@ -46,16 +47,12 @@ class _IntroductionScreenState extends State<IntroductionScreen> {
 
     return Scaffold(
       body: Scrollbar(
-        // thumbVisibility: true, // Always show the thumb (scrollbar)
-        // thickness: 8.0, // Thickness of the scrollbar
-        // radius: Radius.circular(10), // Rounded corners for the scrollbar
-
         child: CustomScrollView(
           slivers: [
             SliverAppBar(
               expandedHeight: height * 0.25,
               pinned: true,
-              backgroundColor: Colors.white,
+              backgroundColor: AppColor.appBackgroundColor,
               systemOverlayStyle: SystemUiOverlayStyle.dark,
               flexibleSpace: FlexibleSpaceBar(
                 background: SvgPicture.asset(

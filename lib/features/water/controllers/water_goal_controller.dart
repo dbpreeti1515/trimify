@@ -97,10 +97,8 @@ class WaterGoalController extends GetxController {
   Future<void> recordWater() async {
     try {
       if (selectedIndex.value == -1) {
-        AppSnackBar.customToast(
-          context,
-          message: "Select the size of glass to record the water",
-        );
+        AppSnackBar.showToast(
+            message: "Select the size of glass to record the water");
         return;
       }
 

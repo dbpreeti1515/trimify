@@ -4,6 +4,7 @@ import 'package:desa/utils/components/buttons/customeElevatedButton.dart';
 import 'package:desa/utils/components/customeBottomSheet/custome_bottom_sheet.dart';
 import 'package:desa/utils/components/error_display/erroe_dispaly.dart';
 import 'package:desa/utils/components/expandableTextWidget/expandableTextWidget.dart';
+import 'package:desa/utils/components/image/app_cache_image.dart';
 import 'package:desa/utils/components/image/custome_network_image.dart';
 import 'package:desa/utils/components/text/app_text.dart';
 import 'package:desa/utils/components/warning_dispaly.dart';
@@ -75,11 +76,35 @@ class FoodRecipesDetailScreen extends StatelessWidget {
               return Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  CustomNetworkImage(
-                    imageUrl: foodData.mealImageUrl ?? '',
+                  AppCacheImage(
+                    image: foodData.mealImageUrl ?? '',
                     height: AppSizer.height * 0.3,
                     width: AppSizer.width,
                     fit: BoxFit.fill,
+                    isNetworkImage: true,
+                    errorWidget: Container(
+                      height: AppSizer.height * 0.3,
+                      width: AppSizer.width,
+                      color: AppColor.greyTextColor.withOpacity(0.2),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          SizedBox(height: height * 0.06),
+                          Icon(
+                            Icons.image,
+                            color: AppColor.greyTextColor,
+                            size: AppSizer.width * 0.1,
+                          ),
+                          SizedBox(height: height * 0.01),
+                          MyManropeText(
+                            text: 'Image not available',
+                            color: AppColor.black,
+                            fontSize: AppSizer.fontSize12,
+                          ),
+                        ],
+                      ),
+                    ),
                   ),
                   Padding(
                     padding: EdgeInsets.symmetric(
@@ -241,13 +266,8 @@ class FoodRecipesDetailScreen extends StatelessWidget {
                                           fontSize: AppSizer.fontSize15,
                                           color: AppColor.greyTextColor,
                                           fontWeight: FontWeight.w700,
+                                          maxLines: 1000,
                                         ),
-                                        // MyManropeText(
-                                        //   text: item.description!,
-                                        //   fontSize: AppSizer.fontSize15,
-                                        //   color: AppColor.greyTextColor,
-                                        //   fontWeight: FontWeight.w500,
-                                        // ),
                                       ],
                                     ),
                                   ),
@@ -256,27 +276,7 @@ class FoodRecipesDetailScreen extends StatelessWidget {
                             );
                           },
                         ),
-                        SizedBox(
-                          height: height * 0.04,
-                        ),
-                        Center(
-                            child: CustomeButton(
-                          text: "Add to Meal",
-                          onPressed: () {
-                            controller.selectedQuantity.value = '';
-                            controller.selectedMealType.value = mealType;
-                            controller.numberOfServing.value = 1;
-                            showAddMealBottomSheet(
-                                context, controller, id, mealType);
-                            // _showAddMealBottomSheet(context, controller, width,
-                            //     height); // Call the bottom sheet method
-                          },
-                          horizontalPadding: width * 0.35,
-                        )),
-
-                        SizedBox(
-                          height: height * 0.03,
-                        ),
+                        SizedBox(height: height * 0.04),
                       ],
                     ),
                   ),
@@ -284,6 +284,26 @@ class FoodRecipesDetailScreen extends StatelessWidget {
               );
             },
           ),
+        ),
+      ),
+      bottomNavigationBar: Padding(
+        padding: EdgeInsets.only(
+          left: AppSizer.horizontal20,
+          right: AppSizer.horizontal20,
+          bottom: AppSizer.vertical15,
+          top: AppSizer.vertical10,
+        ),
+        child: CustomeButton(
+          text: "Add to Meal",
+          onPressed: () {
+            controller.selectedQuantity.value = '';
+            controller.selectedMealType.value = mealType;
+            controller.numberOfServing.value = 1;
+            showAddMealBottomSheet(context, controller, id, mealType);
+            // _showAddMealBottomSheet(context, controller, width,
+            //     height); // Call the bottom sheet method
+          },
+          horizontalPadding: width * 0.35,
         ),
       ),
     );

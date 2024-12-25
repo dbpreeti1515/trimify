@@ -76,7 +76,7 @@ class _AppCacheImageState extends State<AppCacheImage> {
                         : widget.errorWidget ?? const Icon(Icons.error);
                   },
                   errorWidget: (_, __, ___) {
-                    _setError(); // Schedule the state update safely.
+                    _setError();
                     return widget.errorWidget ?? const Icon(Icons.error);
                   },
                 )

@@ -3,6 +3,7 @@ import 'package:desa/data/notificationSection/NotificationService.dart';
 import 'package:desa/features/authentication/models/user_model.dart';
 import 'package:desa/features/authentication/repositories/auth_repo.dart';
 import 'package:desa/features/static/bottomNavigationBar/controllers/bottom_navigation_bar_controller.dart';
+import 'package:desa/utils/constants/enum.dart';
 import 'package:desa/utils/extensions/extensions.dart';
 import 'package:desa/utils/routes/app_pages.dart';
 import 'package:flutter/cupertino.dart';
@@ -155,7 +156,7 @@ class AuthController extends GetxController {
         context.pushReplacement(AppRoutes.BOTTOM_NAVIGATION_BAR);
       }
       if (context.mounted) {
-        AppSnackBar.showSuccess(
+        AppSnackBar.showSnackbar(
           context: context,
           title: "Welcome Back!",
           message: user.name ?? "Guest",
@@ -164,7 +165,8 @@ class AuthController extends GetxController {
       clearControllers();
     } catch (error, stackTrace) {
       if (context.mounted) {
-        AppSnackBar.showError(
+        AppSnackBar.showSnackbar(
+          type: SnackbarType.error,
           context: context,
           title: "Oh Snap!",
           message: error.toString(),
@@ -188,7 +190,7 @@ class AuthController extends GetxController {
         ("Local Cleared").log("Logut Auth Controller");
       }); // Clear All Local Data
       if (context.mounted) {
-        AppSnackBar.showSuccess(
+        AppSnackBar.showSnackbar(
           context: context,
           title: "Success",
           message: "User Logged Out Successfully",

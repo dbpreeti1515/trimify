@@ -30,10 +30,7 @@ class NetworkManager extends GetxController {
   Future<void> _updateConnectionStatus(ConnectivityResult result) async {
     _connectionStatus.value = result;
     if (result == ConnectivityResult.none) {
-      AppSnackBar.customToast(
-        context,
-        message: "You are currently offline.",
-      );
+      AppSnackBar.showToast(message: "You are currently offline.");
     }
   }
 
@@ -43,10 +40,7 @@ class NetworkManager extends GetxController {
     try {
       final result = await _connectivity.checkConnectivity();
       if (result == ConnectivityResult.none) {
-        AppSnackBar.customToast(
-          context,
-          message: "You are currently offline.",
-        );
+        AppSnackBar.showToast(message: "You are currently offline.");
         return false;
       } else {
         return true;

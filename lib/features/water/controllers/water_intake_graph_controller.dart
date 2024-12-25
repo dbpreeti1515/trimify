@@ -85,11 +85,9 @@ class WaterIntakeGraphController extends GetxController {
 
         // Block selection of weeks that start before the allowed date
         if (startOfWeek.isBefore(firstBlockDate)) {
-          AppSnackBar.customToast(
-            context,
-            message:
-                "Selected week starts before allowed date. Please pick another week.",
-          );
+          AppSnackBar.showToast(
+              message:
+                  "Selected week starts before allowed date. Please pick another week.");
           return;
         }
         setInitialWeek(pickedDate);
@@ -111,7 +109,7 @@ class WaterIntakeGraphController extends GetxController {
   // -- API Functions
   Future<void> fetchWaterIntake() async {
     if (_weekStartDate.value == "") {
-      AppSnackBar.customToast(context, message: "Please Select Week First");
+      AppSnackBar.showToast(message: "Please Select Week First");
       return;
     }
     final body = {

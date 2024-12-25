@@ -29,7 +29,7 @@ class NutritionProgramScreen extends StatelessWidget {
             ? ""
             : controller.nutritionProgramData.value?.data?.heading ?? "",
         isHeadingVisible: controller.isLoading.value == false,
-        backgroundImage: AppImages.commonBackGround,
+        bgSvg: AppSvg.fitnessCategoryBg,
         bodyContent: _buildBodyContent(context, controller),
       );
     });

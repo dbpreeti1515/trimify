@@ -31,7 +31,6 @@ class ApproveNonApproveFoodScreen extends StatelessWidget {
 
     return ReusableScreenStructure(
       title: isApprove ? "Approve Food" : "Non Approve Food",
-      // backgroundImage: 'assets/backGroundImages/Approved Foods.png',
       bodyContent: Obx(() {
         if (controller.isLoading.value) {
           // Loading state
@@ -47,12 +46,12 @@ class ApproveNonApproveFoodScreen extends StatelessWidget {
                 null ||
             controller.approveNonApproveFoodDataList.value!.data!.isEmpty) {
           // No data state
-          return   WarningDisplay(
+          return WarningDisplay(
             boxHeight: AppSizer.height * 0.7,
             iconPath: 'assets/nutritionIcons/noMealSvg.svg',
             warningMessage: "No Meals Planned Yet!",
             subWarningMessage:
-            'Start by adding your meals for the day to stay on track with your nutrition goals.',
+                'Start by adding your meals for the day to stay on track with your nutrition goals.',
           );
         } else {
           // Data rendering state
@@ -110,34 +109,3 @@ class ApproveNonApproveFoodScreen extends StatelessWidget {
     );
   }
 }
-
-// class ApproveFoodScreen extends StatelessWidget {
-//   final String id;
-//
-//   const ApproveFoodScreen({super.key, required this.id});
-//
-//   @override
-//   Widget build(BuildContext context) {
-//     ApproveFoodController controller = Get.put(ApproveFoodController());
-//     controller.fetchApproveFood(id);
-//     return Obx(() => AboutFoodWidget(
-//           title: 'Approved Foods',
-//           items: List.generate(
-//             controller.approveFoodDataList.value!.data!.length,
-//             (index) => ImageTitleCardData(
-//               heading: controller.approveFoodDataList.value!.data![index].name!,
-//               svg: controller.approveFoodDataList.value!.data![index].image!,
-//               onTap: () {
-//                 context.push(
-//                   AppRoutes.FOOD_DETAIL_SCREEN,
-//                   extra: {
-//                     'isApproved': true,
-//                     'id': controller.approveFoodDataList.value!.data![index].id
-//                   }, // Pass both parameters
-//                 );
-//               },
-//             ),
-//           ),
-//         ));
-//   }
-// }

@@ -58,12 +58,6 @@ class _FitnessSessionScreenState extends State<FitnessSessionScreen> {
     final width = MediaQuery.sizeOf(context).width;
     final controller = FitnessSessionController.instance;
 
-    // SystemChrome.setPreferredOrientations([
-    //   DeviceOrientation.portraitUp,
-    //   DeviceOrientation.portraitDown,
-    //   DeviceOrientation.landscapeLeft,
-    //   DeviceOrientation.landscapeRight,
-    // ]);
     return Scaffold(
       body: SafeArea(
         child: Obx(
@@ -321,7 +315,7 @@ class _FitnessSessionScreenState extends State<FitnessSessionScreen> {
                     color: AppColor.primaryColor1,
                     size: width * 0.05,
                   )
-                : SvgPicture.asset(AppSvg.arrow)
+                : const SizedBox(),
           ],
         ),
       ),

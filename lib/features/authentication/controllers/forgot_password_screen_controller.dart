@@ -1,3 +1,4 @@
+import 'package:desa/utils/constants/enum.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -29,7 +30,7 @@ class ForgotPasswordController extends GetxController {
 
       await _authRepo.resetPassword(body).then((val) {
         if (context.mounted) {
-          AppSnackBar.showSuccess(
+          AppSnackBar.showSnackbar(
             context: context,
             title: 'Success',
             message: val['message'],
@@ -39,7 +40,8 @@ class ForgotPasswordController extends GetxController {
       email.clear();
     } catch (e) {
       if (context.mounted) {
-        AppSnackBar.showError(
+        AppSnackBar.showSnackbar(
+          type: SnackbarType.error,
           context: context,
           title: "Oh Snap",
           message: e.toString(),

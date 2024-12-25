@@ -22,7 +22,6 @@ class DietMealPlanAndRecipesScreen extends StatelessWidget {
     Future.microtask(() => controller.fetchDietMealPlan(id));
     return ReusableScreenStructure(
       title: "Diet Meal Plan / Recipes",
-      // backgroundImage: 'assets/backGroundImages/Approved Foods.png',
       bodyContent: Obx(() {
         if (controller.isLoading.value) {
           // Loading state
@@ -94,23 +93,4 @@ class DietMealPlanAndRecipesScreen extends StatelessWidget {
       },
     );
   }
-// const DietMealPlanAndRecipesScreen({super.key});
-//
-// @override
-// Widget build(BuildContext context) {
-//   return AboutFoodWidget(
-//     title: "Diet Meal Plan / Recipes",
-//     items: List.generate(
-//       50,
-//       (index) => ImageTitleCardData(
-//         heading: "First Weak",
-//         svg: "assets/nutritionIcons/index_icon.svg",
-//         number: (index + 1).toString(),
-//         onTap: () {
-//           context.push(AppRoutes.WEAK_DIET_MEAL_PLAN_SCREEN);
-//         },
-//       ),
-//     ),
-//   );
-// }
 }

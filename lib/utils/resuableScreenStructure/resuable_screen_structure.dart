@@ -110,7 +110,7 @@ class ReusableScreenStructure extends StatelessWidget {
   final String? description;
   final Widget bodyContent;
   final Widget? appBar;
-  final String? backgroundImage;
+  final String? bgSvg;
   final VoidCallback? onBack;
   final bool? isHeadingVisible;
 
@@ -120,9 +120,9 @@ class ReusableScreenStructure extends StatelessWidget {
     this.description,
     required this.bodyContent,
     this.appBar,
-    this.backgroundImage = 'assets/backGroundImages/forgotPassword.png',
     this.onBack,
     this.isHeadingVisible,
+    this.bgSvg,
   });
 
   @override
@@ -131,13 +131,21 @@ class ReusableScreenStructure extends StatelessWidget {
     final width = MediaQuery.sizeOf(context).width;
     return Stack(
       children: [
-        // Background Image
-        Image.asset(
-          backgroundImage!,
-          fit: BoxFit.cover,
-          width: AppSizer.width,
-          height: AppSizer.height,
-        ),
+        if (bgSvg != null)
+          SvgPicture.asset(
+            bgSvg ?? "",
+            fit: BoxFit.cover,
+            width: AppSizer.width,
+            height: AppSizer.height,
+          )
+        else
+          // Background SVG
+          SvgPicture.asset(
+            "assets/svgs/bg_blob.svg",
+            fit: BoxFit.cover,
+            width: AppSizer.width,
+            height: AppSizer.height,
+          ),
         Scaffold(
           backgroundColor: AppColor.transparent,
           appBar: AppBar(

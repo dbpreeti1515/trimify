@@ -55,13 +55,40 @@ import Firebase
 
   // Handle foreground notifications
   override func userNotificationCenter(
-    _ center: UNUserNotificationCenter,
-    willPresent notification: UNNotification,
-    withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void
+      _ center: UNUserNotificationCenter,
+      willPresent notification: UNNotification,
+      withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void
   ) {
-    // Show notification when app is in the foreground
-    completionHandler([.alert, .badge, .sound])
+      print("Notification received in foreground: \(notification.request.content.userInfo)")
+
+      // Check if sound exists in the payload
+      if let aps = notification.request.content.userInfo["aps"] as? [String: AnyObject],
+         let sound = aps["sound"] as? String {
+          print("Sound: \(sound)")  // Log sound field if available
+      } else {
+          print("No sound field in the notification payload.")
+      }
+
+      // Explicitly add sound to ensure it plays
+      completionHandler([.alert, .badge, .sound])
   }
+
+//  override func userNotificationCenter(
+//    _ center: UNUserNotificationCenter,
+//    willPresent notification: UNNotification,
+//    withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void
+//  ) {
+//
+//
+//
+//
+//
+//   print("User tttttttttttttttttt on notification: \(notification.request.content.sound)")
+//       print("Notification received in foreground: \(notification.request.content.userInfo)")
+//
+//    // Show notification when app is in the foreground
+//    completionHandler([.alert, .badge, .sound])
+//  }
 
   // Handle background or terminated notifications
   override func userNotificationCenter(

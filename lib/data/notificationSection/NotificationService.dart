@@ -110,6 +110,8 @@ class NotificationService {
 
 
   Future<void> _showNotification(RemoteMessage message) async {
+    print("R###########################");
+    print("Foreground Notification Payload: ${message.data}");
     const AndroidNotificationDetails androidDetails =
 
     AndroidNotificationDetails(
@@ -120,7 +122,9 @@ class NotificationService {
       priority: Priority.high,
     );
 
-    const DarwinNotificationDetails iosDetails = DarwinNotificationDetails();
+    const DarwinNotificationDetails iosDetails = DarwinNotificationDetails(
+      sound: "default", // Explicitly set sound
+    );
 
     const NotificationDetails details = NotificationDetails(
       android: androidDetails,

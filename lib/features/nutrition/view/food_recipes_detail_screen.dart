@@ -10,6 +10,7 @@ import 'package:desa/utils/components/text/app_text.dart';
 import 'package:desa/utils/components/warning_dispaly.dart';
 import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
+import 'package:desa/utils/extensions/extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
@@ -36,8 +37,7 @@ class FoodRecipesDetailScreen extends StatelessWidget {
       AppColor.fatsYellow,
       AppColor.carbsGreen,
     ];
-    print(mealType);
-    print("___________________");
+
     return Scaffold(
       appBar: const TransparentAppBar(),
       body: SafeArea(
@@ -56,6 +56,8 @@ class FoodRecipesDetailScreen extends StatelessWidget {
                     errorMessage: controller.errorMessage.value);
               }
               var foodData = controller.foodRecipesFoodData.value?.data;
+              // print("Image -----------------");
+              // foodData?.mealImageUrl.toString().log("fd");
               if (foodData == null) {
                 return WarningDisplay(
                   boxHeight: AppSizer.height * 0.7,

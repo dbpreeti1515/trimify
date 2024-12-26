@@ -97,6 +97,7 @@
 
 import 'package:desa/utils/components/text/app_text.dart';
 import 'package:desa/utils/constants/app_colors.dart';
+import 'package:desa/utils/constants/app_images.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
 import 'package:desa/utils/constants/app_svg.dart';
 import 'package:desa/utils/extensions/extensions.dart';
@@ -140,8 +141,8 @@ class ReusableScreenStructure extends StatelessWidget {
           )
         else
           // Background SVG
-          SvgPicture.asset(
-            "assets/svgs/bg_blob.svg",
+          Image.asset(
+            "assets/backGroundImages/forgotPassword.png",
             fit: BoxFit.cover,
             width: AppSizer.width,
             height: AppSizer.height,

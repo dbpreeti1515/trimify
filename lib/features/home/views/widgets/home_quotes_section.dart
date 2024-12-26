@@ -21,6 +21,7 @@ class HomeQuotesSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final controller = Get.put(QuotesController(context));
+    controller.fetchQuotes();
     final size = MediaQuery.of(context).size;
     final height = size.height;
     final width = size.width;

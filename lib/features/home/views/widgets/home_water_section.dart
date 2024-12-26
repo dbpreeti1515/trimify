@@ -23,6 +23,7 @@ class HomeWaterSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final HomeController controller = HomeController.instance;
     final waterGoalController = Get.put(HomeWaterController(context));
+    waterGoalController.fetchWaterGoal();
 
     final size = MediaQuery.of(context).size;
     final height = size.height;

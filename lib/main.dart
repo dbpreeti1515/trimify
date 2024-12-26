@@ -53,16 +53,6 @@ class MyApp extends StatelessWidget {
     final notificationService = NotificationService();
     notificationService.initialize();
 
-    // -- Initialize the network manager
-    // SystemChrome.setPreferredOrientations([
-    //   DeviceOrientation.portraitUp,
-    //   DeviceOrientation.portraitDown,
-    // ]);
-
-    // SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
-    //   statusBarColor: AppColor.black,
-    //   statusBarIconBrightness: Brightness.light,
-    // ));
     AppRes.init(context);
     // Get.put(NetworkManager(context));
     return GlobalLoaderOverlay(
@@ -70,7 +60,6 @@ class MyApp extends StatelessWidget {
       reverseDuration: Durations.medium4,
       overlayColor: Colors.grey.withOpacity(0.6),
       overlayWidgetBuilder: (_) {
-        //ignored progress for the moment
         return const Center(
           child: CircularProgressIndicator(color: AppColor.primaryColor1),
         );
@@ -98,24 +87,8 @@ class MyApp extends StatelessWidget {
             selectionHandleColor: AppColor.primaryColor1,
           ),
         ),
-
-        // home: AnimateDualImageSection(),
-        // routeInformationProvider: AppGoRouter.router.routeInformationProvider,
-        // routeInformationParser: AppGoRouter.router.routeInformationParser,
-        // routerDelegate: AppGoRouter.router.routerDelegate,
-        routerConfig: AppGoRouter.router, // Your GoRouter instance
+        routerConfig: AppGoRouter.router,
       ),
     );
   }
 }
-
-// https:\/\/pragya.dbtechserver.online\/desaconsulting-admin\/public\/videos\/session\/vid_1733394047_67517e7fe7523.mp4
-// https:\/\/pragya.dbtechserver.online\/desaconsulting-admin\/public\/videos\/session\/vid_1733466515_675299939aa90.mp4
-// https:\/\/pragya.dbtechserver.online\/desaconsulting-admin\/public\/videos\/session\/video_1733466361_675298f9edec8.mp4
-
-///
-///
-///I/flutter ( 1763): {status: success, message: Session details fetched successfully, data: {title: test123, description: testt, steps: {title: Steps to complete this session:, steps_programs: [{id: 21, heading: session 4, subHeading: 20 mi, video: https://pragya.dbtechserver.online/desaconsulting-admin/public/videos/session/vid_1733466515_675299939aa90.mp4, duration: 12}, {id: 20, heading: session3, subHeading: 20min, video: https://pragya.dbtechserver.online/desaconsulting-admin/public/videos/session/vid_1733466448_67529950b1b11.mp4, duration: 12}, {id: 19, heading: session1, subHeading: 20min, video: https://pragya.dbtechserver.online/desaconsulting-admin/public/videos/session/vid_1733466031_675297afef344.mp4, duration: 12}, {id: 15, heading: session2, subHeading: 23, video: https://pragya.dbtechserver.online/desaconsulting-admin/public/videos/session/video_1733466361_675298f9edec8.mp4, duration: 34}]}}}
-///
-///
-///

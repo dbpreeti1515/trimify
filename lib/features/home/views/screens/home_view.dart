@@ -27,7 +27,7 @@ class HomeView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final HomeController controller = Get.put(HomeController());
-
+    controller.fetchSessionData();
     final size = MediaQuery.of(context).size;
     final height = size.height;
     final width = size.width;
@@ -83,7 +83,10 @@ class HomeView extends StatelessWidget {
   }
 
   Widget _buildDietSummaryCard(
-      double width, double height, BuildContext context) {
+    double width,
+    double height,
+    BuildContext context,
+  ) {
     return CustomContainer(
       child: Padding(
         padding: EdgeInsets.symmetric(
@@ -307,8 +310,9 @@ class HomeView extends StatelessWidget {
     );
   }
 
-  Widget _buildDiscoverMoreCard(
-      double width, double height, var controller, BuildContext context) {
+  Widget _buildDiscoverMoreCard(double width, double height,
+      HomeController controller, BuildContext context) {
+    controller.fetchBlogsCategoryList();
     return CustomContainer(
       child: Padding(
         padding: EdgeInsets.symmetric(

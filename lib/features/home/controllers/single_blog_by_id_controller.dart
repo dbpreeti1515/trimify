@@ -3,7 +3,7 @@ import 'package:desa/features/home/model/single_blog_by_id_model.dart';
 import 'package:desa/features/home/repository/home_repository.dart';
 import 'package:get/get.dart';
 
-class SingleBlogByIdController extends GetxController{
+class SingleBlogByIdController extends GetxController {
   var singleBlogByIdData = Rx<SingleBlogByIDModel?>(null);
   var isLoading = false.obs;
   var errorMessage = ''.obs;
@@ -13,16 +13,17 @@ class SingleBlogByIdController extends GetxController{
     try {
       isLoading.value = true;
 
-      final ResponseType response = await HomeRepository().getSingleBlogsByID(id);
+      final ResponseType response =
+          await HomeRepository().getSingleBlogsByID(id);
       if (response.isNotEmpty) {
-        // singleBlogByIdData.value = SingleBlogByIDModel.fromJson(response);
+        singleBlogByIdData.value = SingleBlogByIDModel.fromJson(response);
       }
 
       print(singleBlogByIdData.value);
       isLoading.value = false;
     } catch (e) {
       isLoading.value = false;
-      print('++++++++++++++++++++++++++++++++++++++++++++++++++');
+
       errorMessage.value = '${e.toString()}  Please try again later.';
       print('Error fetching FAQs: $e');
     }

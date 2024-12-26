@@ -34,7 +34,7 @@ class NotificationSettingScreen extends StatelessWidget {
                   value: notificationController.isNotificationOn,
                   activeColor: AppColor.primaryColor1,
                   onChanged: (_) {
-                    notificationController.toogleNotification();
+                    notificationController.toogleNotification(context);
                   },
                 ),
               ],

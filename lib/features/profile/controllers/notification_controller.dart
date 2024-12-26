@@ -52,17 +52,21 @@ class NotificationController extends GetxController {
   }
 
   // -- API Functions
-  Future<void> toogleNotification() async {
-    // -- Start Overlay Loading
-    context.loaderOverlay.show();
-    await apiCallHandler.apiHandler(
-      context: context,
-      apiCall: () => _repo.toggle(),
-      onSuccess: (result) => toogleNotificationStatus(result),
-      errorMessage: _erroMessage,
-      isLoading: _isLoading,
-    );
-    if (context.mounted) context.loaderOverlay.hide();
+  Future<void> toogleNotification(BuildContext con) async {
+    try {
+      // -- Start Overlay Loading
+      con.loaderOverlay.show();
+      await apiCallHandler.apiHandler(
+        context: con,
+        apiCall: () => _repo.toggle(),
+        onSuccess: (result) => toogleNotificationStatus(result),
+        errorMessage: _erroMessage,
+        isLoading: _isLoading,
+      );
+      if (con.mounted) con.loaderOverlay.hide();
+    } catch (error, stackTrace) {
+      "error $error, stackTrace $stackTrace".log();
+    }
   }
 
   Future<void> fetchNotifcations() async {

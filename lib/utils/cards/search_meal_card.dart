@@ -21,10 +21,12 @@ class SearchMealCard extends StatefulWidget {
   final String calories;
   final String? selectedValue;
   final ScrollController? controller;
+
   // final Function(String selectedValue) onMealTypeChange; // Added onTap callback
   // final Function(String selectedValue) onQuantityChange; // Added onTap callback
   // final Function(int selectedValue) onServingChange; // Added onTap callback
   final Function() onTap; // Added onTap callback
+  final Function() addMeal; // Added onTap callback
 
   const SearchMealCard(
       {super.key,
@@ -40,7 +42,9 @@ class SearchMealCard extends StatefulWidget {
       // required this.onServingChange, // Make onTap optional
       this.controller,
       this.selectedValue, // Make onTap optional
-      required this.onTap});
+      required this.onTap,
+      required this.addMeal
+      });
 
   @override
   _SearchMealCardState createState() => _SearchMealCardState();
@@ -81,8 +85,10 @@ class _SearchMealCardState extends State<SearchMealCard> {
               height: height * 0.04,
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       ClipRRect(
                         borderRadius: BorderRadius.circular(width * 0.025),
@@ -96,7 +102,7 @@ class _SearchMealCardState extends State<SearchMealCard> {
                       ),
                       SizedBox(width: width * 0.03),
                       Container(
-                        width: width * 0.44,
+                        width: width * 0.35,
                         child: MyManropeText(
                           text: widget.title,
                           color: AppColor.primaryColor1,
@@ -106,18 +112,18 @@ class _SearchMealCardState extends State<SearchMealCard> {
                         ),
                       ),
                       // SizedBox(width: width * 0.015),
-                      // if (widget.onTap != null)
-                      //   SvgPicture.asset(
-                      //     'assets/nutritionIcons/open_reciep_Icon.svg',
-                      //     width: width * 0.032,
-                      //   ),
+                      if (widget.onTap != null)
+                        SvgPicture.asset(
+                          'assets/nutritionIcons/open_reciep_Icon.svg',
+                          width: width * 0.032,
+                        ),
                     ],
                   ),
 
                   CustomeButton(
                     text: "Add Meal",
                     textSize: AppSizer.fontSize12,
-                    onPressed: widget.onTap,
+                    onPressed: widget.addMeal,
                     horizontalPadding: width * 0.05,
                     verticalPadding: 0,
                   )

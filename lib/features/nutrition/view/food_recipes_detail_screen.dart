@@ -18,10 +18,9 @@ import 'package:shimmer/shimmer.dart';
 
 class FoodRecipesDetailScreen extends StatelessWidget {
   final String id;
-  final String mealType;
+  final String? mealType;
 
-  const FoodRecipesDetailScreen(
-      {super.key, required this.id, required this.mealType});
+  const FoodRecipesDetailScreen({super.key, required this.id, this.mealType});
 
   @override
   Widget build(BuildContext context) {
@@ -299,9 +298,9 @@ class FoodRecipesDetailScreen extends StatelessWidget {
           text: "Add to Meal",
           onPressed: () {
             controller.selectedQuantity.value = '';
-            controller.selectedMealType.value = mealType;
+            controller.selectedMealType.value = mealType ?? '';
             controller.numberOfServing.value = 1;
-            showAddMealBottomSheet(context, controller, id, mealType);
+            showAddMealBottomSheet(context, controller, id, mealType ?? '');
             // _showAddMealBottomSheet(context, controller, width,
             //     height); // Call the bottom sheet method
           },

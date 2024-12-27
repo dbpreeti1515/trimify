@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:desa/features/nutrition/controller/food_recieps_detail_controller.dart';
 import 'package:desa/utils/components/appbar/transparent_appBar.dart';
 import 'package:desa/utils/components/buttons/customeElevatedButton.dart';
@@ -291,7 +293,7 @@ class FoodRecipesDetailScreen extends StatelessWidget {
         padding: EdgeInsets.only(
           left: AppSizer.horizontal20,
           right: AppSizer.horizontal20,
-          bottom: AppSizer.vertical15,
+          bottom: Platform.isIOS ?  AppSizer.vertical15 : AppSizer.vertical5,
           top: AppSizer.vertical10,
         ),
         child: CustomeButton(

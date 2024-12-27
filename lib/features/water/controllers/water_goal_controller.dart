@@ -13,14 +13,14 @@ import 'package:get/get.dart';
 class WaterGoalController extends GetxController {
   static WaterGoalController get intance => Get.find();
 
-  BuildContext context;
-  WaterGoalController(this.context);
+  // BuildContext context;
+  // WaterGoalController(this.context);
 
-  @override
-  void onInit() {
-    fetchWaterGoal();
-    super.onInit();
-  }
+  // @override
+  // void onInit() {
+  //   fetchWaterGoal();
+  //   super.onInit();
+  // }
 
   // -- Variables
 
@@ -62,22 +62,22 @@ class WaterGoalController extends GetxController {
   }
 
   // -- Refresh All the controllers
-  void refershAllData() {
-    fetchWaterGoal();
+  void refershAllData(BuildContext context) {
+    fetchWaterGoal(context);
     WaterIntakeController.intance.fetchWaterGoal(context);
-    WaterIntakeGraphController.intance.fetchWaterIntake();
+    WaterIntakeGraphController.intance.fetchWaterIntake(context);
   }
 
   // -- Update the Water Intake And Graph
-  void updateRemaningSection(String ml) {
+  void updateRemaningSection(String ml, BuildContext context) {
     final waterIntakeController = WaterIntakeController.intance;
     waterIntakeController.addNewRecord(int.parse(ml));
     final waterIntakeGraphController = WaterIntakeGraphController.intance;
-    waterIntakeGraphController.fetchWaterIntake();
+    waterIntakeGraphController.fetchWaterIntake(context);
   }
 
   // -- API Functions
-  Future<void> fetchWaterGoal() async {
+  Future<void> fetchWaterGoal(BuildContext context) async {
     await apiCallHandler.apiHandler(
       context: context,
       apiCall: () => _repo.waterGoal(),
@@ -94,7 +94,7 @@ class WaterGoalController extends GetxController {
   }
 
   // -- Record Water
-  Future<void> recordWater() async {
+  Future<void> recordWater(BuildContext context) async {
     try {
       if (selectedIndex.value == -1) {
         AppSnackBar.showToast(
@@ -125,7 +125,7 @@ class WaterGoalController extends GetxController {
       selectedIndex.value = -1;
 
       // -- Add The New Water Record
-      updateRemaningSection(selectedGlassSize);
+      updateRemaningSection(selectedGlassSize, context);
     } catch (e, s) {
       "Error $e StackTrace $s".log();
     }

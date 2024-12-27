@@ -107,11 +107,12 @@ class AppVideoPlayerController extends GetxController {
     if (_videoPlayerController.value.isPlaying) {
       ("Video is playing").log();
     } else if (_videoPlayerController.value.isCompleted) {
-      if (!_hasVideoCompleted) {
-        _hasVideoCompleted = true;
-        ("Video has ended").log();
-        FitnessSessionController.instance.playNextVideo();
-      }
+      ("Video has ended").log();
+      FitnessSessionController.instance.playNextVideo();
+      // if (!_hasVideoCompleted) {
+      //   _hasVideoCompleted = true;
+      //
+      // }
     } else if (_videoPlayerController.value.isBuffering) {
       //  print("Video is buffering");
     } else {

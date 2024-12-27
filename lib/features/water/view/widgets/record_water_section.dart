@@ -49,7 +49,7 @@ class RecordWaterSection extends StatelessWidget {
             Align(
               alignment: Alignment.center,
               child: InkWell(
-                onTap: () => controller.recordWater(),
+                onTap: () => controller.recordWater(context),
                 child: controller.isRecordingWater
                     ? SizedBox(
                         height: height * 0.054,

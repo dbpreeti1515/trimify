@@ -10,14 +10,27 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 
-class WaterMoniterGraphSection extends StatelessWidget {
+class WaterMoniterGraphSection extends StatefulWidget {
   const WaterMoniterGraphSection({super.key});
+
+  @override
+  State<WaterMoniterGraphSection> createState() => _WaterMoniterGraphSectionState();
+}
+
+class _WaterMoniterGraphSectionState extends State<WaterMoniterGraphSection> {
+  late WaterIntakeGraphController controller;
+
+  @override
+  void initState() {
+    controller = Get.put(WaterIntakeGraphController());
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
-    final controller = Get.put(WaterIntakeGraphController(context));
+
 
     return Padding(
       padding: EdgeInsets.symmetric(
@@ -53,7 +66,7 @@ class WaterMoniterGraphSection extends StatelessWidget {
                   ),
                   const Spacer(),
                   InkWell(
-                    onTap: () => controller.selectWeek(),
+                    onTap: () => controller.selectWeek(context),
                     child: Container(
                       padding: const EdgeInsets.all(6),
                       decoration: BoxDecoration(
@@ -94,7 +107,7 @@ class WaterMoniterGraphSection extends StatelessWidget {
               // If Error
               else if (controller.errorMessage != "") ...[
                 ErrorDisplay(
-                  onTap: () => controller.fetchWaterIntake(),
+                  onTap: () => controller.fetchWaterIntake(context),
                   errorMessage: controller.errorMessage,
                   boxHeight: height * 0.3,
                 )

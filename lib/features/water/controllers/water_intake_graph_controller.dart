@@ -10,13 +10,13 @@ import 'package:get/get.dart';
 class WaterIntakeGraphController extends GetxController {
   static WaterIntakeGraphController get intance => Get.find();
 
-  BuildContext context;
-  WaterIntakeGraphController(this.context);
+  // BuildContext context;
+  // WaterIntakeGraphController(this.context);
 
   @override
   void onInit() {
     setInitialWeek(DateTime.now());
-    fetchWaterIntake();
+  //  fetchWaterIntake();
     super.onInit();
   }
 
@@ -56,7 +56,7 @@ class WaterIntakeGraphController extends GetxController {
     _weekEndDate.value = endOfWeek.toLocal().toString().split(" ")[0];
   }
 
-  void selectWeek() async {
+  void selectWeek(BuildContext context) async {
     try {
       final DateTime firstBlockDate = parseDateTime(user.createdAt!);
       final DateTime? pickedDate = await showAppDatePicker(
@@ -91,7 +91,7 @@ class WaterIntakeGraphController extends GetxController {
           return;
         }
         setInitialWeek(pickedDate);
-        fetchWaterIntake();
+        fetchWaterIntake(context);
       }
     } catch (e, s) {
       print("Error $e -- StackTrace $s");
@@ -107,7 +107,7 @@ class WaterIntakeGraphController extends GetxController {
   }
 
   // -- API Functions
-  Future<void> fetchWaterIntake() async {
+  Future<void> fetchWaterIntake(BuildContext context) async {
     if (_weekStartDate.value == "") {
       AppSnackBar.showToast(message: "Please Select Week First");
       return;

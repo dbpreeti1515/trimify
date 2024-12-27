@@ -44,7 +44,7 @@ class WaterMonitorRecordWaterSection extends StatelessWidget {
                 )
               ] else if (controller.waterGoalErrorMessage != "") ...[
                 ErrorDisplay(
-                  onTap: () => controller.fetchWaterGoal(),
+                  onTap: () => controller.fetchWaterGoal(context),
                   errorMessage: controller.waterGoalErrorMessage,
                   boxHeight: height * 0.5,
                 )

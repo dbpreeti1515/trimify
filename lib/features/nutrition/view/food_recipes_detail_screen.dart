@@ -121,16 +121,14 @@ class FoodRecipesDetailScreen extends StatelessWidget {
                           color: AppColor.primaryColor2,
                           fontSize: AppSizer.fontSize18,
                         ),
-                        SizedBox(height: height * 0.006),
-                        ExpandableText(
-                          description: foodData.mealDescription ?? '',
-                        ),
-                        // MyManropeText(
-                        //   text: foodData.mealDescription ?? '',
-                        //   color: AppColor.greyTextColor,
-                        //   fontSize: AppSizer.fontSize12,
-                        //   fontWeight: FontWeight.w500,
-                        // ),
+                        if (foodData.mealDescription != "" ||
+                            foodData.mealDescription != null) ...[
+                          SizedBox(height: height * 0.006),
+                          ExpandableText(
+                            description: foodData.mealDescription ?? '',
+                          ),
+                        ],
+                   
                         SizedBox(height: height * 0.01),
                         const Divider(),
                         SizedBox(height: height * 0.01),
@@ -185,101 +183,105 @@ class FoodRecipesDetailScreen extends StatelessWidget {
                           },
                         ),
                         SizedBox(height: height * 0.01),
-                        const Divider(),
-                        SizedBox(height: height * 0.015),
-                        MyManropeText(
-                          text: 'Ingredients:',
-                          color: AppColor.primaryColor2,
-                          fontSize: AppSizer.fontSize18,
-                        ),
-                        SizedBox(height: height * 0.01),
-                        ListView.builder(
-                          itemCount: controller.foodRecipesFoodData.value!.data!
-                              .ingredients!.length,
-                          shrinkWrap: true,
-                          physics: const NeverScrollableScrollPhysics(),
-                          itemBuilder: (context, index) {
-                            final item = controller.foodRecipesFoodData.value!
-                                .data!.ingredients![index];
-                            return Padding(
-                              padding: EdgeInsets.symmetric(
-                                  horizontal: AppSizer.horizontal10,
-                                  vertical: AppSizer.vertical1),
-                              child: Row(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  MyManropeText(
-                                    text: "${(index + 1).toString()}.",
-                                    fontSize: AppSizer.fontSize15,
-                                    color: AppColor.greyTextColor,
-                                    fontWeight: FontWeight.w700,
-                                  ),
-                                  SizedBox(width: width * 0.025),
-                                  Expanded(
-                                    child: MyManropeText(
-                                      text: item.steps!,
+                        if (controller.foodRecipesFoodData.value!.data!
+                            .ingredients!.isNotEmpty) ...[
+                          const Divider(),
+                          SizedBox(height: height * 0.015),
+                          MyManropeText(
+                            text: 'Ingredients:',
+                            color: AppColor.primaryColor2,
+                            fontSize: AppSizer.fontSize18,
+                          ),
+                          SizedBox(height: height * 0.01),
+                          ListView.builder(
+                            itemCount: controller.foodRecipesFoodData.value!
+                                .data!.ingredients!.length,
+                            shrinkWrap: true,
+                            physics: const NeverScrollableScrollPhysics(),
+                            itemBuilder: (context, index) {
+                              final item = controller.foodRecipesFoodData.value!
+                                  .data!.ingredients![index];
+                              return Padding(
+                                padding: EdgeInsets.symmetric(
+                                    horizontal: AppSizer.horizontal10,
+                                    vertical: AppSizer.vertical1),
+                                child: Row(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    MyManropeText(
+                                      text: "${(index + 1).toString()}.",
                                       fontSize: AppSizer.fontSize15,
                                       color: AppColor.greyTextColor,
                                       fontWeight: FontWeight.w700,
                                     ),
-                                  ),
-                                ],
-                              ),
-                            );
-                          },
-                        ),
-                        SizedBox(
-                          height: height * 0.02,
-                        ),
-                        MyManropeText(
-                          text: 'Instructions:',
-                          color: AppColor.primaryColor2,
-                          fontSize: AppSizer.fontSize18,
-                        ),
-                        SizedBox(height: height * 0.01),
-                        ListView.builder(
-                          itemCount: controller.foodRecipesFoodData.value!.data!
-                              .instructions!.length,
-                          shrinkWrap: true,
-                          physics: const NeverScrollableScrollPhysics(),
-                          itemBuilder: (context, index) {
-                            final item = controller.foodRecipesFoodData.value!
-                                .data!.instructions![index];
-                            return Padding(
-                              padding: EdgeInsets.symmetric(
-                                  horizontal: AppSizer.horizontal10,
-                                  vertical: AppSizer.vertical1),
-                              child: Row(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  MyManropeText(
-                                    text: "${(index + 1).toString()}.",
-                                    fontSize: AppSizer.fontSize15,
-                                    color: AppColor.greyTextColor,
-                                    fontWeight: FontWeight.w700,
-                                  ),
-                                  SizedBox(width: width * 0.025),
-                                  Expanded(
-                                    child: Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        MyManropeText(
-                                          text: item.title!,
-                                          fontSize: AppSizer.fontSize15,
-                                          color: AppColor.greyTextColor,
-                                          fontWeight: FontWeight.w700,
-                                          maxLines: 1000,
-                                        ),
-                                      ],
+                                    SizedBox(width: width * 0.025),
+                                    Expanded(
+                                      child: MyManropeText(
+                                        text: item.steps!,
+                                        fontSize: AppSizer.fontSize15,
+                                        color: AppColor.greyTextColor,
+                                        fontWeight: FontWeight.w700,
+                                      ),
                                     ),
-                                  ),
-                                ],
-                              ),
-                            );
-                          },
-                        ),
-                        SizedBox(height: height * 0.04),
+                                  ],
+                                ),
+                              );
+                            },
+                          ),
+                        ],
+                        if (controller.foodRecipesFoodData.value!.data!
+                            .instructions!.isNotEmpty) ...[
+                          SizedBox(height: height * 0.02),
+                          MyManropeText(
+                            text: 'Instructions:',
+                            color: AppColor.primaryColor2,
+                            fontSize: AppSizer.fontSize18,
+                          ),
+                          SizedBox(height: height * 0.01),
+                          ListView.builder(
+                            itemCount: controller.foodRecipesFoodData.value!
+                                .data!.instructions!.length,
+                            shrinkWrap: true,
+                            physics: const NeverScrollableScrollPhysics(),
+                            itemBuilder: (context, index) {
+                              final item = controller.foodRecipesFoodData.value!
+                                  .data!.instructions![index];
+                              return Padding(
+                                padding: EdgeInsets.symmetric(
+                                    horizontal: AppSizer.horizontal10,
+                                    vertical: AppSizer.vertical1),
+                                child: Row(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    MyManropeText(
+                                      text: "${(index + 1).toString()}.",
+                                      fontSize: AppSizer.fontSize15,
+                                      color: AppColor.greyTextColor,
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                                    SizedBox(width: width * 0.025),
+                                    Expanded(
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          MyManropeText(
+                                            text: item.title!,
+                                            fontSize: AppSizer.fontSize15,
+                                            color: AppColor.greyTextColor,
+                                            fontWeight: FontWeight.w700,
+                                            maxLines: 1000,
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              );
+                            },
+                          ),
+                          SizedBox(height: height * 0.04),
+                        ],
                       ],
                     ),
                   ),
@@ -293,7 +295,7 @@ class FoodRecipesDetailScreen extends StatelessWidget {
         padding: EdgeInsets.only(
           left: AppSizer.horizontal20,
           right: AppSizer.horizontal20,
-          bottom: Platform.isIOS ?  AppSizer.vertical15 : AppSizer.vertical5,
+          bottom: Platform.isIOS ? AppSizer.vertical10 : AppSizer.vertical5,
           top: AppSizer.vertical10,
         ),
         child: CustomeButton(

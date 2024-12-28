@@ -43,8 +43,7 @@ class SearchMealCard extends StatefulWidget {
       this.controller,
       this.selectedValue, // Make onTap optional
       required this.onTap,
-      required this.addMeal
-      });
+      required this.addMeal});
 
   @override
   _SearchMealCardState createState() => _SearchMealCardState();

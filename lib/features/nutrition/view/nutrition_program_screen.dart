@@ -1,5 +1,6 @@
 import 'package:desa/features/nutrition/controller/nutrition_program_controller.dart';
 import 'package:desa/utils/cards/Image_title_subtitle_card.dart';
+import 'package:desa/utils/components/buttons/how_we_make_recommendations_button.dart';
 import 'package:desa/utils/components/error_display/erroe_dispaly.dart';
 import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/utils/constants/app_images.dart';
@@ -118,6 +119,8 @@ class NutritionProgramScreen extends StatelessWidget {
         _buildApprovedFoodsSection(context),
         _buildNonApprovedFoodsSection(context),
         _buildDietMealPlanSection(context),
+        SizedBox(height: AppSizer.height * 0.01),
+        const RecommendationsButton(),
       ],
     );
   }

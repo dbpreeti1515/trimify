@@ -103,17 +103,11 @@ class HomeWaterSection extends StatelessWidget {
                     ),
                   ),
                 ),
-                // SizedBox(
-                //   height: height * 0.08,
-                //   child: const Center(
-                //     child: CircularProgressIndicator(),
-                //   ),
-                // )
               ] else if (waterGoalController.waterGoalErrorMessage != "") ...[
                 ErrorDisplay(
                   onTap: () => waterGoalController.fetchWaterGoal(),
                   errorMessage: waterGoalController.waterGoalErrorMessage,
-                  boxHeight: height * 0.5,
+                  boxHeight: height * 0.28,
                 )
               ] else ...[
                 // -- Glass Selection + Progress

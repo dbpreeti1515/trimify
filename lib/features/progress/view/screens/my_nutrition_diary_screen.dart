@@ -4,6 +4,7 @@ import 'package:desa/features/progress/view/widgets/my_nutrition_consumed_food_s
 import 'package:desa/features/progress/view/widgets/my_nutrition_diet_summary_section.dart';
 import 'package:desa/utils/cards/search_meal_card.dart';
 import 'package:desa/utils/components/appbar/transparent_appBar.dart';
+import 'package:desa/utils/components/buttons/how_we_make_recommendations_button.dart';
 import 'package:desa/utils/components/customeBottomSheet/custome_bottom_sheet.dart';
 import 'package:desa/utils/components/error_display/erroe_dispaly.dart';
 import 'package:desa/utils/components/headings/heading_subheading_widget.dart';
@@ -57,6 +58,8 @@ class MyNutritionDiaryScreen extends StatelessWidget {
                 _buildHeadingSection(controller),
                 _buildSearchField(controller, width, height),
                 _buildContentSection(controller, width, height),
+                // const RecommendationsButton(),
+                // SizedBox(height: height * 0.04),
               ],
             ),
           ),
@@ -327,11 +330,10 @@ class MyNutritionDiaryScreen extends StatelessWidget {
               },
 
               onTap: () {
-                context.push(AppRoutes.FOOD_RECIPES_DETAIL_SCREEN,
-                    extra: {
-                      'id': meal.id.toString(),
-                      // 'mealType': mealType
-                    });
+                context.push(AppRoutes.FOOD_RECIPES_DETAIL_SCREEN, extra: {
+                  'id': meal.id.toString(),
+                  // 'mealType': mealType
+                });
               },
             );
           },

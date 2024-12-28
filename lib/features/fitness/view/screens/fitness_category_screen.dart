@@ -1,4 +1,5 @@
 import 'package:desa/features/fitness/controllers/fitness_category_controller.dart';
+import 'package:desa/utils/components/buttons/how_we_make_recommendations_button.dart';
 import 'package:desa/utils/components/error_display/erroe_dispaly.dart';
 import 'package:desa/utils/components/expandableTextWidget/expandableTextWidget.dart';
 import 'package:desa/utils/components/snackbar/app_snackbar.dart';
@@ -15,6 +16,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:http/http.dart';
 
 import '../../../../utils/components/warning_dispaly.dart';
 
@@ -51,19 +53,12 @@ class _FitnessCategoryScreenState extends State<FitnessCategoryScreen> {
     return Scaffold(
       body: Stack(
         children: [
-          // Image.asset(
-          //   AppImages.commonBackGround,
-          //   fit: BoxFit.fill,
-          //   width: width,
-          //   height: height,
-          // ),
           SvgPicture.asset(
             AppSvg.fitnessCategoryBg,
             fit: BoxFit.fill,
             width: width,
             height: height,
           ),
-
           Obx(
             () {
               // If loading
@@ -163,6 +158,8 @@ class _FitnessCategoryScreenState extends State<FitnessCategoryScreen> {
                               ),
                               isDataNull: controller.category.session != null,
                             ),
+                            SizedBox(height: height * 0.022),
+                            const RecommendationsButton(),
                           ],
                         ),
                       ),

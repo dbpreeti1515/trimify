@@ -50,7 +50,8 @@ class VideoPlayerScreen extends StatelessWidget {
                         SizedBox(
                           width: width * 0.7,
                           child: MyManropeText(
-                            text: controller.errorMessage.value,
+                            text: "Try again later",
+                            //  text: controller.errorMessage.value,
                             fontWeight: FontWeight.w600,
                             fontSize: AppSizer.fontSize9,
                             color: Colors.red.withOpacity(0.6),

@@ -8,13 +8,12 @@ import 'package:flutter/services.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+
 class NotificationService {
   final FirebaseMessaging _firebaseMessaging = FirebaseMessaging.instance;
   final FlutterLocalNotificationsPlugin _flutterLocalNotificationsPlugin =
-
-  FlutterLocalNotificationsPlugin();
+      FlutterLocalNotificationsPlugin();
   static const platform = MethodChannel('com.example.app/notification');
-
 
   Future<void> initialize() async {
     await Firebase.initializeApp();
@@ -27,14 +26,10 @@ class NotificationService {
     // Handle notification when the app is terminated
     _handleTerminatedNotification();
 
-
     platform.setMethodCallHandler(_handleNotificationMethodCall);
-
   }
 
   Future<void> _handleNotificationMethodCall(MethodCall call) async {
-
-
     BuildContext context = navigatorKey.currentContext!;
     context.push(AppRoutes.NOTIFICATION_SCREEN);
     // if (call.method == 'navigateToNotificationScreen') {
@@ -54,7 +49,6 @@ class NotificationService {
     );
 
     if (settings.authorizationStatus == AuthorizationStatus.authorized) {
-      print('User granted permission');
     } else {
       print('User declined or has not accepted permission');
     }
@@ -75,9 +69,7 @@ class NotificationService {
     );
 
     const InitializationSettings initializationSettings =
-
-    InitializationSettings(
-
+        InitializationSettings(
       android: androidInitializationSettings,
       iOS: iosInitializationSettings,
     );
@@ -108,14 +100,11 @@ class NotificationService {
     print("Handling a background message: ${message.messageId}");
   }
 
-
   Future<void> _showNotification(RemoteMessage message) async {
     print("R###########################");
     print("Foreground Notification Payload: ${message.data}");
     const AndroidNotificationDetails androidDetails =
-
-    AndroidNotificationDetails(
-
+        AndroidNotificationDetails(
       'default_channel',
       'Default',
       importance: Importance.max,
@@ -142,7 +131,6 @@ class NotificationService {
   void _handleNotificationTap(NotificationResponse response) {
     // Delay navigation until context is ready
 
-
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _navigateToNotificationScreen();
     });
@@ -158,9 +146,6 @@ class NotificationService {
     }
   }
 
-
-
-
   Future<String?> getToken() async {
     String? token = await _firebaseMessaging.getToken();
     print("FCM Token: $token");
@@ -174,9 +159,12 @@ class NotificationService {
   }
 
   void _handleTerminatedNotification() {
-    FirebaseMessaging.instance.getInitialMessage().then((RemoteMessage? message) {
+    FirebaseMessaging.instance
+        .getInitialMessage()
+        .then((RemoteMessage? message) {
       if (message != null) {
-        print("App launched from terminated state by notification: ${message.data}");
+        print(
+            "App launched from terminated state by notification: ${message.data}");
         _navigateToNotificationScreen(); // Modify based on your app's requirements
       }
     });

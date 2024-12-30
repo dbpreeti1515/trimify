@@ -122,7 +122,7 @@ class FoodRecipesDetailScreen extends StatelessWidget {
                           fontSize: AppSizer.fontSize18,
                         ),
                         if (foodData.mealDescription != "" ||
-                            foodData.mealDescription != null) ...[
+                            foodData.mealDescription!.isNotEmpty) ...[
                           SizedBox(height: height * 0.006),
                           ExpandableText(
                               description: foodData.mealDescription ?? ''),

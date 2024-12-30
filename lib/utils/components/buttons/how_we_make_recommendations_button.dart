@@ -1,6 +1,7 @@
 import 'package:desa/utils/components/text/app_text.dart';
 import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
+import 'package:desa/utils/constants/app_urls.dart';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -23,8 +24,7 @@ class RecommendationsButton extends StatelessWidget {
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: AppSizer.horizontal20),
       child: InkWell(
-        onTap: () => lauchUrl(
-            Uri.parse("https://pub.dev/packages/url_launcher/example")),
+        onTap: () => lauchUrl(AppUrls.disclaimer),
         child: Container(
           padding: EdgeInsets.symmetric(vertical: AppSizer.vertical5),
           decoration: BoxDecoration(

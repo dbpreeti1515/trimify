@@ -44,8 +44,6 @@ class SingleBlogByIdScreen extends StatelessWidget {
                 errorMessage: controller.errorMessage.value);
           } else if (controller.singleBlogByIdData.value?.data == null ||
               controller.singleBlogByIdData.value!.data?.createdDate == null) {
-            print("=====================================");
-            print(controller.singleBlogByIdData.value?.data?.createdDate ?? "");
             // Show "No Data Found" message when no blog data is available
             return WarningDisplay(
               boxHeight: height * 0.75,
@@ -95,7 +93,10 @@ class SingleBlogByIdScreen extends StatelessWidget {
                           ],
                         ),
                         SizedBox(height: height * 0.01),
-                        Html(data: blogData.description ?? ''),
+                        Html(
+                          data: '<pre>${blogData.description ?? ''}</pre>',
+                        )
+                        //Html(data: blogData.description ?? ''),
                       ],
                     ),
                   ),

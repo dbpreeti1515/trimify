@@ -77,4 +77,7 @@ class AppUrls {
 
   // -- Dashboard
   static Uri getQutos = setUrls("/api/get-quote");
+
+  // -- Disclamer
+  static Uri disclaimer = Uri.parse("https://admin.trimify.com.au/disclaimer");
 }

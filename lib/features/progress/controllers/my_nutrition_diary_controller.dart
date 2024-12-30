@@ -1,11 +1,13 @@
 import 'package:desa/data/datasources/remote/network_api_service.dart';
 import 'package:desa/features/home/model/dietSummeryModel.dart';
+import 'package:desa/features/home/views/screens/home_view.dart';
 import 'package:desa/features/progress/models/diet_summery_model.dart';
 import 'package:desa/features/progress/models/get_consumed_meal_model.dart';
 import 'package:desa/features/progress/models/search_meal_model.dart';
 import 'package:desa/features/progress/repository/nutrition_diary_repository.dart';
 import 'package:desa/utils/components/snackbar/app_snackbar.dart';
 import 'package:desa/utils/constants/enum.dart';
+import 'package:desa/utils/extensions/extensions.dart';
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
@@ -14,14 +16,29 @@ class MyNutritionDiaryController extends GetxController
     with SingleGetTickerProviderMixin {
   static MyNutritionDiaryController get instance => Get.find();
 
+  // -- Variables
   var isSearchFocused = false.obs;
   var selectedMealType = 'Meal Type'.obs;
+  ScrollController scrollController = ScrollController();
   RxString selectedQuantity = ''.obs;
+  RxString searchQuery = "".obs;
   RxInt numberOfServing = 1.obs;
+  RxBool isPaginationLoading = false.obs;
+  RxInt currentPage = 1.obs;
+  RxInt maxPages = 0.obs;
 
   late AnimationController animationController;
   late Animation<double> fadeAnimation;
   late Animation<double> positionAnimation;
+
+  final RxString selectedDate =
+      DateFormat('yyyy-MM-dd').format(DateTime.now()).obs;
+  final RxString todayDate =
+      DateFormat('yyyy-MM-dd').format(DateTime.now()).obs;
+
+  var dietSummaryData = Rx<DietSummaryModel?>(null);
+  var isLoadingDietSummary = false.obs;
+  var errorMessageDietSummary = ''.obs;
 
   @override
   void onInit() {
@@ -66,18 +83,22 @@ class MyNutritionDiaryController extends GetxController
   var isLoadingSearch = false.obs;
   var errorMessageSearch = ''.obs;
 
+  void setSearchQuery(String val) {
+    searchQuery.value = val;
+  }
+
   Future<void> fetchSearchMeal(String meal) async {
-    searchMealData.value = null; // Reset FAQ data
+    searchMealData.value = null;
     errorMessageSearch.value = ''; // Reset error message
-    MapSS query = {
-      'meal': meal,
-    };
+    MapSS query = {'meal': meal, "page": currentPage.toString()};
     try {
       isLoadingSearch.value = true;
       final ResponseType response =
           await NutritionDiaryRepository().getSearchMeal(query);
       if (response.isNotEmpty) {
         searchMealData.value = SearchMealModelFromProgress.fromJson(response);
+        currentPage.value = response['current_page'];
+        maxPages.value = response['total_pages'];
       }
 
       isLoadingSearch.value = false;
@@ -88,16 +109,55 @@ class MyNutritionDiaryController extends GetxController
     }
   }
 
+  Future<void> mealPagination(BuildContext context) async {
+    try {
+      if (isSearchFocused.value == false) {
+        return;
+      }
+
+      // -- check if current page is == max page not fetch the data just retrun
+      if (currentPage.value >= maxPages.value) {
+        return;
+      }
+      isPaginationLoading.value = true;
+
+      MapSS query = {
+        'meal': searchController.text,
+        "page": (currentPage + 1).toString()
+      };
+      final ResponseType response =
+          await NutritionDiaryRepository().getSearchMeal(query);
+      if (response.isNotEmpty) {
+        // Safely merge new data with the existing data
+        final newMeals = response['data'] ?? [];
+        if (searchMealData.value != null &&
+            searchMealData.value!.data != null) {
+          searchMealData.value!.data!.addAll(newMeals);
+        } else {
+          searchMealData.value = SearchMealModelFromProgress.fromJson(response);
+        }
+
+        // Update current page and maximum pages
+        currentPage.value = response['current_page'] ?? currentPage.value + 1;
+        maxPages.value = response['total_pages'] ?? maxPages.value;
+      } else {
+        AppSnackBar.showToast(message: "No data found.");
+      }
+    } catch (error, stackTrace) {
+      AppSnackBar.showToast(message: "Something went wrong");
+      "Error $error, StackTracke $stackTrace".log("mealPagination");
+    } finally {
+      isPaginationLoading.value = false;
+    }
+  }
+
   var errorMessageForAddMeal = ''.obs;
 
   Future<void> addMeal(String mealId, BuildContext context) async {
     selectedQuantity.value = selectedQuantity.replaceAll(RegExp(r'\s|g'), '');
 
     errorMessageForAddMeal.value = ''; // Reset error message
-    // print(quantity);
-    print(mealId);
-    print("((((((((((((((object))))))))))))))");
-    print(selectedMealType.value);
+
     MapSS body = {
       "meal_id": mealId,
       "quantity": selectedQuantity.value.trim(),
@@ -130,9 +190,9 @@ class MyNutritionDiaryController extends GetxController
       }
     } catch (e) {
       errorMessageForAddMeal.value = '${e.toString()}  Please try again later.';
-      print(e);
+
       print(e.toString());
-      print("_____________________________________");
+
       AppSnackBar.showSnackbar(
           type: SnackbarType.error,
           title: errorMessageForAddMeal.value,
@@ -144,23 +204,13 @@ class MyNutritionDiaryController extends GetxController
     selectedQuantity.value = selectedQuantity.replaceAll(RegExp(r'\s|g'), '');
 
     errorMessageForAddMeal.value = ''; // Reset error message
-    // print(quantity);
-    print(mealId);
-    print("((((((((((((((object))))))))))))))");
 
-    // MapSS body = {
-    //   "quantity": "100",
-    //   "meal_type": "Breakfast", //"Breakfast","Lunch","Snacks","Dinner"
-    //   "servings" : "2"
-    // };
     MapSS body = {
       "quantity": selectedQuantity.value.trim(),
       "meal_type": selectedMealType.value.trim(),
       "servings": numberOfServing.value.toString()
     };
 
-    print(body);
-    // MapSS body = {"meal_id": mealId, "quantity": quantity.trim()};
     try {
       final ResponseType response =
           await NutritionDiaryRepository().editMeal(body, mealId);
@@ -182,9 +232,7 @@ class MyNutritionDiaryController extends GetxController
       }
     } catch (e) {
       errorMessageForAddMeal.value = '${e.toString()}  Please try again later.';
-      print(e);
-      print(e.toString());
-      print("_____________________________________");
+
       AppSnackBar.showSnackbar(
           type: SnackbarType.error,
           title: errorMessageForAddMeal.value,
@@ -216,15 +264,6 @@ class MyNutritionDiaryController extends GetxController
       print('Error fetching FAQs: $e');
     }
   }
-
-  final RxString selectedDate =
-      DateFormat('yyyy-MM-dd').format(DateTime.now()).obs;
-  final RxString todayDate =
-      DateFormat('yyyy-MM-dd').format(DateTime.now()).obs;
-
-  var dietSummaryData = Rx<DietSummaryModel?>(null);
-  var isLoadingDietSummary = false.obs;
-  var errorMessageDietSummary = ''.obs;
 
   Future<void> fetchDietSummaryData() async {
     dietSummaryData.value = null; // Reset diet summary data
@@ -348,200 +387,3 @@ class MyNutritionDiaryController extends GetxController
     }
   }
 }
-// class MyNutritionDiaryController extends GetxController with SingleGetTickerProviderMixin {
-//   static MyNutritionDiaryController get instance => Get.find();
-//
-//   // Observables
-//   final isSearchFocused = false.obs;
-//   final selectedMealType = 'Meal Type'.obs;
-//
-//   final searchMealData = Rx<SearchMealModelFromProgress?>(null);
-//   final isLoadingSearch = false.obs;
-//   final errorMessageSearch = ''.obs;
-//
-//   final consumedMealData = Rx<GetConsumedMealModel?>(null);
-//   final isLoadingConsumedMeal = false.obs;
-//   final errorMessageConsumedMeal = ''.obs;
-//
-//   final dietSummaries = <DietSummary>[].obs;
-//   final dietSummaryData = Rx<DietSummaryModel?>(null);
-//   final isLoadingDietSummary = false.obs;
-//   final errorMessageDietSummary = ''.obs;
-//
-//   final errorMessageForAddMeal = ''.obs;
-//
-//   final selectedDate = DateFormat('yyyy-MM-dd').format(DateTime.now()).obs;
-//
-//   // Animations
-//   late final AnimationController animationController;
-//   late final Animation<double> fadeAnimation;
-//   late final Animation<double> positionAnimation;
-//
-//   // Controllers
-//   final TextEditingController searchController = TextEditingController();
-//
-//   @override
-//   void onInit() {
-//     super.onInit();
-//
-//     // Initialize animations
-//     animationController = AnimationController(
-//       duration: const Duration(milliseconds: 400),
-//       vsync: this,
-//     );
-//
-//     fadeAnimation = Tween<double>(begin: 1, end: 0).animate(
-//       CurvedAnimation(parent: animationController, curve: Curves.easeInOut),
-//     );
-//
-//     positionAnimation = Tween<double>(begin: 0.12, end: 0).animate(
-//       CurvedAnimation(parent: animationController, curve: Curves.easeInOut),
-//     );
-//   }
-//
-//   // Clean up resources
-//   @override
-//   void onClose() {
-//     animationController.dispose();
-//     searchController.dispose();
-//     super.onClose();
-//   }
-//
-//   // Search-related methods
-//   void onSearchTap() {
-//     isSearchFocused.value = true;
-//     animationController.forward();
-//     fetchSearchMeal(searchController.text);
-//   }
-//
-//   void onSearchFocusLost() {
-//     isSearchFocused.value = false;
-//     animationController.reverse();
-//     searchController.clear();
-//   }
-//
-//   Future<void> fetchSearchMeal(String meal) async {
-//     _resetState(searchMealData, isLoadingSearch, errorMessageSearch);
-//
-//     try {
-//       final response = await NutritionDiaryRepository().getSearchMeal({'meal': meal});
-//       if (response.isNotEmpty) {
-//         searchMealData.value = SearchMealModelFromProgress.fromJson(response);
-//       }
-//     } catch (e) {
-//       _handleError(e, isLoadingSearch, errorMessageSearch, 'Error fetching search meal');
-//     }
-//   }
-//
-//   // Meal addition
-//   Future<void> addMeal(String quantity, String mealId, BuildContext context) async {
-//     errorMessageForAddMeal.value = '';
-//
-//     try {
-//       final response = await NutritionDiaryRepository().addMeal({"meal_id": mealId, "quantity": quantity});
-//       if (response.isNotEmpty) {
-//         final status = response['status'];
-//         final message = response['message'];
-//
-//         if (status == 'error') {
-//           _showSnackbar(SnackbarType.warning, message, context);
-//         } else if (status == 'success') {
-//           _showSnackbar(SnackbarType.success, message, context);
-//           fetchDietSummaryData();
-//           fetchConsumedMealData();
-//         }
-//       }
-//     } catch (e) {
-//       _handleError(e, null, errorMessageForAddMeal, 'Error adding meal');
-//       _showSnackbar(SnackbarType.error, errorMessageForAddMeal.value, context);
-//     }
-//   }
-//
-//   // Fetch consumed meal data
-//   Future<void> fetchConsumedMealData() async {
-//     _resetState(consumedMealData, isLoadingConsumedMeal, errorMessageConsumedMeal);
-//
-//     try {
-//       final response = await NutritionDiaryRepository().getConsumedMealData();
-//       if (response.isNotEmpty) {
-//         consumedMealData.value = GetConsumedMealModel.fromJson(response);
-//       }
-//     } catch (e) {
-//       _handleError(e, isLoadingConsumedMeal, errorMessageConsumedMeal, 'Error fetching consumed meal data');
-//     }
-//   }
-//
-//   // Fetch diet summary data
-//   Future<void> fetchDietSummaryData() async {
-//     _resetState(dietSummaryData, isLoadingDietSummary, errorMessageDietSummary);
-//     dietSummaries.clear();
-//
-//     try {
-//       final response = await NutritionDiaryRepository().getDietSummaryData({"date": selectedDate.value});
-//       if (response.isNotEmpty) {
-//         dietSummaryData.value = DietSummaryModel.fromJson(response);
-//
-//         if (dietSummaryData.value!.status == 'success' && dietSummaryData.value!.data != null) {
-//           _parseDietSummaryData(dietSummaryData.value!.data);
-//         }
-//       }
-//     } catch (e) {
-//       _handleError(e, isLoadingDietSummary, errorMessageDietSummary, 'Error fetching diet summary');
-//     }
-//   }
-//
-//   // Helper methods
-//   void _resetState(Rx<dynamic> data, RxBool isLoading, RxString errorMessage) {
-//     data.value = null;
-//     errorMessage.value = '';
-//     isLoading.value = true;
-//   }
-//
-//   void _handleError(dynamic error, RxBool? isLoading, RxString errorMessage, String logMessage) {
-//     if (isLoading != null) isLoading.value = false;
-//     errorMessage.value = '${error.toString()} Please try again later.';
-//     print('$logMessage: $error');
-//   }
-//
-//   void _showSnackbar(SnackbarType type, String message, BuildContext context) {
-//     AppSnackBar.showSnackbar(type: type, title: message, context: context);
-//   }
-//
-//   void _parseDietSummaryData(var data) {
-//     if (data != null) {
-//       dietSummaries.value = [
-//         DietSummary(
-//           title: 'Protein',
-//           mainContent: '${data.protein?.consumed}',
-//           subtitle: 'Goal: ${data.protein?.goal}',
-//           progress: _parsePercentage(data.protein?.percentage),
-//         ),
-//         DietSummary(
-//           title: 'Fat',
-//           mainContent: '${data.fat?.consumed}',
-//           subtitle: 'Goal: ${data.fat?.goal}',
-//           progress: _parsePercentage(data.fat?.percentage),
-//         ),
-//         DietSummary(
-//           title: 'Carbs',
-//           mainContent: '${data.carbs?.consumed}',
-//           subtitle: 'Goal: ${data.carbs?.goal}',
-//           progress: _parsePercentage(data.carbs?.percentage),
-//         ),
-//         DietSummary(
-//           title: 'Calories',
-//           mainContent: '${data.calories?.consumed}',
-//           subtitle: 'Goal: ${data.calories?.goal}',
-//           progress: _parsePercentage(data.calories?.percentage),
-//         ),
-//       ];
-//     }
-//   }
-//
-//   double _parsePercentage(String? percentage) {
-//     if (percentage != null && percentage.isNotEmpty) {
-//       return double.tryParse(percentage.replaceAll('%', '')) ?? 0.0;
-//     }
-//     return 0.0;
-//   }
-// }

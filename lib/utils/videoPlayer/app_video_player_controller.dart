@@ -21,7 +21,6 @@ class AppVideoPlayerController extends GetxController {
   late ChewieController _chewieController;
   RxString videoUrl = "".obs;
   RxString errorMessage = "".obs;
-  bool _hasVideoCompleted = false;
   bool _isChewieInitialized = false;
 
   // -- Getters
@@ -109,10 +108,6 @@ class AppVideoPlayerController extends GetxController {
     } else if (_videoPlayerController.value.isCompleted) {
       ("Video has ended").log();
       FitnessSessionController.instance.playNextVideo();
-      // if (!_hasVideoCompleted) {
-      //   _hasVideoCompleted = true;
-      //
-      // }
     } else if (_videoPlayerController.value.isBuffering) {
       //  print("Video is buffering");
     } else {

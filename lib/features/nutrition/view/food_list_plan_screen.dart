@@ -1,6 +1,8 @@
 import 'package:desa/features/nutrition/controller/food_list_plan_controller.dart';
+import 'package:desa/features/nutrition/models/food_list_plan_model.dart';
 import 'package:desa/utils/cards/Image_title_subtitle_card.dart';
 import 'package:desa/utils/components/appbar/transparent_appBar.dart';
+import 'package:desa/utils/components/container/disclaimer_container.dart';
 import 'package:desa/utils/components/error_display/erroe_dispaly.dart';
 import 'package:desa/utils/components/expandableTextWidget/expandableTextWidget.dart';
 import 'package:desa/utils/components/text/app_text.dart';
@@ -64,53 +66,55 @@ class FoodListPlanScreen extends StatelessWidget {
                 iconPath: 'assets/nutritionIcons/dietPlanSvg.svg',
                 warningMessage: "No Diet Plan Yet",
                 subWarningMessage:
-                'Create your nutrition plan to achieve your health goals.',
+                    'Create your nutrition plan to achieve your health goals.',
               );
             } else {
+              Data? data = controller.foodListPlanData.value?.data;
               // Render the actual content
               return Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   MyManropeText(
-                    text: controller.foodListPlanData.value!.data!.heading!,
+                    text: data?.heading ?? "",
                     fontSize: AppSizer.fontSize20,
                     fontWeight: FontWeight.w900,
                     maxLines: 2,
                   ),
                   SizedBox(height: height * 0.01),
-                  ExpandableText(
-                      description:
-                          controller.foodListPlanData.value!.data!.subheading!)
-                  // MyManropeText(
-                  //   text: controller.foodListPlanData.value!.data!.subheading!,
-                  //   fontSize: AppSizer.fontSize13,
-                  //   fontWeight: FontWeight.w500,
-                  //   color: AppColor.greyTextColor,
-                  //
-                  // ),
-                  ,
+                  ExpandableText(description: data?.subheading ?? ""),
                   SizedBox(height: height * 0.035),
-                  ListView.builder(
-                    shrinkWrap: true,
-                    physics: const NeverScrollableScrollPhysics(),
-                    itemCount:
-                        controller.foodListPlanData.value!.data!.meals!.length,
-                    itemBuilder: (context, index) {
-                      final meal = controller
-                          .foodListPlanData.value!.data!.meals![index];
-                      return ImageTitleSubtitleCard(
-                        onTap: () {
-                          context.push(AppRoutes.FOOD_RECIPES_DETAIL_SCREEN,
-                              extra: {
-                                'id': meal.id.toString(),
-                                'mealType': mealType
-                              });
-                        },
-                        heading: meal.meal!,
-                        subHeading: '${meal.calories!} kcal',
-                      );
-                    },
+                  Expanded(
+                    child: ListView.builder(
+                      shrinkWrap: true,
+                      physics: const NeverScrollableScrollPhysics(),
+                      itemCount: controller
+                          .foodListPlanData.value!.data!.meals!.length,
+                      itemBuilder: (context, index) {
+                        final meal = controller
+                            .foodListPlanData.value!.data!.meals![index];
+                        return ImageTitleSubtitleCard(
+                          onTap: () {
+                            context.push(AppRoutes.FOOD_RECIPES_DETAIL_SCREEN,
+                                extra: {
+                                  'id': meal.id.toString(),
+                                  'mealType': mealType
+                                });
+                          },
+                          heading: meal.meal!,
+                          subHeading: '${meal.calories!} kcal',
+                        );
+                      },
+                    ),
                   ),
+                  if (data?.heading != null &&
+                      data!.heading!.contains("Snacks")) ...[
+                    SizedBox(height: height * 0.02),
+                    const DisclaimerContainer(
+                      disclaimer:
+                          'Morning tea is limited to one piece of fruit, while afternoon tea should only include vegetables.',
+                      margin: EdgeInsets.zero,
+                    ),
+                  ]
                 ],
               );
             }

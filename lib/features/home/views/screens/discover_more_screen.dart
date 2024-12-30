@@ -168,7 +168,7 @@ class DiscoverMoreScreen extends StatelessWidget {
                                 imageUrl: blog.image ?? '',
                                 height: AppSizer.height * 0.19,
                                 width: AppSizer.width,
-                                fit: BoxFit.contain,
+                                fit: BoxFit.fitWidth,
                               ),
                             ),
                             Padding(

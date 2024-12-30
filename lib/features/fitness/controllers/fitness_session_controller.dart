@@ -50,6 +50,7 @@ class FitnessSessionController extends GetxController {
 
   // -- Video Player Methods
   void changeVideo(int index) {
+    print(session.steps?.stepsPrograms?[index].video);
     setSelectedStep(index);
     AppVideoPlayerController.instance.play(
       session.steps?.stepsPrograms?[index].video ?? "",

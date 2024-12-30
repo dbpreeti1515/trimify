@@ -18,24 +18,14 @@ Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
 
   final context = navigatorKey.currentContext; // Access the context
   if (context != null) {
-    print("Navigating to the notification screen");
     context.push(AppRoutes.NOTIFICATION_SCREEN);
-  } else {
-    print("Navigator context is null, can't navigate");
   }
-  // complete the background notification handler
 }
 
 void main() async {
-  //fvp.registerWith();
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp();
   FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
-// Check if the app was launched from a notification
-
-  // final notificationService = NotificationService();
-  // await notificationService.initialize();
-  // notificationService.getToken();
   await AppLocalStorage.init("user_pref");
   SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,

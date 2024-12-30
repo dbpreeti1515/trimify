@@ -110,9 +110,16 @@ class StepsPrograms {
   String? subHeading;
   String? video;
   dynamic duration;
+  List<Description>? description;
 
-  StepsPrograms(
-      {this.id, this.heading, this.subHeading, this.video, this.duration});
+  StepsPrograms({
+    this.id,
+    this.heading,
+    this.subHeading,
+    this.video,
+    this.duration,
+    this.description,
+  });
 
   StepsPrograms.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -120,6 +127,11 @@ class StepsPrograms {
     subHeading = json['subHeading'];
     video = json['video'];
     duration = json['duration'];
+    if (json['description'] != null) {
+      description = (json['description'] as List)
+          .map((item) => Description.fromJson(item))
+          .toList();
+    }
   }
 
   Map<String, dynamic> toJson() {
@@ -129,6 +141,9 @@ class StepsPrograms {
     data['subHeading'] = subHeading;
     data['video'] = video;
     data['duration'] = duration;
+    if (description != null) {
+      data['description'] = description!.map((item) => item.toJson()).toList();
+    }
     return data;
   }
 
@@ -139,6 +154,65 @@ class StepsPrograms {
 
   @override
   String toString() {
-    return 'StepsPrograms(id: $id, heading: $heading, subHeading: $subHeading, video: $video , duration: $duration)';
+    return 'StepsPrograms(id: $id, heading: $heading, subHeading: $subHeading, video: $video, duration: $duration, description: $description)';
   }
 }
+
+class Description {
+  String? steps;
+
+  Description({this.steps});
+
+  Description.fromJson(Map<String, dynamic> json) {
+    steps = json['point'];
+  }
+
+  Map<String, dynamic> toJson() {
+    return {'point': steps};
+  }
+
+  @override
+  String toString() {
+    return 'Description(point: $steps)';
+  }
+}
+
+
+// class StepsPrograms {
+//   int? id;
+//   String? heading;
+//   String? subHeading;
+//   String? video;
+//   dynamic duration;
+
+//   StepsPrograms(
+//       {this.id, this.heading, this.subHeading, this.video, this.duration});
+
+//   StepsPrograms.fromJson(Map<String, dynamic> json) {
+//     id = json['id'];
+//     heading = json['heading'];
+//     subHeading = json['subHeading'];
+//     video = json['video'];
+//     duration = json['duration'];
+//   }
+
+//   Map<String, dynamic> toJson() {
+//     final Map<String, dynamic> data = <String, dynamic>{};
+//     data['id'] = id;
+//     data['heading'] = heading;
+//     data['subHeading'] = subHeading;
+//     data['video'] = video;
+//     data['duration'] = duration;
+//     return data;
+//   }
+
+//   // Static empty method
+//   static StepsPrograms empty() {
+//     return StepsPrograms();
+//   }
+
+//   @override
+//   String toString() {
+//     return 'StepsPrograms(id: $id, heading: $heading, subHeading: $subHeading, video: $video , duration: $duration)';
+//   }
+// }

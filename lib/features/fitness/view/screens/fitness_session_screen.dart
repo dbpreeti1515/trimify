@@ -172,15 +172,70 @@ class _FitnessSessionScreenState extends State<FitnessSessionScreen> {
                               fontWeight: FontWeight.w400,
                               fontSize: AppSizer.fontSize13,
                             ),
-                            // MyManropeText(
-                            //   text: data.description ?? "",
-                            //   color: AppColor.bodyTextColor,
-                            //   height: height * 0.0022,
-                            //   fontWeight: FontWeight.w400,
-                            //   fontSize: AppSizer.fontSize14,
-                            //   maxLines: 100,
-                            // ),
-                            SizedBox(height: height * 0.02),
+                            // -- Steps of session
+                            if (controller
+                                .getCurrentDescription()
+                                .isNotEmpty) ...[
+                              SizedBox(height: height * 0.02),
+                              Obx(() {
+                                final steps =
+                                    controller.getCurrentDescription();
+                                final showAll = controller.showAllSteps.value;
+                                final visibleSteps =
+                                    showAll ? steps : steps.take(2).toList();
+                                return Column(
+                                  children: [
+                                    Row(
+                                      children: [
+                                        MyManropeText(
+                                          text: "Steps to complete session",
+                                          color: AppColor.primaryColor1,
+                                          fontWeight: FontWeight.w900,
+                                          fontSize: AppSizer.fontSize17,
+                                        ),
+                                        const Spacer(),
+                                        TextButton(
+                                          onPressed:
+                                              controller.toggleStepsVisibility,
+                                          child: MyManropeText(
+                                            text: showAll
+                                                ? "View Less"
+                                                : "View More",
+                                            color: AppColor.primaryColor1
+                                                .withOpacity(0.8),
+                                            fontWeight: FontWeight.w700,
+                                            fontSize: AppSizer.fontSize12,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                    SizedBox(height: height * 0.01),
+                                    ListView.builder(
+                                      shrinkWrap: true,
+                                      physics:
+                                          const NeverScrollableScrollPhysics(),
+                                      itemCount: visibleSteps.length,
+                                      itemBuilder: (context, index) {
+                                        return Padding(
+                                          padding:
+                                              const EdgeInsets.only(bottom: 10),
+                                          child: MyManropeText(
+                                            text:
+                                                visibleSteps[index].steps ?? "",
+                                            color: AppColor.greyTextColor,
+                                            height: height * 0.0022,
+                                            fontWeight: FontWeight.w400,
+                                            fontSize: AppSizer.fontSize12,
+                                          ),
+                                        );
+                                      },
+                                    ),
+                                    SizedBox(height: height * 0.02),
+                                  ],
+                                );
+                              }),
+                            ],
+
                             Divider(
                               color: AppColor.black.withOpacity(0.15),
                               thickness: 1.8,

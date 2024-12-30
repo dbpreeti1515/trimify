@@ -16,9 +16,11 @@ class FitnessSessionController extends GetxController {
   final apiCallHandler = ApiCallHandler();
   final _repo = FitnessRepository();
   final _session = FitnessSession.empty().obs;
+  final currentDescription = <Description>[].obs;
   final _isLoading = false.obs;
   final _sessionErrorMessage = "".obs;
   RxInt selectedStep = 0.obs;
+  var showAllSteps = false.obs;
   final loading = false.obs;
 
   // -- Getters
@@ -31,6 +33,14 @@ class FitnessSessionController extends GetxController {
     setSelectedStep(0);
     _session.value = FitnessSession.empty();
     _sessionErrorMessage.value = "";
+  }
+
+  void toggleStepsVisibility() {
+    showAllSteps.value = !showAllSteps.value;
+  }
+
+  List<Description> getCurrentDescription() {
+    return session.steps?.stepsPrograms?[selectedStep.value].description ?? [];
   }
 
   // -- Set Methods
@@ -46,11 +56,11 @@ class FitnessSessionController extends GetxController {
   void setSelectedStep(int index) {
     selectedStep.value = index;
     getCurrentVideoDuration();
+    getCurrentDescription();
   }
 
   // -- Video Player Methods
   void changeVideo(int index) {
-    print(session.steps?.stepsPrograms?[index].video);
     setSelectedStep(index);
     AppVideoPlayerController.instance.play(
       session.steps?.stepsPrograms?[index].video ?? "",

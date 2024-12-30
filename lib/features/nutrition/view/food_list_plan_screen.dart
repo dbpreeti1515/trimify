@@ -13,6 +13,7 @@ import 'package:desa/utils/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:shimmer/shimmer.dart';
 
 class FoodListPlanScreen extends StatelessWidget {
@@ -82,6 +83,32 @@ class FoodListPlanScreen extends StatelessWidget {
                   ),
                   SizedBox(height: height * 0.01),
                   ExpandableText(description: data?.subheading ?? ""),
+                  if (data?.heading != null &&
+                      data!.heading!.contains("Snacks")) ...[
+                    SizedBox(height: height * 0.01),
+                    RichText(
+                      text: TextSpan(
+                        style: GoogleFonts.manrope(
+                          fontSize: AppSizer.fontSize13,
+                          fontWeight: FontWeight.w400,
+                          color: Colors.black87, // Matches text color
+                        ),
+                        children: [
+                          TextSpan(
+                            text: 'Note: ',
+                            style: GoogleFonts.manrope(
+                              fontWeight: FontWeight.bold,
+                              fontSize: AppSizer.fontSize13,
+                            ),
+                          ),
+                          const TextSpan(
+                            text:
+                                'Consume a single piece of fruit for morning tea, and reserve afternoon tea for vegetables only.',
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
                   SizedBox(height: height * 0.035),
                   Expanded(
                     child: ListView.builder(
@@ -106,15 +133,6 @@ class FoodListPlanScreen extends StatelessWidget {
                       },
                     ),
                   ),
-                  if (data?.heading != null &&
-                      data!.heading!.contains("Snacks")) ...[
-                    SizedBox(height: height * 0.02),
-                    const DisclaimerContainer(
-                      disclaimer:
-                          'Morning tea is limited to one piece of fruit, while afternoon tea should only include vegetables.',
-                      margin: EdgeInsets.zero,
-                    ),
-                  ]
                 ],
               );
             }

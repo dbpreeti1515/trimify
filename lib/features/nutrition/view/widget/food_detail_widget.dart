@@ -34,15 +34,9 @@ class FoodDetailWidget extends StatelessWidget {
             fontWeight: FontWeight.w900,
             maxLines: 2,
           ),
-          SizedBox(height: height * 0.005),
-          ExpandableText(description: description),
-          // MyManropeText(
-          //   text: description,
-          //   color: AppColor.greyTextColor,
-          //   fontWeight: FontWeight.w600,
-          // ),
+          // SizedBox(height: height * 0.005),
+          // ExpandableText(description: description),
           SizedBox(height: height * 0.03),
-
           Table(
             border: TableBorder(
               top: const BorderSide(color: AppColor.primaryColor1, width: 1.5),

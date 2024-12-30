@@ -30,7 +30,7 @@ class ApproveNonApproveFoodScreen extends StatelessWidget {
         () => controller.fetchApproveNonApproveFood(id, isApprove));
 
     return ReusableScreenStructure(
-      title: isApprove ? "Approve Food" : "Non Approve Food",
+      title: isApprove ? "Approved Food" : "Non Approved Food",
       bodyContent: Obx(() {
         if (controller.isLoading.value) {
           // Loading state

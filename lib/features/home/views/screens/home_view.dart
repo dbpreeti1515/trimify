@@ -441,7 +441,9 @@ class HomeView extends StatelessWidget {
                   childAspectRatio: width / (height * 0.445),
                 ),
                 itemCount: controller.viewLessForGridView.value
-                    ? 4
+                    ? categoryList.length < 4
+                        ? categoryList.length
+                        : 4
                     : categoryList.length,
                 itemBuilder: (context, index) {
                   final category = categoryList[index];

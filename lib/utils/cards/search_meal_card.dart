@@ -140,55 +140,12 @@ class _SearchMealCardState extends State<SearchMealCard> {
               ),
             ),
           ),
+          if (widget.description != "") ...[
+            SizedBox(height: height * 0.02),
+            ExpandableText(description: widget.description),
+          ],
           SizedBox(height: height * 0.02),
-          ExpandableText(description: widget.description),
-          // SizedBox(
-          //   width: width * 0.8,
-          //   child: RichText(
-          //     text: TextSpan(
-          //       children: [
-          //         TextSpan(
-          //           text: isExpanded
-          //               ? widget.description
-          //               : '${widget.description.substring(0, widget.description.length > 120 ? 120 : widget.description.length)}...',
-          //
-          //           // text: isExpanded
-          //           //     ? widget.description
-          //           //     : '${widget.description.substring(0, 120)}...', // Adjust for your desired cutoff length
-          //           style: GoogleFonts.manrope(
-          //             color: AppColor.greyTextColor.withOpacity(0.6),
-          //             height: width * 0.0042,
-          //             fontWeight: FontWeight.w600,
-          //             fontSize: AppSizer.fontSize13,
-          //           ),
-          //         ),
-          //         WidgetSpan(
-          //           child: GestureDetector(
-          //             onTap: () {
-          //               setState(() {
-          //                 isExpanded = !isExpanded;
-          //               });
-          //             },
-          //             child: Padding(
-          //               padding: const EdgeInsets.only(left: 4.0, top: 2),
-          //               child: Text(
-          //                 isExpanded ? " Show less" : " View more",
-          //                 style: GoogleFonts.manrope(
-          //                   color: AppColor.primaryColor1,
-          //                   fontWeight: FontWeight.w900,
-          //                   fontSize: AppSizer.fontSize13,
-          //                 ),
-          //               ),
-          //             ),
-          //           ),
-          //         ),
-          //       ],
-          //     ),
-          //     maxLines: isExpanded ? 1000 : 3,
-          //     overflow: TextOverflow.ellipsis,
-          //   ),
-          // ),
-          SizedBox(height: height * 0.024),
+
           Row(
             mainAxisAlignment: MainAxisAlignment.start,
             children: [

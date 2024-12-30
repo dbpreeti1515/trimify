@@ -125,10 +125,8 @@ class FoodRecipesDetailScreen extends StatelessWidget {
                             foodData.mealDescription != null) ...[
                           SizedBox(height: height * 0.006),
                           ExpandableText(
-                            description: foodData.mealDescription ?? '',
-                          ),
+                              description: foodData.mealDescription ?? ''),
                         ],
-                   
                         SizedBox(height: height * 0.01),
                         const Divider(),
                         SizedBox(height: height * 0.01),

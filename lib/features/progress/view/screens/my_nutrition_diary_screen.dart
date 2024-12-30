@@ -265,7 +265,7 @@ class MyNutritionDiaryScreen extends StatelessWidget {
             return SearchMealCard(
               title: meal.mealTitle ?? 'Unnamed Meal',
               imageUrl: meal.mealImageUrl ?? '',
-              description: meal.mealDescription ?? 'No description available.',
+              description: meal.mealDescription ?? '',
               protein: '${meal.mealProtienInGm ?? 0}g',
               fats: '${meal.mealFatsInGm ?? 0}g',
               carbs: '${meal.mealCarbsInGm ?? 0}g',

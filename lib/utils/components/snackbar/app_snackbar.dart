@@ -14,7 +14,8 @@ class AppSnackBar {
     required String title,
     String message = '',
     SnackbarType type = SnackbarType.success, // Default type is success
-  }) {
+  })
+  {
     final width = MediaQuery.sizeOf(context).width;
 
     // Determine the color and icon based on the type

@@ -1,4 +1,4 @@
-package com.dbtechRajat.trimify
+package com.trimifyFitness.trimify
 
 import io.flutter.embedding.android.FlutterActivity
 

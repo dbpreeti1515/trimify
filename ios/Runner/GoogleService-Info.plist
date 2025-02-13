@@ -9,7 +9,7 @@
 	<key>PLIST_VERSION</key>
 	<string>1</string>
 	<key>BUNDLE_ID</key>
-	<string>com.dbtechRajat.trimify</string>
+	<string>com.trimifyFitness.trimify</string>
 	<key>PROJECT_ID</key>
 	<string>trimify-14787</string>
 	<key>STORAGE_BUCKET</key>
@@ -25,6 +25,6 @@
 	<key>IS_SIGNIN_ENABLED</key>
 	<true></true>
 	<key>GOOGLE_APP_ID</key>
-	<string>1:914412184506:ios:7c500b18e589cad40cf383</string>
+	<string>1:914412184506:ios:59887156888a8f990cf383</string>
 </dict>
 </plist>

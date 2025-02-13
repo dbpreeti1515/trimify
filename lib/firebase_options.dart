@@ -48,7 +48,7 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions android = FirebaseOptions(
     apiKey: 'AIzaSyARPtUka-NQnHc1tyMvTKFP-cWBDjN5oYg',
-    appId: '1:914412184506:android:6e327f937ada87a50cf383',
+    appId: '1:914412184506:android:33058513371fe0d00cf383',
     messagingSenderId: '914412184506',
     projectId: 'trimify-14787',
     storageBucket: 'trimify-14787.firebasestorage.app',
@@ -56,11 +56,11 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions ios = FirebaseOptions(
     apiKey: 'AIzaSyDc6-RRi5qystfDjWrEw8TQAX05_vazzTo',
-    appId: '1:914412184506:ios:7c500b18e589cad40cf383',
+    appId: '1:914412184506:ios:59887156888a8f990cf383',
     messagingSenderId: '914412184506',
     projectId: 'trimify-14787',
     storageBucket: 'trimify-14787.firebasestorage.app',
-    iosBundleId: 'com.dbtechRajat.trimify',
+    iosBundleId: 'com.trimifyFitness.trimify',
   );
 
   static const FirebaseOptions macos = FirebaseOptions(

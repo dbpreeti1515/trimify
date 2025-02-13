@@ -13,7 +13,7 @@ if (keystorePropertiesFile.exists()) {
     keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
 }
 android {
-    namespace = "com.dbtechRajat.trimify"
+    namespace = "com.trimifyFitness.trimify"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -29,15 +29,15 @@ android {
 
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "com.dbtechRajat.trimify"
+        applicationId "com.trimifyFitness.trimify"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
 
         // Set versionCode and versionName explicitly here
-        versionCode = 4 // Set your desired version code here
-        versionName = "1.0.4"  // Set your desired version name here
+        versionCode = 2 // Set your desired version code here
+        versionName = "0.0.2"  // Set your desired version name here
     }
 
     signingConfigs {
@@ -58,7 +58,6 @@ android {
         }
     }
 }
-
 flutter {
     source = "../.."
 }

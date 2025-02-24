@@ -101,7 +101,8 @@ class HomeView extends StatelessWidget {
               AppStrings.viewReport,
               width,
               () {
-                context.push(AppRoutes.myNutritionDiaryScreen);
+                context.pushNamed(AppRoute.myNutritionDiaryScreen.name);
+                //    context.push(AppRoutes.myNutritionDiaryScreen);
               },
             ),
             SizedBox(height: height * 0.007),
@@ -139,12 +140,6 @@ class HomeView extends StatelessWidget {
               controller.showSessionCard.value = false;
             });
             return const SizedBox();
-//             return ErrorDisplay(
-//               errorMessage: controller.errorMessageSession.value,
-//               onTap: () => controller.fetchSessionData(),
-//               boxHeight: height * 0.43,
-// // Retry on tap
-//             );
           } else if (controller.sessionData.value?.data?.sessions == null ||
               controller.sessionData.value?.data?.sessions?.isEmpty == true) {
             // No data available
@@ -170,8 +165,8 @@ class HomeView extends StatelessWidget {
             bool shouldShowViewMoreButton(int index) =>
                 !isExpanded && index == 4 && workoutSessions.length > 4;
 
-            bool shouldShowShowLessButton(int index) =>
-                isExpanded && index == workoutSessions.length;
+            // bool shouldShowShowLessButton(int index) =>
+            //     isExpanded && index == workoutSessions.length;
 
             return Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -186,14 +181,10 @@ class HomeView extends StatelessWidget {
                 ),
                 SizedBox(height: height * 0.007),
                 ExpandableText(
-                    description: controller.sessionData.value?.data?.subHeading
-                            ?.appCapitalize ??
-                        ''),
-                // MyManropeText(
-                //   text: "" ?? '',
-                //   color: AppColor.greyTextColor,
-                //   fontSize: AppSizer.fontSize13,
-                // ),
+                  description: controller
+                          .sessionData.value?.data?.subHeading?.appCapitalize ??
+                      '',
+                ),
                 SizedBox(height: height * 0.02),
                 ListView.builder(
                   physics: const NeverScrollableScrollPhysics(),
@@ -233,10 +224,14 @@ class HomeView extends StatelessWidget {
                             subtitle: session.description?.appCapitalize ??
                                 'No description available.',
                             onTap: () {
-                              context.push(
-                                AppRoutes.fitnessSessionScreen,
+                              context.pushNamed(
+                                AppRoute.fitnessSession.name,
                                 extra: session.id.toString(),
                               );
+                              // context.push(
+                              //   AppRoutes.fitnessSessionScreen,
+                              //   extra: session.id.toString(),
+                              // );
                             }),
                         if (index + 1 != workoutSessions.length) const Divider()
                       ],
@@ -409,11 +404,6 @@ class HomeView extends StatelessWidget {
             controller.showBlogsCard.value = false;
           });
           return const SizedBox();
-          // return ErrorDisplay(
-          //   onTap: controller.fetchBlogsCategoryList,
-          //   errorMessage: controller.errorMessage.value,
-          //   boxHeight: height * 0.25,
-          // );
         } else if (controller.blogCategoryList.value?.data == null ||
             controller.blogCategoryList.value!.data!.isEmpty) {
           WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -449,12 +439,16 @@ class HomeView extends StatelessWidget {
                   final category = categoryList[index];
                   return InkWell(
                     onTap: () {
-                      context.push(
-                        AppRoutes.DISCOVER_MORE_SCREEN,
-                        extra: {
-                          'id': category.id.toString(),
-                        }, // Pass the id as an extra argument
+                      context.pushNamed(
+                        AppRoute.singleBlog.name,
+                        pathParameters: {'id': category.id.toString()},
                       );
+                      // context.push(
+                      //   AppRoutes.DISCOVER_MORE_SCREEN,
+                      //   extra: {
+                      //     'id': category.id.toString(),
+                      //   }, // Pass the id as an extra argument
+                      // );
                     },
                     child: InfoCard(
                       iconPath: category.image!,

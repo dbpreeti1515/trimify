@@ -107,7 +107,9 @@ class MyNutritionDiaryScreen extends StatelessWidget {
               right: 0,
               child: MySearchTextFeild(
                 hintText: 'Search for food, meals, or ingredients...',
-                onTap: () => context.push(AppRoutes.myNutritionSearchScreen),
+                onTap: () =>
+                    context.pushNamed(AppRoute.myNutritionSearchScreen.name),
+                //     onTap: () => context.push(AppRoutes.myNutritionSearchScreen),
                 controller: TextEditingController(),
                 prifix: Padding(
                   padding: EdgeInsets.symmetric(
@@ -318,6 +320,10 @@ class BuildSearchResults extends StatelessWidget {
                           context, controller, meal.id.toString());
                     },
                     onTap: () {
+                      // context.pushNamed(
+                      //   AppRoute.recipeScreen.name,
+                      //   extra: {'id': meal.id.toString()},
+                      // );
                       context.push(
                         AppRoutes.FOOD_RECIPES_DETAIL_SCREEN,
                         extra: {'id': meal.id.toString()},
@@ -415,19 +421,6 @@ class BuildSearchResults extends StatelessWidget {
     );
   }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 // ---------------- Search Bar Animation Code Working Properly ----------------------
 // ---------------- Used Controller Uncommented Code ----------------------

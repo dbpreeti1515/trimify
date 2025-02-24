@@ -236,7 +236,9 @@ class MyNutritionConsumedFoodSection extends StatelessWidget {
           ),
           CustomeButton(
             text: "Add Meal",
-            onPressed: controller.onSearchTap,
+            onPressed: () =>
+                context.pushNamed(AppRoute.myNutritionSearchScreen.name),
+            //    onPressed: controller.onSearchTap,
             colour: AppColor.cardBackGroundBlueColor,
             borderColor: Colors.white,
             horizontalPadding: width * 0.1,

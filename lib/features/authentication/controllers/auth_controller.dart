@@ -87,7 +87,8 @@ class AuthController extends GetxController {
     final isFirstTime = await prefs.getIsFirstTime();
     if (isAuth) {
       if (context.mounted) {
-        context.pushReplacement(AppRoutes.BOTTOM_NAVIGATION_BAR);
+        context.pushReplacement("/home");
+        //    context.pushReplacement(AppRoutes.BOTTOM_NAVIGATION_BAR);
         // context.pushReplacement(AppRoutes.LOGIN_SCREEN);
       }
     } else {

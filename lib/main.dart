@@ -15,8 +15,7 @@ final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 @pragma('vm:entry-point')
 Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   await Firebase.initializeApp();
-
-  final context = navigatorKey.currentContext; // Access the context
+  final context = navigatorKey.currentContext;
   if (context != null) {
     context.push(AppRoutes.NOTIFICATION_SCREEN);
   }
@@ -31,7 +30,7 @@ void main() async {
     DeviceOrientation.portraitUp,
     DeviceOrientation.portraitDown,
   ]).then((_) {
-    runApp(MyApp());
+    runApp(const MyApp());
   });
 }
 
@@ -42,9 +41,8 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     final notificationService = NotificationService();
     notificationService.initialize();
-
     AppRes.init(context);
-    // Get.put(NetworkManager(context));
+
     return GlobalLoaderOverlay(
       duration: Durations.medium4,
       reverseDuration: Durations.medium4,

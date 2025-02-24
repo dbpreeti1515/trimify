@@ -137,16 +137,22 @@ class DiscoverMoreScreen extends StatelessWidget {
                   itemCount: blogs.length,
                   itemBuilder: (context, index) {
                     final blog = blogs[index];
+                    final id = blog.id.toString();
                     return InkWell(
                       onTap: () {
-                        context.push(
-                          AppRoutes.SINGLE_BLOG_BY_ID_SCREEN,
-                          extra: {
-                            'id': controller.blogCategoryListByID.value!.data!
-                                .blogs![index].id
-                                .toString()
-                          }, // Pass the id as an extra argument
+                        context.pushNamed(
+                          AppRoute.singleBlog.name,
+                          pathParameters: {'id': id},
+                          // extra: {'id': id},
                         );
+                        // context.push(
+                        //   AppRoutes.SINGLE_BLOG_BY_ID_SCREEN,
+                        //   extra: {
+                        //     'id': controller.blogCategoryListByID.value!.data!
+                        //         .blogs![index].id
+                        //         .toString()
+                        //   }, // Pass the id as an extra argument
+                        // );
                         // context.push(AppRoutes.SINGLE_BLOG_BY_ID_SCREEN);
                       },
                       child: Container(

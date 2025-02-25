@@ -15,7 +15,7 @@ class ForgotPasswordWidget extends StatelessWidget {
       children: [
         InkWell(
           onTap: () {
-            context.push(AppRoutes.FORGOT_PASSWORD_SCREEN);
+            context.pushNamed(AppRoute.forgotPassword.name);
           },
           child: MyManropeText(
             text: 'Forgot Password?',

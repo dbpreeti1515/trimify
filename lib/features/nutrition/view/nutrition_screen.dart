@@ -50,27 +50,7 @@ class NutritionScreen extends StatelessWidget {
               ),
             ),
           ],
-        )
-        // SafeArea(
-        //   child: RefreshIndicator(
-        //     onRefresh: () => controller.fetchNutritionAllPrograms(),
-        //     child: LayoutBuilder(builder: (context, constraints) {
-        //       return ListView(
-        //         physics: const AlwaysScrollableScrollPhysics(),
-        //         // crossAxisAlignment: CrossAxisAlignment.start,
-        //         children: [
-        //           _buildBackButton(controller, width),
-        //           _buildHeadingSection(controller),
-        //           _buildSearchField(controller),
-        //           SizedBox(height: AppSizer.height * 0.01),
-        //           SingleChildScrollView(
-        //               child: _buildMainContent(controller, width, context)),
-        //         ],
-        //       );
-        //     }),
-        //   ),
-        // ),
-        );
+        ));
   }
 
   Widget _buildBackButton(NutritionController controller, double width) {
@@ -229,28 +209,21 @@ class NutritionScreen extends StatelessWidget {
                             MyManropeText(
                               text: 'No Meals Found!',
                               fontWeight: FontWeight.w800,
-                              fontSize: AppSizer
-                                  .fontSize18, // Larger font size for the heading
-                              color: AppColor
-                                  .primaryColor1, // Use a primary color to highlight the message
+                              fontSize: AppSizer.fontSize18,
+                              color: AppColor.primaryColor1,
                             ),
                             SizedBox(
-                              height: AppSizer.height *
-                                  0.005, // Slightly larger spacing for readability
+                              height: AppSizer.height * 0.005,
                             ),
                             SizedBox(
-                              width: AppSizer.width *
-                                  0.7, // Slightly wider for better layout
+                              width: AppSizer.width * 0.7,
                               child: MyManropeText(
-                                text:
-                                    'Try searching for a different meal or adjust your filters.',
-                                textAlign: TextAlign.center,
-                                fontSize: AppSizer.fontSize12,
-                                // Slightly larger text for easier reading
-                                fontWeight: FontWeight.w500,
-                                color: AppColor
-                                    .greyTextColor, // Subtle text color for the description
-                              ),
+                                  text:
+                                      'Try searching for a different meal or adjust your filters.',
+                                  textAlign: TextAlign.center,
+                                  fontSize: AppSizer.fontSize12,
+                                  fontWeight: FontWeight.w500,
+                                  color: AppColor.primaryColor1),
                             ),
                           ],
                         ),
@@ -265,8 +238,12 @@ class NutritionScreen extends StatelessWidget {
                               controller.searchMealData.value!.data![index];
                           return ImageTitleSubtitleCard(
                             onTap: () {
-                              context.push(AppRoutes.FOOD_RECIPES_DETAIL_SCREEN,
-                                  extra: {'id': meal.id.toString()});
+                              context.pushNamed(
+                                AppRoute.mealRecipe.name,
+                                extra: {'id': meal.id.toString()},
+                              );
+                              // context.push(AppRoutes.FOOD_RECIPES_DETAIL_SCREEN,
+                              //     extra: {'id': meal.id.toString()});
                               // Handle item tap
                             },
                             heading: meal.mealName!.appCapitalize,
@@ -395,14 +372,18 @@ class NutritionScreen extends StatelessWidget {
                 controller.nutritionAllProgramData.value!.data![index];
             return InkWell(
               onTap: () {
-                context.push(
-                  AppRoutes.NUTRITION_PROGRAM_SCREEN,
-                  extra: {
-                    'id': controller
-                        .nutritionAllProgramData.value!.data![index].id
-                        .toString()
-                  }, // Pass the id as an extra argument
+                context.pushNamed(
+                  AppRoute.programDetail.name,
+                  extra: {'id': program.id.toString()},
                 );
+                // context.push(
+                //   AppRoutes.NUTRITION_PROGRAM_SCREEN,
+                //   extra: {
+                //     'id': controller
+                //         .nutritionAllProgramData.value!.data![index].id
+                //         .toString()
+                //   }, // Pass the id as an extra argument
+                // );
                 // context.push(AppRoutes.NUTRITION_PROGRAM_SCREEN,extra: 'id': cont);
               },
               child: Container(

@@ -101,7 +101,7 @@ class HomeView extends StatelessWidget {
               AppStrings.viewReport,
               width,
               () {
-                context.pushNamed(AppRoute.myNutritionDiaryScreen.name);
+                context.goNamed(AppRoute.myNutritionDiaryScreen.name);
                 //    context.push(AppRoutes.myNutritionDiaryScreen);
               },
             ),
@@ -197,7 +197,9 @@ class HomeView extends StatelessWidget {
                       return ActionListTile(
                         title: '+ $remainingItemCount More Activities',
                         onTap: () =>
-                            context.push(AppRoutes.VIEW_MORE_FITZONE_SCREEN),
+                            context.pushNamed(AppRoute.viewMoreSessions.name),
+                        // onTap: () =>
+                        //     context.push(AppRoutes.VIEW_MORE_FITZONE_SCREEN),
                         //    onTap: () => controller.isExpanded.value = true,
                         iconSize: width * 0.035,
                       );
@@ -229,7 +231,7 @@ class HomeView extends StatelessWidget {
                                 extra: session.id.toString(),
                               );
                               // context.push(
-                              //   AppRoutes.fitnessSessionScreen,
+                              //   AppRoutes.fitnessSession,
                               //   extra: session.id.toString(),
                               // );
                             }),
@@ -440,7 +442,7 @@ class HomeView extends StatelessWidget {
                   return InkWell(
                     onTap: () {
                       context.pushNamed(
-                        AppRoute.singleBlog.name,
+                        AppRoute.blogs.name,
                         pathParameters: {'id': category.id.toString()},
                       );
                       // context.push(
@@ -463,7 +465,8 @@ class HomeView extends StatelessWidget {
                 ActionListTile(
                     title: 'View More',
                     onTap: () {
-                      context.push(AppRoutes.VIEW_DISCOVER_MORE_SCREEN);
+                      context.pushNamed(AppRoute.viewMoreBlogs.name);
+                      //  context.push(AppRoutes.VIEW_DISCOVER_MORE_SCREEN);
                     }),
 
               // TextButton(

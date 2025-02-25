@@ -121,11 +121,15 @@ class FoodListPlanScreen extends StatelessWidget {
                             .foodListPlanData.value!.data!.meals![index];
                         return ImageTitleSubtitleCard(
                           onTap: () {
-                            context.push(AppRoutes.FOOD_RECIPES_DETAIL_SCREEN,
-                                extra: {
-                                  'id': meal.id.toString(),
-                                  'mealType': mealType
-                                });
+                            context.pushNamed(
+                              AppRoute.recipeScreen.name,
+                              extra: {'id': meal.id.toString()},
+                            );
+                            // context.push(AppRoutes.FOOD_RECIPES_DETAIL_SCREEN,
+                            //     extra: {
+                            //       'id': meal.id.toString(),
+                            //       'mealType': mealType
+                            //     });
                           },
                           heading: meal.meal!,
                           subHeading: '${meal.calories!} kcal',

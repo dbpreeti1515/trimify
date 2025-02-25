@@ -54,10 +54,14 @@ class DietMealPlanAndRecipesScreen extends StatelessWidget {
               final item = items[index];
               return ImageTitleCard(
                   onTap: () {
-                    context.push(
-                      AppRoutes.WEAK_DIET_MEAL_PLAN_SCREEN,
+                    context.pushNamed(
+                      AppRoute.weeklyMealPlan.name,
                       extra: {'id': id, 'weak': item.week},
                     );
+                    // context.push(
+                    //   AppRoutes.WEAK_DIET_MEAL_PLAN_SCREEN,
+                    //   extra: {'id': id, 'weak': item.week},
+                    // );
                   },
                   heading: "${item.week!} week",
                   svg: 'assets/nutritionIcons/index_icon.svg',

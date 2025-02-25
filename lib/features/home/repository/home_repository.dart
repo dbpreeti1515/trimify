@@ -15,24 +15,20 @@ class HomeRepository {
       throw e;
     }
   }
+
   Future<ResponseType> getBlogsListByID(String id) async {
     try {
       return await services.sendHttpRequestTrilok(
-        url: AppUrls.getBlogCategoryListByID,
-        method: HttpMethod.get,
-        id: id
-      );
+          url: AppUrls.getBlogCategoryListByID, method: HttpMethod.get, id: id);
     } catch (e) {
       throw e;
     }
   }
+
   Future<ResponseType> getSingleBlogsByID(String id) async {
     try {
       return await services.sendHttpRequestTrilok(
-          url: AppUrls.getSingleBlogById,
-          method: HttpMethod.get,
-          id: id
-      );
+          url: AppUrls.getSingleBlogById, method: HttpMethod.get, id: id);
     } catch (e) {
       throw e;
     }
@@ -48,6 +44,7 @@ class HomeRepository {
       throw e;
     }
   }
+
   Future<ResponseType> getNotification() async {
     try {
       return await services.sendHttpRequestTrilok(
@@ -58,6 +55,4 @@ class HomeRepository {
       throw e;
     }
   }
-
-
 }

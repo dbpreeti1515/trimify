@@ -17,7 +17,8 @@ Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   await Firebase.initializeApp();
   final context = navigatorKey.currentContext;
   if (context != null) {
-    context.push(AppRoutes.NOTIFICATION_SCREEN);
+    context.pushNamed(AppRoute.notification.name);
+    //context.push(AppRoutes.NOTIFICATION_SCREEN);
   }
 }
 

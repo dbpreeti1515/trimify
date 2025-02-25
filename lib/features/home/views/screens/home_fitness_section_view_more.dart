@@ -88,10 +88,14 @@ class HomeFitnessSectionMore extends StatelessWidget {
                                             session.title ?? 'Untitled Session',
                                         subtitle: session.description ??
                                             'No description available.',
-                                        onTap: () => context.push(
-                                          AppRoutes.fitnessSessionScreen,
+                                        onTap: () => context.goNamed(
+                                          AppRoute.fitnessSession.name,
                                           extra: session.id.toString(),
                                         ),
+                                        // onTap: () => context.push(
+                                        //   AppRoutes.fitnessSession,
+                                        //   extra: session.id.toString(),
+                                        // ),
                                       ),
                                       if (index + 1 != workoutSessions.length)
                                         const Divider()

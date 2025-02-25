@@ -42,7 +42,8 @@ class ProgressCategoriesScreen extends StatelessWidget {
               AppStrings.myNutritionDiaryHeading,
               AppStrings.myNutritionDiarySubheading,
               AppImages.nutritionBanner,
-              () => context.push(AppRoutes.myNutritionDiaryScreen),
+              () => context.pushNamed(AppRoute.myNutritionDiaryScreen.name),
+              //    () => context.push(AppRoutes.myNutritionDiaryScreen),
             ),
             //   SizedBox(height: height * 0.02),
             buildSections(
@@ -50,7 +51,8 @@ class ProgressCategoriesScreen extends StatelessWidget {
               AppStrings.waterMoniter,
               AppStrings.waterMoniterSubHeading,
               AppImages.waterBanner,
-              () => context.push(AppRoutes.waterMonitorScreen),
+              () => context.pushNamed(AppRoute.waterMonitor.name),
+              // () => context.push(AppRoutes.waterMonitorScreen),
             )
           ],
         ),

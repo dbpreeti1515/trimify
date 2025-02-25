@@ -91,10 +91,14 @@ class _FitnessSessionsScreenState extends State<FitnessSessionsScreen> {
                         svg: AppSvg.book,
                         heading: session?.title ?? "",
                         subHeading: session?.description ?? "",
-                        onTap: () => context.push(
-                          AppRoutes.fitnessSessionScreen,
+                        onTap: () => context.pushNamed(
+                          AppRoute.fitnessSession.name,
                           extra: session!.id.toString(),
                         ),
+                        //  onTap: () => context.push(
+                        //   AppRoutes.fitnessSession,
+                        //   extra: session!.id.toString(),
+                        // ),
                       );
                     },
                   ),

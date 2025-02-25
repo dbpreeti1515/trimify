@@ -14,6 +14,7 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shimmer/shimmer.dart';
 import '../../../../utils/components/error_display/erroe_dispaly.dart';
+
 class ViewMoreScreen extends StatelessWidget {
   final MyNutritionDiaryController controller;
   const ViewMoreScreen({super.key, required this.controller});
@@ -62,44 +63,15 @@ class ViewMoreScreen extends StatelessWidget {
                       fats: meal.fat!.toString(),
                       protein: meal.protein!.toString(),
                       quantity: meal.quantity!,
-                      onTapDelete: (){
+                      onTapDelete: () {
                         controller.deleteConsumedMealData(
                             meal.id.toString(), index);
                       },
-                      // onChange: (value) {
-                      //   // Remove spaces and 'g' from the selected value
-                      //   String quantity = value.replaceAll(RegExp(r'\s|g'), '');
-                      //
-                      //   // Check if the new quantity is the same as the previously selected quantity
-                      //   if (quantity == meal.quantity.toString()) {
-                      //     // If the same quantity is selected, print a warning message
-                      //     AppSnackBar.showSnackbar(
-                      //         type: SnackbarType.warning,
-                      //         title:
-                      //             "Warning: You have already selected this quantity.",
-                      //         context: context);
-                      //     print(
-                      //         'Warning: You have already selected this quantity.');
-                      //   } else {
-                      //     // If it's a new quantity, call the addMeal method
-                      //     // controller
-                      //     //     .addMeal(
-                      //     //         quantity, meal.mealId.toString(), context)
-                      //     //     .then((value) {
-                      //     //   meal.quantity = quantity;
-                      //     // });
-                      //   }
-                      //   // Handle any other onChange logic if needed
-                      // },
                       onTap: () {
-                        print(meal.quantity);
                         controller.selectedMealType.value = meal.mealType ?? '';
                         controller.selectedQuantity.value = meal.quantity ?? '';
                         controller.numberOfServing.value =
                             int.parse(meal.servings!);
-                        print(controller.selectedQuantity.value);
-                        print(controller.selectedMealType.value);
-                        print(controller.numberOfServing.value);
                         showAddMealBottomSheet(
                             context,
                             controller,
@@ -107,10 +79,6 @@ class ViewMoreScreen extends StatelessWidget {
                             meal.mealType!,
                             meal.quantity!,
                             int.parse(meal.servings!));
-                        // controller.deleteConsumedMealData(
-                        //     meal.id.toString(), index);
-                        // context.push(AppRoutes.FOOD_RECIPES_DETAIL_SCREEN,
-                        //     extra: {'id': meal.id.toString()});
                       },
                     ),
                   );
@@ -135,7 +103,7 @@ class ViewMoreScreen extends StatelessWidget {
       backgroundColor: Colors.white,
       shape: RoundedRectangleBorder(
         borderRadius:
-        BorderRadius.vertical(top: Radius.circular(AppSizer.width * 0.05)),
+            BorderRadius.vertical(top: Radius.circular(AppSizer.width * 0.05)),
       ),
       builder: (BuildContext context) {
         return AddMealBottomSheet(
@@ -155,15 +123,8 @@ class ViewMoreScreen extends StatelessWidget {
             controller.numberOfServing.value = newServings;
           },
           onTap: () {
-            // Handle any other onChange logic if needed
-
-            // controller.addMeal(mealId, contextt);
-
             controller.editMeal(mealId, contextt);
 
-            print(controller.selectedQuantity.value);
-            print(controller.numberOfServing.value);
-            print(controller.selectedMealType.value);
             context.pop();
           },
         );

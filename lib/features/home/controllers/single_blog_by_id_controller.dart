@@ -15,17 +15,19 @@ class SingleBlogByIdController extends GetxController {
 
       final ResponseType response =
           await HomeRepository().getSingleBlogsByID(id);
-      if (response.isNotEmpty) {
+      if (response.isNotEmpty && response['data'].isNotEmpty) {
+        print("---------------");
+        print(response);
         singleBlogByIdData.value = SingleBlogByIDModel.fromJson(response);
       }
 
       print(singleBlogByIdData.value);
       isLoading.value = false;
-    } catch (e) {
+    } catch (e, s) {
       isLoading.value = false;
 
-      errorMessage.value = '${e.toString()}  Please try again later.';
-      print('Error fetching FAQs: $e');
+      errorMessage.value = 'Please try again later  \n${e.toString()}';
+      print('Error fetching Single Blog: $e $s');
     }
   }
 }

@@ -101,8 +101,8 @@ class WeakDietMealPlanScreen extends StatelessWidget {
                       onTap: () {
                         /*   if (day != null) {*/
                         // If day is available, navigate to the next screen
-                        context.push(
-                          AppRoutes.DAY_DIET_MEAL_PLAN_SCREEN,
+                        context.pushNamed(
+                          AppRoute.dailyMealPlan.name,
                           extra: {
                             'id': id,
                             'weak': weak,

@@ -130,13 +130,20 @@ class NutritionProgramScreen extends StatelessWidget {
       svg: AppSvg.introductionIcon,
       heading: AppStrings.introductionHeading,
       subHeading: AppStrings.introductionSubheading,
-      onTap: () => context.push(
-        AppRoutes.introductionScreen,
+      onTap: () => context.pushNamed(
+        AppRoute.introduction.name,
         extra: {
           'from': "nutrition",
-          'id': id.toString(),
+          'id': id,
         },
       ),
+      // onTap: () => context.push(
+      //   AppRoutes.introduction,
+      //   extra: {
+      //     'from': "nutrition",
+      //     'id': id.toString(),
+      //   },
+      // ),
       //     context.push(
       //   AppRoutes.introductionScreen,
       //   extra: id,
@@ -151,10 +158,14 @@ class NutritionProgramScreen extends StatelessWidget {
       svg: AppSvg.approvedFoodIcon,
       heading: AppStrings.approvedFoodsHeading,
       subHeading: AppStrings.approvedFoodsSubheading,
-      onTap: () => context.push(
-        AppRoutes.APPROVE_NON_APPROVE_FOOD_SCREEN,
+      onTap: () => context.pushNamed(
+        AppRoute.approveNonApproveFood.name,
         extra: {'isApproved': true, "id": id.toString()},
       ),
+      // onTap: () => context.push(
+      //   AppRoutes.APPROVE_NON_APPROVE_FOOD_SCREEN,
+      //   extra: {'isApproved': true, "id": id.toString()},
+      // ),
     );
   }
 
@@ -163,10 +174,14 @@ class NutritionProgramScreen extends StatelessWidget {
       svg: AppSvg.nonApprovedFoodIcon,
       heading: AppStrings.nonApprovedFoodsHeading,
       subHeading: AppStrings.nonApprovedFoodsSubheading,
-      onTap: () => context.push(
-        AppRoutes.APPROVE_NON_APPROVE_FOOD_SCREEN,
+      onTap: () => context.pushNamed(
+        AppRoute.approveNonApproveFood.name,
         extra: {'isApproved': false, "id": id.toString()},
       ),
+      // onTap: () => context.push(
+      //   AppRoutes.APPROVE_NON_APPROVE_FOOD_SCREEN,
+      //   extra: {'isApproved': false, "id": id.toString()},
+      // ),
     );
   }
 
@@ -175,10 +190,14 @@ class NutritionProgramScreen extends StatelessWidget {
       svg: AppSvg.dietMealPlanIcon,
       heading: AppStrings.dietMealPlanHeading,
       subHeading: AppStrings.dietMealPlanSubheading,
-      onTap: () => context.push(
-        AppRoutes.DIET_MEAL_PLAN_RECIPES_SCREEN,
-        extra: {'id': id}, // Pass the id as an extra argument
+      onTap: () => context.pushNamed(
+        AppRoute.dietMealPlan.name,
+        extra: {'id': id},
       ),
+      // onTap: () => context.push(
+      //   AppRoutes.dietMealPlan,
+      //   extra: {'id': id}, // Pass the id as an extra argument
+      // ),
     );
   }
 }

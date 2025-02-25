@@ -104,10 +104,14 @@ class _FitnessCategoriesScreenState extends State<FitnessCategoriesScreen> {
                               category.subHeading ?? "",
                               category.image ?? "",
                               () {
-                                context.push(
-                                  AppRoutes.fitnessCategoryScreen,
+                                context.pushNamed(
+                                  AppRoute.fitnessCategory.name,
                                   extra: category.id.toString(),
                                 );
+                                // context.push(
+                                //   AppRoutes.fitnessCategoryScreen,
+                                //   extra: category.id.toString(),
+                                // );
                               },
                             );
                           },

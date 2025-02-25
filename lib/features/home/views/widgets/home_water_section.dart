@@ -44,7 +44,7 @@ class HomeWaterSection extends StatelessWidget {
                 AppStrings.viewReport,
                 width,
                 () {
-                  context.pushNamed(AppRoute.waterMonitor.name);
+                  context.goNamed(AppRoute.waterMonitor.name);
                   //context.push(AppRoutes.waterMonitorScreen);
                 },
               ),

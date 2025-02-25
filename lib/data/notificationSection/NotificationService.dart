@@ -31,7 +31,8 @@ class NotificationService {
 
   Future<void> _handleNotificationMethodCall(MethodCall call) async {
     BuildContext context = navigatorKey.currentContext!;
-    context.push(AppRoutes.NOTIFICATION_SCREEN);
+    context.pushNamed(AppRoute.notification.name);
+    // context.push(AppRoutes.NOTIFICATION_SCREEN);
   }
 
   Future<void> _requestPermission() async {
@@ -133,7 +134,8 @@ class NotificationService {
     final context = navigatorKey.currentContext; // Access the context
     if (context != null) {
       print("Navigating to the notification screen");
-      context.push(AppRoutes.NOTIFICATION_SCREEN);
+      context.pushNamed(AppRoute.notification.name);
+      // context.push(AppRoutes.NOTIFICATION_SCREEN);
     } else {
       print("Navigator context is null, can't navigate");
     }

@@ -12,14 +12,13 @@ abstract class AppRoutes {
   static const FORGOT_PASSWORD_SCREEN = '/forgot-password-screen';
 
   static const NUTRITION_PROGRAM_SCREEN = '/nutrition-program-screen';
-  static const APPROVE_NON_APPROVE_FOOD_SCREEN =
-      '/approve-non-approve-food-screen';
+  static const approveNonApproveFood = '/approve-non-approve-food-screen';
   // static const NON_APPROVE_FOOD_SCREEN = '/non-approve-food-screen';
-  static const FOOD_DETAIL_SCREEN = '/food-detail-screen';
-  static const DIET_MEAL_PLAN_RECIPES_SCREEN = '/diet-meal-plan-recipes-screen';
-  static const WEAK_DIET_MEAL_PLAN_SCREEN = '/weak-diet-meal-plan-screen';
-  static const DAY_DIET_MEAL_PLAN_SCREEN = '/day-diet-meal-plan-screen';
-  static const FOOD_LIST_PLAN_SCREEN = '/food-list-plan-screen';
+  static const foodDetailScreen = '/food-detail-screen';
+  static const dietMealPlan = '/diet-meal-plan';
+  static const weeklyMealPlan = '/weak-meal-plan';
+  static const dailyMealPlan = '/day-meal-plan';
+  static const foodListMealPlan = '/food-list-meal-plan';
   static const FOOD_RECIPES_DETAIL_SCREEN = '/food-recipes-detail-screen';
   static const CHANGE_PASSWORD_SCREEN = '/change-password-screen';
   static const NOTIFICATION_SETTING_SCREEN = '/notification-setting-screen';
@@ -38,9 +37,9 @@ abstract class AppRoutes {
   // -- Fitness
   static const fitnessCategoriesScreen = "/fitnessCategoriesScreen";
   static const fitnessCategoryScreen = "/fitnessCategoryScreen";
-  static const introductionScreen = "/introductionScreen";
-  static const fitnessSessionsScreen = "/fitnessSessionsScreen";
-  static const fitnessSessionScreen = "/fitnessSessionScreen";
+  static const introduction = "/introduction";
+  static const fitnessSessions = "/fitnessSessions";
+  static const fitnessSession = "/fitnessSession";
 
   // -- Progrress
   static const progressCategoriesScreen = "/progressCategoriesScreen";

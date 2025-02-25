@@ -105,10 +105,14 @@ class HomeDiscoverViewMore extends StatelessWidget {
                             controller.blogCategoryList.value!.data![index];
                         return InkWell(
                           onTap: () {
-                            context.push(
-                              AppRoutes.DISCOVER_MORE_SCREEN,
+                            context.pushNamed(
+                              AppRoute.blogs.name,
                               extra: {'id': category.id.toString()},
                             );
+                            // context.push(
+                            //   AppRoutes.DISCOVER_MORE_SCREEN,
+                            //   extra: {'id': category.id.toString()},
+                            // );
                           },
                           child: InfoCard(
                             iconPath: category.image!,

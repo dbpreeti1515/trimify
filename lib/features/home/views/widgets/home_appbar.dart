@@ -1,7 +1,5 @@
 import 'package:desa/features/authentication/controllers/auth_controller.dart';
-import 'package:desa/features/static/bottomNavigationBar/controllers/bottom_navigation_bar_controller.dart';
 import 'package:desa/utils/components/image/app_cache_image.dart';
-import 'package:desa/utils/components/shimmer/app_shimmer_effect.dart';
 import 'package:desa/utils/components/text/app_text.dart';
 import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
@@ -10,7 +8,6 @@ import 'package:desa/utils/constants/app_svg.dart';
 import 'package:desa/utils/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shimmer/shimmer.dart';
 
@@ -32,7 +29,7 @@ class HomeAppBar extends StatelessWidget {
       automaticallyImplyLeading: false,
       title: InkWell(
         onTap: () {
-          Get.find<BottomNavigationBarController>().selectedIndex.value = 4;
+          context.goNamed(AppRoute.profile.name);
         },
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -57,14 +54,10 @@ class HomeAppBar extends StatelessWidget {
       titleSpacing: width * 0.03,
       toolbarHeight: AppSizer.appBarHeight,
       leading: Padding(
-        padding: EdgeInsets.only(
-          left: width * 0.035,
-          // top: width * 0.012,
-          // bottom: width * 0.012,
-        ),
+        padding: EdgeInsets.only(left: width * 0.035),
         child: InkWell(
           onTap: () {
-            Get.find<BottomNavigationBarController>().selectedIndex.value = 4;
+            context.goNamed(AppRoute.profile.name);
           },
           child: ClipRRect(
             borderRadius: BorderRadius.circular(100),
@@ -94,7 +87,8 @@ class HomeAppBar extends StatelessWidget {
       actions: [
         IconButton(
           onPressed: () {
-            context.push(AppRoutes.NOTIFICATION_SCREEN);
+            context.pushNamed(AppRoute.notification.name);
+            //  context.push(AppRoutes.NOTIFICATION_SCREEN);
           },
           icon: SvgPicture.asset(AppSvg.notificationIcon),
         ),

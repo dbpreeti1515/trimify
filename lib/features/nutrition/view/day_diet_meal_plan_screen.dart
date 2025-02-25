@@ -78,8 +78,8 @@ class DayDietMealPlanScreen extends StatelessWidget {
                   final dayDiet = dayDietList[index];
                   return InkWell(
                     onTap: () {
-                      context.push(
-                        AppRoutes.FOOD_LIST_PLAN_SCREEN,
+                      context.pushNamed(
+                        AppRoute.foodListMealPlan.name,
                         extra: {
                           'id': id,
                           'weak': weak,
@@ -87,6 +87,15 @@ class DayDietMealPlanScreen extends StatelessWidget {
                           'mealType': dayDiet['title']
                         },
                       );
+                      // context.push(
+                      //   AppRoutes.foodListMealPlan,
+                      //   extra: {
+                      //     'id': id,
+                      //     'weak': weak,
+                      //     'day': day,
+                      //     'mealType': dayDiet['title']
+                      //   },
+                      // );
                     },
                     child: DayDietCard(
                       iconPath: dayDiet['iconPath']!,

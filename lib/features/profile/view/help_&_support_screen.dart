@@ -22,6 +22,7 @@ class HelpAndSupportScreen extends StatelessWidget {
       AppSnackBar.showToast(message: 'No Email Client Found');
     }
   }
+
   @override
   Widget build(BuildContext context) {
     return ReusableScreenStructure(
@@ -41,21 +42,21 @@ class HelpAndSupportScreen extends StatelessWidget {
             svg: "assets/profileIcons/question-line.svg",
             heading: "FAQ",
             onTap: () {
-              context.push(AppRoutes.FAQ_SCREEN);
+              context.pushNamed(AppRoute.faq.name);
             },
           ),
           ImageTitleCard(
             svg: "assets/profileIcons/file-lock-line.svg",
             heading: "Privacy Policy",
             onTap: () {
-              context.push(AppRoutes.PRIVACY_POLICY_SCREEN);
+              context.pushNamed(AppRoute.privacyPolicy.name);
             },
           ),
           ImageTitleCard(
             svg: "assets/profileIcons/file-text-line.svg",
             heading: "Terms & Conditions",
             onTap: () {
-              context.push(AppRoutes.TERMS_AND_CONDITION_SCREEN);
+              context.pushNamed(AppRoute.termsAndCondation.name);
             },
           ),
           // ImageTitleCard(

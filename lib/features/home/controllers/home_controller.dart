@@ -91,7 +91,7 @@ class HomeController extends GetxController {
       isLoadingSession.value = true;
 
       final ResponseType response = await HomeRepository().getSessionData();
-   
+
       if (response.isNotEmpty) {
         sessionData.value = SessionModel.fromJson(response);
         showSessionCard.value = true;

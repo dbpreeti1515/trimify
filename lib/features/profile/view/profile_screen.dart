@@ -224,28 +224,32 @@ class ProfileScreen extends StatelessWidget {
                     children: [
                       ImageTitleCard(
                         onTap: () {
-                          context.push(AppRoutes.CHANGE_PASSWORD_SCREEN);
+                          context.pushNamed(AppRoute.changePassword.name);
+                          // context.push(AppRoutes.CHANGE_PASSWORD_SCREEN);
                         },
                         heading: 'Change Password',
                         svg: 'assets/profileIcons/lock-password-line.svg',
                       ),
                       ImageTitleCard(
                         onTap: () {
-                          context.push(AppRoutes.NOTIFICATION_SETTING_SCREEN);
+                          context.pushNamed(AppRoute.notificationSetting.name);
+                          // context.push(AppRoutes.NOTIFICATION_SETTING_SCREEN);
                         },
                         heading: 'Notification Setting',
                         svg: 'assets/profileIcons/notification-line.svg',
                       ),
                       ImageTitleCard(
                         onTap: () {
-                          context.push(AppRoutes.HELP_AND_SUPPORT_SCREEN);
+                          context.pushNamed(AppRoute.helpAndSupport.name);
+                          // context.push(AppRoutes.HELP_AND_SUPPORT_SCREEN);
                         },
                         heading: 'Help & Support',
                         svg: 'assets/profileIcons/headphone-line.svg',
                       ),
                       ImageTitleCard(
                         onTap: () {
-                          context.push(AppRoutes.ABOUT_APP_SCREEN);
+                          context.pushNamed(AppRoute.aboutApp.name);
+                          // context.push(AppRoutes.ABOUT_APP_SCREEN);
                         },
                         heading: 'About App',
                         svg: 'assets/profileIcons/about_appIcon.svg',

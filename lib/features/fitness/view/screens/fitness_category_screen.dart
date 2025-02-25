@@ -132,13 +132,20 @@ class _FitnessCategoryScreenState extends State<FitnessCategoryScreen> {
                               subHeading: controller.category.introduction
                                       ?.subHeading?.appCapitalize ??
                                   "Null",
-                              onTap: () => context.push(
-                                AppRoutes.introductionScreen,
+                              onTap: () => context.pushNamed(
+                                AppRoute.introduction.name,
                                 extra: {
                                   'from': "fitness",
                                   'id': widget.id.toString(),
                                 },
                               ),
+                              // onTap: () => context.push(
+                              //   AppRoutes.introduction,
+                              //   extra: {
+                              //     'from': "fitness",
+                              //     'id': widget.id.toString(),
+                              //   },
+                              // ),
                               isDataNull:
                                   controller.category.introduction != null,
                             ),
@@ -152,10 +159,14 @@ class _FitnessCategoryScreenState extends State<FitnessCategoryScreen> {
                               subHeading: controller.category.session
                                       ?.subHeading?.appCapitalize ??
                                   "Null",
-                              onTap: () => context.push(
-                                AppRoutes.fitnessSessionsScreen,
+                              onTap: () => context.pushNamed(
+                                AppRoute.fitnessSessions.name,
                                 extra: widget.id,
                               ),
+                              // onTap: () => context.push(
+                              //   AppRoutes.fitnessSessions,
+                              //   extra: widget.id,
+                              // ),
                               isDataNull: controller.category.session != null,
                             ),
                             SizedBox(height: height * 0.022),

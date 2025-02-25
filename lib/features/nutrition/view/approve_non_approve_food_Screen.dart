@@ -65,14 +65,22 @@ class ApproveNonApproveFoodScreen extends StatelessWidget {
               final item = items[index];
               return ImageTitleCard(
                 onTap: () {
-                  context.push(
-                    AppRoutes.FOOD_DETAIL_SCREEN,
+                  context.pushNamed(
+                    AppRoute.programANAFoodDetail.name,
                     extra: {
                       'isApproved': isApprove,
                       'id': item.id.toString(),
                       'programId': id.toString(),
                     },
                   );
+                  // context.push(
+                  //   AppRoutes.FOOD_DETAIL_SCREEN,
+                  //   extra: {
+                  //     'isApproved': isApprove,
+                  //     'id': item.id.toString(),
+                  //     'programId': id.toString(),
+                  //   },
+                  // );
                 },
                 heading: item.name!,
                 svg: item.image!,

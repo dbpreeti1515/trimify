@@ -2,6 +2,7 @@ import 'package:desa/features/water/controllers/water_goal_controller.dart';
 import 'package:desa/features/water/view/widgets/water_moniter_graph_section.dart';
 import 'package:desa/features/water/view/widgets/water_moniter_today_intake_section.dart';
 import 'package:desa/features/water/view/widgets/water_monitor_record_water_section.dart';
+import 'package:desa/features/weight/view/widgets/weight_summary_chat.dart';
 import 'package:desa/utils/components/appbar/transparent_appBar.dart';
 import 'package:desa/utils/components/buttons/how_we_make_recommendations_button.dart';
 import 'package:desa/utils/components/container/disclaimer_container.dart';
@@ -23,7 +24,7 @@ class WaterMonitorScreen extends StatelessWidget {
     final width = MediaQuery.sizeOf(context).width;
     final waterGoalController = Get.put(WaterGoalController());
 
-    waterGoalController.fetchWaterGoal(context);
+    // waterGoalController.fetchWaterGoal(context);
     // Example refresh function
     Future<void> refreshData() async {
       waterGoalController.refershAllData(context);
@@ -82,11 +83,12 @@ class WaterMonitorScreen extends StatelessWidget {
                         const WaterMonitorRecordWaterSection(),
                         // -- Today Intake
                         const WaterMoniterTodayIntakeSection(),
+                        LineChartSample2(),
                         const DisclaimerContainer(
                             disclaimer:
                                 'If on any fluid restrictions due to other medical conditions follow those guides'),
                         // -- Graph Section
-                        const WaterMoniterGraphSection(),
+                        //  const WaterMoniterGraphSection(),
                         const RecommendationsButton(),
                         SizedBox(height: height * 0.03),
                       ],

@@ -33,6 +33,7 @@ import 'package:desa/features/nutrition/view/food_list_plan_screen.dart';
 import 'package:desa/features/nutrition/view/food_recipes_detail_screen.dart';
 import 'package:desa/features/nutrition/view/nutrition_program_screen.dart';
 import 'package:desa/features/nutrition/view/weak_diet_meal_plan_screen.dart';
+import 'package:desa/features/weight/view/screens/weight_monitor_screen.dart';
 import 'package:desa/main.dart';
 import 'package:desa/utils/components/warning_dispaly.dart';
 import 'package:flutter/material.dart';
@@ -81,12 +82,15 @@ enum AppRoute {
   fitnessCategory,
   fitnessSessions,
   fitnessSession,
+
   // -- Progress
   progress,
   myNutritionDiaryScreen,
   myNutritionSearchScreen,
   recipeScreen,
   waterMonitor,
+  weightMonitor,
+
   // -- Profile
   profile,
   changePassword,
@@ -493,6 +497,14 @@ class AppGoRouter {
                     name: AppRoute.waterMonitor.name,
                     pageBuilder: (context, state) => const NoTransitionPage(
                       child: WaterMonitorScreen(),
+                    ),
+                  ),
+                  // -- Weight Minoter
+                  GoRoute(
+                    path: "/weight-monitor",
+                    name: AppRoute.weightMonitor.name,
+                    pageBuilder: (context, state) => const NoTransitionPage(
+                      child: WeightMonitorScreen(),
                     ),
                   ),
                 ],

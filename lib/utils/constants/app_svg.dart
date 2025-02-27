@@ -46,6 +46,7 @@ class AppSvg {
   static const String calenderIcon = 'assets/progress/svgs/calendar.svg';
   static const String packetFood = 'assets/progress/svgs/food_packet.svg';
   static const String glassIcon = 'assets/progress/svgs/water.svg';
+  static const String weightIcon = 'assets/progress/svgs/weight.svg';
   static const String drop = 'assets/progress/svgs/drop.svg';
   static const String glass = 'assets/progress/svgs/glass.svg';
 

@@ -36,23 +36,37 @@ class ProgressCategoriesScreen extends StatelessWidget {
               heading: AppStrings.progressHeading,
               subHeading: AppStrings.progressSubheading,
             ),
-            SizedBox(height: height * 0.03),
-            buildSections(
-              context,
-              AppStrings.myNutritionDiaryHeading,
-              AppStrings.myNutritionDiarySubheading,
-              AppImages.nutritionBanner,
-              () => context.pushNamed(AppRoute.myNutritionDiaryScreen.name),
-              //    () => context.push(AppRoutes.myNutritionDiaryScreen),
-            ),
-            //   SizedBox(height: height * 0.02),
-            buildSections(
-              context,
-              AppStrings.waterMoniter,
-              AppStrings.waterMoniterSubHeading,
-              AppImages.waterBanner,
-              () => context.pushNamed(AppRoute.waterMonitor.name),
-              // () => context.push(AppRoutes.waterMonitorScreen),
+            SizedBox(height: height * 0.015),
+            Expanded(
+              child: SingleChildScrollView(
+                child: Column(
+                  children: [
+                    SizedBox(height: height * 0.015),
+                    buildSections(
+                      context,
+                      AppStrings.myNutritionDiaryHeading,
+                      AppStrings.myNutritionDiarySubheading,
+                      AppImages.nutritionBanner,
+                      () => context
+                          .pushNamed(AppRoute.myNutritionDiaryScreen.name),
+                    ),
+                    buildSections(
+                      context,
+                      AppStrings.waterMoniter,
+                      AppStrings.waterMoniterSubHeading,
+                      AppImages.waterBanner,
+                      () => context.pushNamed(AppRoute.waterMonitor.name),
+                    ),
+                    buildSections(
+                      context,
+                      AppStrings.weightMonitor,
+                      AppStrings.weightMonitorSubHeading,
+                      AppImages.weightBanner,
+                      () => context.pushNamed(AppRoute.weightMonitor.name),
+                    ),
+                  ],
+                ),
+              ),
             )
           ],
         ),

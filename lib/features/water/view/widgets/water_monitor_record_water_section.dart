@@ -19,7 +19,6 @@ class WaterMonitorRecordWaterSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
-    // final controller = Get.put(WaterGoalController(context));
     final controller = WaterGoalController.intance;
     final waveController = Get.put(WaveController(context));
     return Padding(
@@ -102,36 +101,6 @@ class WaterMonitorRecordWaterSection extends StatelessWidget {
                           );
                         },
                       ),
-                      // -- Background Animated Container
-                      // Positioned(
-                      //   bottom: 0,
-                      //   child: AnimatedBuilder(
-                      //     animation: waveController.containerHeightAnimation,
-                      //     builder: (context, child) {
-                      //       return Container(
-                      //         width: width,
-                      //         height: height *
-                      //             waveController.containerHeightAnimation.value,
-                      //         decoration: BoxDecoration(
-                      //           gradient: LinearGradient(
-                      //             begin: Alignment.topCenter,
-                      //             end: Alignment.bottomCenter,
-                      //             colors: [
-                      //               const Color(0xFF26A6FE).withOpacity(0.0),
-                      //               const Color(0xFF26A6FE).withOpacity(0.0),
-                      //               const Color(0xFF26A6FE).withOpacity(0.2),
-                      //               const Color(0xFF26A6FE).withOpacity(0.2),
-                      //               const Color(0xFF26A6FE).withOpacity(0.1),
-                      //               const Color(0xFF26A6FE).withOpacity(0.1),
-                      //               const Color(0xFF26A6FE).withOpacity(0.05),
-                      //               const Color(0xFF26A6FE).withOpacity(0.01),
-                      //             ],
-                      //           ),
-                      //         ),
-                      //       );
-                      //     },
-                      //   ),
-                      // ),
 
                       // -- Progress
                       const WaterProgressSection(),

@@ -154,7 +154,7 @@ class AuthController extends GetxController {
       });
 
       if (context.mounted) {
-        context.pushReplacement(AppRoutes.BOTTOM_NAVIGATION_BAR);
+        context.pushReplacement("/home");
       }
       if (context.mounted) {
         AppSnackBar.showSnackbar(

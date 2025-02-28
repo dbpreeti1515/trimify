@@ -1,13 +1,12 @@
 import 'package:desa/data/datasources/remote/api_call_handler.dart';
-import 'package:desa/features/profile/controllers/notification_controller.dart';
 import 'package:desa/features/water/controllers/water_intake_controller.dart';
 import 'package:desa/features/water/controllers/water_intake_graph_controller.dart';
-import 'package:desa/features/water/controllers/wave_animation_controller.dart';
 import 'package:desa/features/water/models/water_goal_model.dart';
-import 'package:desa/features/water/repositories/water_progress_repository.dart';
+import 'package:desa/features/weight/controllers/weight_graph_controller.dart';
 import 'package:desa/features/weight/repositories/weight_repository.dart';
 import 'package:desa/utils/components/snackbar/app_snackbar.dart';
 import 'package:desa/utils/extensions/extensions.dart';
+import 'package:desa/utils/helper/flutter_ruler_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -17,106 +16,103 @@ class WeightController extends GetxController {
   // -- Variables
   final _repo = WeightRepository();
   final apiCallHandler = ApiCallHandler();
+  final rulerPickerController = RulerPickerController();
   final Rx<WaterGoalModel> _waterGoal = WaterGoalModel().obs;
-  final _isGoalLoading = false.obs;
-  final _isRecordingWater = false.obs;
-  final _watergoalErrorMessage = "".obs;
-  final _waterRecordErrorMessage = "".obs;
-  final waterGlassSize = ["150", "250", "350", "450", "600", "1000"];
-  var selectedIndex = (-1).obs;
+  final _isSummaryLoading = false.obs;
+  final _isRecordingWeight = false.obs;
+  final _weightRecordErrorMessage = "".obs;
+  final _summaryError = "".obs;
+
+  RxDouble currentValue = 60.0.obs;
+  RxList<RulerRange> ranges = const [
+    RulerRange(begin: 0, end: 300, scale: 0.1),
+  ].obs;
 
   // -- Getter
   WaterGoalModel get waterGoal => _waterGoal.value;
-  bool get isGoalLoading => _isGoalLoading.value;
-  bool get isRecordingWater => _isRecordingWater.value;
-  String get waterGoalErrorMessage => _watergoalErrorMessage.value;
-  String get recordWaterErrorMessage => _waterRecordErrorMessage.value;
+  bool get isSummaryLoading => _isSummaryLoading.value;
+  bool get isRecordingWeight => _isRecordingWeight.value;
+  String get weightRecordErrorMessage => _weightRecordErrorMessage.value;
+  String get summaryError => _summaryError.value;
 
-  // -- Helper Functions
-  void setWaterGoal(Map<String, dynamic> response) {
+  @override
+  void onInit() {
+    rulerPickerController.value = currentValue.value;
+    super.onInit();
+  }
+
+  // ** Helper Functions
+  void setWeightRecord(Map<String, dynamic> response) {
     final data = WaterGoalModel.fromJson(response);
     _waterGoal.value = data;
     _waterGoal.refresh();
   }
 
-  void resetWaterGoal() {
+  void resetWeightGoal() {
     _waterGoal.value = WaterGoalModel();
-    _waterRecordErrorMessage.value = "";
+    _weightRecordErrorMessage.value = "";
   }
 
-  void updateSelectedIndex(int index) {
-    if (index == selectedIndex.value) {
-      selectedIndex.value = -1;
-    } else {
-      selectedIndex.value = index;
-    }
+  void onValueChanged(double value) {
+    currentValue.value = value;
   }
 
   // -- Refresh All the controllers
   void refershAllData(BuildContext context) {
-    fetchWaterGoal(context);
+    fetchWeightSummary(context);
     WaterIntakeController.intance.fetchWaterGoal(context);
     WaterIntakeGraphController.intance.fetchWaterIntake(context);
   }
 
-  // -- Update the Water Intake And Graph
-  void updateRemaningSection(String ml, BuildContext context) {
-    final waterIntakeController = WaterIntakeController.intance;
-    waterIntakeController.addNewRecord(int.parse(ml));
-    final waterIntakeGraphController = WaterIntakeGraphController.intance;
-    waterIntakeGraphController.fetchWaterIntake(context);
+  // -- Update the Weight Summary Record And Graph
+  Future<void> updateRemaningSection(BuildContext context) async {
+    // final waterIntakeController = WaterIntakeController.intance;
+    // waterIntakeController.addNewRecord(int.parse(ml));
+    final graphController = WeightGraphController.intance;
+    Future.wait([
+      graphController.fetchWeightSummary(context),
+      fetchWeightSummary(context),
+    ]);
   }
 
-  // -- API Functions
-  Future<void> fetchWaterGoal(BuildContext context) async {
-    await apiCallHandler.apiHandler(
-      context: context,
-      apiCall: () => _repo.waterGoal(),
-      onSuccess: (result) => setWaterGoal(result),
-      errorMessage: _watergoalErrorMessage,
-      isLoading: _isGoalLoading,
-    );
-    final waveController = Get.put(WaveController(context));
-    waveController.initializeGoal(
-      double.parse(waterGoal.data?.totalGoal?.toString() ?? "0.0"),
-      double.parse(waterGoal.data?.completedGoal?.toString() ?? "0.0"),
-      context,
-    );
-  }
-
-  // -- Record Water
-  Future<void> recordWater(BuildContext context) async {
+  // ** API Functions
+  // -- Fetch the Weight Summary
+  Future<void> fetchWeightSummary(BuildContext context) async {
     try {
-      if (selectedIndex.value == -1) {
-        AppSnackBar.showToast(
-            message: "Select the size of glass to record the water");
+      await apiCallHandler.apiHandler(
+        context: context,
+        isLoading: _isSummaryLoading,
+        apiCall: () => _repo.weightSummary(),
+        onSuccess: (result) => setWeightRecord(result),
+        errorMessage: _summaryError,
+      );
+    } catch (e, s) {
+      "Error $e StackTrace $s".log();
+    }
+  }
+
+  // -- Record Weight
+  Future<void> recordWeight(BuildContext context) async {
+    try {
+      if (currentValue.value == 0.0) {
+        AppSnackBar.showToast(message: "Invalid Selection");
         return;
       }
 
       // -- Build Body
-      final selectedGlassSize = waterGlassSize[selectedIndex.value];
-      final body = {"glass_size": selectedGlassSize};
+      final body = {"weight": currentValue.value.toString(), "unit": "kg"};
 
       // -- Main API Handler
       await apiCallHandler.apiHandler(
         context: context,
-        apiCall: () => _repo.recordWater(body),
-        onSuccess: (result) => setWaterGoal(result),
-        errorMessage: _waterRecordErrorMessage,
-        isLoading: _isRecordingWater,
+        apiCall: () => _repo.recordWeight(body),
+        onSuccess: (result) => setWeightRecord(result),
+        errorMessage: _weightRecordErrorMessage,
+        isLoading: _isRecordingWeight,
       );
-      final waveController = Get.put(WaveController(context));
-
-      // -- Update the Water Level
-      waveController.recordWaterLevel(
-        double.parse(waterGoal.data?.completedGoal?.toString() ?? "0.0"),
-        //context,
-      );
-      // Reset Selected Glass
-      selectedIndex.value = -1;
 
       // -- Add The New Water Record
-      updateRemaningSection(selectedGlassSize, context);
+      await updateRemaningSection(context);
     } catch (e, s) {
       "Error $e StackTrace $s".log();
     }

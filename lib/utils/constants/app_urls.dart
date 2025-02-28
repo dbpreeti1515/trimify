@@ -71,6 +71,11 @@ class AppUrls {
   static Uri waterIntake = setUrls("/api/water-intake");
   static Uri waterIntakeGraph = setUrls("/api/water-intake-graph");
 
+  // -- Weight
+  static Uri recordWeight = setUrls("/api/add-weight");
+  static Uri weightWeekSummary = setUrls("/api/weight-tracking");
+  static Uri weightSummaryGraph = setUrls("/api/weight-tracking-graph");
+
   // -- Notification
   static Uri notificationToggle = setUrls("/api/notification-status");
   static Uri fetchNotifications = setUrls("/api/notifications");

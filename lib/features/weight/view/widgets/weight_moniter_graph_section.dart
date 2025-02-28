@@ -1,5 +1,3 @@
-import 'package:desa/features/water/controllers/water_intake_graph_controller.dart';
-import 'package:desa/features/water/view/widgets/water_summary_chart.dart';
 import 'package:desa/features/weight/controllers/weight_graph_controller.dart';
 import 'package:desa/features/weight/view/widgets/weight_summary_chat.dart';
 import 'package:desa/utils/components/error_display/erroe_dispaly.dart';
@@ -61,7 +59,7 @@ class _WeightMoniterGraphSectionState extends State<WeightMoniterGraphSection> {
               Row(
                 children: [
                   MyManropeText(
-                    text: "Water Summary",
+                    text: "Weight Summary",
                     color: AppColor.primaryColor1,
                     fontWeight: FontWeight.w900,
                     fontSize: AppSizer.fontSize14,
@@ -109,16 +107,19 @@ class _WeightMoniterGraphSectionState extends State<WeightMoniterGraphSection> {
               // If Error
               else if (controller.errorMessage != "") ...[
                 ErrorDisplay(
-                  onTap: () => controller.fetchWaterIntake(context),
+                  onTap: () => controller.fetchWeightSummary(context),
                   errorMessage: controller.errorMessage,
                   boxHeight: height * 0.3,
                 )
-              ] else if (controller.waterIntake.chartConfig == null ||
-                  controller.waterIntake.chartConfig!.data == null ||
-                  controller.waterIntake.chartConfig!.data!.isEmpty) ...[
+              ] else if (controller.weightSummary.chartConfig == null ||
+                  controller.weightSummary.chartConfig!.data == null ||
+                  controller.weightSummary.chartConfig!.data!.isEmpty ||
+                  controller.weightSummary.chartConfig!.data!
+                      .map((e) => e.weight)
+                      .every((e) => e == 0)) ...[
                 WarningDisplay(
                   boxHeight: height * 0.3,
-                  iconPath: 'assets/progress/svgs/noWaterYet.svg',
+                  iconPath: 'assets/progress/svgs/weight.svg',
                   warningMessage: 'No Weight Data Yet!',
                   subWarningMessage:
                       'Track your daily weight to maintain your health.',
@@ -183,7 +184,7 @@ class _WeightMoniterGraphSectionState extends State<WeightMoniterGraphSection> {
                     ],
                   ),
                 ),
-                SizedBox(height: height * 0.01),
+                SizedBox(height: height * 0.04),
                 const WeightSummaryChat(),
               ],
             ],

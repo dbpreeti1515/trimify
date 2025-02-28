@@ -83,12 +83,12 @@ class WaterMonitorScreen extends StatelessWidget {
                         const WaterMonitorRecordWaterSection(),
                         // -- Today Intake
                         const WaterMoniterTodayIntakeSection(),
-                        LineChartSample2(),
+
                         const DisclaimerContainer(
                             disclaimer:
                                 'If on any fluid restrictions due to other medical conditions follow those guides'),
                         // -- Graph Section
-                        //  const WaterMoniterGraphSection(),
+                        const WaterMoniterGraphSection(),
                         const RecommendationsButton(),
                         SizedBox(height: height * 0.03),
                       ],

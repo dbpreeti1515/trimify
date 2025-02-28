@@ -1,8 +1,3 @@
-import 'package:desa/features/water/controllers/water_goal_controller.dart';
-import 'package:desa/features/water/view/widgets/record_water_section.dart';
-import 'package:desa/features/water/view/widgets/water_moniter_graph_section.dart';
-import 'package:desa/features/water/view/widgets/water_moniter_today_intake_section.dart';
-import 'package:desa/features/water/view/widgets/water_monitor_record_water_section.dart';
 import 'package:desa/features/weight/controllers/weight_controller.dart';
 import 'package:desa/features/weight/view/widgets/record_weight_section.dart';
 import 'package:desa/features/weight/view/widgets/weight_moniter_graph_section.dart';
@@ -68,7 +63,7 @@ class WeightMonitorScreen extends StatelessWidget {
                       ],
                     ),
                   ),
-                  if (weightController.isGoalLoading) ...[
+                  if (weightController.isSummaryLoading) ...[
                     SizedBox(
                       height: height * 0.75,
                       child: const Center(
@@ -89,8 +84,6 @@ class WeightMonitorScreen extends StatelessWidget {
                         // -- Last Week Weight Record
                         // -- Graph Section
                         const WeightMoniterGraphSection(),
-                        SizedBox(height: height * 0.03),
-
                         const RecommendationsButton(),
                         SizedBox(height: height * 0.03),
                       ],

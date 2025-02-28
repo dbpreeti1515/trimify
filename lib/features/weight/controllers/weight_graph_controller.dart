@@ -1,7 +1,7 @@
 import 'package:desa/data/datasources/remote/api_call_handler.dart';
 import 'package:desa/features/authentication/controllers/auth_controller.dart';
-import 'package:desa/features/water/models/water_intake_graph_model.dart';
-import 'package:desa/features/water/repositories/water_progress_repository.dart';
+import 'package:desa/features/weight/models/weight_record_graph_model.dart';
+import 'package:desa/features/weight/repositories/weight_repository.dart';
 import 'package:desa/utils/components/snackbar/app_snackbar.dart';
 import 'package:desa/utils/datePicker/date_picker.dart';
 import 'package:flutter/material.dart';
@@ -10,43 +10,35 @@ import 'package:get/get.dart';
 class WeightGraphController extends GetxController {
   static WeightGraphController get intance => Get.find();
 
-  // BuildContext context;
-  // WeightGraphController(this.context);
-
   @override
   void onInit() {
     setInitialWeek(DateTime.now());
-    //  fetchWaterIntake();
     super.onInit();
   }
 
   // -- Variables
-  final _repo = WaterProgressRepository();
+  final _repo = WeightRepository();
   final user = AuthController.instance.user;
   final apiCallHandler = ApiCallHandler();
-  final Rx<WaterIntakeGraphModel> _waterIntake = WaterIntakeGraphModel().obs;
+  final Rx<WeightRecordGraphModel> _weightSummary =
+      WeightRecordGraphModel().obs;
   final _isLoading = false.obs;
   final _erroMessage = "".obs;
   final _weekStartDate = "".obs;
   final _weekEndDate = "".obs;
 
   // -- Getter
-  WaterIntakeGraphModel get waterIntake => _waterIntake.value;
+  WeightRecordGraphModel get weightSummary => _weightSummary.value;
   bool get isLoading => _isLoading.value;
   String get errorMessage => _erroMessage.value;
   String get weekStartDate => _weekStartDate.value;
   String get weekEndDate => _weekEndDate.value;
 
   // -- Helper Functions
-  void setWaterIntake(Map<String, dynamic> response) {
-    final data = WaterIntakeGraphModel.fromJson(response);
-    _waterIntake.value = data;
-    _waterIntake.refresh();
-  }
-
-  void resetWaterGoal() {
-    _waterIntake.value = WaterIntakeGraphModel();
-    _erroMessage.value = "";
+  void setWeightSummary(Map<String, dynamic> response) {
+    final data = WeightRecordGraphModel.fromJson(response);
+    _weightSummary.value = data;
+    _weightSummary.refresh();
   }
 
   void setInitialWeek(DateTime date) {
@@ -91,7 +83,7 @@ class WeightGraphController extends GetxController {
           return;
         }
         setInitialWeek(pickedDate);
-        fetchWaterIntake(context);
+        fetchWeightSummary(context);
       }
     } catch (e, s) {
       print("Error $e -- StackTrace $s");
@@ -107,7 +99,7 @@ class WeightGraphController extends GetxController {
   }
 
   // -- API Functions
-  Future<void> fetchWaterIntake(BuildContext context) async {
+  Future<void> fetchWeightSummary(BuildContext context) async {
     if (_weekStartDate.value == "") {
       AppSnackBar.showToast(message: "Please Select Week First");
       return;
@@ -118,15 +110,10 @@ class WeightGraphController extends GetxController {
     };
     await apiCallHandler.apiHandler(
       context: context,
-      apiCall: () => _repo.waterIntakeGraphical(body),
-      onSuccess: (result) => setWaterIntake(result),
+      apiCall: () => _repo.weightSummaryGraph(body),
+      onSuccess: (result) => setWeightSummary(result),
       errorMessage: _erroMessage,
       isLoading: _isLoading,
     );
   }
 }
-
-
-// -- Set First and Last date of week
-// -- Use them in body and UI
-// -- Ristrect Calendar before creation date

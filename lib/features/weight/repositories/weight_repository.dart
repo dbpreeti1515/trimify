@@ -6,11 +6,11 @@ import '../../../data/datasources/remote/network_api_service.dart';
 class WeightRepository {
   NetworkApiServices services = NetworkApiServices();
 
-  // Fetch Water Goal
-  Future<ResponseType> waterGoal() async {
+  // Fetch Weight Summary
+  Future<ResponseType> weightSummary() async {
     try {
       return await services.sendHttpRequest(
-        url: AppUrls.waterGoal,
+        url: AppUrls.weightWeekSummary,
         method: HttpMethod.get,
       );
     } catch (e) {
@@ -19,10 +19,10 @@ class WeightRepository {
   }
 
   // Record Water Intake
-  Future<ResponseType> recordWater(MapSS body) async {
+  Future<ResponseType> recordWeight(MapSS body) async {
     try {
       return await services.sendHttpRequest(
-        url: AppUrls.recordWater,
+        url: AppUrls.recordWeight,
         method: HttpMethod.post,
         body: body,
       );
@@ -44,10 +44,10 @@ class WeightRepository {
   }
 
   // Fetch Water Intake for a week Graphical
-  Future<ResponseType> waterIntakeGraphical(MapSS body) async {
+  Future<ResponseType> weightSummaryGraph(MapSS body) async {
     try {
       return await services.sendHttpRequest(
-        url: AppUrls.waterIntakeGraph,
+        url: AppUrls.weightSummaryGraph,
         method: HttpMethod.post,
         body: body,
       );

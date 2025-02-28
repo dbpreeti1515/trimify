@@ -1,5 +1,6 @@
 import 'package:desa/features/water/controllers/water_intake_graph_controller.dart';
 import 'package:desa/features/water/view/widgets/water_summary_chart.dart';
+import 'package:desa/features/weight/view/widgets/weight_summary_chat.dart';
 import 'package:desa/utils/components/error_display/erroe_dispaly.dart';
 import 'package:desa/utils/components/text/app_text.dart';
 import 'package:desa/utils/components/warning_dispaly.dart';
@@ -14,7 +15,8 @@ class WaterMoniterGraphSection extends StatefulWidget {
   const WaterMoniterGraphSection({super.key});
 
   @override
-  State<WaterMoniterGraphSection> createState() => _WaterMoniterGraphSectionState();
+  State<WaterMoniterGraphSection> createState() =>
+      _WaterMoniterGraphSectionState();
 }
 
 class _WaterMoniterGraphSectionState extends State<WaterMoniterGraphSection> {
@@ -30,7 +32,6 @@ class _WaterMoniterGraphSectionState extends State<WaterMoniterGraphSection> {
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
-
 
     return Padding(
       padding: EdgeInsets.symmetric(
@@ -119,7 +120,7 @@ class _WaterMoniterGraphSectionState extends State<WaterMoniterGraphSection> {
                   iconPath: 'assets/progress/svgs/noWaterYet.svg',
                   warningMessage: 'No Water Data Yet!',
                   subWarningMessage:
-                  'Track your daily water intake to maintain hydration.',
+                      'Track your daily water intake to maintain hydration.',
                 ),
               ]
               // -- Content

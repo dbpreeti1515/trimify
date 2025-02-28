@@ -10,7 +10,6 @@ import 'package:desa/utils/constants/app_sizer.dart';
 import 'package:desa/utils/loaders/loader/animated_loader.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:lottie/lottie.dart';
 
 class WaterMonitorRecordWaterSection extends StatelessWidget {
   const WaterMonitorRecordWaterSection({super.key});
@@ -104,7 +103,6 @@ class WaterMonitorRecordWaterSection extends StatelessWidget {
 
                       // -- Progress
                       const WaterProgressSection(),
-
                       // -- Record Water
                       Positioned(
                         bottom: height * 0.02,

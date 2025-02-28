@@ -4,6 +4,9 @@ import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
 import 'package:desa/utils/helper/flutter_ruler_picker.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:get/get_rx/src/rx_types/rx_types.dart';
+import 'package:get/get_state_manager/src/simple/get_controllers.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class RecordWeightSection extends StatelessWidget {
@@ -36,60 +39,67 @@ class RecordWeightSection extends StatelessWidget {
             ],
             borderRadius: BorderRadius.circular(8),
           ),
-          child: WeightRulerPicker(),
-        ),
-        SizedBox(height: height * 0.01),
-        Align(
-          alignment: Alignment.center,
-          child: InkWell(
-            onTap: () => controller.recordWater(context),
-            child: controller.isRecordingWater
-                ? SizedBox(
-                    height: height * 0.054,
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        SizedBox(
-                          width: width * 0.05,
-                          height: width * 0.05,
-                          child: const CircularProgressIndicator(
-                            color: AppColor.primaryColor1,
-                            strokeWidth: 3,
+          child: Column(
+            children: [
+              WeightRulerPicker(),
+              SizedBox(height: height * 0.02),
+              Align(
+                alignment: Alignment.center,
+                child: InkWell(
+                  onTap: () => controller.recordWeight(context),
+                  child: controller.isRecordingWeight
+                      ? SizedBox(
+                          height: height * 0.054,
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            crossAxisAlignment: CrossAxisAlignment.center,
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              SizedBox(
+                                width: width * 0.05,
+                                height: width * 0.05,
+                                child: const CircularProgressIndicator(
+                                  color: AppColor.primaryColor1,
+                                  strokeWidth: 3,
+                                ),
+                              ),
+                              SizedBox(width: width * 0.04),
+                              MyManropeText(
+                                text: "Recording Weight...",
+                                fontSize: AppSizer.fontSize10,
+                                color: AppColor.primaryColor1,
+                              )
+                            ],
+                          ),
+                        )
+                      : Container(
+                          width: width * 0.4,
+                          height: height * 0.054,
+                          padding: EdgeInsets.symmetric(
+                            horizontal: AppSizer.horizontal20,
+                            vertical: AppSizer.vertical5,
+                          ),
+                          decoration: BoxDecoration(
+                            border: Border.all(
+                              width: 1.5,
+                              color: AppColor.primaryColor1,
+                            ),
+                            borderRadius: BorderRadius.circular(8),
+                            color: AppColor.cardBackGroundBlueColor,
+                          ),
+                          child: Center(
+                            child: MyManropeText(
+                              text: "Record Weight",
+                              color: AppColor.primaryColor1,
+                              fontWeight: FontWeight.w800,
+                              fontSize: AppSizer.fontSize14,
+                            ),
                           ),
                         ),
-                        SizedBox(width: width * 0.04),
-                        MyManropeText(
-                          text: "Recording Weight...",
-                          fontSize: AppSizer.fontSize10,
-                          color: AppColor.primaryColor1,
-                        )
-                      ],
-                    ),
-                  )
-                : Container(
-                    width: width * 0.4,
-                    height: height * 0.054,
-                    padding: EdgeInsets.symmetric(
-                      horizontal: AppSizer.horizontal20,
-                      vertical: AppSizer.vertical5,
-                    ),
-                    decoration: BoxDecoration(
-                      border:
-                          Border.all(width: 1.5, color: AppColor.primaryColor1),
-                      borderRadius: BorderRadius.circular(8),
-                      color: AppColor.cardBackGroundBlueColor,
-                    ),
-                    child: Center(
-                      child: MyManropeText(
-                        text: "Record Weight",
-                        color: AppColor.primaryColor1,
-                        fontWeight: FontWeight.w800,
-                        fontSize: AppSizer.fontSize14,
-                      ),
-                    ),
-                  ),
+                ),
+              ),
+              SizedBox(height: height * 0.02),
+            ],
           ),
         ),
       ],
@@ -97,46 +107,51 @@ class RecordWeightSection extends StatelessWidget {
   }
 }
 
-class WeightRulerPicker extends StatefulWidget {
-  const WeightRulerPicker({super.key});
+class WeightRulerPickerController extends GetxController {
+  RxDouble currentValue = 40.0.obs;
+  RxList<RulerRange> ranges =
+      const [RulerRange(begin: 0, end: 300, scale: 0.1)].obs;
+
+  final _rulerPickerController = RulerPickerController();
 
   @override
-  _WeightRulerPickerState createState() => _WeightRulerPickerState();
+  void onInit() {
+    _rulerPickerController.value = currentValue.value;
+    super.onInit();
+  }
+
+  void onValueChanged(double value) {
+    currentValue.value = value;
+  }
 }
 
-class _WeightRulerPickerState extends State<WeightRulerPicker> {
-  RulerPickerController? _rulerPickerController;
-
-  num currentValue = 40;
-  List<RulerRange> ranges = const [RulerRange(begin: 0, end: 300, scale: 0.1)];
-
-  @override
-  void initState() {
-    super.initState();
-    _rulerPickerController = RulerPickerController(value: currentValue);
-  }
+class WeightRulerPicker extends StatelessWidget {
+  const WeightRulerPicker({super.key});
 
   @override
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
+    final controller = WeightController.intance;
+    // final controller = Get.put(WeightRulerPickerController());
     return Center(
-      child: Column(
+        child: Obx(
+      () => Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: <Widget>[
           SizedBox(height: height * 0.03),
           Text(
-            currentValue.toStringAsFixed(1),
+            "${controller.currentValue.value.toStringAsFixed(1)} kg",
             style: GoogleFonts.sofiaSans(
               color: const Color(0xFF009DEE),
               fontWeight: FontWeight.w800,
-              fontSize: width * 0.1,
+              fontSize: width * 0.09,
             ),
           ),
           SizedBox(height: height * 0.02),
           RulerPicker(
-            controller: _rulerPickerController!,
-            ranges: ranges,
+            controller: controller.rulerPickerController,
+            ranges: controller.ranges,
             scaleLineStyleList: [
               ScaleLineStyle(
                 color: Colors.black,
@@ -161,9 +176,7 @@ class _WeightRulerPickerState extends State<WeightRulerPicker> {
               return value.toInt().toString();
             },
             onValueChanged: (value) {
-              setState(() {
-                currentValue = value;
-              });
+              controller.onValueChanged(double.parse(value.toString()));
             },
             rulerMarginTop: height * 0.038,
             height: height * 0.1,
@@ -174,9 +187,8 @@ class _WeightRulerPickerState extends State<WeightRulerPicker> {
               fontSize: width * 0.035,
             ),
           ),
-          SizedBox(height: height * 0.03),
         ],
       ),
-    );
+    ));
   }
 }

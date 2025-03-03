@@ -31,8 +31,7 @@ class FAQScreenController extends GetxController {
       }
 
       // Dynamically update the expandedTile list based on the number of FAQs
-      expandedTile.value =
-          List<bool>.filled(faqData.value?.data?.length ?? 0, false);
+      expandedTile.value = List<bool>.filled(faqData.value?.data?.length ?? 0, false);
 
       isLoading.value = false;
     } catch (e) {

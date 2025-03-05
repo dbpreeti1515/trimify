@@ -195,22 +195,30 @@ class _MyNutritionSearchScreenState extends State<MyNutritionSearchScreen> {
             Padding(
               padding: EdgeInsets.symmetric(horizontal: AppSizer.horizontal20),
               child: MySearchTextFeild(
-                hintText: "Search products...",
-                controller: controller.searchController,
-                onChange: (value) {
-                  controller.fetchSearchMeal(value);
-                },
-                prifix: Padding(
-                  padding: EdgeInsets.symmetric(
-                    vertical: height * 0.009,
-                    horizontal: width * 0.025,
+                  hintText: "Search products...",
+                  controller: controller.searchController,
+                  onChange: (value) {
+                    controller.fetchSearchMeal(value);
+                  },
+                  prifix: Padding(
+                    padding: EdgeInsets.symmetric(
+                      vertical: height * 0.009,
+                      horizontal: width * 0.025,
+                    ),
+                    child: SvgPicture.asset(
+                      'assets/nutritionIcons/searchIcon.svg',
+                      width: width * 0.01,
+                      height: height * 0.025,
+                    ),
                   ),
-                  child: SvgPicture.asset(
-                    'assets/nutritionIcons/searchIcon.svg',
-                    width: width * 0.01,
-                    height: height * 0.025,
-                  ),
-                ),
+                  suffix: IconButton(
+                    highlightColor: Colors.white,
+                    icon: Icon(
+                      Icons.clear,
+                      size: width * 0.05,
+                    ),
+                    onPressed: () => controller.searchController.clear(),
+                  )
               ),
             ),
             SizedBox(height: height * 0.02),

@@ -23,7 +23,7 @@ class WaterMonitorScreen extends StatelessWidget {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
     final waterGoalController = Get.put(WaterGoalController());
-
+    waterGoalController.fetchWaterGoal(context);
     // waterGoalController.fetchWaterGoal(context);
     // Example refresh function
     Future<void> refreshData() async {

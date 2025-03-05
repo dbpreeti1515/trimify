@@ -36,7 +36,7 @@ class _CustomDropdownState extends State<CustomDropdown> {
     if (isDropdownOpen) {
       _overlayEntry.remove();
       isDropdownOpen =
-          false; // Update the state directly without calling setState
+          false;
     }
     super.dispose();
   }
@@ -65,8 +65,9 @@ class _CustomDropdownState extends State<CustomDropdown> {
           color: Colors.transparent,
           child: Container(
             padding: EdgeInsets.symmetric(vertical: AppSizer.vertical1),
-            margin: EdgeInsets.symmetric(horizontal: AppSizer.horizontal5),
+            margin: EdgeInsets.symmetric(horizontal: AppSizer.horizontal15),
             decoration:
+
                 ReusableDecoration.reusableBoxDecoration(context: context),
             child: Column(
               mainAxisSize: MainAxisSize.min,

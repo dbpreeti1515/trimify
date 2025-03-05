@@ -17,6 +17,7 @@ class WaterIntakeGraphController extends GetxController {
   void onInit() {
     setInitialWeek(DateTime.now());
   //  fetchWaterIntake();
+
     super.onInit();
   }
 

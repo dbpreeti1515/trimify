@@ -3,11 +3,13 @@ import 'package:desa/features/water/controllers/water_intake_controller.dart';
 import 'package:desa/features/water/controllers/water_intake_graph_controller.dart';
 import 'package:desa/features/water/models/water_goal_model.dart';
 import 'package:desa/features/weight/controllers/weight_graph_controller.dart';
+import 'package:desa/features/weight/models/weight_today_List_model.dart';
 import 'package:desa/features/weight/repositories/weight_repository.dart';
 import 'package:desa/utils/components/snackbar/app_snackbar.dart';
 import 'package:desa/utils/extensions/extensions.dart';
 import 'package:desa/utils/helper/flutter_ruler_picker.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 
 class WeightController extends GetxController {
@@ -17,7 +19,7 @@ class WeightController extends GetxController {
   final _repo = WeightRepository();
   final apiCallHandler = ApiCallHandler();
   final rulerPickerController = RulerPickerController();
-  final Rx<WaterGoalModel> _waterGoal = WaterGoalModel().obs;
+  final Rx<WeightDataListModel> _waterGoal = WeightDataListModel().obs;
   final _isSummaryLoading = false.obs;
   final _isRecordingWeight = false.obs;
   final _weightRecordErrorMessage = "".obs;
@@ -29,10 +31,14 @@ class WeightController extends GetxController {
   ].obs;
 
   // -- Getter
-  WaterGoalModel get waterGoal => _waterGoal.value;
+  WeightDataListModel get waterGoal => _waterGoal.value;
+
   bool get isSummaryLoading => _isSummaryLoading.value;
+
   bool get isRecordingWeight => _isRecordingWeight.value;
+
   String get weightRecordErrorMessage => _weightRecordErrorMessage.value;
+
   String get summaryError => _summaryError.value;
 
   @override
@@ -43,18 +49,42 @@ class WeightController extends GetxController {
 
   // ** Helper Functions
   void setWeightRecord(Map<String, dynamic> response) {
-    final data = WaterGoalModel.fromJson(response);
+    final data = WeightDataListModel.fromJson(response);
     _waterGoal.value = data;
     _waterGoal.refresh();
   }
 
   void resetWeightGoal() {
-    _waterGoal.value = WaterGoalModel();
+    _waterGoal.value = WeightDataListModel();
     _weightRecordErrorMessage.value = "";
   }
 
+
+  double previousValue = 0.0; // Store the last valid value
+
   void onValueChanged(double value) {
+    // if ((value - currentValue.value).abs() >= 1.0) {
+    // }
+    // print(value);
+    // double roundedValue =
+    //     double.parse(value.toStringAsFixed(1)); // Round to 1 decimal place
+    //
+    // if (roundedValue % 0.5 == 0 && roundedValue != currentValue.value) {
+    //   HapticFeedback.lightImpact(); // Vibrate only for valid steps
+    // }
+    double roundedValue =
+        (value * 10).roundToDouble() / 10; // Round to 1 decimal place
+
+    if ((roundedValue - previousValue).abs() == 0.1) {
+      HapticFeedback
+          .lightImpact(); // Vibrate only if the change is exactly ±0.1
+      print("Vibrated at: $roundedValue kg");
+    }
+
+    previousValue = roundedValue; // Update previous value
     currentValue.value = value;
+    // print("#######");
+    // print(currentValue.value);
   }
 
   // -- Refresh All the controllers

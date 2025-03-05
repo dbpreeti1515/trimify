@@ -5,8 +5,6 @@ import 'package:desa/utils/constants/app_sizer.dart';
 import 'package:desa/utils/helper/flutter_ruler_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_rx/src/rx_types/rx_types.dart';
-import 'package:get/get_state_manager/src/simple/get_controllers.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class RecordWeightSection extends StatelessWidget {

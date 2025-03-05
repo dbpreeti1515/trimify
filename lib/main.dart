@@ -1,11 +1,13 @@
 import 'package:desa/data/datasources/local/storage_utility.dart';
 import 'package:desa/data/notificationSection/NotificationService.dart';
+import 'package:desa/features/water/controllers/water_intake_graph_controller.dart';
 import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 import 'utils/routes/app_pages.dart';
@@ -42,6 +44,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     final notificationService = NotificationService();
     notificationService.initialize();
+
     AppRes.init(context);
 
     return GlobalLoaderOverlay(

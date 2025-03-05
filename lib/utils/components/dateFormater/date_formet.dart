@@ -9,3 +9,18 @@ String formatDate(String dateStr) {
     return 'Invalid date';
   }
 }
+
+String formatTime(String dateTimeString) {
+  // Check if the string is empty or only whitespace.
+  if (dateTimeString.trim().isEmpty) {
+    return "";
+  }
+  try {
+    DateTime dateTime = DateTime.parse(dateTimeString);
+    return DateFormat('hh:mm a').format(dateTime);
+  } catch (e) {
+    // Optionally log the error
+    // print("Error parsing date time: $e");
+    return "";
+  }
+}

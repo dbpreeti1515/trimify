@@ -25,6 +25,7 @@ class _WaterMoniterGraphSectionState extends State<WaterMoniterGraphSection> {
   @override
   void initState() {
     controller = Get.put(WaterIntakeGraphController());
+    controller.fetchWaterIntake(context);
     super.initState();
   }
 

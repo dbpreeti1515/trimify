@@ -1,5 +1,4 @@
 import 'package:desa/features/nutrition/controller/diet_meal_plan_controller.dart';
-import 'package:desa/features/nutrition/models/about_food_model.dart';
 import 'package:desa/utils/cards/image_title_card.dart';
 import 'package:desa/utils/components/error_display/erroe_dispaly.dart';
 import 'package:desa/utils/components/warning_dispaly.dart';
@@ -10,12 +9,9 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shimmer/shimmer.dart';
-
 class DietMealPlanAndRecipesScreen extends StatelessWidget {
   final String id;
-
   const DietMealPlanAndRecipesScreen({super.key, required this.id});
-
   @override
   Widget build(BuildContext context) {
     final DietMealPlanController controller = Get.put(DietMealPlanController());

@@ -1,5 +1,6 @@
 import 'package:desa/data/datasources/remote/api_call_handler.dart';
 import 'package:desa/features/authentication/controllers/auth_controller.dart';
+import 'package:desa/features/water/controllers/water_intake_graph_controller.dart';
 import 'package:desa/features/weight/models/weight_record_graph_model.dart';
 import 'package:desa/features/weight/repositories/weight_repository.dart';
 import 'package:desa/utils/components/snackbar/app_snackbar.dart';
@@ -9,13 +10,12 @@ import 'package:get/get.dart';
 
 class WeightGraphController extends GetxController {
   static WeightGraphController get intance => Get.find();
-
   @override
   void onInit() {
     setInitialWeek(DateTime.now());
+    Get.put(WaterIntakeGraphController());
     super.onInit();
   }
-
   // -- Variables
   final _repo = WeightRepository();
   final user = AuthController.instance.user;
@@ -26,12 +26,15 @@ class WeightGraphController extends GetxController {
   final _erroMessage = "".obs;
   final _weekStartDate = "".obs;
   final _weekEndDate = "".obs;
-
   // -- Getter
   WeightRecordGraphModel get weightSummary => _weightSummary.value;
+
   bool get isLoading => _isLoading.value;
+
   String get errorMessage => _erroMessage.value;
+
   String get weekStartDate => _weekStartDate.value;
+
   String get weekEndDate => _weekEndDate.value;
 
   // -- Helper Functions
@@ -46,6 +49,10 @@ class WeightGraphController extends GetxController {
     final DateTime endOfWeek = date.add(const Duration(days: 6));
     _weekStartDate.value = startOfWeek.toLocal().toString().split(" ")[0];
     _weekEndDate.value = endOfWeek.toLocal().toString().split(" ")[0];
+
+    print("@@@@@@@@@@@@@@");
+    print("Week Start Date: ${_weekStartDate.value}");
+    print("Week End Date: ${_weekEndDate.value}");
   }
 
   void selectWeek(BuildContext context) async {

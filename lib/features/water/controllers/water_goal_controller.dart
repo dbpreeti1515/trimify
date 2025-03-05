@@ -68,7 +68,6 @@ class WaterGoalController extends GetxController {
     WaterIntakeGraphController.intance.fetchWaterIntake(context);
   }
 
-  // -- Update the Water Intake And Graph
   void updateRemaningSection(String ml, BuildContext context) {
     final waterIntakeController = WaterIntakeController.intance;
     waterIntakeController.addNewRecord(int.parse(ml));
@@ -92,6 +91,7 @@ class WaterGoalController extends GetxController {
       context,
     );
   }
+
 
   // -- Record Water
   Future<void> recordWater(BuildContext context) async {

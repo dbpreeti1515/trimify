@@ -19,6 +19,9 @@ class WeightSummaryChat extends StatelessWidget {
       AppColor.primaryColor3,
       AppColor.primaryColor5,
     ];
+
+    print('#########');
+    print(chartConfig!.maxY!.toDouble());
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: width * 0.02),
       child: AspectRatio(
@@ -28,11 +31,12 @@ class WeightSummaryChat extends StatelessWidget {
             minX: 0,
             maxX: 6,
             minY: 0,
-            maxY: chartConfig!.maxY!.toDouble(),
+            maxY: chartConfig.maxY!.toDouble(),
             borderData: FlBorderData(show: false),
             backgroundColor: AppColor.cardBackGroundBlueColor.withOpacity(0.4),
             gridData: FlGridData(
               show: true,
+              // horizontalInterval: 14,
               horizontalInterval: chartConfig.interval!.toDouble(),
               verticalInterval: 1,
             ),
@@ -62,10 +66,15 @@ class WeightSummaryChat extends StatelessWidget {
                   interval: chartConfig.interval!.toDouble(),
                   getTitlesWidget: (value, meta) {
                     final int intValue = value.toInt();
-                    return (intValue % chartConfig.interval! == 0 &&
-                            intValue <= chartConfig.maxY!)
+                    return (intValue % chartConfig.interval! == 0 ||
+                            intValue == chartConfig.maxY!)
                         ? leftTitleWidgets(value, meta)
                         : Container();
+
+                    // return (intValue % chartConfig.interval! == 0 &&
+                    //         intValue <= chartConfig.maxY!)
+                    //     ? leftTitleWidgets(value, meta)
+                    //     : Container();
                   },
                   reservedSize: width * 0.14,
                 ),
@@ -110,8 +119,12 @@ class WeightSummaryChat extends StatelessWidget {
       fontWeight: FontWeight.bold,
     );
     if (value >= 0 && value < data.length) {
+      // return SideTitleWidget(
+      //   meta: meta,
+      //   child: Text(data[value.toInt()].day!.substring(0, 1), style: style),
+      // );
       return SideTitleWidget(
-        meta: meta,
+        axisSide: meta.axisSide, // Pass axisSide instead
         child: Text(data[value.toInt()].day!.substring(0, 1), style: style),
       );
     }

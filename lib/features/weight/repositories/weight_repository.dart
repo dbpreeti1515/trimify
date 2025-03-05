@@ -1,6 +1,5 @@
 import 'package:desa/utils/constants/app_urls.dart';
 import 'package:desa/utils/constants/enum.dart';
-
 import '../../../data/datasources/remote/network_api_service.dart';
 
 class WeightRepository {

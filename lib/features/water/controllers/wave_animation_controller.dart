@@ -1,3 +1,4 @@
+import 'package:desa/utils/constants/app_sizer.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -68,12 +69,11 @@ class WaveController extends GetxController with GetTickerProviderStateMixin {
 
     riseController.stop();
     riseController.reset();
-    final maxval = MediaQuery.sizeOf(context).height * 0.27;
+    final maxval = AppSizer.height * 0.27;
     waveHeightAnimation = Tween<double>(
       begin: previousHeight,
       end: currentHeightFactor * maxval,
     ).animate(CurvedAnimation(parent: riseController, curve: Curves.easeOut));
-
     containerHeightAnimation = Tween<double>(
       begin: previousFactor,
       end: currentHeightFactor,

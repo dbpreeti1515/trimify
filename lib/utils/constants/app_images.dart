@@ -13,7 +13,7 @@ class AppImages {
   // -- Progress
   static const nutritionBanner = "assets/progress/imgs/nutrition.png";
   static const waterBanner = "assets/progress/imgs/water.png";
-  static const weightBanner = "assets/progress/imgs/weight.png";
+  static const weightBanner = "assets/progress/imgs/weight.jpg";
 
   static const wave1 = "assets/progress/imgs/wave_1.png";
   static const wave2 = "assets/progress/imgs/wave_2.png";

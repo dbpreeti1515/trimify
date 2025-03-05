@@ -57,7 +57,7 @@ dependencies:
   #fvp: ^0.28.0
 
   # Chart
-  fl_chart: ^0.70.2
+  fl_chart: ^0.63.0
   flutter_ruler_picker: ^1.0.6
 
 #--------------- DEV DEPENDENCIES ------------------#

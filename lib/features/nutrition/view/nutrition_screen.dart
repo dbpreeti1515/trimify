@@ -18,10 +18,8 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shimmer/shimmer.dart';
-
 class NutritionScreen extends StatelessWidget {
   const NutritionScreen({super.key});
-
   @override
   Widget build(BuildContext context) {
     final controller = Get.put(NutritionController());
@@ -37,7 +35,7 @@ class NutritionScreen extends StatelessWidget {
           children: [
             _buildBackButton(controller, width),
             _buildHeadingSection(controller),
-            _buildSearchField(controller),
+            _buildSearchField(controller, width),
             SizedBox(height: AppSizer.height * 0.01),
             Expanded(
               child: RefreshIndicator(
@@ -52,7 +50,6 @@ class NutritionScreen extends StatelessWidget {
           ],
         ));
   }
-
   Widget _buildBackButton(NutritionController controller, double width) {
     return Obx(
       () => Padding(
@@ -73,7 +70,6 @@ class NutritionScreen extends StatelessWidget {
       ),
     );
   }
-
   Widget _buildHeadingSection(NutritionController controller) {
     return Obx(
       () => Padding(
@@ -100,8 +96,7 @@ class NutritionScreen extends StatelessWidget {
       ),
     );
   }
-
-  Widget _buildSearchField(NutritionController controller) {
+  Widget _buildSearchField(NutritionController controller, double width) {
     return SizedBox(
       height: AppSizer.height * 0.066,
       child: Padding(
@@ -140,17 +135,38 @@ class NutritionScreen extends StatelessWidget {
                   onChange: (value) {
                     controller.fetchSearchMeal(value);
                   },
-                  suffix: controller.isSearchFocused.value
-                      ? CustomDropdown(
-                          items: const [
-                            AppStrings.mealBreakfast,
-                            AppStrings.mealLunch,
-                            AppStrings.mealDinner
-                          ],
-                          selectedValue: controller.selectedMealType.value,
-                          onSelected: controller.updateMealType,
-                        )
-                      : const SizedBox(),
+                  suffix: Obx(() {
+                    return Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        if (controller.isSearchFocused.value)
+                          GestureDetector(
+                            onTap: () {
+                              controller.searchController.clear();
+                            },
+                            child: Icon(
+                              Icons.clear,
+                              size: width * 0.05,
+                            ),
+                          ),
+
+                        // Dropdown (if search is focused)
+                        if (controller.isSearchFocused.value)
+                          SizedBox(
+                            height: AppSizer.height * 0.05,
+                            child: CustomDropdown(
+                              items: const [
+                                AppStrings.mealBreakfast,
+                                AppStrings.mealLunch,
+                                AppStrings.mealDinner
+                              ],
+                              selectedValue: controller.selectedMealType.value,
+                              onSelected: controller.updateMealType,
+                            ),
+                          ),
+                      ],
+                    );
+                  }),
                 ),
               ),
             ),
@@ -159,7 +175,6 @@ class NutritionScreen extends StatelessWidget {
       ),
     );
   }
-
   Widget _buildMainContent(
     NutritionController controller,
     double width,
@@ -171,7 +186,6 @@ class NutritionScreen extends StatelessWidget {
           : _buildGridContent(controller, width, context),
     );
   }
-
   Widget _buildSearchResults(NutritionController controller) {
     return Obx(
       () => Padding(
@@ -238,10 +252,13 @@ class NutritionScreen extends StatelessWidget {
                               controller.searchMealData.value!.data![index];
                           return ImageTitleSubtitleCard(
                             onTap: () {
+                              // controller.isSearchFocused.value = false;
                               context.pushNamed(
                                 AppRoute.mealRecipe.name,
                                 extra: {'id': meal.id.toString()},
                               );
+
+                              // controller.isSearchFocused.value = true;
                               // context.push(AppRoutes.FOOD_RECIPES_DETAIL_SCREEN,
                               //     extra: {'id': meal.id.toString()});
                               // Handle item tap
@@ -254,8 +271,6 @@ class NutritionScreen extends StatelessWidget {
       ),
     );
   }
-
-// Shimmer effect for loading state
   Widget _buildShimmerList() {
     return ListView.builder(
       physics: const NeverScrollableScrollPhysics(),
@@ -281,7 +296,6 @@ class NutritionScreen extends StatelessWidget {
       },
     );
   }
-
   Widget _buildGridContent(
     NutritionController controller,
     double width,
@@ -305,7 +319,6 @@ class NutritionScreen extends StatelessWidget {
       ),
     );
   }
-
   Widget _buildGridInfoCards(double width, double height, BuildContext context,
       NutritionController controller) {
     return Obx(() {

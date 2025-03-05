@@ -2,12 +2,10 @@ import 'package:desa/features/nutrition/controller/weak_diet_meal_controller.dar
 import 'package:desa/utils/cards/title_card.dart';
 import 'package:desa/utils/components/appbar/transparent_appBar.dart';
 import 'package:desa/utils/components/error_display/erroe_dispaly.dart';
-import 'package:desa/utils/components/snackbar/app_snackbar.dart';
 import 'package:desa/utils/components/text/app_text.dart';
 import 'package:desa/utils/components/warning_dispaly.dart';
 import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
-import 'package:desa/utils/constants/enum.dart';
 import 'package:desa/utils/extensions/extensions.dart';
 import 'package:desa/utils/routes/app_pages.dart';
 import 'package:flutter/material.dart';
@@ -25,7 +23,6 @@ class WeakDietMealPlanScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final WeakDietMealController controller = Get.put(WeakDietMealController());
-    // Fetch data on initialization
     Future.microtask(() => controller.fetchWeakDietMeal(id, weak));
 
     var width = MediaQuery.sizeOf(context).width;
@@ -35,10 +32,8 @@ class WeakDietMealPlanScreen extends StatelessWidget {
       appBar: const TransparentAppBar(),
       body: Obx(() {
         if (controller.isLoading.value) {
-          // Show shimmer loading effect
           return _buildShimmerList(width, height);
         } else if (controller.errorMessage.isNotEmpty) {
-          // Show error display
           return Center(
             child: ErrorDisplay(
               errorMessage: controller.errorMessage.value,

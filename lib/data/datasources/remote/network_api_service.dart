@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'package:desa/utils/constants/enum.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:http/http.dart' as http;
 import 'package:image_picker/image_picker.dart';
 import '../local/user_prefrence.dart';
@@ -279,9 +280,10 @@ class NetworkApiServices {
       //return _handleResponse(response);
       responseJson = errorHandling(response);
       return responseJson;
-    } on SocketException {
-      throw FetchDataException("No Internet Connection");
-    }
+    } on SocketException catch(e){
+      // throw FetchDataException("No Internet Connection");
+      debugPrint("No Internet Connection: $e");
+      throw FetchDataException("No Internet Connection");    }
   }
 
   // Method to send a multipart request with both data and a file

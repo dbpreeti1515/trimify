@@ -3,7 +3,6 @@ import 'package:desa/utils/cards/Image_title_subtitle_card.dart';
 import 'package:desa/utils/components/buttons/how_we_make_recommendations_button.dart';
 import 'package:desa/utils/components/error_display/erroe_dispaly.dart';
 import 'package:desa/utils/constants/app_colors.dart';
-import 'package:desa/utils/constants/app_images.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
 import 'package:desa/utils/constants/app_strings.dart';
 import 'package:desa/utils/constants/app_svg.dart';
@@ -17,9 +16,7 @@ import '../../../utils/components/warning_dispaly.dart';
 
 class NutritionProgramScreen extends StatelessWidget {
   final String id;
-
   const NutritionProgramScreen({super.key, required this.id});
-
   @override
   Widget build(BuildContext context) {
     final controller = Get.put(NutritionProgramController());
@@ -106,7 +103,6 @@ class NutritionProgramScreen extends StatelessWidget {
       ],
     );
   }
-
   Widget _buildNutritionProgramContent(
     BuildContext context,
     NutritionProgramController controller,
@@ -124,7 +120,6 @@ class NutritionProgramScreen extends StatelessWidget {
       ],
     );
   }
-
   Widget _buildIntroductionSection(BuildContext context) {
     return ImageTitleSubtitleCard(
       svg: AppSvg.introductionIcon,

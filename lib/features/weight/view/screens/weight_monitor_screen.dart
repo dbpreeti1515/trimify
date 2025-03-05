@@ -1,3 +1,4 @@
+import 'package:desa/features/water/controllers/water_intake_controller.dart';
 import 'package:desa/features/weight/controllers/weight_controller.dart';
 import 'package:desa/features/weight/view/widgets/record_weight_section.dart';
 import 'package:desa/features/weight/view/widgets/weight_moniter_graph_section.dart';
@@ -12,17 +13,26 @@ import 'package:desa/utils/loaders/loader/animated_loader.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-class WeightMonitorScreen extends StatelessWidget {
+class WeightMonitorScreen extends StatefulWidget {
   const WeightMonitorScreen({super.key});
+  @override
+  State<WeightMonitorScreen> createState() => _WeightMonitorScreenState();
+}
+class _WeightMonitorScreenState extends State<WeightMonitorScreen> {
+  WeightController controller = Get.put(WeightController());
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
     final weightController = Get.put(WeightController());
-
-    //  weightController.fetchWaterGoal(context);
-    // Example refresh function
+  Get.put(WaterIntakeController(context));
+   controller.fetchWeightSummary(context);
     Future<void> refreshData() async {
       weightController.refershAllData(context);
     }

@@ -25,6 +25,8 @@ class _WeightMoniterGraphSectionState extends State<WeightMoniterGraphSection> {
   void initState() {
     controller = Get.put(WeightGraphController());
     super.initState();
+
+    controller.fetchWeightSummary(context);
   }
 
   @override

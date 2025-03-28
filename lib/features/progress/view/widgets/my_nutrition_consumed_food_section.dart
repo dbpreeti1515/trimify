@@ -179,46 +179,87 @@ class MyNutritionConsumedFoodSection extends StatelessWidget {
       ),
     );
   }
-
-  Widget _buildNoDataMessage(
-      double width, double height, BuildContext context) {
-    return Container(
-      width: width,
-      padding: EdgeInsets.symmetric(
-        vertical: AppSizer.vertical6,
-        horizontal: width * 0.16,
-      ),
-      decoration: ReusableDecoration.reusableBoxDecoration(context: context),
-      child: Column(
-        children: [
-          SvgPicture.asset(
-            AppSvg.packetFood,
-            width: width * 0.11,
+  Widget _buildNoDataMessage(double width, double height, BuildContext context) {
+    return Builder(
+      builder: (BuildContext newContext) {
+        return Container(
+          width: width,
+          padding: EdgeInsets.symmetric(
+            vertical: AppSizer.vertical6,
+            horizontal: width * 0.16,
           ),
-          SizedBox(height: height * 0.012),
-          MyManropeText(
-            text: "No Meals Logged Yet\nTime to Fuel Your Body!",
-            color: AppColor.primaryColor1,
-            height: width * 0.0044,
-            fontWeight: FontWeight.w900,
-            fontSize: AppSizer.fontSize12,
-            textAlign: TextAlign.center,
+          decoration: ReusableDecoration.reusableBoxDecoration(context: context),
+          child: Column(
+            children: [
+              SvgPicture.asset(
+                AppSvg.packetFood,
+                width: width * 0.11,
+              ),
+              SizedBox(height: height * 0.012),
+              MyManropeText(
+                text: "No Meals Logged Yet\nTime to Fuel Your Body!",
+                color: AppColor.primaryColor1,
+                height: width * 0.0044,
+                fontWeight: FontWeight.w900,
+                fontSize: AppSizer.fontSize12,
+                textAlign: TextAlign.center,
+              ),
+              SizedBox(
+                height: height * 0.01,
+              ),
+              CustomeButton(
+                text: "Add Meal",
+                onPressed: () => newContext.pushNamed(
+                  AppRoute.myNutritionSearchScreen.name,
+                ),
+                colour: AppColor.cardBackGroundBlueColor,
+                borderColor: Colors.white,
+                horizontalPadding: width * 0.1,
+                textColour: Colors.black,
+              ),
+            ],
           ),
-          SizedBox(
-            height: height * 0.01,
-          ),
-          CustomeButton(
-            text: "Add Meal",
-            onPressed: () =>
-                context.pushNamed(AppRoute.myNutritionSearchScreen.name),
-            //    onPressed: controller.onSearchTap,
-            colour: AppColor.cardBackGroundBlueColor,
-            borderColor: Colors.white,
-            horizontalPadding: width * 0.1,
-            textColour: Colors.black,
-          )
-        ],
-      ),
+        );
+      },
     );
   }
+
+  // Widget _buildNoDataMessage(
+  //     double width, double height, BuildContext context) {
+  //   return Container(
+  //     width: width,
+  //     padding: EdgeInsets.symmetric(
+  //       vertical: AppSizer.vertical6,
+  //       horizontal: width * 0.16,
+  //     ),
+  //     decoration: ReusableDecoration.reusableBoxDecoration(context: context),
+  //     child: Column(
+  //       children: [
+  //         SvgPicture.asset(
+  //           AppSvg.packetFood,
+  //           width: width * 0.11,
+  //         ),
+  //         SizedBox(height: height * 0.012),
+  //         MyManropeText(
+  //           text: "No Meals Logged Yet\nTime to Fuel Your Body!",
+  //           color: AppColor.primaryColor1,
+  //           height: width * 0.0044,
+  //           fontWeight: FontWeight.w900,
+  //           fontSize: AppSizer.fontSize12,
+  //           textAlign: TextAlign.center,
+  //         ),
+  //         SizedBox(
+  //           height: height * 0.01,
+  //         ),
+  //         CustomeButton(
+  //           text: "Add Meal",
+  //           onPressed: () => context.pushNamed(AppRoute.myNutritionSearchScreen.name), colour: AppColor.cardBackGroundBlueColor,
+  //           borderColor: Colors.white,
+  //           horizontalPadding: width * 0.1,
+  //           textColour: Colors.black,
+  //         )
+  //       ],
+  //     ),
+  //   );
+  // }
 }

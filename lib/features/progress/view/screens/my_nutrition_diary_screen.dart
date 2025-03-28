@@ -53,6 +53,7 @@ class MyNutritionDiaryScreen extends StatelessWidget {
               _buildSummaryContent(width, height, controller),
             ],
           ),
+
         ),
       ),
     );

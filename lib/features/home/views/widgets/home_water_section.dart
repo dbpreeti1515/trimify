@@ -104,7 +104,8 @@ class HomeWaterSection extends StatelessWidget {
                     ),
                   ),
                 ),
-              ] else if (waterGoalController.waterGoalErrorMessage != "") ...[
+              ]
+              else if (waterGoalController.waterGoalErrorMessage != "") ...[
                 ErrorDisplay(
                   onTap: () => waterGoalController.fetchWaterGoal(),
                   errorMessage: waterGoalController.waterGoalErrorMessage,

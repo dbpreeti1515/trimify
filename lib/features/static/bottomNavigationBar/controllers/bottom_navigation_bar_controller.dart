@@ -13,7 +13,7 @@ class BottomNavigationBarController extends GetxController {
   // -- Variables
   var selectedIndex = 0.obs;
   final List<Widget> screens = [
-    const KeyedSubtree(
+     KeyedSubtree(
       key: ValueKey("HomeView"),
       child: Center(child: HomeView()),
     ),

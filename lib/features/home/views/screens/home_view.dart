@@ -21,11 +21,15 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shimmer/shimmer.dart';
 
+import '../../controllers/home_water_controller.dart';
+
 class HomeView extends StatelessWidget {
-  const HomeView({super.key});
+  HomeView({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final waterGoalController = Get.put(HomeWaterController(context));
+
     final HomeController controller = Get.put(HomeController());
     controller.fetchSessionData();
     final size = MediaQuery.of(context).size;
@@ -61,8 +65,11 @@ class HomeView extends StatelessWidget {
                       spacer,
                       _buildDietSummaryCard(width, height, context),
                       spacer,
-                      const HomeWaterSection(),
-                      spacer,
+                      if (waterGoalController.waterGoalErrorMessage == "") ...[
+                        const HomeWaterSection(),
+                        spacer,
+                      ],
+
                       controller.showSessionCard.value
                           ? _buildExerciseRoutineCard(width, height, controller)
                           : const SizedBox(),

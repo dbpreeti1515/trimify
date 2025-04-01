@@ -64,7 +64,7 @@ class _WeightMonitorScreenState extends State<WeightMonitorScreen> {
                         ),
                         SizedBox(height: height * 0.01),
                         MyManropeText(
-                          text: AppStrings.waterMoniterSubHeading,
+                          text: AppStrings.weightMonitorSubHeading,
                           color: AppColor.bodyTextColor,
                           height: width * 0.004,
                           fontWeight: FontWeight.w700,

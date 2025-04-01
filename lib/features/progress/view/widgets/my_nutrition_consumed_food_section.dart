@@ -17,9 +17,7 @@ import 'package:shimmer/shimmer.dart';
 
 class MyNutritionConsumedFoodSection extends StatelessWidget {
   final MyNutritionDiaryController controller;
-
   const MyNutritionConsumedFoodSection({super.key, required this.controller});
-
   @override
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;

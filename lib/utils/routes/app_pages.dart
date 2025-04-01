@@ -126,7 +126,7 @@ class AppGoRouter {
               GoRoute(
                 path: '/home',
                 name: AppRoute.home.name,
-                pageBuilder: (context, state) => const NoTransitionPage(
+                pageBuilder: (context, state) =>  NoTransitionPage(
                   child: HomeView(),
                 ),
                 routes: [

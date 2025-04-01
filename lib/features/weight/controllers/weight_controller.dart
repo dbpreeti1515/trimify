@@ -1,7 +1,6 @@
 import 'package:desa/data/datasources/remote/api_call_handler.dart';
 import 'package:desa/features/water/controllers/water_intake_controller.dart';
 import 'package:desa/features/water/controllers/water_intake_graph_controller.dart';
-import 'package:desa/features/water/models/water_goal_model.dart';
 import 'package:desa/features/weight/controllers/weight_graph_controller.dart';
 import 'package:desa/features/weight/models/weight_today_List_model.dart';
 import 'package:desa/features/weight/repositories/weight_repository.dart';
@@ -14,7 +13,6 @@ import 'package:get/get.dart';
 
 class WeightController extends GetxController {
   static WeightController get intance => Get.find();
-
   // -- Variables
   final _repo = WeightRepository();
   final apiCallHandler = ApiCallHandler();

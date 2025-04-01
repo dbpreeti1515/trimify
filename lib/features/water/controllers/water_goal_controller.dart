@@ -47,12 +47,10 @@ class WaterGoalController extends GetxController {
     _waterGoal.value = data;
     _waterGoal.refresh();
   }
-
   void resetWaterGoal() {
     _waterGoal.value = WaterGoalModel();
     _waterRecordErrorMessage.value = "";
   }
-
   void updateSelectedIndex(int index) {
     if (index == selectedIndex.value) {
       selectedIndex.value = -1;
@@ -60,21 +58,18 @@ class WaterGoalController extends GetxController {
       selectedIndex.value = index;
     }
   }
-
   // -- Refresh All the controllers
   void refershAllData(BuildContext context) {
     fetchWaterGoal(context);
     WaterIntakeController.intance.fetchWaterGoal(context);
     WaterIntakeGraphController.intance.fetchWaterIntake(context);
   }
-
   void updateRemaningSection(String ml, BuildContext context) {
     final waterIntakeController = WaterIntakeController.intance;
     waterIntakeController.addNewRecord(int.parse(ml));
     final waterIntakeGraphController = WaterIntakeGraphController.intance;
     waterIntakeGraphController.fetchWaterIntake(context);
   }
-
   // -- API Functions
   Future<void> fetchWaterGoal(BuildContext context) async {
     await apiCallHandler.apiHandler(
@@ -91,9 +86,6 @@ class WaterGoalController extends GetxController {
       context,
     );
   }
-
-
-  // -- Record Water
   Future<void> recordWater(BuildContext context) async {
     try {
       if (selectedIndex.value == -1) {
@@ -101,12 +93,8 @@ class WaterGoalController extends GetxController {
             message: "Select the size of glass to record the water");
         return;
       }
-
-      // -- Build Body
       final selectedGlassSize = waterGlassSize[selectedIndex.value];
       final body = {"glass_size": selectedGlassSize};
-
-      // -- Main API Handler
       await apiCallHandler.apiHandler(
         context: context,
         apiCall: () => _repo.recordWater(body),
@@ -115,16 +103,10 @@ class WaterGoalController extends GetxController {
         isLoading: _isRecordingWater,
       );
       final waveController = Get.put(WaveController(context));
-
-      // -- Update the Water Level
       waveController.recordWaterLevel(
         double.parse(waterGoal.data?.completedGoal?.toString() ?? "0.0"),
-        //context,
       );
-      // Reset Selected Glass
       selectedIndex.value = -1;
-
-      // -- Add The New Water Record
       updateRemaningSection(selectedGlassSize, context);
     } catch (e, s) {
       "Error $e StackTrace $s".log();

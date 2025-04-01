@@ -48,6 +48,7 @@ class AppStrings {
   static const String waterMoniter = "Water Monitor";
   static const String waterMoniterSubHeading =
       "Monitor your water intake throughout the day and reach your hydration goals.";
+
   static const String weightMonitor = "Record Weight";
   static const String weightMonitorSubHeading =
       "Keep a record of your weight changes and stay motivated towards your goals.";

@@ -2,12 +2,10 @@ import 'package:desa/features/progress/controllers/my_nutrition_diary_controller
 import 'package:desa/features/progress/view/widgets/consumed_meal_card_widget.dart';
 import 'package:desa/utils/components/appbar/transparent_appBar.dart';
 import 'package:desa/utils/components/customeBottomSheet/custome_bottom_sheet.dart';
-import 'package:desa/utils/components/snackbar/app_snackbar.dart';
 import 'package:desa/utils/components/text/app_text.dart';
 import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
 import 'package:desa/utils/constants/app_svg.dart';
-import 'package:desa/utils/constants/enum.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';

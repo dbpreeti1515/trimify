@@ -57,7 +57,8 @@ class ApiCallHandler {
     void Function(T result)? onSuccess,
      required RxString errorMessage, 
     void Function(Object error, StackTrace stackTrace)? onError,
-  }) async {
+  }) async
+  {
     try {
       isLoading.value = true;
       final result = await apiCall();

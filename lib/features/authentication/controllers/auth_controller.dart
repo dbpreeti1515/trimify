@@ -1,5 +1,6 @@
 import 'package:desa/data/datasources/local/user_prefrence.dart';
 import 'package:desa/data/notificationSection/NotificationService.dart';
+import 'package:desa/data/services/setTimeZone.dart';
 import 'package:desa/features/authentication/models/user_model.dart';
 import 'package:desa/features/authentication/repositories/auth_repo.dart';
 import 'package:desa/features/static/bottomNavigationBar/controllers/bottom_navigation_bar_controller.dart';
@@ -12,6 +13,7 @@ import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:go_router/go_router.dart';
 import 'package:loader_overlay/loader_overlay.dart';
+import 'package:flutter_timezone/flutter_timezone.dart';
 
 import '../../../utils/components/snackbar/app_snackbar.dart';
 
@@ -19,6 +21,7 @@ class AuthController extends GetxController {
   static AuthController get instance => Get.find();
 
   BuildContext context;
+
   AuthController(this.context);
 
   @override
@@ -83,10 +86,12 @@ class AuthController extends GetxController {
 
   // --------------------- Screen Redirect ------------------------------
   Future<void> screenRedirect() async {
+    SetTimeZone().sendCurrentTimezone(context);
     final isAuth = await authentication();
     final isFirstTime = await prefs.getIsFirstTime();
     if (isAuth) {
       if (context.mounted) {
+        // context.pushReplacement(AppRoutes.GenderScreen);
         context.pushReplacement("/home");
         //    context.pushReplacement(AppRoutes.BOTTOM_NAVIGATION_BAR);
         // context.pushReplacement(AppRoutes.LOGIN_SCREEN);
@@ -125,6 +130,42 @@ class AuthController extends GetxController {
     }
   }
 
+  // Future<void> sendCurrentTimezone(BuildContext context) async {
+  //   try {
+  //     final now = DateTime.now();
+  //     final timezone = now.timeZoneName;
+  //
+  //     print(timezone);
+  //     final body = {
+  //       "timezone": timezone, // e.g., Asia/Kolkata or IST
+  //     };
+  //
+  //     // -- Call your API endpoint here
+  //     final  response = await _authRepo.setTimeZone(body); // Create this method in your repo
+  //
+  //     print(response);
+  //
+  //     print("^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^");
+  //     if (context.mounted) {
+  //       AppSnackBar.showSnackbar(
+  //         context: context,
+  //         title: "Timezone Sent",
+  //         message: timezone,
+  //       );
+  //     }
+  //   } catch (error, stackTrace) {
+  //     if (context.mounted) {
+  //       AppSnackBar.showSnackbar(
+  //         type: SnackbarType.error,
+  //         context: context,
+  //         title: "Timezone Error",
+  //         message: error.toString(),
+  //       );
+  //     }
+  //     onErrorHandler(error, stackTrace);
+  //   } finally {}
+  // }
+
   // --------------------- Sign In ------------------------------
   Future<void> signIn(BuildContext context) async {
     String? deviceToken = await NotificationService().getToken();
@@ -152,6 +193,7 @@ class AuthController extends GetxController {
         await prefs.setDeviceToken(deviceToken ?? ""); // Save Device Token
         await prefs.setUserId(value['data']['id'].toString());
       });
+      SetTimeZone().sendCurrentTimezone(context);
 
       if (context.mounted) {
         context.pushReplacement("/home");

@@ -66,6 +66,7 @@ dev_dependencies:
     sdk: flutter
   flutter_lints: ^4.0.0
   flutter_launcher_icons: "^0.14.1"
+  flutter_timezone: ^4.1.0
 
 flutter_launcher_icons:
   android: false
@@ -92,6 +93,7 @@ flutter:
     - assets/json/
     - assets/logo/
     - assets/svgs/
+    - assets/signUp_assets/
 
   #--------------- LOCAL FONTS ------------------#
 # fonts:

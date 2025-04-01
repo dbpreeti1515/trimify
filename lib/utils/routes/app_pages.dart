@@ -1,3 +1,4 @@
+import 'package:desa/features/authentication/signUp/screen/gender_screen.dart';
 import 'package:desa/features/home/views/screens/home_discover_view_more.dart';
 import 'package:desa/features/home/views/screens/home_view.dart';
 import 'package:desa/features/home/views/screens/single_blog_by_id_screen.dart';
@@ -111,6 +112,8 @@ class AppGoRouter {
       _createRoute('/', const SplashScreenView()),
       _createRoute(AppRoutes.ONBORDING_SCREEN, OnboardingScreenView()),
       _createRoute(AppRoutes.LOGIN_SCREEN, const LoginScreenView()),
+      _createRoute(AppRoutes.GenderScreen, GenderScreen()), // 👈 NEW ROUTE
+
       // _createRoute(
       //     AppRoutes.BOTTOM_NAVIGATION_BAR, const BottomNavigationBarView()),
 
@@ -184,7 +187,8 @@ class AppGoRouter {
                     pageBuilder: (context, state) => const NoTransitionPage(
                       child: HomeFitnessSectionMore(),
                     ),
-                  )
+                  ),
+
                 ],
               ),
             ],

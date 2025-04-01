@@ -18,7 +18,7 @@ class WeightRepository {
   }
 
   // Record Water Intake
-  Future<ResponseType> recordWeight(MapSS body) async {
+  Future<ResponseType> recordWeight(MapSS body,) async {
     try {
       return await services.sendHttpRequest(
         url: AppUrls.recordWeight,

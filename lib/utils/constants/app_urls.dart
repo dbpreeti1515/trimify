@@ -18,6 +18,7 @@ class AppUrls {
   static Uri logout = setUrls("/api/logout");
   static Uri changePassword = setUrls("/api/change-password");
   static Uri refreshToken = setUrls("/api/refresh-token");
+  static Uri setTimeZone = setUrls("/api/set-timezone");
 
   // -- Home
   static Uri getBanners = setUrls("/api/get-banners");

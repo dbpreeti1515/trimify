@@ -70,14 +70,26 @@ class AuthRepo {
     }
   }
 
-
-
   Future<ResponseType> refreshToken(MapSS body) async {
     try {
       return await services.sendHttpRequestTrilok(
-          url: AppUrls.refreshToken,
+        url: AppUrls.refreshToken,
         method: HttpMethod.post,
         body: body,
+      );
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  Future<ResponseType> setTimeZone(MapSS body) async {
+    try {
+      return await services.sendHttpRequestTrilok(
+        url: AppUrls.setTimeZone,
+        method: HttpMethod.post,
+        body: body,
+
+
       );
     } catch (e) {
       rethrow;

@@ -38,6 +38,8 @@ class NetworkApiServices {
     dynamic responseJson;
     final getHeader = await UserPreferences().getHeader();
 
+    print(getHeader);
+    print("_______________________________________________________________________________");
     try {
       // Create request based on HTTP method
       final http.Request request = _createHttpRequest(
@@ -69,7 +71,6 @@ class NetworkApiServices {
       // Log any other exceptions
       print('Exception: $e'); // Log the exact error
       // Log the type of error if possible
-      print("///////////////////////////////////////////");
       if (e is FetchDataException) {
         print(
             'FetchDataException: ${e.message}'); // log the specific error message
@@ -84,9 +85,17 @@ class NetworkApiServices {
     required Uri url,
     MapSS? body,
     required Map<String, String> headers,
-  }) {
+  })
+  {
     late final http.Request request;
-
+    // Log the initial input parameters
+    print('Creating HTTP Request:');
+    print('Method: $method');
+    print('URL: $url');
+    print('Headers: $headers');
+    if (body != null) {
+      print('Body: $body');
+    }
     switch (method) {
       case HttpMethod.get:
         request = http.Request('GET', url);
@@ -96,6 +105,9 @@ class NetworkApiServices {
         if (body != null) {
           request.bodyFields = body;
         }
+        print(request);
+        print("///////////////////////////////////////////++++++++++++++++++");
+
         break;
       case HttpMethod.put:
         request = http.Request('PUT', url);
@@ -190,10 +202,19 @@ class NetworkApiServices {
     required Uri url,
     required HttpMethod method,
     MapSS? body,
-    Map<String, String>? queryParams,
+    Map<String, dynamic>? queryParams,
   }) async {
-    final uri = url;
+    // final uri = url;
+    // print(uri);
+
+    final uri = queryParams != null && queryParams.isNotEmpty
+        ? url.replace(queryParameters: {...url.queryParameters, ...queryParams})
+        : url;
+
+
+
     print(uri);
+print("#################################");
     if (body != null) (body).log(uri.path);
     dynamic responseJson;
     final getHeader = await UserPreferences().getHeader();

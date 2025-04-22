@@ -29,21 +29,23 @@ class SetTimeZone {
 
       print("^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^");
       if (context.mounted) {
-        AppSnackBar.showSnackbar(
-          context: context,
-          title: "Timezone Sent",
-          message: fullTimeZone, // Display the full timezone
-        );
+        // AppSnackBar.showSnackbar(
+        //   context: context,
+        //   title: "Timezone Sent",
+        //   message: fullTimeZone, // Display the full timezone
+        // );
       }
     } catch (error, stackTrace) {
       if (context.mounted) {
-        AppSnackBar.showSnackbar(
-          type: SnackbarType.error,
-          context: context,
-          title: "Timezone Error",
-          message: error.toString(),
-        );
+        // AppSnackBar.showSnackbar(
+        //   type: SnackbarType.error,
+        //   context: context,
+        //   title: "Timezone Error",
+        //   message: error.toString(),
+        // );
       }
-    } finally {}
+    } finally {
+
+    }
   }
 }

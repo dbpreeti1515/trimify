@@ -11,16 +11,18 @@ String formatDate(String dateStr) {
 }
 
 String formatTime(String dateTimeString) {
-  // Check if the string is empty or only whitespace.
-  if (dateTimeString.trim().isEmpty) {
-    return "";
-  }
+  if (dateTimeString.trim().isEmpty) return "";
+
   try {
-    DateTime dateTime = DateTime.parse(dateTimeString);
-    return DateFormat('hh:mm a').format(dateTime);
+    // Parse as UTC
+    DateTime utcDateTime = DateTime.parse(dateTimeString);
+
+    // Convert to local timezone
+    DateTime localDateTime = utcDateTime.toLocal();
+
+    // Format in hh:mm AM/PM
+    return DateFormat('hh:mm a').format(localDateTime);
   } catch (e) {
-    // Optionally log the error
-    // print("Error parsing date time: $e");
     return "";
   }
 }

@@ -92,19 +92,21 @@ class AuthController extends GetxController {
     if (isAuth) {
       if (context.mounted) {
         // context.pushReplacement(AppRoutes.GenderScreen);
-        context.pushReplacement("/home");
-        //    context.pushReplacement(AppRoutes.BOTTOM_NAVIGATION_BAR);
+        // context.pushReplacement("/home");
+           context.pushReplacement(AppRoutes.HOME);
         // context.pushReplacement(AppRoutes.LOGIN_SCREEN);
       }
     } else {
-      if (isFirstTime) {
-        if (context.mounted) {
-          context.pushReplacement(AppRoutes.ONBORDING_SCREEN);
-        }
-      } else {
-        if (context.mounted) context.pushReplacement(AppRoutes.LOGIN_SCREEN);
-        // context.pushReplacement(AppRoutes.BOTTOM_NAVIGATION_BAR);
-      }
+          context.pushReplacement(AppRoutes.NEW_ONBORDING_SCREEN);
+
+      // if (isFirstTime) {
+      //   if (context.mounted) {
+      //     context.pushReplacement(AppRoutes.ONBORDING_SCREEN);
+      //   }
+      // } else {
+      //   if (context.mounted) context.pushReplacement(AppRoutes.LOGIN_SCREEN);
+      //   // context.pushReplacement(AppRoutes.BOTTOM_NAVIGATION_BAR);
+      // }
     }
   }
 

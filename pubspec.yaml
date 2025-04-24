@@ -58,7 +58,7 @@ dependencies:
 
   # Chart
   fl_chart: ^0.63.0
-  flutter_ruler_picker: ^1.0.6
+  flutter_ruler_picker: ^1.0.4
 
 #--------------- DEV DEPENDENCIES ------------------#
 dev_dependencies:
@@ -67,6 +67,8 @@ dev_dependencies:
   flutter_lints: ^4.0.0
   flutter_launcher_icons: "^0.14.1"
   flutter_timezone: ^4.1.0
+  scroll_date_picker: ^3.8.0  # Add this line
+
 
 flutter_launcher_icons:
   android: false
@@ -94,7 +96,15 @@ flutter:
     - assets/logo/
     - assets/svgs/
     - assets/signUp_assets/
-
+    - assets/newOnboardingVideo/
+    - assets/signUpAssect/
+    - assets/signUpAssect/Gender Selection/
+    - assets/signUpAssect/DOB/
+    - assets/signUpAssect/targetWeight/
+    - assets/signUpAssect/FemaleGoalSelection/
+    - assets/signUpAssect/Female shapes/
+    - assets/signUpAssect/Male shapes/
+    - assets/signUpAssect/MaleGoalSelection/
   #--------------- LOCAL FONTS ------------------#
 # fonts:
 #   - family: Schyler

@@ -1,0 +1,185 @@
+import 'package:desa/features/authentication/signUp/controller/sign_up_controller.dart';
+import 'package:desa/utils/components/buttons/customeElevatedButton.dart';
+import 'package:desa/utils/components/text/app_text.dart';
+import 'package:desa/utils/constants/app_colors.dart';
+import 'package:desa/utils/routes/app_pages.dart';
+import 'package:desa/widgets/rular_widget/view/rular_widget.dart';
+import 'package:desa/widgets/views/togel_unit_widget.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
+
+class HeightAndWeightScreen extends StatelessWidget {
+  const HeightAndWeightScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final media = MediaQuery.of(context);
+    final width = media.size.width;
+    final height = media.size.height;
+
+    SignUpController controller = Get.put(SignUpController());
+    return Scaffold(
+      backgroundColor: AppColor.cardBackGroundBlueColor,
+      appBar: AppBar(
+        backgroundColor: AppColor.cardBackGroundBlueColor,
+        leading: IconButton(
+          onPressed: () {
+            Navigator.pop(context);
+          },
+          icon: Icon(
+            Icons.arrow_back_ios,
+            color: AppColor.primaryColor1,
+            size: width * 0.05,
+          ),
+        ),
+      ),
+      body: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: width * 0.05),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                MyManropeText(
+                  text: "What’s your height?",
+                  fontSize: width * 0.052,
+                ),
+                MyManropeText(
+                  text: "(This helps us calculate your BMI & personalise your program.)",
+                  fontSize: width * 0.03,
+                  fontWeight: FontWeight.w600,
+                ),
+              ],
+            ),
+          ),
+          SizedBox(height: media.size.height * 0.01),
+          Obx(() {
+            return RulerPickerWidget(
+              label: "Height",
+              currentValue: controller.currentHeight,
+              ranges: controller.heightRanges,
+              onValueChanged: (double newValue) {
+                controller.currentHeight.value =
+                    newValue; // Update the RxDouble value
+                controller.calculatedBmi.value = controller
+                    .calculateBMI(
+                        controller.currentWeight.value,
+                        controller.weightUnit.value,
+                        controller.currentHeight.value,
+                        controller.heightUnit.value)
+                    .toString();
+              },
+              unit: controller.heightUnit.value,
+              minValue: 0.0,
+              maxValue: 300.0,
+            );
+          }),
+          Center(
+            child: ToggleWidget(
+              unit1: 'cm',
+              unit2: 'ft',
+              onChanged: (value) {
+                controller.heightUnit.value = value;
+                controller.calculatedBmi.value = controller
+                    .calculateBMI(
+                        controller.currentWeight.value,
+                        controller.weightUnit.value,
+                        controller.currentHeight.value,
+                        controller.heightUnit.value)
+                    .toString();
+              },
+            ),
+          ),
+          Obx(() {
+            return RulerPickerWidget(
+              label: "Weight",
+              currentValue: controller.currentWeight,
+              ranges: controller.weightRanges,
+              onValueChanged: (double newValue) {
+                controller.currentWeight.value =
+                    newValue; // Update the RxDouble value
+                controller.calculatedBmi.value = controller
+                    .calculateBMI(
+                        controller.currentWeight.value,
+                        controller.weightUnit.value,
+                        controller.currentHeight.value,
+                        controller.heightUnit.value)
+                    .toString();
+              },
+              unit: controller.weightUnit.value,
+              minValue: 0.0,
+              maxValue: 300.0,
+            );
+          }),
+          Center(
+            child: ToggleWidget(
+              unit1: 'kg',
+              unit2: 'lbs',
+              onChanged: (value) {
+                controller.weightUnit.value = value;
+                controller.calculatedBmi.value = controller
+                    .calculateBMI(
+                        controller.currentWeight.value,
+                        controller.weightUnit.value,
+                        controller.currentHeight.value,
+                        controller.heightUnit.value)
+                    .toString();
+              },
+            ),
+          ),
+          Container(
+            margin: EdgeInsets.symmetric(
+                vertical: height * 0.015, horizontal: width * 0.05),
+            padding: EdgeInsets.symmetric(
+                vertical: height * 0.02, horizontal: width * 0.03),
+            height: height * 0.1,
+            width: width,
+            decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(width * 0.025)),
+            child: Column(
+              children: [
+                MyManropeText(
+                  text: "Based on your height and weight, your ",
+                  color: AppColor.greyTextColor,
+                  fontSize: width * 0.04,
+                  fontWeight: FontWeight.w600,
+                ),
+                SizedBox(
+                  height: height * 0.005,
+                ),
+                Obx(() {
+                  return MyManropeText(
+                    text: "BMI : ${  controller.calculatedBmi.value}",
+                    color: AppColor.primaryColor2,
+                    fontSize: width * 0.045,
+                    fontWeight: FontWeight.w800,
+                  );
+                }),
+              ],
+            ),
+          ),
+          Expanded(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.start,
+              children: [
+                Align(
+                  alignment: Alignment.bottomCenter,
+                  child: CustomeButton(
+                    text: "Next",
+                    onPressed: () {
+                      context.push(AppRoutes.TARGETED_WEIGHT_SCREEN);
+                    },
+                    horizontalPadding: width * 0.35,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

@@ -1,4 +1,10 @@
+import 'package:desa/features/authentication/signUp/screen/current_body_shape_screen.dart';
+import 'package:desa/features/authentication/signUp/screen/date_of_berth_screen.dart';
+import 'package:desa/features/authentication/signUp/screen/deisred_body_shape.dart';
 import 'package:desa/features/authentication/signUp/screen/gender_screen.dart';
+import 'package:desa/features/authentication/signUp/screen/height_and_weight_screen.dart';
+import 'package:desa/features/authentication/signUp/screen/meal_goal_section_screen.dart';
+import 'package:desa/features/authentication/signUp/screen/target_weight_screen.dart';
 import 'package:desa/features/home/views/screens/home_discover_view_more.dart';
 import 'package:desa/features/home/views/screens/home_view.dart';
 import 'package:desa/features/home/views/screens/single_blog_by_id_screen.dart';
@@ -24,6 +30,7 @@ import 'package:desa/features/profile/view/privacy_policy_screen.dart';
 import 'package:desa/features/profile/view/terms_and_condation_screen.dart';
 import 'package:desa/features/progress/view/screens/my_nutrition_diary_screen.dart';
 import 'package:desa/features/progress/view/screens/progress_categories_screen.dart';
+import 'package:desa/features/static/newOnbordingScreen/view/new_onboarding_screen.dart';
 import 'package:desa/features/water/view/screens/water_monitor_screen.dart';
 
 import 'package:desa/features/nutrition/view/approve_non_approve_food_Screen.dart';
@@ -112,7 +119,18 @@ class AppGoRouter {
       _createRoute('/', const SplashScreenView()),
       _createRoute(AppRoutes.ONBORDING_SCREEN, OnboardingScreenView()),
       _createRoute(AppRoutes.LOGIN_SCREEN, const LoginScreenView()),
-      _createRoute(AppRoutes.GenderScreen, GenderScreen()), // 👈 NEW ROUTE
+      _createRoute(AppRoutes.GenderScreen, GenderScreen()),
+      // 👈 NEW ROUTE
+      _createRoute(AppRoutes.NEW_ONBORDING_SCREEN, NewOnboardingScreen()),
+      // <-- New Route
+      _createRoute(AppRoutes.DATE_OF_BIRTH_SCREEN, DateOfBirthScreen()),
+      // <-- New Route
+      _createRoute(AppRoutes.HEIGHT_AND_WEIGHT_SCREEN, HeightAndWeightScreen()),
+      _createRoute(AppRoutes.TARGETED_WEIGHT_SCREEN, TargetWeightScreen()),
+      _createRoute(AppRoutes.MEAL_GOAL_SECTION_SCREEN, MealGoalSectionScreen()),
+      _createRoute(AppRoutes.CURRENT_BODY_SHAPE_SCREEN, CurrentBodyShapeScreen()),
+      _createRoute(AppRoutes.DESIRED_BODY_SHAPE_SCREEN, DesiredBodyShapeScreen()),
+
 
       // _createRoute(
       //     AppRoutes.BOTTOM_NAVIGATION_BAR, const BottomNavigationBarView()),
@@ -129,7 +147,7 @@ class AppGoRouter {
               GoRoute(
                 path: '/home',
                 name: AppRoute.home.name,
-                pageBuilder: (context, state) =>  NoTransitionPage(
+                pageBuilder: (context, state) => NoTransitionPage(
                   child: HomeView(),
                 ),
                 routes: [
@@ -188,7 +206,6 @@ class AppGoRouter {
                       child: HomeFitnessSectionMore(),
                     ),
                   ),
-
                 ],
               ),
             ],

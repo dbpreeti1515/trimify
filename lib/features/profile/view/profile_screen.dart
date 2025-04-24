@@ -329,8 +329,7 @@ class ProfileScreen extends StatelessWidget {
                     colour: AppColor.logOutRed,
                     textColour: Colors.white,
                     onPressed: () {
-                      Navigator.of(contextt).pop(); // Close the dialog
-
+                      Navigator.of(context).pop(); // Close the dialog
                       authController.logout(contextt);
                     }),
                 CustomeButton(

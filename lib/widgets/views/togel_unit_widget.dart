@@ -7,16 +7,12 @@ class ToggleWidget extends StatefulWidget {
   final String unit2;
   final Function(String)
       onChanged; // Callback to notify parent about the change
-  final double padding;
-  final double borderRadius;
 
   const ToggleWidget({
     super.key,
     required this.unit1,
     required this.unit2,
     required this.onChanged, // Pass the onChanged callback
-    this.padding = 20.0,
-    this.borderRadius = 8.0,
   });
 
   @override
@@ -39,7 +35,7 @@ class _ToggleWidgetState extends State<ToggleWidget> {
     return ToggleButtons(
       borderColor: AppColor.cardBackGroundBlueColor,
       selectedBorderColor: AppColor.cardBackGroundBlueColor,
-      borderRadius: BorderRadius.circular(widget.borderRadius),
+      borderRadius: BorderRadius.circular(width * 0.03),
       isSelected: [selectedUnit == widget.unit1, selectedUnit == widget.unit2],
       onPressed: (index) {
         setState(() {
@@ -52,7 +48,7 @@ class _ToggleWidgetState extends State<ToggleWidget> {
       children: [
         Container(
           padding: EdgeInsets.symmetric(
-              horizontal: widget.padding, vertical: height * 0.022),
+              horizontal: width * 0.06, vertical: height * 0.02),
           decoration: BoxDecoration(
             color: selectedUnit == widget.unit1
                 ? AppColor.primaryColor2
@@ -66,7 +62,7 @@ class _ToggleWidgetState extends State<ToggleWidget> {
         ),
         Container(
           padding: EdgeInsets.symmetric(
-              horizontal: widget.padding, vertical: height * 0.022),
+              horizontal: width * 0.06, vertical: height * 0.02),
           decoration: BoxDecoration(
             color: selectedUnit == widget.unit2
                 ? AppColor.primaryColor2

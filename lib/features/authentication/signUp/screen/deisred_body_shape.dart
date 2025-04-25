@@ -2,8 +2,10 @@ import 'package:desa/features/authentication/signUp/controller/sign_up_controlle
 import 'package:desa/utils/components/buttons/customeElevatedButton.dart';
 import 'package:desa/utils/components/text/app_text.dart';
 import 'package:desa/utils/constants/app_colors.dart';
+import 'package:desa/utils/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 
 class DesiredBodyShapeScreen extends StatelessWidget {
   DesiredBodyShapeScreen({super.key});
@@ -26,16 +28,19 @@ class DesiredBodyShapeScreen extends StatelessWidget {
     final width = media.size.width;
     final height = media.size.height;
 
-
+    String currentGender= controller.selectedGender.value;
+    if(currentGender == 'Other'){
+      currentGender = 'Female';
+    }
     final List<String> images = [
-      'assets/signUpAssect/${controller.selectedGender.value} shapes/Property 1=Hourglass.png',
-      'assets/signUpAssect/${controller.selectedGender.value} shapes/Property 1=Pear.png',
-      'assets/signUpAssect/${controller.selectedGender.value} shapes/Property 1=Round.png',
-      'assets/signUpAssect/${controller.selectedGender.value} shapes/Property 1=Skinny.png',
-      'assets/signUpAssect/${controller.selectedGender.value} shapes/Property 1=Toned.png',
+      'assets/signUpAssect/${currentGender} shapes/Property 1=Hourglass.png',
+      'assets/signUpAssect/${currentGender} shapes/Property 1=Pear.png',
+      'assets/signUpAssect/${currentGender} shapes/Property 1=Round.png',
+      'assets/signUpAssect/${currentGender} shapes/Property 1=Skinny.png',
+      'assets/signUpAssect/${currentGender} shapes/Property 1=Toned.png',
     ];
 
-    controller.selectedBodyShape = bodyShapes[0].obs;
+    controller.selectedDesiredBodyShape = bodyShapes[0].obs;
 
 
     RxString selectedImage = images[0].obs;
@@ -110,7 +115,8 @@ class DesiredBodyShapeScreen extends StatelessWidget {
                         itemBuilder: (context, index) {
                           return GestureDetector(
                             onTap: () {
-                              controller.selectBodyShape(bodyShapes[index]);
+                              controller.selectedDesiredBodyShape.value = bodyShapes[index];
+                              // controller.selectBodyShape(bodyShapes[index]);
                               selectedImage.value =
                               images[index]; // Update selected image
 
@@ -137,12 +143,12 @@ class DesiredBodyShapeScreen extends StatelessWidget {
                                       fontWeight: FontWeight.w700,
                                     ),
                                     Icon(
-                                      controller.selectedBodyShape.value ==
+                                      controller.selectedDesiredBodyShape.value ==
                                           bodyShapes[index]
                                           ? Icons.check_circle
                                           : Icons.circle_outlined,
                                       color:
-                                      controller.selectedBodyShape.value ==
+                                      controller.selectedDesiredBodyShape.value ==
                                           bodyShapes[index]
                                           ? AppColor.primaryColor2
                                           : AppColor.primaryColor1,
@@ -170,7 +176,7 @@ class DesiredBodyShapeScreen extends StatelessWidget {
               child: CustomeButton(
                 text: "Next",
                 onPressed: () {
-                  // context.push(AppRoutes.MEAL_GOAL_SECTION_SCREEN);
+                  context.push(AppRoutes.IDEAL_WEIGHT_QUESTION_SCREEN);
                 },
                 horizontalPadding: width * 0.35,
               ),

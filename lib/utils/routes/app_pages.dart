@@ -1,9 +1,16 @@
+import 'package:desa/features/authentication/signUp/screen/are_you_vegetarian_screen.dart';
 import 'package:desa/features/authentication/signUp/screen/current_body_shape_screen.dart';
+import 'package:desa/features/authentication/signUp/screen/daily_activety_level_screen.dart';
 import 'package:desa/features/authentication/signUp/screen/date_of_berth_screen.dart';
 import 'package:desa/features/authentication/signUp/screen/deisred_body_shape.dart';
+import 'package:desa/features/authentication/signUp/screen/fitness_level_screen.dart';
+import 'package:desa/features/authentication/signUp/screen/fluid_restrictions_screen.dart';
 import 'package:desa/features/authentication/signUp/screen/gender_screen.dart';
 import 'package:desa/features/authentication/signUp/screen/height_and_weight_screen.dart';
+import 'package:desa/features/authentication/signUp/screen/ideal_weight_question_screen.dart';
 import 'package:desa/features/authentication/signUp/screen/meal_goal_section_screen.dart';
+import 'package:desa/features/authentication/signUp/screen/personal_details_screen.dart';
+import 'package:desa/features/authentication/signUp/screen/subscription_screen.dart';
 import 'package:desa/features/authentication/signUp/screen/target_weight_screen.dart';
 import 'package:desa/features/home/views/screens/home_discover_view_more.dart';
 import 'package:desa/features/home/views/screens/home_view.dart';
@@ -130,6 +137,14 @@ class AppGoRouter {
       _createRoute(AppRoutes.MEAL_GOAL_SECTION_SCREEN, MealGoalSectionScreen()),
       _createRoute(AppRoutes.CURRENT_BODY_SHAPE_SCREEN, CurrentBodyShapeScreen()),
       _createRoute(AppRoutes.DESIRED_BODY_SHAPE_SCREEN, DesiredBodyShapeScreen()),
+      _createRoute(AppRoutes.IDEAL_WEIGHT_QUESTION_SCREEN, IdealWeightQuestionScreen()),
+      _createRoute(AppRoutes.FLUID_RESTRICTIONS_SCREEN, FluidRestrictionsScreen()),
+      _createRoute(AppRoutes.ARE_YOU_VEGETARIAN_SCREEN, AreYouVegetarianScreen()),
+      _createRoute(AppRoutes.FITNESS_LEVEL_SCREEN, FitnessLevelScreen()),
+      _createRoute(AppRoutes.DAILY_ACTIVITY_LEVEL_SCREEN, DailyActivityLevelScreen()),
+      _createRoute(AppRoutes.PERSONAL_DETAILS_SCREEN, PersonalDetailsScreen()),
+      _createRoute(AppRoutes.SUBASCRIPTION_SCREEN, SubscriptionScreen()),
+
 
 
       // _createRoute(

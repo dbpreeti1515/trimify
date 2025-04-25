@@ -25,18 +25,17 @@ class CurrentBodyShapeScreen extends StatelessWidget {
     final media = MediaQuery.of(context);
     final width = media.size.width;
     final height = media.size.height;
+    String currentGender= controller.selectedGender.value;
+    if(currentGender == 'Other'){
+      currentGender = 'Female';
+    }
 
     final List<String> images = [
-      'assets/signUpAssect/${controller.selectedGender
-          .value} shapes/Property 1=Hourglass.png',
-      'assets/signUpAssect/${controller.selectedGender
-          .value} shapes/Property 1=Pear.png',
-      'assets/signUpAssect/${controller.selectedGender
-          .value} shapes/Property 1=Round.png',
-      'assets/signUpAssect/${controller.selectedGender
-          .value} shapes/Property 1=Skinny.png',
-      'assets/signUpAssect/${controller.selectedGender
-          .value} shapes/Property 1=Toned.png',
+      'assets/signUpAssect/${currentGender} shapes/Property 1=Hourglass.png',
+      'assets/signUpAssect/${currentGender} shapes/Property 1=Pear.png',
+      'assets/signUpAssect/${currentGender} shapes/Property 1=Round.png',
+      'assets/signUpAssect/${currentGender} shapes/Property 1=Skinny.png',
+      'assets/signUpAssect/${currentGender} shapes/Property 1=Toned.png',
     ];
 
     RxString selectedImage = images[0].obs;
@@ -146,6 +145,7 @@ class CurrentBodyShapeScreen extends StatelessWidget {
                                   ),
 
                                   Obx(() {
+                                    print("!!!!!!!!!!!!!!!!!");
                                     return Icon(
                                       controller.selectedBodyShape.value ==
                                           bodyShapes[index]

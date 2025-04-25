@@ -17,6 +17,14 @@ abstract class AppRoutes {
   static const MEAL_GOAL_SECTION_SCREEN = '/meal-goal-section-screen';
   static const CURRENT_BODY_SHAPE_SCREEN = '/current-body-shape-screen';
   static const DESIRED_BODY_SHAPE_SCREEN = '/desired-body-shape-screen';
+  static const IDEAL_WEIGHT_QUESTION_SCREEN = '/ideal-weight-question-screen';
+  static const FLUID_RESTRICTIONS_SCREEN = '/fluid-restrictions-screen';
+  static const ARE_YOU_VEGETARIAN_SCREEN = '/are-you-vegetarian-screen';
+  static const FITNESS_LEVEL_SCREEN = '/fitness-level-screen';
+  static const DAILY_ACTIVITY_LEVEL_SCREEN = '/daily-activity-level-screen';
+  static const PERSONAL_DETAILS_SCREEN = '/personal-details-screen';
+  static const SUBASCRIPTION_SCREEN = '/subscription-screen';
+
 
   static const NUTRITION_PROGRAM_SCREEN = '/nutrition-program-screen';
   static const approveNonApproveFood = '/approve-non-approve-food-screen';

@@ -131,10 +131,10 @@ class HeightAndWeightScreen extends StatelessWidget {
           ),
           Container(
             margin: EdgeInsets.symmetric(
-                vertical: height * 0.015, horizontal: width * 0.05),
+                vertical: height * 0.018, horizontal: width * 0.061),
             padding: EdgeInsets.symmetric(
-                vertical: height * 0.02, horizontal: width * 0.03),
-            height: height * 0.1,
+                vertical: height * 0.015, horizontal: width * 0.03),
+            height: height * 0.08,
             width: width,
             decoration: BoxDecoration(
                 color: Colors.white,
@@ -144,7 +144,7 @@ class HeightAndWeightScreen extends StatelessWidget {
                 MyManropeText(
                   text: "Based on your height and weight, your ",
                   color: AppColor.greyTextColor,
-                  fontSize: width * 0.04,
+                  fontSize: width * 0.038,
                   fontWeight: FontWeight.w600,
                 ),
                 SizedBox(
@@ -154,7 +154,7 @@ class HeightAndWeightScreen extends StatelessWidget {
                   return MyManropeText(
                     text: "BMI : ${  controller.calculatedBmi.value}",
                     color: AppColor.primaryColor2,
-                    fontSize: width * 0.045,
+                    fontSize: width * 0.038,
                     fontWeight: FontWeight.w800,
                   );
                 }),
@@ -172,7 +172,7 @@ class HeightAndWeightScreen extends StatelessWidget {
                     onPressed: () {
                       context.push(AppRoutes.TARGETED_WEIGHT_SCREEN);
                     },
-                    horizontalPadding: width * 0.35,
+                    horizontalPadding: width * 0.4,
                   ),
                 ),
               ],

@@ -1,0 +1,283 @@
+import 'package:desa/utils/components/text/app_text.dart';
+import 'package:desa/utils/constants/app_colors.dart';
+import 'package:flutter/material.dart';
+
+class SubscriptionScreen extends StatelessWidget {
+  const SubscriptionScreen({super.key});
+  @override
+  Widget build(BuildContext context) {
+    double width = MediaQuery.of(context).size.width;
+    double height = MediaQuery.of(context).size.height;
+    return Scaffold(
+      backgroundColor: AppColor.cardBackGroundBlueColor,
+      appBar: AppBar(
+        backgroundColor: AppColor.cardBackGroundBlueColor,
+        leading: IconButton(
+          onPressed: () {
+            Navigator.pop(context);
+          },
+          icon: Icon(
+            Icons.arrow_back_ios,
+            color: AppColor.primaryColor1,
+            size: width * 0.05,
+          ),
+        ),
+      ),
+      body: SingleChildScrollView(
+        child: Padding(
+          padding: EdgeInsets.symmetric(horizontal: width * 0.05),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SizedBox(height: height * 0.02),
+              const Center(child: MyManropeText(text: 'Subscription')),
+              SizedBox(height: height * 0.01),
+              MyManropeText(
+                text:
+                    'Explore our subscription plans and unlock exclusive features designed to help you make meaningful connections.',
+                color: Colors.black,
+                fontSize: width * 0.038,
+              ),
+              SizedBox(height: height * 0.03),
+              SubscriptionPlanCard(
+                title: 'Ultimate Yearly Wellness Plan',
+                price: '\$120',
+                // bgImage: 'assets/svg/images/Basic.png',
+                features: const [
+                  'Personalise Workout Plans',
+                  'Daily Workout Videos',
+                  'AI-Powered Progress Tracking',
+                  'Step Counter & Activity Tracking',
+                  'Weekly Challenges & Leaderboards',
+                ],
+                planType: SubscriptionPlan.Basic,
+                isFree: true,
+                gradient: const [
+                  AppColor.primaryColor1,
+                  AppColor.primaryColor1,
+                ],
+              ),
+              SubscriptionPlanCard(
+                title: '3-Month Jumpstart Plan',
+                price: '\$28',
+                // bgImage: 'assets/svg/images/Startard.png',
+                features: const [
+                  'Personalized Workout Plans',
+                  'Unlimited messaging',
+                  'AI-Powered Progress Tracking',
+                  'Step Counter & Activity Tracking',
+                  'Weekly Challenges & Leaderboards',
+                ],
+                planType: SubscriptionPlan.Gold,
+                onTap: () {
+                  // controller.updateUserSubscription(
+                  //     plan: SubscriptionPlan.Gold);
+                },
+                gradient: const [
+                  Colors.white,
+                  Colors.white,
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class SubscriptionPlanCard extends StatelessWidget {
+  final String title;
+  final String price;
+  final List<String> features;
+  final bool isFree;
+  List<Color> gradient;
+  final void Function()? onTap;
+  SubscriptionPlan planType;
+
+  SubscriptionPlanCard({
+    required this.title,
+    required this.price,
+    required this.features,
+    required this.gradient,
+    required this.planType,
+    this.onTap,
+    this.isFree = false,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    double width = MediaQuery.of(context).size.width;
+    double height = MediaQuery.of(context).size.height;
+
+    // Determine whether the user can buy the plan based on their current subscription
+    bool canBuyPlan = true;
+    // Use Obx to observe the user's subscription plan reactively
+    return Padding(
+      padding: EdgeInsets.symmetric(vertical: width * 0.01),
+      child: Card(
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(width * 0.03),
+        ),
+        elevation: 5,
+        child: Container(
+          decoration: BoxDecoration(
+            boxShadow: [
+              BoxShadow(
+                blurRadius: 10,
+                spreadRadius: 2,
+                color: Colors.grey.shade400,
+                offset: const Offset(5, 4),
+              ),
+            ],
+            borderRadius: BorderRadius.circular(width * 0.035),
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: gradient,
+            ),
+          ),
+          child: Padding(
+            padding: EdgeInsets.only(
+                left: width * 0.04, right: width * 0.04, top: height * 0.02),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    MyManropeText(
+                      text: price,
+                      color: isFree ? Colors.white : Colors.black,
+                      fontSize: width * 0.08,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ],
+                ),
+                SizedBox(height: height * 0.015),
+                MyManropeText(
+                  text: title,
+                  color: isFree ? Colors.white : Colors.black,
+                  fontSize: width * 0.04,
+                  fontWeight: FontWeight.w600,
+                ),
+                if (true) ...[
+                  const SizedBox(height: 10),
+                  Container(
+                    padding: EdgeInsets.symmetric(
+                        vertical: height * 0.018, horizontal: width * 0.03),
+                    decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(width * 0.035),
+                        border: Border.all(color: AppColor.primaryColor1)),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const MyManropeText(
+                          text: 'Plan Features',
+                          color: Colors.black,
+                          fontWeight: FontWeight.w700,
+                        ),
+                        SizedBox(height: height * 0.018),
+                        Column(
+                          children: features.map((feature) {
+                            return Row(
+                              children: [
+                                Container(
+                                  padding: EdgeInsets.symmetric(
+                                    vertical: height * 0.012,
+                                    horizontal: width * 0.015,
+                                  ),
+                                  decoration: const BoxDecoration(
+                                    color: AppColor.cardBackGroundBlueColor,
+                                    shape: BoxShape.circle,
+                                  ),
+                                  child: Icon(
+                                    Icons.check,
+                                    color: AppColor.primaryColor1,
+                                    size: width * 0.035,
+                                  ),
+                                ),
+                                SizedBox(width: width * 0.05),
+                                Expanded(
+                                  child: MyManropeText(
+                                    text: feature,
+                                    color: Colors.black,
+                                    textAlign: TextAlign.start,
+                                    fontSize: width * 0.03,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                              ],
+                            );
+                          }).toList(),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Center(
+                    child: Container(
+                      margin: EdgeInsets.symmetric(vertical: height * 0.025),
+                      decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(width * 0.035),
+                          border: Border.all(color: AppColor.primaryColor1)),
+                      child: InkWell(
+                        onTap: canBuyPlan ? onTap : null,
+                        // Condition to allow onTap
+                        child: Center(
+                          child: Padding(
+                            padding:
+                                EdgeInsets.symmetric(vertical: height * 0.016),
+                            child: MyManropeText(
+                              text: "Buy Now",
+                              color: AppColor.primaryColor1,
+                              fontSize: width * 0.04,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+enum SubscriptionPlan {
+  Basic,
+  Gold,
+  Platinum,
+}
+
+extension SubscriptionPlanExtension on SubscriptionPlan {
+  String get name {
+    switch (this) {
+      case SubscriptionPlan.Basic:
+        return "Basic";
+      case SubscriptionPlan.Gold:
+        return "Gold";
+      case SubscriptionPlan.Platinum:
+        return "Platinum";
+    }
+  }
+
+  static SubscriptionPlan fromString(String plan) {
+    switch (plan) {
+      case "Basic":
+        return SubscriptionPlan.Basic;
+      case "Gold":
+        return SubscriptionPlan.Gold;
+      case "Platinum":
+        return SubscriptionPlan.Platinum;
+      default:
+        return SubscriptionPlan.Basic; // Default to Basic
+    }
+  }
+}

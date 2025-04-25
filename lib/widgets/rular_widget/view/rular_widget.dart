@@ -126,7 +126,7 @@ class RulerPickerWidget extends StatelessWidget {
             SizedBox(height: height * 0.03),
             MyManropeText(
               text: "${currentValue.value.toStringAsFixed(1)} $unit",
-              fontSize: width * 0.065,
+              fontSize: width * 0.06,
               color: AppColor.primaryColor2,
             ),
             Stack(
@@ -166,13 +166,13 @@ class RulerPickerWidget extends StatelessWidget {
                           value.toString())); // Ensure it's a double
                     },
                     rulerMarginTop: height * 0.029,
-                    height: height * 0.13,
+                    height: height * 0.125,
                     width: MediaQuery.of(context).size.width,
 
                     rulerScaleTextStyle: GoogleFonts.montserrat(
                       color: Colors.grey,
                       fontWeight: FontWeight.w700,
-                      fontSize: width * 0.035,
+                      fontSize: width * 0.03,
                     ),
                   ),
                 ),

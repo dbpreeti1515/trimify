@@ -25,11 +25,16 @@ class MealGoalSectionScreen extends StatelessWidget {
       'Manage Diabetes',
       'Prevent Chronic Disease'
     ];
+ String currentGender= controller.selectedGender.value;
+ if(currentGender == 'Other'){
+   currentGender = 'Female';
+ }
+
 
     final List<String> images = [
-      'assets/signUpAssect/${controller.selectedGender.value}GoalSelection/Mask group.png',
-      'assets/signUpAssect/${controller.selectedGender.value}GoalSelection/Miantain Weight.png',
-      'assets/signUpAssect/${controller.selectedGender.value}GoalSelection/Miantain Weight-1.png',
+      'assets/signUpAssect/${currentGender}GoalSelection/Mask group.png',
+      'assets/signUpAssect/${currentGender}GoalSelection/Miantain Weight.png',
+      'assets/signUpAssect/${currentGender}GoalSelection/Miantain Weight-1.png',
       'assets/signUpAssect/FemaleGoalSelection/Miantain Weight-2.png',
       'assets/signUpAssect/FemaleGoalSelection/Miantain Weight-3.png',
       'assets/signUpAssect/FemaleGoalSelection/Miantain Weight-4.png',

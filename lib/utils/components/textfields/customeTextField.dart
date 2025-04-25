@@ -140,6 +140,11 @@ class _MyTextFeildState extends State<MyTextFeild> {
                   return 'Password must be at least 6 characters long';
                 }
                 return null;
+              } else if (widget.validator == "ConfirmPassword") {
+                // Confirm password validation in the same structure as password
+                if (value == null || value.isEmpty) {
+                  return 'Please confirm your password';
+                }
               } else if (widget.validator == "Height") {
                 print('Height validation');
                 print(widget.controller?.text);

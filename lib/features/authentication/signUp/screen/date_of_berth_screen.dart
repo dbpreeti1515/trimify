@@ -48,7 +48,7 @@ class _DateOfBirthScreenState extends State<DateOfBirthScreen> {
           ),
           SizedBox(height: media.size.height * 0.06),
           SizedBox(
-            height: media.size.height * 0.4,
+            height: media.size.height * 0.3,
             child: ScrollDatePicker(
               selectedDate: _selectedDate,
               locale: Locale('en'),
@@ -72,7 +72,7 @@ class _DateOfBirthScreenState extends State<DateOfBirthScreen> {
           ),
           Expanded(
             child: Column(
-              mainAxisAlignment: MainAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.end,
               children: [
                 SizedBox(height: media.size.height * 0.1),
                 Align(
@@ -94,7 +94,9 @@ class _DateOfBirthScreenState extends State<DateOfBirthScreen> {
                     horizontalPadding: width * 0.425,
                   ),
                 ),
-              ],
+                SizedBox(
+                  height: height * 0.025,
+                )                ],
             ),
           ),
         ],

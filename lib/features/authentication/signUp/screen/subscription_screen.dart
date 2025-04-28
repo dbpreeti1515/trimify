@@ -1,6 +1,8 @@
 import 'package:desa/utils/components/text/app_text.dart';
 import 'package:desa/utils/constants/app_colors.dart';
+import 'package:desa/utils/routes/app_pages.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 class SubscriptionScreen extends StatelessWidget {
   const SubscriptionScreen({super.key});
@@ -33,6 +35,7 @@ class SubscriptionScreen extends StatelessWidget {
               SizedBox(height: height * 0.02),
               Center(
                   child: MySofiaSansText(
+
                 text: 'Package Details',
                 fontSize: width * 0.09,
                 fontWeight: FontWeight.w500,
@@ -57,6 +60,10 @@ class SubscriptionScreen extends StatelessWidget {
                   'Step Counter & Activity Tracking',
                   'Weekly Challenges & Leaderboards',
                 ],
+                onTap: (){
+                  context.push(AppRoutes.LOGIN_SCREEN);
+
+                },
                 planType: SubscriptionPlan.Basic,
                 isFree: true,
                 gradient: const [
@@ -79,6 +86,8 @@ class SubscriptionScreen extends StatelessWidget {
                 ],
                 planType: SubscriptionPlan.Gold,
                 onTap: () {
+                  context.push(AppRoutes.LOGIN_SCREEN);
+
                   // controller.updateUserSubscription(
                   //     plan: SubscriptionPlan.Gold);
                 },

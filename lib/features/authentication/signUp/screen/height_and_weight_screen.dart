@@ -11,6 +11,7 @@ import 'package:go_router/go_router.dart';
 
 class HeightAndWeightScreen extends StatelessWidget {
   const HeightAndWeightScreen({super.key});
+
   @override
   Widget build(BuildContext context) {
     final media = MediaQuery.of(context);
@@ -128,42 +129,42 @@ class HeightAndWeightScreen extends StatelessWidget {
               },
             ),
           ),
-          Container(
-            margin: EdgeInsets.symmetric(
-                vertical: height * 0.03, horizontal: width * 0.0425),
-            height: height * 0.08,
-            width: width,
-            decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(width * 0.025)),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                MyManropeText(
-                  text: "Based on your height and weight, your ",
-                  color: AppColor.greyTextColor,
-                  fontSize: width * 0.035,
-                  fontWeight: FontWeight.w600,
-                ),
-                SizedBox(
-                  height: height * 0.005,
-                ),
-                Obx(() {
-                  return MyManropeText(
-                    text: "BMI : ${controller.calculatedBmi.value}",
-                    color: AppColor.primaryColor2,
-                    fontSize: width * 0.036,
-                    fontWeight: FontWeight.w800,
-                  );
-                }),
-              ],
-            ),
-          ),
           Expanded(
             child: Column(
-              mainAxisAlignment: MainAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.end,
               children: [
+                Container(
+                  margin: EdgeInsets.symmetric(
+                      vertical: height * 0.025, horizontal: width * 0.04),
+                  height: height * 0.08,
+                  width: width,
+                  decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(width * 0.025)),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      MyManropeText(
+                        text: "Based on your height and weight, your ",
+                        color: AppColor.greyTextColor,
+                        fontSize: width * 0.035,
+                        fontWeight: FontWeight.w600,
+                      ),
+                      SizedBox(
+                        height: height * 0.005,
+                      ),
+                      Obx(() {
+                        return MyManropeText(
+                          text: "BMI : ${controller.calculatedBmi.value}",
+                          color: AppColor.primaryColor2,
+                          fontSize: width * 0.036,
+                          fontWeight: FontWeight.w800,
+                        );
+                      }),
+                    ],
+                  ),
+                ),
                 Align(
                   alignment: Alignment.bottomCenter,
                   child: CustomeButton(
@@ -174,6 +175,9 @@ class HeightAndWeightScreen extends StatelessWidget {
                     horizontalPadding: width * 0.425,
                   ),
                 ),
+                SizedBox(
+                  height: height * 0.025,
+                )
               ],
             ),
           ),

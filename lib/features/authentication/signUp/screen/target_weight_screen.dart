@@ -73,7 +73,6 @@ class TargetWeightScreen extends StatelessWidget {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
-                SizedBox(height: media.size.height * 0.1),
                 Align(
                   alignment: Alignment.bottomRight,
                   child: Image.asset(

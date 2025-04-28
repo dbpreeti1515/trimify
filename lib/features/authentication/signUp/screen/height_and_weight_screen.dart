@@ -134,8 +134,6 @@ class HeightAndWeightScreen extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
                 Container(
-                  margin: EdgeInsets.symmetric(
-                      vertical: height * 0.025, horizontal: width * 0.04),
                   height: height * 0.08,
                   width: width,
                   decoration: BoxDecoration(
@@ -165,6 +163,7 @@ class HeightAndWeightScreen extends StatelessWidget {
                     ],
                   ),
                 ),
+                SizedBox(height: height*0.02,),
                 Align(
                   alignment: Alignment.bottomCenter,
                   child: CustomeButton(

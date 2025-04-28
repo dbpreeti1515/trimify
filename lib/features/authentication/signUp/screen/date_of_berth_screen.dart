@@ -3,9 +3,7 @@ import 'package:desa/utils/components/text/app_text.dart';
 import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/utils/routes/app_pages.dart';
 import 'package:flutter/material.dart';
-
 import 'package:go_router/go_router.dart';
-
 import 'package:scroll_date_picker/scroll_date_picker.dart';
 
 
@@ -50,7 +48,7 @@ class _DateOfBirthScreenState extends State<DateOfBirthScreen> {
           ),
           SizedBox(height: media.size.height * 0.06),
           SizedBox(
-            height: 250,
+            height: media.size.height * 0.4,
             child: ScrollDatePicker(
               selectedDate: _selectedDate,
               locale: Locale('en'),
@@ -93,7 +91,7 @@ class _DateOfBirthScreenState extends State<DateOfBirthScreen> {
                     onPressed: () {
                       context.push(AppRoutes.HEIGHT_AND_WEIGHT_SCREEN);
                     },
-                    horizontalPadding: width * 0.35,
+                    horizontalPadding: width * 0.425,
                   ),
                 ),
               ],

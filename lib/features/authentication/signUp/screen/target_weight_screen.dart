@@ -68,32 +68,32 @@ class TargetWeightScreen extends StatelessWidget {
               },
             ),
           ),
-          SizedBox(height: media.size.height * 0.06),
+          // SizedBox(height: media.size.height * 0.085),
           Expanded(
             child: Column(
-              mainAxisAlignment: MainAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.end,
               children: [
                 SizedBox(height: media.size.height * 0.1),
                 Align(
                   alignment: Alignment.bottomRight,
                   child: Image.asset(
                     "assets/signUpAssect/targetWeight/weightScale.png",
-                    width: width * 0.65,
-                    height: height * 0.27,
+                    width: width * 0.7,
                   ),
                 ),
-                SizedBox(height: media.size.height * 0.02),
                 Align(
                   alignment: Alignment.bottomCenter,
                   child: CustomeButton(
                     text: "Next",
                     onPressed: () {
-
                       context.push(AppRoutes.MEAL_GOAL_SECTION_SCREEN);
                     },
-                    horizontalPadding: width * 0.35,
+                    horizontalPadding: width * 0.425,
                   ),
                 ),
+                SizedBox(
+                  height: height * 0.025,
+                )
               ],
             ),
           ),

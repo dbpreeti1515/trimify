@@ -178,7 +178,7 @@ class DesiredBodyShapeScreen extends StatelessWidget {
                 onPressed: () {
                   context.push(AppRoutes.IDEAL_WEIGHT_QUESTION_SCREEN);
                 },
-                horizontalPadding: width * 0.35,
+                horizontalPadding: width * 0.425,
               ),
             ),
             SizedBox(

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 class SubscriptionScreen extends StatelessWidget {
   const SubscriptionScreen({super.key});
+
   @override
   Widget build(BuildContext context) {
     double width = MediaQuery.of(context).size.width;
@@ -27,20 +28,26 @@ class SubscriptionScreen extends StatelessWidget {
         child: Padding(
           padding: EdgeInsets.symmetric(horizontal: width * 0.05),
           child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               SizedBox(height: height * 0.02),
-              const Center(child: MyManropeText(text: 'Subscription')),
-              SizedBox(height: height * 0.01),
+              Center(
+                  child: MySofiaSansText(
+                text: 'Package Details',
+                fontSize: width * 0.09,
+                fontWeight: FontWeight.w500,
+              )),
               MyManropeText(
-                text:
-                    'Explore our subscription plans and unlock exclusive features designed to help you make meaningful connections.',
+                text: 'Choose the Best Plan That Fits Your Needs',
                 color: Colors.black,
-                fontSize: width * 0.038,
+                fontSize: width * 0.03,
+                fontWeight: FontWeight.w400,
               ),
               SizedBox(height: height * 0.03),
               SubscriptionPlanCard(
                 title: 'Ultimate Yearly Wellness Plan',
+                subTitleTitle: 'For Complete transformation.',
+                timePeriod: " year",
                 price: '\$120',
                 // bgImage: 'assets/svg/images/Basic.png',
                 features: const [
@@ -59,6 +66,8 @@ class SubscriptionScreen extends StatelessWidget {
               ),
               SubscriptionPlanCard(
                 title: '3-Month Jumpstart Plan',
+                subTitleTitle: 'For Complete transformation.',
+                timePeriod: " for 3 months",
                 price: '\$28',
                 // bgImage: 'assets/svg/images/Startard.png',
                 features: const [
@@ -88,9 +97,12 @@ class SubscriptionScreen extends StatelessWidget {
 
 class SubscriptionPlanCard extends StatelessWidget {
   final String title;
+  final String subTitleTitle;
+  final String timePeriod;
   final String price;
   final List<String> features;
   final bool isFree;
+
   List<Color> gradient;
   final void Function()? onTap;
   SubscriptionPlan planType;
@@ -101,6 +113,8 @@ class SubscriptionPlanCard extends StatelessWidget {
     required this.features,
     required this.gradient,
     required this.planType,
+    required this.timePeriod,
+    required this.subTitleTitle,
     this.onTap,
     this.isFree = false,
   });
@@ -143,16 +157,26 @@ class SubscriptionPlanCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    MyManropeText(
-                      text: price,
-                      color: isFree ? Colors.white : Colors.black,
-                      fontSize: width * 0.08,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ],
+                SizedBox(
+                  height: height * 0.045,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      MyManropeText(
+                        text: price,
+                        color: isFree ? Colors.white : Colors.black,
+                        fontSize: width * 0.08,
+                        fontWeight: FontWeight.w700,
+                      ),
+                      MyManropeText(
+                        text: " / $timePeriod",
+                        color: isFree ? Colors.white : Colors.black,
+                        fontSize: width * 0.03,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ],
+                  ),
                 ),
                 SizedBox(height: height * 0.015),
                 MyManropeText(
@@ -160,6 +184,12 @@ class SubscriptionPlanCard extends StatelessWidget {
                   color: isFree ? Colors.white : Colors.black,
                   fontSize: width * 0.04,
                   fontWeight: FontWeight.w600,
+                ),
+                MyManropeText(
+                  text: subTitleTitle,
+                  color: isFree ? Colors.white : Colors.black,
+                  fontSize: width * 0.03,
+                  fontWeight: FontWeight.w500,
                 ),
                 if (true) ...[
                   const SizedBox(height: 10),

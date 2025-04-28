@@ -183,7 +183,7 @@ class CurrentBodyShapeScreen extends StatelessWidget {
                 onPressed: () {
                   context.push(AppRoutes.DESIRED_BODY_SHAPE_SCREEN);
                 },
-                horizontalPadding: width * 0.35,
+                horizontalPadding: width * 0.425,
               ),
             ),
             SizedBox(

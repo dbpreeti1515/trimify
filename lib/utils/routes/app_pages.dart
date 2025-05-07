@@ -145,6 +145,8 @@ class AppGoRouter {
       _createRoute(AppRoutes.PERSONAL_DETAILS_SCREEN, PersonalDetailsScreen()),
       _createRoute(AppRoutes.SUBASCRIPTION_SCREEN, SubscriptionScreen()),
       _createRoute(AppRoutes.FORGOT_PASSWORD_SCREEN, ForgotPasswordScreenView()),
+      _createRoute(AppRoutes.TERMS_AND_CONDITION_SCREEN, TermsAndConditionScreen()),
+      _createRoute(AppRoutes.PRIVACY_POLICY_SCREEN, PrivacyPolicyScreen()),
 
 
 

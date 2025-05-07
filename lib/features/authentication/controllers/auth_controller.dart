@@ -104,6 +104,7 @@ class AuthController extends GetxController {
           context.pushReplacement(AppRoutes.ONBORDING_SCREEN);
         }
       } else {
+
         if (context.mounted) context.pushReplacement(AppRoutes.LOGIN_SCREEN);
         // context.pushReplacement(AppRoutes.BOTTOM_NAVIGATION_BAR);
       }

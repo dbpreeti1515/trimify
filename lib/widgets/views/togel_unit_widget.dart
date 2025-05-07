@@ -45,6 +45,7 @@ class _ToggleWidgetState extends State<ToggleWidget> {
         // Notify parent widget about the selected unit change
         widget.onChanged(selectedUnit);
       },
+
       children: [
         Container(
           padding: EdgeInsets.symmetric(

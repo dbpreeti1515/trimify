@@ -1,5 +1,6 @@
 import 'package:desa/features/authentication/signUp/controller/sign_up_controller.dart';
 import 'package:desa/utils/components/buttons/customeElevatedButton.dart';
+import 'package:desa/utils/components/snackbar/app_snackbar.dart';
 import 'package:desa/utils/components/text/app_text.dart';
 import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/utils/routes/app_pages.dart';
@@ -35,6 +36,7 @@ class HeightAndWeightScreen extends StatelessWidget {
       ),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Padding(
             padding: EdgeInsets.symmetric(horizontal: width * 0.05),
@@ -43,7 +45,7 @@ class HeightAndWeightScreen extends StatelessWidget {
               children: [
                 MyManropeText(
                   text: "What’s your height?",
-                  fontSize: width * 0.052,
+                  fontSize: width * 0.05,
                 ),
                 MyManropeText(
                   text:
@@ -54,7 +56,9 @@ class HeightAndWeightScreen extends StatelessWidget {
               ],
             ),
           ),
-          SizedBox(height: media.size.height * 0.01),
+          SizedBox(
+            height: height * 0.02,
+          ),
           Obx(() {
             return RulerPickerWidget(
               label: "Height",
@@ -91,6 +95,19 @@ class HeightAndWeightScreen extends StatelessWidget {
                     .toString();
               },
             ),
+          ),
+          SizedBox(
+            height: height * 0.025,
+          ),
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: width * 0.05),
+            child: MyManropeText(
+              text: "What’s your current weight?",
+              fontSize: width * 0.05,
+            ),
+          ),
+          SizedBox(
+            height: height * 0.01,
           ),
           Obx(() {
             return RulerPickerWidget(
@@ -129,13 +146,16 @@ class HeightAndWeightScreen extends StatelessWidget {
               },
             ),
           ),
+          SizedBox(
+            height: height * 0.01,
+          ),
           Expanded(
             child: Column(
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
                 Container(
                   height: height * 0.08,
-                  width: width,
+                  width: width * 0.915,
                   decoration: BoxDecoration(
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(width * 0.025)),
@@ -163,13 +183,22 @@ class HeightAndWeightScreen extends StatelessWidget {
                     ],
                   ),
                 ),
-                SizedBox(height: height*0.02,),
+                SizedBox(
+                  height: height * 0.02,
+                ),
                 Align(
                   alignment: Alignment.bottomCenter,
                   child: CustomeButton(
                     text: "Next",
                     onPressed: () {
-                      context.push(AppRoutes.TARGETED_WEIGHT_SCREEN);
+                      if (controller.currentHeight.value == 0.0 ||
+                          controller.currentWeight.value == 0.0) {
+                        AppSnackBar.showToast(
+                            message:
+                                "Current height and weight can't be empty");
+                      } else {
+                        context.push(AppRoutes.TARGETED_WEIGHT_SCREEN);
+                      }
                     },
                     horizontalPadding: width * 0.425,
                   ),

@@ -1,5 +1,6 @@
 import 'package:desa/features/authentication/signUp/controller/sign_up_controller.dart';
 import 'package:desa/utils/components/buttons/customeElevatedButton.dart';
+import 'package:desa/utils/components/snackbar/app_snackbar.dart';
 import 'package:desa/utils/components/text/app_text.dart';
 import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/utils/routes/app_pages.dart';
@@ -45,6 +46,10 @@ class TargetWeightScreen extends StatelessWidget {
               fontSize: width * 0.052,
             ),
           ),
+          SizedBox(
+            height: height * 0.03,
+          ),
+
           Obx(() {
             return RulerPickerWidget(
               label: "Weight",
@@ -85,7 +90,12 @@ class TargetWeightScreen extends StatelessWidget {
                   child: CustomeButton(
                     text: "Next",
                     onPressed: () {
-                      context.push(AppRoutes.MEAL_GOAL_SECTION_SCREEN);
+                      if (controller.currentTargetWeight.value == 0.0) {
+                        AppSnackBar.showToast(
+                            message: "Target weight can't be empty");
+                      } else {
+                        context.push(AppRoutes.MEAL_GOAL_SECTION_SCREEN);
+                      }
                     },
                     horizontalPadding: width * 0.425,
                   ),

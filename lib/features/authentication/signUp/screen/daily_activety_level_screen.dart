@@ -68,6 +68,7 @@ class DailyActivityLevelScreen extends StatelessWidget {
                     },
                     child: Obx(() {
                       return Container(
+
                         height: height * 0.08,
                         margin: EdgeInsets.symmetric(vertical: height * 0.01),
                         padding:
@@ -76,35 +77,39 @@ class DailyActivityLevelScreen extends StatelessWidget {
                           color: Colors.white, // Highlight selected option
                           borderRadius: BorderRadius.circular(width * 0.025),
                         ),
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          crossAxisAlignment: CrossAxisAlignment.start,
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 MyManropeText(
                                   text: key,
                                   fontSize: width * 0.04,
                                   fontWeight: FontWeight.w700,
                                 ),
-                                Icon(
-                                  controller.selectedActivityLevel.value == key
-                                      ? Icons.check_circle
-                                      : Icons.circle_outlined,
-                                  color:
-                                      controller.selectedActivityLevel.value ==
-                                              key
-                                          ? AppColor.primaryColor2
-                                          : AppColor.primaryColor1,
-                                  size: width * 0.05,
+                                SizedBox(
+                                  width: width*0.81,
+
+                                  child: MyManropeText(
+                                    text: value,
+                                    fontSize: width * 0.033,
+                                    color: Colors.grey,
+                                    maxLines: 1,
+                                  ),
                                 ),
                               ],
                             ),
-                            MyManropeText(
-                              text: value,
-                              fontSize: width * 0.033,
-                              color: Colors.grey,
+                            Icon(
+                              controller.selectedActivityLevel.value == key
+                                  ? Icons.check_circle
+                                  : Icons.circle_outlined,
+                              color:
+                                  controller.selectedActivityLevel.value == key
+                                      ? AppColor.primaryColor2
+                                      : AppColor.primaryColor1,
+                              size: width * 0.05,
                             ),
                           ],
                         ),

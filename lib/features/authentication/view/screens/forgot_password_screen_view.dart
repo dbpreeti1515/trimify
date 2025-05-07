@@ -13,10 +13,12 @@ class ForgotPasswordScreenView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
     final controller = Get.put(ForgotPasswordController());
     return ReusableScreenStructure(
+
       title: "Reset Password",
       description:
           'Enter your email to receive instructions for resetting your password.',

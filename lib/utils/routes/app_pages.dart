@@ -144,6 +144,7 @@ class AppGoRouter {
       _createRoute(AppRoutes.DAILY_ACTIVITY_LEVEL_SCREEN, DailyActivityLevelScreen()),
       _createRoute(AppRoutes.PERSONAL_DETAILS_SCREEN, PersonalDetailsScreen()),
       _createRoute(AppRoutes.SUBASCRIPTION_SCREEN, SubscriptionScreen()),
+      _createRoute(AppRoutes.FORGOT_PASSWORD_SCREEN, ForgotPasswordScreenView()),
 
 
 
@@ -565,17 +566,18 @@ class AppGoRouter {
                       pageBuilder: (context, state) => const NoTransitionPage(
                             child: ChangePasswordScreen(),
                           ),
-                      routes: [
-                        // - forget password
-                        GoRoute(
-                          path: AppRoutes.FORGOT_PASSWORD_SCREEN,
-                          name: AppRoute.forgotPassword.name,
-                          pageBuilder: (context, state) =>
-                              const NoTransitionPage(
-                            child: ForgotPasswordScreenView(),
-                          ),
-                        )
-                      ]),
+                      // routes: [
+                      //   // - forget password
+                      //   // GoRoute(
+                      //   //   path: AppRoutes.FORGOT_PASSWORD_SCREEN,
+                      //   //   name: AppRoute.forgotPassword.name,
+                      //   //   pageBuilder: (context, state) =>
+                      //   //       const NoTransitionPage(
+                      //   //     child: ForgotPasswordScreenView(),
+                      //   //   ),
+                      //   // )
+                      // ]
+                  ),
 
                   // notification settting
                   GoRoute(

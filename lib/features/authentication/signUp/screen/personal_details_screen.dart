@@ -46,7 +46,7 @@ class PersonalDetailsScreen extends StatelessWidget {
             children: [
               // Header Text
               _buildHeaderText(width),
-              SizedBox(height: height * 0.04),
+              SizedBox(height: height * 0.03),
 
               // Form Fields
               Form(
@@ -117,11 +117,12 @@ class PersonalDetailsScreen extends StatelessWidget {
       children: [
         MySofiaSansText(
           text: "Provide Your Personal Details".toUpperCase(),
-          fontSize: width * 0.1,
+          fontSize: width * 0.07,
           height: width * 0.0027,
           fontWeight: FontWeight.w800,
+          maxLines: 4,
         ),
-        SizedBox(height: width * 0.025),
+        SizedBox(height: width * 0.015),
         MyManropeText(
           text: "For a better experience, please provide your details.",
           color: AppColor.primaryColor1,

@@ -123,11 +123,27 @@ class RulerPickerWidget extends StatelessWidget {
         () => Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: <Widget>[
-            SizedBox(height: height * 0.03),
-            MyManropeText(
-              text: "${currentValue.value.toStringAsFixed(1)} $unit",
-              fontSize: width * 0.06,
-              color: AppColor.primaryColor2,
+            SizedBox
+              (
+              height: height*0.034,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center ,
+                crossAxisAlignment: CrossAxisAlignment.end
+                ,
+                children: [
+                  MyManropeText(
+                    text: currentValue.value.toStringAsFixed(1),
+                    fontSize: width * 0.06,
+                    color: AppColor.primaryColor2,
+                  ),
+                  SizedBox(width: width*0.02),
+                  MyManropeText(
+                    text: unit,
+                    fontSize: width * 0.035,
+                    color: AppColor.black,
+                  ),
+                ],
+              ),
             ),
             Stack(
               children: [

@@ -25,7 +25,8 @@ class HelpAndSupportScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ReusableScreenStructure(
+    return
+      ReusableScreenStructure(
       title: 'Help & Support',
       description:
           'Find answers, get support, and learn how to make the most of the app.',

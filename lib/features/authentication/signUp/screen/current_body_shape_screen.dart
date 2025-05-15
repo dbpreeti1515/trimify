@@ -181,6 +181,7 @@ class CurrentBodyShapeScreen extends StatelessWidget {
               child: CustomeButton(
                 text: "Next",
                 onPressed: () {
+                  print(controller.selectedBodyShape.value);
                   context.push(AppRoutes.DESIRED_BODY_SHAPE_SCREEN);
                 },
                 horizontalPadding: width * 0.425,

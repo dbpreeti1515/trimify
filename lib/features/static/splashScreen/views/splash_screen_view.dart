@@ -1,4 +1,5 @@
 import 'package:desa/features/authentication/controllers/auth_controller.dart';
+import 'package:desa/features/authentication/signUp/controller/sign_up_controller.dart';
 import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/utils/network/network_controller.dart';
 import 'package:flutter/material.dart';
@@ -33,7 +34,12 @@ class _SplashScreenViewState extends State<SplashScreenView> {
   @override
   Widget build(BuildContext context) {
     final width = MediaQuery.sizeOf(context).width;
-    Get.put(AuthController(context));
+    if (!Get.isRegistered<AuthController>()) {
+      Get.put(AuthController(context));
+    }
+
+
+
     Get.put(NetworkManager(context));
     return Scaffold(
       backgroundColor: AppColor.primaryColor3,

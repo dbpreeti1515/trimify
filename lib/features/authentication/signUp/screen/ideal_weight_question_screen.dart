@@ -63,6 +63,7 @@ class IdealWeightQuestionScreen extends StatelessWidget {
                       controller.selectedWeightHistory.value =
                           weightOptions[index];
 
+                      print(controller.selectedWeightHistory.value);
                       context.push(AppRoutes.FLUID_RESTRICTIONS_SCREEN);
                     },
                     child: Obx(() {

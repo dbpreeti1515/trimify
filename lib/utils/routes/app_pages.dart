@@ -10,6 +10,7 @@ import 'package:desa/features/authentication/signUp/screen/height_and_weight_scr
 import 'package:desa/features/authentication/signUp/screen/ideal_weight_question_screen.dart';
 import 'package:desa/features/authentication/signUp/screen/meal_goal_section_screen.dart';
 import 'package:desa/features/authentication/signUp/screen/personal_details_screen.dart';
+import 'package:desa/features/authentication/signUp/screen/select_program_screen.dart';
 import 'package:desa/features/authentication/signUp/screen/subscription_screen.dart';
 import 'package:desa/features/authentication/signUp/screen/target_weight_screen.dart';
 import 'package:desa/features/home/views/screens/home_discover_view_more.dart';
@@ -17,7 +18,9 @@ import 'package:desa/features/home/views/screens/home_view.dart';
 import 'package:desa/features/home/views/screens/single_blog_by_id_screen.dart';
 import 'package:desa/features/nutrition/view/nutrition_screen.dart';
 import 'package:desa/features/profile/view/about_app.dart';
+import 'package:desa/features/profile/view/payment_history_screen.dart';
 import 'package:desa/features/profile/view/profile_screen.dart';
+import 'package:desa/features/profile/view/subscription_screen.dart';
 import 'package:desa/features/progress/controllers/my_nutrition_diary_controller.dart';
 import 'package:desa/features/progress/view/screens/viewMoreScreen.dart';
 import 'package:desa/features/static/bottomNavigationBar/views/bottom_navigation_bar_view.dart';
@@ -116,6 +119,8 @@ enum AppRoute {
   privacyPolicy,
   termsAndCondation,
   aboutApp,
+  paymentHistory,
+  subscriptionPlan
 }
 
 class AppGoRouter {
@@ -135,20 +140,27 @@ class AppGoRouter {
       _createRoute(AppRoutes.HEIGHT_AND_WEIGHT_SCREEN, HeightAndWeightScreen()),
       _createRoute(AppRoutes.TARGETED_WEIGHT_SCREEN, TargetWeightScreen()),
       _createRoute(AppRoutes.MEAL_GOAL_SECTION_SCREEN, MealGoalSectionScreen()),
-      _createRoute(AppRoutes.CURRENT_BODY_SHAPE_SCREEN, CurrentBodyShapeScreen()),
-      _createRoute(AppRoutes.DESIRED_BODY_SHAPE_SCREEN, DesiredBodyShapeScreen()),
-      _createRoute(AppRoutes.IDEAL_WEIGHT_QUESTION_SCREEN, IdealWeightQuestionScreen()),
-      _createRoute(AppRoutes.FLUID_RESTRICTIONS_SCREEN, FluidRestrictionsScreen()),
-      _createRoute(AppRoutes.ARE_YOU_VEGETARIAN_SCREEN, AreYouVegetarianScreen()),
+      _createRoute(
+          AppRoutes.CURRENT_BODY_SHAPE_SCREEN, CurrentBodyShapeScreen()),
+      _createRoute(
+          AppRoutes.DESIRED_BODY_SHAPE_SCREEN, DesiredBodyShapeScreen()),
+      _createRoute(
+          AppRoutes.IDEAL_WEIGHT_QUESTION_SCREEN, IdealWeightQuestionScreen()),
+      _createRoute(
+          AppRoutes.FLUID_RESTRICTIONS_SCREEN, FluidRestrictionsScreen()),
+      _createRoute(
+          AppRoutes.ARE_YOU_VEGETARIAN_SCREEN, AreYouVegetarianScreen()),
       _createRoute(AppRoutes.FITNESS_LEVEL_SCREEN, FitnessLevelScreen()),
-      _createRoute(AppRoutes.DAILY_ACTIVITY_LEVEL_SCREEN, DailyActivityLevelScreen()),
+      _createRoute(
+          AppRoutes.DAILY_ACTIVITY_LEVEL_SCREEN, DailyActivityLevelScreen()),
       _createRoute(AppRoutes.PERSONAL_DETAILS_SCREEN, PersonalDetailsScreen()),
-      _createRoute(AppRoutes.SUBASCRIPTION_SCREEN, SubscriptionScreen()),
-      _createRoute(AppRoutes.FORGOT_PASSWORD_SCREEN, ForgotPasswordScreenView()),
-      _createRoute(AppRoutes.TERMS_AND_CONDITION_SCREEN, TermsAndConditionScreen()),
+      _createRoute(AppRoutes.SUBSCRIPTION_BUY_SCREEN, SubscriptionBuyScreen()),
+      _createRoute(
+          AppRoutes.FORGOT_PASSWORD_SCREEN, ForgotPasswordScreenView()),
+      _createRoute(
+          AppRoutes.TERMS_AND_CONDITION_SCREEN, TermsAndConditionScreen()),
       _createRoute(AppRoutes.PRIVACY_POLICY_SCREEN, PrivacyPolicyScreen()),
-
-
+      _createRoute(AppRoutes.SelectProgramScreen, SelectProgramScreen()),
 
       // _createRoute(
       //     AppRoutes.BOTTOM_NAVIGATION_BAR, const BottomNavigationBarView()),
@@ -563,22 +575,58 @@ class AppGoRouter {
                 routes: [
                   // change password
                   GoRoute(
-                      path: AppRoutes.CHANGE_PASSWORD_SCREEN,
-                      name: AppRoute.changePassword.name,
-                      pageBuilder: (context, state) => const NoTransitionPage(
-                            child: ChangePasswordScreen(),
-                          ),
-                      // routes: [
-                      //   // - forget password
-                      //   // GoRoute(
-                      //   //   path: AppRoutes.FORGOT_PASSWORD_SCREEN,
-                      //   //   name: AppRoute.forgotPassword.name,
-                      //   //   pageBuilder: (context, state) =>
-                      //   //       const NoTransitionPage(
-                      //   //     child: ForgotPasswordScreenView(),
-                      //   //   ),
-                      //   // )
-                      // ]
+                    path: AppRoutes.CHANGE_PASSWORD_SCREEN,
+                    name: AppRoute.changePassword.name,
+                    pageBuilder: (context, state) => const NoTransitionPage(
+                      child: ChangePasswordScreen(),
+                    ),
+                    // routes: [
+                    //   // - forget password
+                    //   // GoRoute(
+                    //   //   path: AppRoutes.FORGOT_PASSWORD_SCREEN,
+                    //   //   name: AppRoute.forgotPassword.name,
+                    //   //   pageBuilder: (context, state) =>
+                    //   //       const NoTransitionPage(
+                    //   //     child: ForgotPasswordScreenView(),
+                    //   //   ),
+                    //   // )
+                    // ]
+                  ),
+                  GoRoute(
+                    path: AppRoutes.SUBASCRIPTION_SCREEN,
+                    name: AppRoute.subscriptionPlan.name,
+                    pageBuilder: (context, state) => NoTransitionPage(
+                      child: SubscriptionScreen(),
+                    ),
+                    // routes: [
+                    //   // - forget password
+                    //   // GoRoute(
+                    //   //   path: AppRoutes.FORGOT_PASSWORD_SCREEN,
+                    //   //   name: AppRoute.forgotPassword.name,
+                    //   //   pageBuilder: (context, state) =>
+                    //   //       const NoTransitionPage(
+                    //   //     child: ForgotPasswordScreenView(),
+                    //   //   ),
+                    //   // )
+                    // ]
+                  ),
+                  GoRoute(
+                    path: AppRoutes.PAYMENT_HISTORY_SCREEN,
+                    name: AppRoute.paymentHistory.name,
+                    pageBuilder: (context, state) => const NoTransitionPage(
+                      child: PaymentHistoryScreen(),
+                    ),
+                    // routes: [
+                    //   // - forget password
+                    //   // GoRoute(
+                    //   //   path: AppRoutes.FORGOT_PASSWORD_SCREEN,
+                    //   //   name: AppRoute.forgotPassword.name,
+                    //   //   pageBuilder: (context, state) =>
+                    //   //       const NoTransitionPage(
+                    //   //     child: ForgotPasswordScreenView(),
+                    //   //   ),
+                    //   // )
+                    // ]
                   ),
 
                   // notification settting

@@ -65,8 +65,9 @@ class HeightAndWeightScreen extends StatelessWidget {
               currentValue: controller.currentHeight,
               ranges: controller.heightRanges,
               onValueChanged: (double newValue) {
-                controller.currentHeight.value =
-                    newValue; // Update the RxDouble value
+                controller.currentHeight.value = double.parse(
+                    newValue.toStringAsFixed(2)); // Update the RxDouble value
+                print(controller.currentHeight.value);
                 controller.calculatedBmi.value = controller
                     .calculateBMI(
                         controller.currentWeight.value,
@@ -115,8 +116,9 @@ class HeightAndWeightScreen extends StatelessWidget {
               currentValue: controller.currentWeight,
               ranges: controller.weightRanges,
               onValueChanged: (double newValue) {
-                controller.currentWeight.value =
-                    newValue; // Update the RxDouble value
+                print("New Value: $newValue");
+                controller.currentWeight.value = double.parse(
+                    newValue.toStringAsFixed(2)); // Update the RxDouble value
                 controller.calculatedBmi.value = controller
                     .calculateBMI(
                         controller.currentWeight.value,
@@ -197,6 +199,11 @@ class HeightAndWeightScreen extends StatelessWidget {
                             message:
                                 "Current height and weight can't be empty");
                       } else {
+                        print(controller.currentHeight.value);
+                        print(controller.currentWeight.value);
+                        print(controller.heightUnit.value);
+                        print(controller.weightUnit.value);
+                        // controller.signUp();
                         context.push(AppRoutes.TARGETED_WEIGHT_SCREEN);
                       }
                     },

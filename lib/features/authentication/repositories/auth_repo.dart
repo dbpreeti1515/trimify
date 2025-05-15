@@ -31,6 +31,18 @@ class AuthRepo {
     }
   }
 
+  Future<ResponseType> signUp(MapSS body) async {
+    try {
+      return await services.sendHttpRequestTrilok(
+        url: AppUrls.signUp,
+        method: HttpMethod.post,
+        body: body,
+      );
+    } catch (e) {
+      rethrow;
+    }
+  }
+
   // Change Password
   Future<ResponseType> changePassword(MapSS data) async {
     try {
@@ -95,4 +107,32 @@ class AuthRepo {
       rethrow;
     }
   }
+
+
+  Future<ResponseType> fetchAllPrograms() async {
+    try {
+      return await services.sendHttpRequestTrilok(
+        url: AppUrls.fetchAllPrograms,
+        method: HttpMethod.get,
+      );
+    } catch (e) {
+      rethrow;
+    }
+  }
+  Future<ResponseType> addTransaction(MapSS body) async {
+    try {
+      return await services.sendHttpRequestTrilok(
+        url: AppUrls.addTransaction,
+        method: HttpMethod.post,
+        body: body,
+      );
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+
+
+
+
 }

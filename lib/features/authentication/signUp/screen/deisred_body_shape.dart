@@ -176,6 +176,7 @@ class DesiredBodyShapeScreen extends StatelessWidget {
               child: CustomeButton(
                 text: "Next",
                 onPressed: () {
+                  print(controller.selectedDesiredBodyShape.value);
                   context.push(AppRoutes.IDEAL_WEIGHT_QUESTION_SCREEN);
                 },
                 horizontalPadding: width * 0.425,

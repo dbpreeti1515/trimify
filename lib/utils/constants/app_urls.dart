@@ -12,6 +12,7 @@ class AppUrls {
   // -- Auth
   static Uri auth = setUrls("/api/authenticate");
   static Uri login = setUrls("/api/login");
+  static Uri signUp = setUrls("/api/signup");
   static Uri forgotPassword = setUrls("/api/forgot-password");
   static Uri verifyOtp = setUrls("/api/auth/verify-otp");
   static Uri resetPassword = setUrls("/api/reset-password");
@@ -19,6 +20,10 @@ class AppUrls {
   static Uri changePassword = setUrls("/api/change-password");
   static Uri refreshToken = setUrls("/api/refresh-token");
   static Uri setTimeZone = setUrls("/api/set-timezone");
+  static Uri getSubscription = setUrls("/api/packages");
+  static Uri getSubscriptionPlanForUser = setUrls("/api/subscription-plan");
+  static Uri fetchAllPrograms = setUrls("/api/all-programs");
+  static Uri addTransaction = setUrls("/api/transaction");
 
   // -- Home
   static Uri getBanners = setUrls("/api/get-banners");
@@ -57,6 +62,7 @@ class AppUrls {
   // -- Profile
   static Uri getFAQ = setUrls("/api/faqs");
   static Uri getPages = setUrls("/api/pages");
+  static Uri getPaymentHistory = setUrls("/api/transaction");
 
   // nutrition_diary
   static Uri searchMealFromProgress = setUrls("/api/meal-search");

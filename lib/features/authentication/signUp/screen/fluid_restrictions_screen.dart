@@ -1,5 +1,7 @@
 import 'package:desa/features/authentication/signUp/controller/sign_up_controller.dart';
+import 'package:desa/utils/components/buttons/customeElevatedButton.dart';
 import 'package:desa/utils/components/text/app_text.dart';
+import 'package:desa/utils/components/textfields/customeTextField.dart';
 import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/utils/routes/app_pages.dart';
 import 'package:flutter/material.dart';
@@ -9,6 +11,7 @@ import 'package:go_router/go_router.dart';
 class FluidRestrictionsScreen extends StatelessWidget {
   FluidRestrictionsScreen({super.key});
 
+  final formKey = GlobalKey<FormState>();
   final SignUpController controller = Get.find<SignUpController>();
 
   final List<String> fluidRestrictionOptions = [
@@ -58,8 +61,20 @@ class FluidRestrictionsScreen extends StatelessWidget {
                     onTap: () {
                       controller.selectedFluidRestriction.value =
                           fluidRestrictionOptions[index];
-                      context.push(AppRoutes.ARE_YOU_VEGETARIAN_SCREEN);
+
+                      if (fluidRestrictionOptions[index] == 'Yes') {
+                        showFluidQuantityBottomSheet(
+                            context); // 👈 call the method here
+                      } else {
+                        context.push(AppRoutes.ARE_YOU_VEGETARIAN_SCREEN);
+                      }
                     },
+
+                    // onTap: () {
+                    //   controller.selectedFluidRestriction.value =
+                    //       fluidRestrictionOptions[index];
+                    //   context.push(AppRoutes.ARE_YOU_VEGETARIAN_SCREEN);
+                    // },
                     child: Obx(() {
                       return Container(
                         height: height * 0.06,
@@ -103,6 +118,67 @@ class FluidRestrictionsScreen extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+
+  void showFluidQuantityBottomSheet(BuildContext context) {
+    var width = MediaQuery.of(context).size.width;
+    var height = MediaQuery.of(context).size.height;
+
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true, // Important: allows full height control
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      builder: (context) {
+        return Padding(
+          padding: EdgeInsets.only(
+            bottom: MediaQuery.of(context)
+                .viewInsets
+                .bottom, // Moves content above keyboard
+          ),
+          child: Wrap(
+            children: [
+              Container(
+                padding: EdgeInsets.symmetric(
+                    horizontal: width * 0.055, vertical: height * 0.02),
+                // EdgeInsets.all(width * 0.035),
+                child: Form(
+                  key: formKey,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      MySofiaSansText(
+                        text: "Enter Fluid Quantity (ml)",
+                        fontSize: width * 0.045,
+                      ),
+                      SizedBox(height: height * 0.02),
+                      MyTextFeild(
+                        hintText: "1000",
+                        controller: controller.fluidRestrictionController,
+                        keyboardType: TextInputType.number,
+                        validator: "",
+                      ),
+                      SizedBox(height: height * 0.02),
+                      CustomeButton(
+                        text: "Save",
+                        onPressed: () {
+                          if (formKey.currentState!.validate()) {
+                            Navigator.pop(context); // Close bottom sheet
+                            context.push(AppRoutes.ARE_YOU_VEGETARIAN_SCREEN);
+                          }
+                        },
+                        horizontalPadding: width * 0.4,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        );
+      },
     );
   }
 }

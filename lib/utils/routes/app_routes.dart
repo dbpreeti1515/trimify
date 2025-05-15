@@ -49,6 +49,9 @@ abstract class AppRoutes {
   static const SINGLE_BLOG_BY_ID_SCREEN = '/single-blog-by-id-screen';
   static const NOTIFICATION_SCREEN = '/notification-screen';
   static const ABOUT_APP_SCREEN = '/about-app-screen';
+  static const SelectProgramScreen = '/select-program-screen';
+  static const PAYMENT_HISTORY_SCREEN = '/payment-history-screen';
+  static const SUBSCRIPTION_BUY_SCREEN = '/subscription-buy-screen';
 
   // -- Fitness
   static const fitnessCategoriesScreen = "/fitnessCategoriesScreen";

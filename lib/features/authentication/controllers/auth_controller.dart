@@ -13,7 +13,6 @@ import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:go_router/go_router.dart';
 import 'package:loader_overlay/loader_overlay.dart';
-import 'package:flutter_timezone/flutter_timezone.dart';
 
 import '../../../utils/components/snackbar/app_snackbar.dart';
 
@@ -57,6 +56,8 @@ class AuthController extends GetxController {
   }
 
   void setUser(User u) {
+    print(u);
+    print("^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^");
     _user.value = u;
     _user.refresh();
   }
@@ -93,21 +94,28 @@ class AuthController extends GetxController {
       if (context.mounted) {
         // context.pushReplacement(AppRoutes.GenderScreen);
         // context.pushReplacement("/home");
-           context.pushReplacement(AppRoutes.HOME);
+
+        if (user.isPlanActive == true) {
+          context.pushReplacement(AppRoutes.HOME);
+        } else {
+          context.go(AppRoutes.SUBSCRIPTION_BUY_SCREEN);
+        }
         // context.pushReplacement(AppRoutes.LOGIN_SCREEN);
       }
     } else {
-          // context.pushReplacement(AppRoutes.NEW_ONBORDING_SCREEN);
+      // context.go(AppRoutes.SUBSCRIPTION_BUY_SCREEN);
 
-      if (isFirstTime) {
-        if (context.mounted) {
-          context.pushReplacement(AppRoutes.ONBORDING_SCREEN);
-        }
-      } else {
+      context.pushReplacement(AppRoutes.NEW_ONBORDING_SCREEN);
 
-        if (context.mounted) context.pushReplacement(AppRoutes.LOGIN_SCREEN);
-        // context.pushReplacement(AppRoutes.BOTTOM_NAVIGATION_BAR);
-      }
+      // if (isFirstTime) {
+      //   if (context.mounted) {
+      //     context.pushReplacement(AppRoutes.ONBORDING_SCREEN);
+      //   }
+      // } else {
+      //
+      //   if (context.mounted) context.pushReplacement(AppRoutes.LOGIN_SCREEN);
+      //   // context.pushReplacement(AppRoutes.BOTTOM_NAVIGATION_BAR);
+      // }
     }
   }
 
@@ -121,6 +129,8 @@ class AuthController extends GetxController {
         ("Token Verified 🔥🔥🔥🔥🔥").log("Auth-Auth_Controller");
         ("User: $value").log("User Data"); // Print User Data
         prefs.printToken();
+        
+        print(value['data']);
         setUser(User.fromJson(value['data'])); // Set User Data
         return true;
       }).onError((error, stackTrace) {
@@ -195,19 +205,22 @@ class AuthController extends GetxController {
         await prefs.setToken(value['token']); // Save Token
         await prefs.setDeviceToken(deviceToken ?? ""); // Save Device Token
         await prefs.setUserId(value['data']['id'].toString());
+        if (user.isPlanActive == true) {
+          if (context.mounted) {
+            context.pushReplacement("/home");
+          }
+          if (context.mounted) {
+            AppSnackBar.showSnackbar(
+              context: context,
+              title: "Welcome Back!",
+              message: user.name ?? "Guest",
+            );
+          }
+        } else {
+          context.go(AppRoutes.SUBSCRIPTION_BUY_SCREEN);
+        }
       });
       SetTimeZone().sendCurrentTimezone(context);
-
-      if (context.mounted) {
-        context.pushReplacement("/home");
-      }
-      if (context.mounted) {
-        AppSnackBar.showSnackbar(
-          context: context,
-          title: "Welcome Back!",
-          message: user.name ?? "Guest",
-        );
-      }
       clearControllers();
     } catch (error, stackTrace) {
       if (context.mounted) {
@@ -245,8 +258,8 @@ class AuthController extends GetxController {
       if (Get.isRegistered<BottomNavigationBarController>()) {
         Get.delete<BottomNavigationBarController>();
       }
-
-      if (context.mounted) context.pushReplacement(AppRoutes.LOGIN_SCREEN);
+      if (context.mounted)
+        context.pushReplacement(AppRoutes.NEW_ONBORDING_SCREEN);
     } catch (error, stackTrace) {
       printError(info: "Catch Error: $error");
       onErrorHandler(error, stackTrace);

@@ -7,6 +7,8 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 
 class GenderScreen extends StatelessWidget {
+
+
   final SignUpController controller = Get.find<SignUpController>();
   GenderScreen({super.key});
   @override

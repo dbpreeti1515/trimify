@@ -221,7 +221,44 @@ class ProfileScreen extends StatelessWidget {
                   padding:
                       EdgeInsets.symmetric(horizontal: AppSizer.horizontal15),
                   child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
+                      SizedBox(
+                        height: AppSizer.height * 0.015,
+                      ),
+                      MyManropeText(
+                        text: 'Your plans',
+                        color: AppColor.primaryColor2,
+                      ),
+                      SizedBox(
+                        height: AppSizer.height * 0.01,
+                      ),
+                      ImageTitleCard(
+                        onTap: () {
+                          context.pushNamed(AppRoute.subscriptionPlan.name);
+                          // context.push(AppRoutes.CHANGE_PASSWORD_SCREEN);
+                        },
+                        heading: 'Subscription Plans',
+                        svg: 'assets/profileIcons/dolarIcon.svg',
+                      ),
+                      ImageTitleCard(
+                        onTap: () {
+                          context.pushNamed(AppRoute.paymentHistory.name);
+                          // context.push(AppRoutes.CHANGE_PASSWORD_SCREEN);
+                        },
+                        heading: 'Purchase history',
+                        svg: 'assets/profileIcons/purchage_history_icon.svg',
+                      ),
+                      SizedBox(
+                        height: AppSizer.height * 0.02,
+                      ),
+                      MyManropeText(
+                        text: 'Account Settings',
+                        color: AppColor.primaryColor2,
+                      ),
+                      SizedBox(
+                        height: AppSizer.height * 0.01,
+                      ),
                       ImageTitleCard(
                         onTap: () {
                           context.pushNamed(AppRoute.changePassword.name);

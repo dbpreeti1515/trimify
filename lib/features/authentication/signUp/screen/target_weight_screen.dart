@@ -57,7 +57,7 @@ class TargetWeightScreen extends StatelessWidget {
               ranges: controller.targetWeightRanges,
               onValueChanged: (double newValue) {
                 controller.currentTargetWeight.value =
-                    newValue; // Update the RxDouble value
+                    double.parse(newValue.toStringAsFixed(2)); // Update the RxDouble value
               },
               unit: controller.targetWeightUnit.value,
               minValue: 0.0,
@@ -94,6 +94,8 @@ class TargetWeightScreen extends StatelessWidget {
                         AppSnackBar.showToast(
                             message: "Target weight can't be empty");
                       } else {
+
+
                         context.push(AppRoutes.MEAL_GOAL_SECTION_SCREEN);
                       }
                     },

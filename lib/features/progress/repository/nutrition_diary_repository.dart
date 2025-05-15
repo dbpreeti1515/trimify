@@ -10,7 +10,8 @@ class NutritionDiaryRepository {
       return await services.sendHttpRequestTrilok(
           url: AppUrls.searchMealFromProgress,
           method: HttpMethod.get,
-          queryParams: query);
+          queryParams: query
+      );
     } catch (e) {
       throw e;
     }

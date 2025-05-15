@@ -85,6 +85,8 @@ class MealGoalSectionScreen extends StatelessWidget {
                   print("((((((((((((((((((((((object))))))))))))))))))))))");
                   return GestureDetector(
                     onTap: () {
+                      controller.selectGoal(goalNames[index]); // Update selected goal
+                      print(controller.selectedGoal.value);
                       context.push(AppRoutes.CURRENT_BODY_SHAPE_SCREEN);
                     },
                     child: Container(

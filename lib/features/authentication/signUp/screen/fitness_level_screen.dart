@@ -62,6 +62,8 @@ class FitnessLevelScreen extends StatelessWidget {
                     onTap: () {
                       controller.selectedFitnessLevel.value = key;
 
+
+                      print(controller.selectedFitnessLevel.value);
                       context.push(AppRoutes.DAILY_ACTIVITY_LEVEL_SCREEN);
 
                     },

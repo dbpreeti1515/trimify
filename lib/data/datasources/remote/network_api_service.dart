@@ -250,6 +250,9 @@ print("#################################");
           await request.send().timeout(const Duration(seconds: 30));
       http.Response response = await http.Response.fromStream(streamedResponse);
       response.body.log(uri.path);
+      print("^^^^^^^^^^^^^^^^^^^^^^^^");
+      print(response.statusCode);
+
       responseJson = errorHandling(response);
       (response.statusCode).log(response.request!.url.path.toString());
       print(responseJson);

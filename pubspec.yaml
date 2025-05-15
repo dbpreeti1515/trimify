@@ -42,6 +42,7 @@ dependencies:
   shimmer: ^3.0.0
   google_fonts: ^6.2.1
   flutter_html:
+  flutter_stripe: ^11.3.0
 
   # File Picker
   image_picker: ^0.8.7+4
@@ -53,7 +54,7 @@ dependencies:
   volume_controller: ^2.0.7
   screen_brightness: ^1.0.1
   loader_overlay: ^4.0.3
-  fluttertoast: ^8.2.8
+  fluttertoast: ^8.2.9
   #fvp: ^0.28.0
 
   # Chart

@@ -64,11 +64,12 @@ class DailyActivityLevelScreen extends StatelessWidget {
                   return GestureDetector(
                     onTap: () {
                       controller.selectedActivityLevel.value = key;
-                      context.push(AppRoutes.PERSONAL_DETAILS_SCREEN);
+                      print(controller.selectedActivityLevel.value);
+                      // context.push(AppRoutes.PERSONAL_DETAILS_SCREEN);
+                      context.push(AppRoutes.SelectProgramScreen);
                     },
                     child: Obx(() {
                       return Container(
-
                         height: height * 0.08,
                         margin: EdgeInsets.symmetric(vertical: height * 0.01),
                         padding:
@@ -90,8 +91,7 @@ class DailyActivityLevelScreen extends StatelessWidget {
                                   fontWeight: FontWeight.w700,
                                 ),
                                 SizedBox(
-                                  width: width*0.81,
-
+                                  width: width * 0.81,
                                   child: MyManropeText(
                                     text: value,
                                     fontSize: width * 0.033,

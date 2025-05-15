@@ -1,12 +1,15 @@
 import 'package:desa/data/datasources/local/storage_utility.dart';
 import 'package:desa/data/notificationSection/NotificationService.dart';
+import 'package:desa/features/authentication/controllers/auth_controller.dart';
 import 'package:desa/features/authentication/signUp/controller/sign_up_controller.dart';
 import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
+import 'package:desa/utils/constants/stripe_keys.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_stripe/flutter_stripe.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:loader_overlay/loader_overlay.dart';
@@ -27,12 +30,15 @@ Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp();
+  Stripe.publishableKey = stripePublishableKey; // Replace with your actual key
+  await Stripe.instance.applySettings();
   FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
   await AppLocalStorage.init("user_pref");
   SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,
     DeviceOrientation.portraitDown,
   ]).then((_) {
+
     runApp(const MyApp());
   });
 }
@@ -40,15 +46,16 @@ void main() async {
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
+
+
+
   @override
   Widget build(BuildContext context) {
     final notificationService = NotificationService();
+
     notificationService.initialize();
-
-    AppRes.init(context);
-
-
     Get.put(SignUpController());
+    AppRes.init(context);
     return GlobalLoaderOverlay(
       duration: Durations.medium4,
       reverseDuration: Durations.medium4,

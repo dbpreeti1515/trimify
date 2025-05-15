@@ -1,10 +1,12 @@
 import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/utils/validators/validators.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class MyTextFeild extends StatefulWidget {
   final TextEditingController? controller;
+  final TextEditingController? confirmPasswordController;
   final String hintText;
   final Color? hintTextColor;
   final Color? fillColor;
@@ -38,6 +40,7 @@ class MyTextFeild extends StatefulWidget {
       this.keyboardType,
       this.typingEnabled,
       this.prefix,
+      this.confirmPasswordController,
       this.heightFormat});
 
   @override
@@ -69,6 +72,12 @@ class _MyTextFeildState extends State<MyTextFeild> {
             cursorColor: AppColor.primaryColor1,
             maxLines: widget.maxLines ?? 1,
             obscureText: isPasswordField ? observeTextField : false,
+            inputFormatters: widget.validator == "Phone"
+                ? [
+                    FilteringTextInputFormatter.digitsOnly, // Only numbers
+                    LengthLimitingTextInputFormatter(10), // Limit to 10 digits
+                  ]
+                : [],
             decoration: InputDecoration(
               suffixIcon: isPasswordField
                   ? IconButton(
@@ -203,10 +212,13 @@ class _MyTextFeildState extends State<MyTextFeild> {
                   return 'Only letters and a single space between words are allowed';
                 }
                 return null;
-              } else if (widget.validator == "ConfirmPassword") {
+              } else if (widget.validator == "ConfirmPassword1") {
+                print("(((((((+++++++++++++++++)))))))");
+                print(value);
+                print(widget.confirmPasswordController?.text);
                 return Validator.validateConfirmPassword(
                   value: value,
-                  valController: widget.controller!.text,
+                  valController: widget.confirmPasswordController?.text ?? '',
                 );
               }
               // else if (widget.validator == "Name") {
@@ -229,7 +241,7 @@ class _MyTextFeildState extends State<MyTextFeild> {
                 //   ));
                 // });
                 return 'Please enter the Value';
-              } else if (inputText.trim().isEmpty) {
+              } else if (value.trim().isEmpty) {
                 return 'Filed Cannot be empty or only contain spaces ';
               }
             },

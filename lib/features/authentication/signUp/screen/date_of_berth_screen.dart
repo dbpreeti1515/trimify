@@ -1,11 +1,12 @@
+import 'package:desa/features/authentication/signUp/controller/sign_up_controller.dart';
 import 'package:desa/utils/components/buttons/customeElevatedButton.dart';
 import 'package:desa/utils/components/text/app_text.dart';
 import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/utils/routes/app_pages.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:scroll_date_picker/scroll_date_picker.dart';
-
 
 class DateOfBirthScreen extends StatefulWidget {
   @override
@@ -14,6 +15,7 @@ class DateOfBirthScreen extends StatefulWidget {
 
 class _DateOfBirthScreenState extends State<DateOfBirthScreen> {
   DateTime _selectedDate = DateTime.now();
+  final controller = Get.find<SignUpController>();
 
   @override
   Widget build(BuildContext context) {
@@ -57,9 +59,7 @@ class _DateOfBirthScreenState extends State<DateOfBirthScreen> {
               onDateTimeChanged: (DateTime value) {
                 setState(() {
                   _selectedDate = value;
-
-                  print(value);
-                  print("((((((((((((((((((object))))))))))))))))))");
+                  controller.selectDateOfBirth(value.toString());
                 });
               },
               options: DatePickerOptions(
@@ -89,6 +89,9 @@ class _DateOfBirthScreenState extends State<DateOfBirthScreen> {
                   child: CustomeButton(
                     text: "Next",
                     onPressed: () {
+
+
+                      print(controller.selectedDateOfBirth.value);
                       context.push(AppRoutes.HEIGHT_AND_WEIGHT_SCREEN);
                     },
                     horizontalPadding: width * 0.425,
@@ -96,7 +99,8 @@ class _DateOfBirthScreenState extends State<DateOfBirthScreen> {
                 ),
                 SizedBox(
                   height: height * 0.025,
-                )                ],
+                )
+              ],
             ),
           ),
         ],

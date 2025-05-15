@@ -47,6 +47,7 @@ class User {
   bool? notificationStatus;
   int? subadminId;
   String? createdAt;
+  bool? isPlanActive;
 
   User({
     this.id,
@@ -61,6 +62,7 @@ class User {
     this.notificationStatus,
     this.subadminId,
     this.createdAt,
+    this.isPlanActive,
   });
 
   User.fromJson(Map<String, dynamic> json) {
@@ -76,6 +78,7 @@ class User {
     notificationStatus = json['notification_status'];
     subadminId = json['subadmin_id'];
     createdAt = json['created_date'];
+    isPlanActive = json['isPlanActive'];
   }
 
   Map<String, dynamic> toJson() {
@@ -92,6 +95,7 @@ class User {
     data['notification_status'] = notificationStatus;
     data['subadmin_id'] = subadminId;
     data['created_date'] = createdAt;
+    data['isPlanActive'] = isPlanActive;
     return data;
   }
 

@@ -15,6 +15,37 @@ class ProfileRepository {
       throw e;
     }
   }
+  Future<ResponseType> fetchPaymentHistory() async {
+    try {
+      return await services.sendHttpRequest(
+        url: AppUrls.getPaymentHistory,
+        method: HttpMethod.get,
+      );
+    } catch (e) {
+      throw e;
+    }
+  }
+
+  Future<ResponseType> getSubscription() async {
+    try {
+      return await services.sendHttpRequestTrilok(
+        url: AppUrls.getSubscription,
+        method: HttpMethod.get,
+      );
+    } catch (e) {
+      throw e;
+    }
+  }
+  Future<ResponseType> getSubscriptionForUser() async {
+    try {
+      return await services.sendHttpRequestTrilok(
+        url: AppUrls.getSubscriptionPlanForUser,
+        method: HttpMethod.get,
+      );
+    } catch (e) {
+      throw e;
+    }
+  }
 
   Future<ResponseType> getPages(MapSS body) async {
     try {

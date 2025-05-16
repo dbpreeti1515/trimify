@@ -5,6 +5,7 @@ import 'package:desa/features/home/views/widgets/dietSummeryList.dart';
 import 'package:desa/features/home/views/widgets/home_appbar.dart';
 import 'package:desa/features/home/views/widgets/home_quotes_section.dart';
 import 'package:desa/features/home/views/widgets/home_water_section.dart';
+import 'package:desa/utils/components/buttons/customeElevatedButton.dart';
 import 'package:desa/utils/components/container/customeContiner.dart';
 import 'package:desa/utils/components/error_display/erroe_dispaly.dart';
 import 'package:desa/utils/components/expandableTextWidget/expandableTextWidget.dart';
@@ -60,6 +61,86 @@ class HomeView extends StatelessWidget {
                     ),
                     physics: const BouncingScrollPhysics(),
                     children: [
+                      AnimatedSwitcher(
+                        duration: Duration(milliseconds: 300),
+                        transitionBuilder:
+                            (Widget child, Animation<double> animation) {
+                          // Fade + slide transition example
+                          return FadeTransition(
+                            opacity: animation,
+                            child: SizeTransition(
+                              sizeFactor: animation,
+                              axisAlignment: -1.0,
+                              child: child,
+                            ),
+                          );
+                        },
+                        child: controller.isUpgradePlanCardVisible.value
+                            ? CustomContainer(
+                                key: ValueKey('upgradePlanCard'),
+                                // Important for AnimatedSwitcher
+                                child: Stack(
+                                  children: [
+                                    Padding(
+                                      padding: EdgeInsets.symmetric(
+                                        horizontal: width * 0.04,
+                                        vertical: height * 0.015,
+                                      ),
+                                      child: Column(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.center,
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          MyManropeText(
+                                            text:
+                                                "Your Fitness Plan Expires in ${controller.expireCardInfo.value?.data?.daysLeft} Days",
+                                            fontSize: AppSizer.fontSize16,
+                                            fontWeight: FontWeight.w800,
+                                            color: AppColor.cardOrange,
+                                          ),
+                                          SizedBox(height: height * 0.001),
+                                          MyManropeText(
+                                            text:
+                                                "Stay on track with your goals — renew your plan now!",
+                                            fontSize: AppSizer.fontSize12,
+                                            fontWeight: FontWeight.w600,
+                                          ),
+                                          SizedBox(height: height * 0.01),
+                                          CustomeButton(
+                                            text: "Renew Now",
+                                            onPressed: () {
+                                              context.goNamed(AppRoute
+                                                  .subscriptionPlan.name);
+                                            },
+                                            horizontalPadding: width * 0.32,
+                                            verticalPadding: height * 0.01,
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                    Align(
+                                      alignment: Alignment.topRight,
+                                      child: IconButton(
+                                        onPressed: () {
+                                          controller.isUpgradePlanCardVisible
+                                              .value = false;
+                                        },
+                                        icon: Icon(
+                                          Icons.close,
+                                          color: AppColor.greyTextColor,
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              )
+                            : SizedBox.shrink(),
+                      ),
+                      SizedBox(
+                        height: height * 0.01,
+                      ),
+
                       const HomeQuotesSection(),
                       // _buildMotivationCard(width, height),
                       spacer,

@@ -4,12 +4,10 @@ import 'package:desa/utils/components/text/app_text.dart';
 import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
 import 'package:flutter/material.dart';
-import 'package:desa/features/profile/controllers/change_password_controller.dart';
 
 import 'package:desa/utils/resuableScreenStructure/resuable_screen_structure.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
-import 'package:go_router/go_router.dart';
 import 'package:shimmer/shimmer.dart';
 
 class PaymentHistoryScreen extends StatelessWidget {

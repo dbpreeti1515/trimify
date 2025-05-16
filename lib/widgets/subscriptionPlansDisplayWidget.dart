@@ -325,7 +325,7 @@ class SubscriptionPlanCard extends StatelessWidget {
                           borderRadius: BorderRadius.circular(width * 0.035),
                           border: Border.all(color: AppColor.primaryColor1)),
                       child: InkWell(
-                        onTap: isPlanActive ? null : onTap,
+                        onTap: onTap,
                         // Condition to allow onTap
                         child: Center(
                           child: Padding(
@@ -333,7 +333,7 @@ class SubscriptionPlanCard extends StatelessWidget {
                                 EdgeInsets.symmetric(vertical: height * 0.016),
                             child: MyManropeText(
                               text: "Buy Now",
-                              color: isPlanActive ? Colors.grey : AppColor.primaryColor1,
+                              color:  AppColor.primaryColor1,
                               fontSize: width * 0.04,
                               fontWeight: FontWeight.w700,
                             ),

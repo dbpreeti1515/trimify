@@ -25,6 +25,17 @@ class HomeRepository {
     }
   }
 
+  Future<ResponseType> getExpirePlanCardData() async {
+    try {
+      return await services.sendHttpRequestTrilok(
+        url: AppUrls.getExpirePlanCardData,
+        method: HttpMethod.get,
+      );
+    } catch (e) {
+      throw e;
+    }
+  }
+
   Future<ResponseType> getSingleBlogsByID(String id) async {
     try {
       return await services.sendHttpRequestTrilok(

@@ -95,6 +95,8 @@ class AuthController extends GetxController {
         // context.pushReplacement(AppRoutes.GenderScreen);
         // context.pushReplacement("/home");
 
+        print(user);
+        print("((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((");
         if (user.isPlanActive == true) {
           context.pushReplacement(AppRoutes.HOME);
         } else {

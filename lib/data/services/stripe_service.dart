@@ -89,7 +89,7 @@ class StripePaymentService {
   }) async {
     try {
       await Stripe.instance.presentPaymentSheet(
-        options: PaymentSheetPresentOptions(timeout: 10),
+        options: PaymentSheetPresentOptions(),
       );
 
       // Add transaction info to your database after successful payment

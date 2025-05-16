@@ -19,39 +19,19 @@
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
-	<string>$(FLUTTER_BUILD_NAME)</string>
+    <string>1.0.4</string>
 	<key>CFBundleSignature</key>
 	<string>????</string>
 	<key>CFBundleVersion</key>
-	<string>$(FLUTTER_BUILD_NUMBER)</string>
+    <string>4</string> <!-- or your current build number -->
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>This app requires access to the microphone for recording audio during workouts or sessions.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>This app requires access to your photo library to upload and manage photos.</string>
-
-	<!-- Added Apple Pay usage description - Required for Apple Pay permission -->
-    	<key>NSApplePayUsageDescription</key>
-    	<string>We use Apple Pay to securely process your payments via Stripe.</string>
-
-    	<!-- Added supported payment networks for Apple Pay -->
-    	<key>PKPaymentNetworks</key>
-    	<array>
-    		<string>visa</string>
-    		<string>masterCard</string>
-    		<string>amex</string>
-    		<string>discover</string>
-    	</array>
-
-    	<!-- Added merchant capabilities for Apple Pay -->
-    	<key>PKMerchantCapabilities</key>
-    	<array>
-    		<string>3DS</string>
-    		<string>EMV</string>
-    		<string>Credit</string>
-    		<string>Debit</string>
-    	</array>
+    <key>NSCameraUsageDescription</key>
+    <string>Scan your card to add it automatically</string>
 
 	<key>UIAppFonts</key>
 	<array>

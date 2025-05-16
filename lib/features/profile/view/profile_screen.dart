@@ -375,7 +375,7 @@ class ProfileScreen extends StatelessWidget {
                     borderColor: Colors.white,
                     text: "Cancel",
                     onPressed: () {
-                      Navigator.of(contextt).pop(); // Close the dialog
+contextt.pop();
                     }),
               ],
             ),

@@ -110,7 +110,8 @@ class StripePaymentService {
     } on StripeException catch (e) {
       debugPrint('Stripe error: ${e.error.localizedMessage}');
 
-      if (e.error.localizedMessage == 'The payment flow has been canceled') {
+      if (e.error.localizedMessage == 'The payment flow has been canceled' ||
+          e.error.localizedMessage == 'The payment has been canceled') {
         AppSnackBar.showToast(
             message: e.error.localizedMessage ?? 'Something went wrong');
       } else {

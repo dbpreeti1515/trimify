@@ -35,7 +35,10 @@ dependencies:
 
   # Storage
   get_storage: ^2.1.1
-
+  #  flutter_inappwebview: ^6.0.0
+  photo_view: ^0.14.0
+  open_file: ^3.5.10
+  path_provider: ^2.1.5
   # Product Specific
   carousel_slider: ^4.2.1
   lottie: ^3.1.0

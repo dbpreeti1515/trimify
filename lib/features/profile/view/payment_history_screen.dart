@@ -49,7 +49,7 @@ class PaymentHistoryScreen extends StatelessWidget {
           itemBuilder: (context, index) {
             return Obx(
               () => paymentHistoryContainer(
-                  AppSizer.width, AppSizer.height, index, controller),
+                  AppSizer.width, AppSizer.height, index, controller, context),
             );
           },
         );
@@ -85,18 +85,15 @@ class PaymentHistoryScreen extends StatelessWidget {
     );
   }
 
-  Widget paymentHistoryContainer(
-    double width,
-    double height,
-    int index,
-    PaymentHistoryController controller,
-  ) {
+  Widget paymentHistoryContainer(double width, double height, int index,
+      PaymentHistoryController controller, BuildContext context)
+  {
     // Extract payment item for clarity & avoid repetitive lookups
     final paymentItem = controller.paymentHistoryData.value?.data?[index];
 
     // Defensive null check
     if (paymentItem == null) {
-      return SizedBox(); // or a placeholder widget
+      return const SizedBox(); // or a placeholder widget
     }
 
     // Normalize status for consistent comparison
@@ -105,108 +102,162 @@ class PaymentHistoryScreen extends StatelessWidget {
 
     return Padding(
       padding: EdgeInsets.symmetric(vertical: height * 0.01),
-      child: Column(
-        children: [
-          GestureDetector(
-            onTap: () {},
-            child: Container(
-              padding: EdgeInsets.symmetric(horizontal: width * 0.015),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(width * 0.013),
-              ),
-              child: Padding(
-                padding: EdgeInsets.symmetric(
-                  vertical: height * 0.015,
-                  horizontal: width * 0.015,
-                ),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Padding(
-                      padding: EdgeInsets.only(top: height * 0.0025),
-                      child: SvgPicture.asset(
-                        'assets/profileIcons/purchageHistoryDolarIcon.svg',
-                        height: height * 0.02,
-                      ),
+      child: Container(
+        padding: EdgeInsets.symmetric(horizontal: width * 0.015),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(width * 0.013),
+        ),
+        child: Padding(
+          padding: EdgeInsets.symmetric(
+            vertical: height * 0.015,
+            horizontal: width * 0.015,
+          ),
+          child: Column(
+            children: [
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Padding(
+                    padding: EdgeInsets.only(top: height * 0.0025),
+                    child: SvgPicture.asset(
+                      'assets/profileIcons/purchageHistoryDolarIcon.svg',
+                      height: height * 0.02,
                     ),
-                    SizedBox(width: width * 0.02),
-                    Expanded(
+                  ),
+                  SizedBox(width: width * 0.02),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        MyManropeText(
+                          text: paymentItem.planTitle ?? '',
+                          color: AppColor.primaryColor1,
+                          fontWeight: FontWeight.w900,
+                          fontSize: width * 0.034,
+                        ),
+                        SizedBox(
+                          width: width * 0.75,
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              MyManropeText(
+                                text: paymentItem.transactionId ?? '',
+                                color: AppColor.greyTextColor,
+                                fontWeight: FontWeight.w600,
+                                fontSize: width * 0.028,
+                              ),
+                            ],
+                          ),
+                        ),
+                        MyManropeText(
+                          text: paymentItem.purchasedOn ?? '',
+                          color: AppColor.greyTextColor,
+                          fontWeight: FontWeight.w700,
+                          fontSize: width * 0.032,
+                        ),
+                      ],
+                    ),
+                  ),
+                  Container(
+                    height: height * 0.065,
+                    // color: Colors.yellow,
+                    child: Center(
                       child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
-                          MyManropeText(
-                            text: paymentItem.planTitle ?? '',
-                            color: AppColor.primaryColor1,
-                            fontWeight: FontWeight.w900,
-                            fontSize: width * 0.034,
+                          Icon(
+                            isSuccess ? Icons.check_circle : Icons.cancel,
+                            color: isSuccess ? Colors.green : Colors.red,
+                            size: width * 0.045,
                           ),
-                          SizedBox(
-                            width: width * 0.75,
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                MyManropeText(
-                                  text: paymentItem.transactionId ?? '',
-                                  color: AppColor.greyTextColor,
-                                  fontWeight: FontWeight.w600,
-                                  fontSize: width * 0.028,
-                                ),
-                              ],
+                          SizedBox(height: height * 0.002),
+                          Container(
+                            decoration: BoxDecoration(
+                              color: isSuccess
+                                  ? Colors.green.withAlpha(20)
+                                  : Colors.red.withAlpha(20),
+                              borderRadius: BorderRadius.circular(width * 0.05),
                             ),
-                          ),
-                          MyManropeText(
-                            text: paymentItem.purchasedOn ?? '',
-                            color: AppColor.greyTextColor,
-                            fontWeight: FontWeight.w700,
-                            fontSize: width * 0.032,
+                            padding: EdgeInsets.symmetric(
+                              horizontal: width * 0.03,
+                              vertical: height * 0.003,
+                            ),
+                            child: MyManropeText(
+                              text: isSuccess ? "Paid" : "Failed",
+                              color: isSuccess ? Colors.green : Colors.red,
+                              fontWeight: FontWeight.w600,
+                              fontSize: width * 0.03,
+                            ),
                           ),
                         ],
                       ),
                     ),
-                    Container(
-                      height: height * 0.065,
-                      // color: Colors.yellow,
-                      child: Center(
-                        child: Column(
+                  ),
+                ],
+              ),
+              SizedBox(height: height * 0.01,),
+              SizedBox(
+                height: height * 0.036,
+                child: ElevatedButton(
+                  onPressed: (controller.downloadingIndexes.contains(index))
+                      ? null
+                      : () {
+                          controller.downloadInvoice(
+                              context,
+                              controller.paymentHistoryData.value!.data![index]
+                                      .invoiceUrl ??
+                                  '',index);
+                        },
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppColor.white,
+                    foregroundColor: AppColor.black,
+                    side: const BorderSide(color: AppColor.primaryColor1),
+                    padding: EdgeInsets.symmetric(
+                      horizontal: width * 0.03,
+                    ),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(width * 0.01),
+                    ),
+                  ),
+                  child: controller.downloadingIndexes.contains(index)
+                      ? Row(
                           mainAxisAlignment: MainAxisAlignment.center,
-                          crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
-                            Icon(
-                              isSuccess ? Icons.check_circle : Icons.cancel,
-                              color: isSuccess ? Colors.green : Colors.red,
-                              size: width * 0.045,
+                            SizedBox(
+                              width: width * 0.04,
+                              height: width * 0.04,
+                              child: Padding(
+                                padding: EdgeInsets.all(width * 0.005),
+                                child: const CircularProgressIndicator(
+                                  strokeWidth: 1.5,
+                                  valueColor: AlwaysStoppedAnimation<Color>(
+                                      AppColor.primaryColor1),
+                                ),
+                              ),
                             ),
-                            SizedBox(height: height * 0.002),
-                            Container(
-                              decoration: BoxDecoration(
-                                color: isSuccess
-                                    ? Colors.green.withAlpha(20)
-                                    : Colors.red.withAlpha(20),
-                                borderRadius:
-                                    BorderRadius.circular(width * 0.05),
-                              ),
-                              padding: EdgeInsets.symmetric(
-                                horizontal: width * 0.03,
-                                vertical: height * 0.003,
-                              ),
-                              child: MyManropeText(
-                                text: isSuccess ? "Paid" : "Failed",
-                                color: isSuccess ? Colors.green : Colors.red,
-                                fontWeight: FontWeight.w600,
-                                fontSize: width * 0.03,
-                              ),
+                            SizedBox(width: width * 0.02),
+                            const MyManropeText(
+                              text: "Downloading...",
+                              color: AppColor.primaryColor1,
                             ),
                           ],
+                        )
+                      : SizedBox(
+                          width: width * 0.8,
+                          child: const Center(
+                            child: MyManropeText(
+                              text: "Download Invoice",
+                              color: AppColor.black,
+                            ),
+                          ),
                         ),
-                      ),
-                    ),
-                  ],
                 ),
               ),
-            ),
-          )
-        ],
+            ],
+          ),
+        ),
       ),
     );
   }

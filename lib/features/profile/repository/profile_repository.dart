@@ -15,6 +15,7 @@ class ProfileRepository {
       throw e;
     }
   }
+
   Future<ResponseType> fetchPaymentHistory() async {
     try {
       return await services.sendHttpRequest(
@@ -36,6 +37,7 @@ class ProfileRepository {
       throw e;
     }
   }
+
   Future<ResponseType> getSubscriptionForUser() async {
     try {
       return await services.sendHttpRequestTrilok(
@@ -52,14 +54,52 @@ class ProfileRepository {
       return await services.sendHttpRequest(
         url: AppUrls.getPages,
         method: HttpMethod.get,
-
       );
     } catch (e) {
       throw e;
     }
   }
 
+  Future<ResponseType> getNewUser() async {
+    try {
+      return await services.sendHttpRequestTrilok(
+        url: AppUrls.getNewUser,
+        method: HttpMethod.get,
+      );
+    } catch (e) {
+      throw e;
+    }
+  }
 
+  Future<ResponseType> updateTargetWeight(MapSS body) async {
+    try {
+      return await services.sendHttpRequestTrilok(
+          url: AppUrls.updateTargetWeight, method: HttpMethod.put, body: body);
+    } catch (e) {
+      throw e;
+    }
+  }
+
+  Future<ResponseType> updateCurrentHeightAndWeight(MapSS body) async {
+    try {
+      return await services.sendHttpRequestTrilok(
+          url: AppUrls.updateCurrentWeightAndHeight,
+          method: HttpMethod.put,
+          body: body);
+    } catch (e) {
+      throw e;
+    }
+  }
+  Future<ResponseType> updateUserInfo(MapSS body) async {
+    try {
+      return await services.sendHttpRequestTrilok(
+          url: AppUrls.updateUserInfo,
+          method: HttpMethod.put,
+          body: body);
+    } catch (e) {
+      throw e;
+    }
+  }
 
 // Future<ResponseType> getUser() async {
 //   try {

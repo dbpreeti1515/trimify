@@ -10,6 +10,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../utils/unit_convetors.dart' show convertWeightUnit;
+
 class TargetWeightScreen extends StatelessWidget {
   TargetWeightScreen({super.key});
 
@@ -56,8 +58,8 @@ class TargetWeightScreen extends StatelessWidget {
               currentValue: controller.currentTargetWeight,
               ranges: controller.targetWeightRanges,
               onValueChanged: (double newValue) {
-                controller.currentTargetWeight.value =
-                    double.parse(newValue.toStringAsFixed(2)); // Update the RxDouble value
+                controller.currentTargetWeight.value = double.parse(
+                    newValue.toStringAsFixed(2)); // Update the RxDouble value
               },
               unit: controller.targetWeightUnit.value,
               minValue: 0.0,
@@ -69,10 +71,18 @@ class TargetWeightScreen extends StatelessWidget {
               unit1: 'kg',
               unit2: 'lbs',
               onChanged: (value) {
+                if (value == controller.targetWeightUnit.value) {
+                  return;
+                }
+
+                controller.currentTargetWeight.value = convertWeightUnit(
+                    controller.targetWeightUnit.value,
+                    controller.currentTargetWeight.value);
                 controller.targetWeightUnit.value = value;
               },
             ),
           ),
+
           // SizedBox(height: media.size.height * 0.085),
           Expanded(
             child: Column(
@@ -94,8 +104,6 @@ class TargetWeightScreen extends StatelessWidget {
                         AppSnackBar.showToast(
                             message: "Target weight can't be empty");
                       } else {
-
-
                         context.push(AppRoutes.MEAL_GOAL_SECTION_SCREEN);
                       }
                     },

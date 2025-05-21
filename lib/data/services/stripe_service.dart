@@ -143,7 +143,8 @@ class StripePaymentService {
     required String currency,
     required String status,
     required String planId,
-  }) async {
+  }) async
+  {
     try {
       final body = {
         'plan_id': planId,

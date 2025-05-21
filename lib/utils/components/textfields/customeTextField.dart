@@ -132,8 +132,10 @@ class _MyTextFeildState extends State<MyTextFeild> {
                 borderSide: BorderSide(
                   color: Colors.red,
                   width: 1.4,
+
                 ),
               ),
+
               fillColor: widget.fillColor ?? Colors.transparent,
               filled: true,
               focusColor: Colors.black,

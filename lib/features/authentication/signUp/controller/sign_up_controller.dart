@@ -38,6 +38,13 @@ class SignUpController extends GetxController {
     const RulerRange(begin: 0, end: 300, scale: 0.1)
   ].obs; // Range for weight
 
+
+
+
+
+
+
+
   // BMI Calculation
   double calculateBMI(
       double weight, String weightUnit, double height, String heightUnit) {
@@ -279,12 +286,10 @@ class SignUpController extends GetxController {
   final isSubscriptionLoading = false.obs;
 
   Future<void> handlePayment(BuildContext context, String amount,
-      String currency, String planId) async
-  {
+      String currency, String planId) async {
     isSubscriptionLoading.value = true;
 
     try {
-
       final success = await StripePaymentService.instance.makePayment(
         amount: amount,
         currency: currency,
@@ -292,7 +297,6 @@ class SignUpController extends GetxController {
         context: context,
       );
       if (success) {
-
         AppSnackBar.showSnackbar(
             context: context,
             title: "Success",

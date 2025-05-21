@@ -18,9 +18,12 @@ import 'package:desa/features/home/views/screens/home_view.dart';
 import 'package:desa/features/home/views/screens/single_blog_by_id_screen.dart';
 import 'package:desa/features/nutrition/view/nutrition_screen.dart';
 import 'package:desa/features/profile/view/about_app.dart';
+import 'package:desa/features/profile/view/edit_current_weight_height_screen.dart';
 import 'package:desa/features/profile/view/payment_history_screen.dart';
 import 'package:desa/features/profile/view/profile_screen.dart';
 import 'package:desa/features/profile/view/subscription_screen.dart';
+import 'package:desa/features/profile/view/update_basic_information_screen.dart';
+import 'package:desa/features/profile/view/update_target_screen.dart';
 import 'package:desa/features/progress/controllers/my_nutrition_diary_controller.dart';
 import 'package:desa/features/progress/view/screens/viewMoreScreen.dart';
 import 'package:desa/features/static/bottomNavigationBar/views/bottom_navigation_bar_view.dart';
@@ -120,7 +123,11 @@ enum AppRoute {
   termsAndCondation,
   aboutApp,
   paymentHistory,
-  subscriptionPlan
+  subscriptionPlan,
+  updateBasicInformation,
+  updateTargetWeight,
+
+  editCurrentWeightHeight,
 }
 
 class AppGoRouter {
@@ -569,7 +576,7 @@ class AppGoRouter {
               GoRoute(
                 path: '/profile',
                 name: AppRoute.profile.name,
-                pageBuilder: (context, state) => const NoTransitionPage(
+                pageBuilder: (context, state) =>  NoTransitionPage(
                   child: ProfileScreen(),
                 ),
                 routes: [
@@ -592,6 +599,78 @@ class AppGoRouter {
                     //   // )
                     // ]
                   ),
+                  GoRoute(
+                    path: AppRoutes.updateTargetWeightScreen,
+                    name: AppRoute.updateTargetWeight.name,
+                    pageBuilder: (context, state) {
+                      final args = state.extra as Map<String, dynamic>?;
+
+                      return NoTransitionPage(
+                        child: UpdateTargetWeightScreen(
+                          weightTargetUnit: args?['weightTargetUnit'] ?? '',
+                          targetWeight: args?['targetWeight'] ?? '',
+                        ),
+                      );
+                    },
+                  ),
+
+                  // GoRoute(
+                  //   path: AppRoutes.updateTargetWeightScreen,
+                  //   name: AppRoute.updateTargetWeight.name,
+                  //   pageBuilder: (context, state) => NoTransitionPage(
+                  //     child: UpdateTargetWeightScreen(),
+                  //   ),
+                  // ),
+                  // GoRoute(
+                  //   path: AppRoutes.editCurrentHeightAndWeight,
+                  //   name: AppRoute.editCurrentWeightHeight.name,
+                  //   pageBuilder: (context, state) => NoTransitionPage(
+                  //     child: EditCurrentWeightHeightScreen(),
+                  //   ),
+                  //
+                  // ),
+                  GoRoute(
+                    path: AppRoutes.editCurrentHeightAndWeight,
+                    name: AppRoute.editCurrentWeightHeight.name,
+                    pageBuilder: (context, state) {
+                      final args = state.extra as Map<String, dynamic>?;
+
+                      return NoTransitionPage(
+                        child: EditCurrentWeightHeightScreen(
+                          currentWeightUnit: args?['currentWeightUnit'] ?? '',
+                          currentHeightUnit: args?['currentHeightUnit'] ?? '',
+                          currentHeight: args?['currentHeight'] ?? '',
+                          currentWeight: args?['currentWeight'] ?? '',
+                        ),
+                      );
+                    },
+                  ),
+
+                  GoRoute(
+                    path: AppRoutes.UpdateBasicInformationScreen,
+                    name: AppRoute.updateBasicInformation.name,
+                    pageBuilder: (context, state) {
+                      final args = state.extra as Map<String, dynamic>?;
+
+                      return NoTransitionPage(
+                        child: UpdateBasicInformationScreen(
+                          firstName: args?['firstName'] ?? '',
+                          lastName: args?['lastName'] ?? '',
+                          phone: args?['phone'] ?? '',
+                          gender: args?['gender'] ?? '',
+                        ),
+                      );
+                    },
+                  ),
+
+                  // GoRoute(
+                  //   path: AppRoutes.UpdateBasicInformationScreen,
+                  //   name: AppRoute.updateBasicInformation.name,
+                  //   pageBuilder: (context, state) => NoTransitionPage(
+                  //     child: UpdateBasicInformationScreen(),
+                  //   ),
+                  //
+                  // ),
                   GoRoute(
                     path: AppRoutes.SUBASCRIPTION_SCREEN,
                     name: AppRoute.subscriptionPlan.name,

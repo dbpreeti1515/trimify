@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 class ToggleWidget extends StatefulWidget {
   final String unit1;
   final String unit2;
+  final String? selectedUnit1;
   final Function(String)
       onChanged; // Callback to notify parent about the change
 
@@ -13,6 +14,7 @@ class ToggleWidget extends StatefulWidget {
     required this.unit1,
     required this.unit2,
     required this.onChanged, // Pass the onChanged callback
+    this.selectedUnit1,
   });
 
   @override
@@ -25,7 +27,7 @@ class _ToggleWidgetState extends State<ToggleWidget> {
   @override
   void initState() {
     super.initState();
-    selectedUnit = widget.unit1;
+    selectedUnit = widget.selectedUnit1 ?? widget.unit1;
   }
 
   @override
@@ -33,8 +35,11 @@ class _ToggleWidgetState extends State<ToggleWidget> {
     var height = MediaQuery.of(context).size.height;
     var width = MediaQuery.of(context).size.width;
     return ToggleButtons(
-      borderColor: AppColor.cardBackGroundBlueColor,
-      selectedBorderColor: AppColor.cardBackGroundBlueColor,
+      borderColor: AppColor.primaryColor2,
+      fillColor: selectedUnit == widget.unit1 || selectedUnit == widget.unit2
+          ? AppColor.primaryColor2
+          : Colors.red,
+      selectedBorderColor: AppColor.primaryColor2,
       borderRadius: BorderRadius.circular(width * 0.03),
       isSelected: [selectedUnit == widget.unit1, selectedUnit == widget.unit2],
       onPressed: (index) {
@@ -45,35 +50,14 @@ class _ToggleWidgetState extends State<ToggleWidget> {
         // Notify parent widget about the selected unit change
         widget.onChanged(selectedUnit);
       },
-
       children: [
-        Container(
-          padding: EdgeInsets.symmetric(
-              horizontal: width * 0.06, vertical: height * 0.02),
-          decoration: BoxDecoration(
-            color: selectedUnit == widget.unit1
-                ? AppColor.primaryColor2
-                : Colors.white,
-            // borderRadius: BorderRadius.circular(widget.borderRadius),
-          ),
-          child: MyManropeText(
-            text: widget.unit1,
-            color: selectedUnit == widget.unit1 ? Colors.white : Colors.black,
-          ),
+        MyManropeText(
+          text: widget.unit1,
+          color: selectedUnit == widget.unit1 ? Colors.white : Colors.black,
         ),
-        Container(
-          padding: EdgeInsets.symmetric(
-              horizontal: width * 0.06, vertical: height * 0.02),
-          decoration: BoxDecoration(
-            color: selectedUnit == widget.unit2
-                ? AppColor.primaryColor2
-                : Colors.white,
-          ),
-          child: MyManropeText(
-              text: widget.unit2,
-              color:
-                  selectedUnit == widget.unit2 ? Colors.white : Colors.black),
-        ),
+        MyManropeText(
+            text: widget.unit2,
+            color: selectedUnit == widget.unit2 ? Colors.white : Colors.black),
       ],
     );
   }

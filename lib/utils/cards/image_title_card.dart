@@ -80,16 +80,16 @@ class ImageTitleCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(width * 0.015),
         child: CustomNetworkImage(
           imageUrl: svg,
-          height: AppSizer.height * 0.032,
-          width: width * 0.05,
+          width: width * 0.035,
+          height: AppSizer.height * 0.025,
         ),
       );
     } else {
       // If the image is SVG, use SvgPicture.asset
       return SvgPicture.asset(
         svg,
-        width: width * 0.05,
-        height: AppSizer.height * 0.032,
+        width: width * 0.035,
+        height: AppSizer.height * 0.025,
       );
     }
   }

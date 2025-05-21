@@ -64,6 +64,10 @@ class AppUrls {
   static Uri getFAQ = setUrls("/api/faqs");
   static Uri getPages = setUrls("/api/pages");
   static Uri getPaymentHistory = setUrls("/api/transaction");
+  static Uri getNewUser = setUrls("/api/get-user-new");
+  static Uri updateTargetWeight = setUrls("/api/target-weight-update");
+  static Uri updateCurrentWeightAndHeight = setUrls("/api/weight-height-update");
+  static Uri updateUserInfo = setUrls("/api/basic-info-update");
 
   // nutrition_diary
   static Uri searchMealFromProgress = setUrls("/api/meal-search");

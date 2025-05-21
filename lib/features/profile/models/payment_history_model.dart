@@ -34,6 +34,8 @@ class Data {
   String? status;
   String? purchasedOn;
   String? planTitle;
+  String? duration;
+  String? invoiceUrl;
 
   Data(
       {this.transactionId,
@@ -41,7 +43,9 @@ class Data {
         this.currency,
         this.status,
         this.purchasedOn,
-        this.planTitle});
+        this.planTitle,
+        this.duration,
+        this.invoiceUrl});
 
   Data.fromJson(Map<String, dynamic> json) {
     transactionId = json['transaction_id'];
@@ -50,6 +54,8 @@ class Data {
     status = json['status'];
     purchasedOn = json['purchased_on'];
     planTitle = json['plan_title'];
+    duration = json['duration'];
+    invoiceUrl = json['invoice_url'];
   }
 
   Map<String, dynamic> toJson() {
@@ -60,6 +66,8 @@ class Data {
     data['status'] = this.status;
     data['purchased_on'] = this.purchasedOn;
     data['plan_title'] = this.planTitle;
+    data['duration'] = this.duration;
+    data['invoice_url'] = this.invoiceUrl;
     return data;
   }
 }

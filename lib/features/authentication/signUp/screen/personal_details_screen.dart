@@ -42,7 +42,8 @@ class PersonalDetailsScreen extends StatelessWidget {
                 vertical: AppSizer.vertical10,
                 horizontal: AppSizer.horizontal20,
               ),
-              child: Column(
+              child:
+              Column(
                 children: [
                   // Header Text
                   _buildHeaderText(width),

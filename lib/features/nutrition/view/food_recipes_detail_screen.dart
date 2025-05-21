@@ -131,7 +131,7 @@ class FoodRecipesDetailScreen extends StatelessWidget {
                         const Divider(),
                         SizedBox(height: height * 0.01),
                         MyManropeText(
-                          text: 'Nutritional Information (per serving)',
+                          text: 'Nutritional Information (${foodData.mealServing})',
                           color: AppColor.primaryColor2,
                           fontSize: AppSizer.fontSize18,
                         ),

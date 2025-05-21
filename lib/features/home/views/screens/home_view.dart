@@ -80,6 +80,7 @@ class HomeView extends StatelessWidget {
                                 key: ValueKey('upgradePlanCard'),
                                 // Important for AnimatedSwitcher
                                 child: Stack(
+                                  
                                   children: [
                                     Padding(
                                       padding: EdgeInsets.symmetric(

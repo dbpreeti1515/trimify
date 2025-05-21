@@ -10,6 +10,9 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../utils/unit_convetors.dart'
+    show convertHeightUnit, convertWeightUnit;
+
 class HeightAndWeightScreen extends StatelessWidget {
   const HeightAndWeightScreen({super.key});
 
@@ -18,7 +21,7 @@ class HeightAndWeightScreen extends StatelessWidget {
     final media = MediaQuery.of(context);
     final width = media.size.width;
     final height = media.size.height;
-    SignUpController controller = Get.put(SignUpController());
+    final SignUpController controller = Get.find<SignUpController>();
     return Scaffold(
       backgroundColor: AppColor.cardBackGroundBlueColor,
       appBar: AppBar(
@@ -86,6 +89,14 @@ class HeightAndWeightScreen extends StatelessWidget {
               unit1: 'cm',
               unit2: 'ft',
               onChanged: (value) {
+
+                if(value == controller.heightUnit.value){
+                  return;
+                }
+                controller.currentHeight.value = convertHeightUnit(
+                    controller.heightUnit.value,
+                    controller.currentHeight.value);
+
                 controller.heightUnit.value = value;
                 controller.calculatedBmi.value = controller
                     .calculateBMI(
@@ -137,6 +148,13 @@ class HeightAndWeightScreen extends StatelessWidget {
               unit1: 'kg',
               unit2: 'lbs',
               onChanged: (value) {
+                if (value == controller.weightUnit.value) {
+                  return;
+                }
+
+                controller.currentWeight.value = convertWeightUnit(
+                    controller.weightUnit.value,
+                    controller.currentWeight.value);
                 controller.weightUnit.value = value;
                 controller.calculatedBmi.value = controller
                     .calculateBMI(

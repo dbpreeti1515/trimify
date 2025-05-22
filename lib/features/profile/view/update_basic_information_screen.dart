@@ -11,7 +11,7 @@ import '../../../utils/components/textfields/customeTextField.dart'
 import '../../../utils/resuableScreenStructure/resuable_screen_structure.dart'
     show ReusableScreenStructure;
 
-class UpdateBasicInformationScreen extends StatelessWidget {
+class UpdateBasicInformationScreen extends StatefulWidget {
   UpdateBasicInformationScreen({
     super.key,
     required String firstName,
@@ -28,14 +28,27 @@ class UpdateBasicInformationScreen extends StatelessWidget {
   final String _phone;
   final String _gender;
 
+  @override
+  State<UpdateBasicInformationScreen> createState() => _UpdateBasicInformationScreenState();
+}
+
+class _UpdateBasicInformationScreenState extends State<UpdateBasicInformationScreen> {
   final _formKey = GlobalKey<FormState>();
+
   final UpdateProfileController _controller =
       Get.put(UpdateProfileController());
 
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    _initializeControllerFields();
+
+  }
   @override
   Widget build(BuildContext context) {
     // Initialize controller fields once when widget builds
-    _initializeControllerFields();
 
     final size = MediaQuery.of(context).size;
 
@@ -54,13 +67,13 @@ class UpdateBasicInformationScreen extends StatelessWidget {
                     MyTextFeild(
                       controller: _controller.firstNameController,
                       hintText: 'First Name',
-                      validator: 'First Name',
+                      validator: 'Name',
                     ),
                     SizedBox(height: size.height * 0.02),
                     MyTextFeild(
                       controller: _controller.lastNameController,
                       hintText: 'Last Name',
-                      validator: 'Last Name',
+                      validator: 'LastName',
                     ),
                     SizedBox(height: size.height * 0.02),
                     MyTextFeild(
@@ -107,11 +120,11 @@ class UpdateBasicInformationScreen extends StatelessWidget {
   }
 
   void _initializeControllerFields() {
-    _controller.firstNameController.text = _firstName;
-    _controller.lastNameController.text = _lastName;
-    _controller.phoneController.text = _phone;
+    _controller.firstNameController.text = widget._firstName;
+    _controller.lastNameController.text = widget._lastName;
+    _controller.phoneController.text = widget._phone;
 
-    final normalizedGender = _capitalize(_gender);
+    final normalizedGender = _capitalize(widget._gender);
     final validGenders = {'Male', 'Female', 'Other'};
     _controller.selectedGender.value =
         validGenders.contains(normalizedGender) ? normalizedGender : 'Male';

@@ -1,5 +1,6 @@
 import 'package:get/get.dart';
 
+import '../../authentication/controllers/auth_controller.dart';
 import '../models/new_user_model.dart' show NewUserModel;
 import '../repository/profile_repository.dart' show ProfileRepository;
 
@@ -8,10 +9,13 @@ class ProfileController extends GetxController {
   final RxBool newUserLoading = false.obs;
   final RxString newUserErrorMessage = ''.obs;
   ProfileRepository profileRepository = ProfileRepository();
+  final authController = AuthController.instance;
 
   Future<void> getNewUser() async {
     newUserLoading.value = true; // Start loading indicatorl
 
+    
+    
     print(
         "-------------*/*********************///8/*////*////*//////////////////*/*/*/*/*/*/**/*");
     newUserData.value = null; // Reset previous user data
@@ -22,6 +26,7 @@ print("ytytytytyty");
       print(response);
       if (response.isNotEmpty) {
         newUserData.value = NewUserModel.fromJson(response);
+        authController.authentication();
       }
     } catch (e) {
       newUserErrorMessage.value = '${e.toString()} Please try again later.';

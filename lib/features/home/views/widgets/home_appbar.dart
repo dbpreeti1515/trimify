@@ -8,6 +8,7 @@ import 'package:desa/utils/constants/app_svg.dart';
 import 'package:desa/utils/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shimmer/shimmer.dart';
 
@@ -20,80 +21,84 @@ class HomeAppBar extends StatelessWidget {
     final height = size.height;
     final width = size.width;
     final authController = AuthController.instance;
-    final userFirstName = authController.user.name?.split(" ")[0].toUpperCase();
-    return AppBar(
-      elevation: 3,
-      backgroundColor: Colors.white,
-      surfaceTintColor: AppColor.appBackgroundColor,
-      shadowColor: Colors.grey.withOpacity(0.2),
-      automaticallyImplyLeading: false,
-      title: InkWell(
-        onTap: () {
-          context.goNamed(AppRoute.profile.name);
-        },
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            MySofiaSansText(
-              text: "HELLO  ${userFirstName ?? ""}",
-              fontSize: AppSizer.fontSize17,
-              height: height * 0.001,
-              fontWeight: FontWeight.w800,
-            ),
-            SizedBox(height: AppSizer.height * 0.005),
-            MyManropeText(
-              text: AppStrings.greeting,
-              color: AppColor.greyTextColor,
-              fontWeight: FontWeight.w600,
-              fontSize: AppSizer.fontSize12,
-            ),
-          ],
-        ),
-      ),
-      leadingWidth: width * 0.14,
-      titleSpacing: width * 0.03,
-      toolbarHeight: AppSizer.appBarHeight,
-      leading: Padding(
-        padding: EdgeInsets.only(left: width * 0.035),
-        child: InkWell(
+    return Obx(() {
+      final userFirstName =
+          authController.user.name?.split(" ")[0].toUpperCase();
+
+      return AppBar(
+        elevation: 3,
+        backgroundColor: Colors.white,
+        surfaceTintColor: AppColor.appBackgroundColor,
+        shadowColor: Colors.grey.withOpacity(0.2),
+        automaticallyImplyLeading: false,
+        title: InkWell(
           onTap: () {
             context.goNamed(AppRoute.profile.name);
           },
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(100),
-            child: AppCacheImage(
-              image: authController.user.profileImage ?? "",
-              isCircular: true,
-              isNetworkImage: true,
-              fit: BoxFit.contain,
-              progressIndicatorWidget: Shimmer.fromColors(
-                baseColor: AppColor.shimmerBaseColor,
-                highlightColor: AppColor.shimmerHighlightColor,
-                child: Container(
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: AppColor.shimmerContentColor,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              MySofiaSansText(
+                text: "HELLO  ${userFirstName ?? ""}",
+                fontSize: AppSizer.fontSize17,
+                height: height * 0.001,
+                fontWeight: FontWeight.w800,
+              ),
+              SizedBox(height: AppSizer.height * 0.005),
+              MyManropeText(
+                text: AppStrings.greeting,
+                color: AppColor.greyTextColor,
+                fontWeight: FontWeight.w600,
+                fontSize: AppSizer.fontSize12,
+              ),
+            ],
+          ),
+        ),
+        leadingWidth: width * 0.14,
+        titleSpacing: width * 0.03,
+        toolbarHeight: AppSizer.appBarHeight,
+        leading: Padding(
+          padding: EdgeInsets.only(left: width * 0.035),
+          child: InkWell(
+            onTap: () {
+              context.goNamed(AppRoute.profile.name);
+            },
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(100),
+              child: AppCacheImage(
+                image: authController.user.profileImage ?? "",
+                isCircular: true,
+                isNetworkImage: true,
+                fit: BoxFit.contain,
+                progressIndicatorWidget: Shimmer.fromColors(
+                  baseColor: AppColor.shimmerBaseColor,
+                  highlightColor: AppColor.shimmerHighlightColor,
+                  child: Container(
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: AppColor.shimmerContentColor,
+                    ),
                   ),
                 ),
-              ),
-              errorWidget: SvgPicture.asset(
-                AppSvg.profileIcon,
-                fit: BoxFit.contain,
+                errorWidget: SvgPicture.asset(
+                  AppSvg.profileIcon,
+                  fit: BoxFit.contain,
+                ),
               ),
             ),
           ),
         ),
-      ),
-      actions: [
-        IconButton(
-          onPressed: () {
-            context.pushNamed(AppRoute.notification.name);
-            //  context.push(AppRoutes.NOTIFICATION_SCREEN);
-          },
-          icon: SvgPicture.asset(AppSvg.notificationIcon),
-        ),
-        SizedBox(width: width * 0.015),
-      ],
-    );
+        actions: [
+          IconButton(
+            onPressed: () {
+              context.pushNamed(AppRoute.notification.name);
+              //  context.push(AppRoutes.NOTIFICATION_SCREEN);
+            },
+            icon: SvgPicture.asset(AppSvg.notificationIcon),
+          ),
+          SizedBox(width: width * 0.015),
+        ],
+      );
+    });
   }
 }

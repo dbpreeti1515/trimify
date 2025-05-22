@@ -66,8 +66,7 @@ class EditCurrentWeightHeightScreen extends StatelessWidget {
                   currentValue: controller.currentHeight,
                   ranges: controller.heightRanges,
                   onValueChanged: (newValue) {
-                    controller.currentHeight.value =
-                        double.parse(newValue.toStringAsFixed(2));
+                    controller.currentHeight.value = double.parse(newValue.toStringAsFixed(2));
                     updateBMI();
                   },
                   unit: controller.heightUnit.value,
@@ -83,6 +82,8 @@ class EditCurrentWeightHeightScreen extends StatelessWidget {
                   controller.currentHeight.value = convertHeightUnit(
                       controller.heightUnit.value,
                       controller.currentHeight.value);
+                  print(controller.currentHeight.value);
+                  print("_____555");
                   controller.heightUnit.value = value;
                   updateBMI();
                 },

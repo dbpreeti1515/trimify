@@ -130,11 +130,16 @@ class FoodRecipesDetailScreen extends StatelessWidget {
                         SizedBox(height: height * 0.01),
                         const Divider(),
                         SizedBox(height: height * 0.01),
-                        MyManropeText(
-                          text: 'Nutritional Information (${foodData.mealServing})',
-                          color: AppColor.primaryColor2,
-                          fontSize: AppSizer.fontSize18,
-                        ),
+
+                        foodData.mealServing != null &&
+                                foodData.mealServing!.isNotEmpty
+                            ? MyManropeText(
+                                text:
+                                    'Nutritional Information (${foodData.mealServing})',
+                                color: AppColor.primaryColor2,
+                                fontSize: AppSizer.fontSize18,
+                              )
+                            : SizedBox.shrink(),
                         SizedBox(height: height * 0.015),
                         GridView.builder(
                           physics: const NeverScrollableScrollPhysics(),

@@ -17,11 +17,24 @@ import 'package:go_router/go_router.dart';
 
 import '../../../utils/formatters/formatter.dart' show capitalize;
 
-class ProfileScreen extends StatelessWidget {
+class ProfileScreen extends StatefulWidget {
   ProfileScreen({super.key});
 
+  @override
+  State<ProfileScreen> createState() => _ProfileScreenState();
+}
+
+class _ProfileScreenState extends State<ProfileScreen> {
   ProfileController controller = Get.put(ProfileController());
 
+
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    controller.getNewUser();
+  }
   @override
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;

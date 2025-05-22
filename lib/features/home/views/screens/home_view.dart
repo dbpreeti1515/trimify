@@ -33,6 +33,7 @@ class HomeView extends StatelessWidget {
 
     final HomeController controller = Get.put(HomeController());
     controller.fetchSessionData();
+    controller.fetchExpireCardInformation();
     final size = MediaQuery.of(context).size;
     final height = size.height;
     final width = size.width;
@@ -41,7 +42,7 @@ class HomeView extends StatelessWidget {
     return Scaffold(
       appBar: PreferredSize(
         preferredSize: Size.fromHeight(AppSizer.appBarHeight),
-        child: const HomeAppBar(),
+        child:  HomeAppBar(),
       ),
       body: RefreshIndicator(
           color: AppColor.primaryColor1,
@@ -80,7 +81,7 @@ class HomeView extends StatelessWidget {
                                 key: ValueKey('upgradePlanCard'),
                                 // Important for AnimatedSwitcher
                                 child: Stack(
-                                  
+
                                   children: [
                                     Padding(
                                       padding: EdgeInsets.symmetric(

@@ -152,9 +152,8 @@ class HeightAndWeightScreen extends StatelessWidget {
                   return;
                 }
 
-                controller.currentWeight.value = convertWeightUnit(
-                    controller.weightUnit.value,
-                    controller.currentWeight.value);
+                controller.currentWeight.value = convertWeightUnit(controller.weightUnit.value, controller.currentWeight.value);
+
                 controller.weightUnit.value = value;
                 controller.calculatedBmi.value = controller
                     .calculateBMI(

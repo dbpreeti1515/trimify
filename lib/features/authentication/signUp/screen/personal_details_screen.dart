@@ -57,13 +57,13 @@ class PersonalDetailsScreen extends StatelessWidget {
                         MyTextFeild(
                           controller: controller.firstNameController,
                           hintText: 'First Name',
-                          validator: 'First Name',
+                          validator: 'Name',
                         ),
                         SizedBox(height: height * 0.02),
                         MyTextFeild(
                           controller: controller.lastNameController,
                           hintText: 'Last Name',
-                          validator: 'Last Name',
+                          validator: 'LastName',
                         ),
                         SizedBox(height: height * 0.02),
                         MyTextFeild(

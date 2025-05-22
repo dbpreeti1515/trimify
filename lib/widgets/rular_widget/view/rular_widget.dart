@@ -192,6 +192,8 @@ class _RulerPickerWidgetState extends State<RulerPickerWidget> {
     final height = MediaQuery.of(context).size.height;
     final width = MediaQuery.of(context).size.width;
 
+    print(widget.currentValue.value);
+    print("++++${widget.currentValue.value}");
     return Center(
       child: Obx(
             () => Column(
@@ -204,7 +206,7 @@ class _RulerPickerWidgetState extends State<RulerPickerWidget> {
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
                   MyManropeText(
-                    text: widget.currentValue.value.toStringAsFixed(1),
+                    text: widget.currentValue.value.toString(),
                     fontSize: width * 0.06,
                     color: AppColor.primaryColor2,
                   ),

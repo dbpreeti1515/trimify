@@ -38,13 +38,6 @@ class SignUpController extends GetxController {
     const RulerRange(begin: 0, end: 300, scale: 0.1)
   ].obs; // Range for weight
 
-
-
-
-
-
-
-
   // BMI Calculation
   double calculateBMI(
       double weight, String weightUnit, double height, String heightUnit) {
@@ -196,6 +189,9 @@ class SignUpController extends GetxController {
         // RxInt or int
       };
 
+      print("(((((((((((((((((((((((");
+      print(body);
+
       final response = await authRepository.signUp(body);
 
       print(response);
@@ -203,6 +199,7 @@ class SignUpController extends GetxController {
           '!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!');
       if (response['status'] == "success") {
         print("Sign-up successful: ${response['message']}");
+//        authController.setUser(User.fromJson(response['data'])); // Set User Data
         authController
             .setUser(User.fromJson(response['data'])); // Set User Data
         await prefs.setToken(response['token']); // Save Token
@@ -214,18 +211,27 @@ class SignUpController extends GetxController {
           title: "Success",
           message: response['message'],
         );
-
+        resetValues();
         context.go(AppRoutes.SUBSCRIPTION_BUY_SCREEN);
         // Navigate or show success toast/snackbar here
       } else {
         signUpErrorMessage.value = response['message'] ?? 'Sign up failed.';
-        AppSnackBar.showToast(message: signUpErrorMessage.value);
+        AppSnackBar.showSnackbar(
+            context: context,
+            title: 'Error',
+            message: signUpErrorMessage.value,
+            type: SnackbarType.error);
       }
       signUpLoading.value = false;
     } catch (e) {
       signUpLoading.value = false;
       signUpErrorMessage.value = '$e Please try again later.';
-      AppSnackBar.showToast(message: signUpErrorMessage.value);
+      // AppSnackBar.showToast(message: signUpErrorMessage.value);
+      AppSnackBar.showSnackbar(
+          context: context,
+          title: 'Error',
+          message: signUpErrorMessage.value,
+          type: SnackbarType.error);
 
       print('Error in signUp(): $e');
     }
@@ -312,6 +318,72 @@ class SignUpController extends GetxController {
     }
   }
 
+  void resetValues() {
+    // Reset Height & Weight
+    currentHeight.value = 170.0;
+    currentWeight.value = 70.0;
+    heightUnit.value = 'cm';
+    weightUnit.value = 'kg';
+    calculatedBmi.value = "0.0";
+
+    // Reset Gender
+    selectedGender.value = '';
+
+    // Reset Date of Birth
+    selectedDateOfBirth.value = DateTime.now().toString();
+
+    // Reset Goal
+    selectedGoal.value = '';
+
+    // Reset Target Weight
+    currentTargetWeight.value = 40.0;
+    targetWeightUnit.value = 'kg';
+
+    // Reset Body Shape
+    selectedBodyShape.value = 'Hourglass';
+    selectedDesiredBodyShape.value = 'Hourglass';
+
+    // Reset Weight History
+    selectedWeightHistory.value = '';
+
+    // Reset Fluid Restriction
+    selectedFluidRestriction.value = '';
+    fluidRestrictionController.clear();
+
+    // Reset Fitness Level
+    selectedFitnessLevel.value = '';
+
+    // Reset Activity Level
+    selectedActivityLevel.value = '';
+
+    // Reset Vegetarian Preference
+    selectedVegetarian.value = '';
+
+    // Reset Personal Details
+    firstNameController.clear();
+    lastNameController.clear();
+    passwordController.clear();
+    confirmPasswordController.clear();
+    emailController.clear();
+    phoneController.clear();
+
+    // Reset Program selection
+    selectedProgramIndex.value = -1;
+    selectedProgramId.value = '';
+
+    // Reset signup loading & error states
+    signUpLoading.value = false;
+    signUpErrorMessage.value = '';
+
+    // Optionally, recalculate BMI after reset
+    calculatedBmi.value = calculateBMI(
+      currentWeight.value,
+      weightUnit.value,
+      currentHeight.value,
+      heightUnit.value,
+    ).toString();
+  }
+}
 // Future<void> handleAndroidPayment(String amount, String planName, String planDuration) async {
 //   isLoading.value = true;
 //
@@ -357,7 +429,6 @@ class SignUpController extends GetxController {
 //     isLoading.value = false;
 //   }
 // }
-}
 
 // class SignUpController extends GetxController {
 //   RxDouble currentHeight = 170.0.obs; // Initial height in cm

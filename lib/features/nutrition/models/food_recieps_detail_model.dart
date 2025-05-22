@@ -30,21 +30,21 @@ class Data {
   String? mealProtienInGm;
   String? mealFatsInGm;
   String? mealCarbsInGm;
-  int? mealServing;
+  String? mealServing;
   List<Ingredients>? ingredients;
   List<Instructions>? instructions;
 
   Data(
       {this.mealTitle,
-        this.mealDescription,
-        this.mealImageUrl,
-        this.mealCaloriesInGm,
-        this.mealProtienInGm,
-        this.mealFatsInGm,
-        this.mealCarbsInGm,
-        this.ingredients,
-        this.mealServing,
-        this.instructions});
+      this.mealDescription,
+      this.mealImageUrl,
+      this.mealCaloriesInGm,
+      this.mealProtienInGm,
+      this.mealFatsInGm,
+      this.mealCarbsInGm,
+      this.ingredients,
+      this.mealServing,
+      this.instructions});
 
   Data.fromJson(Map<String, dynamic> json) {
     mealTitle = json['Meal_title'];

@@ -108,20 +108,32 @@ class _BackgroundVideoState extends State<BackgroundVideo> {
     super.initState();
     _initializeVideoPlayer();
   }
-
   void _initializeVideoPlayer() {
-    _controller =
-        VideoPlayerController.asset('assets/newOnboardingVideo/introVideo.mp4')
-          ..setLooping(true) // Make the video loop
-          ..setVolume(0) // Mute the video (background music optional)
-          ..initialize().then((_) {
-            setState(() {
-              _controller.play();
-            });
-          });
+    _controller = VideoPlayerController.asset('assets/newOnboardingVideo/introVideo.mp4')
+      ..setLooping(true)
+      ..setVolume(0);
 
-    _initializeVideoPlayerFuture = _controller.initialize();
+    _initializeVideoPlayerFuture = _controller.initialize().then((_) {
+      setState(() {
+        _controller.play();
+      });
+    });
   }
+
+  //
+  // void _initializeVideoPlayer() {
+  //   _controller =
+  //       VideoPlayerController.asset('assets/newOnboardingVideo/introVideo.mp4')
+  //         ..setLooping(true) // Make the video loop
+  //         ..setVolume(0) // Mute the video (background music optional)
+  //         ..initialize().then((_) {
+  //           setState(() {
+  //             _controller.play();
+  //           });
+  //         });
+  //
+  //   _initializeVideoPlayerFuture = _controller.initialize();
+  // }
 
   @override
   Widget build(BuildContext context) {

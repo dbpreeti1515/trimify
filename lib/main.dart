@@ -1,6 +1,5 @@
 import 'package:desa/data/datasources/local/storage_utility.dart';
 import 'package:desa/data/notificationSection/NotificationService.dart';
-import 'package:desa/features/authentication/controllers/auth_controller.dart';
 import 'package:desa/features/authentication/signUp/controller/sign_up_controller.dart';
 import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/utils/constants/app_sizer.dart';

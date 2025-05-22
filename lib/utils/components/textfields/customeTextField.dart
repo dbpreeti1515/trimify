@@ -98,7 +98,7 @@ class _MyTextFeildState extends State<MyTextFeild> {
               floatingLabelBehavior: FloatingLabelBehavior.never,
               hintText: widget.hintText,
               hintStyle: GoogleFonts.manrope(
-                color: AppColor.primaryColor1,
+                color: AppColor.primaryColor1.withAlpha(100),
                 fontSize: width * 0.03,
                 fontWeight: FontWeight.w700,
               ),
@@ -132,10 +132,8 @@ class _MyTextFeildState extends State<MyTextFeild> {
                 borderSide: BorderSide(
                   color: Colors.red,
                   width: 1.4,
-
                 ),
               ),
-
               fillColor: widget.fillColor ?? Colors.transparent,
               filled: true,
               focusColor: Colors.black,
@@ -194,26 +192,69 @@ class _MyTextFeildState extends State<MyTextFeild> {
                 if (!phoneRegExp.hasMatch(value!)) {
                   return 'Please enter a valid phone number';
                 }
-              } else if (widget.validator == "Name") {
-                // Updated regex to allow letters, numbers, underscores, and spaces
-                // final usernameRegExp = RegExp(r'^[a-zA-Z0-9_ ]+$');
-                print(widget.validator);
-                // final usernameRegExp = RegExp(r'^[a-zA-Z0-9_]+$');
-
-                final usernameRegExp = RegExp(r'^[a-zA-Z]+( [a-zA-Z]+)*$');
-
-                print("(((((((+++++++++++++++++)))))))");
-                print(inputText.isEmpty);
-                if (inputText.trim().isEmpty) {
+              }
+              else if (widget.validator == "Name") {
+                if (value == null || value.trim().isEmpty) {
                   return 'Name cannot be empty';
                 }
-                print(widget.controller!.text.isEmpty);
-                print(value);
-                if (!usernameRegExp.hasMatch(value!) ||
-                    inputText.trim().isEmpty) {
-                  return 'Only letters and a single space between words are allowed';
+                final trimmedValue = value.trim();
+                final nameRegExp = RegExp(r'^[a-zA-Z]+(?: [a-zA-Z]+)*$');
+                if (!nameRegExp.hasMatch(trimmedValue)) {
+                  return 'Only letters and single spaces between words are allowed';
                 }
                 return null;
+              }
+
+              // else if (widget.validator == "Name") {
+              //   // Updated regex to allow letters, numbers, underscores, and spaces
+              //   // final usernameRegExp = RegExp(r'^[a-zA-Z0-9_ ]+$');
+              //   print(widget.validator);
+              //   // final usernameRegExp = RegExp(r'^[a-zA-Z0-9_]+$');
+              //
+              //   final usernameRegExp = RegExp(r'^[a-zA-Z]+( [a-zA-Z]+)*$');
+              //
+              //   print("(((((((+++++++++++++++++)))))))");
+              //   print(inputText.isEmpty);
+              //   if (inputText.trim().isEmpty) {
+              //     return 'Name cannot be empty';
+              //   }
+              //   print(widget.controller!.text.isEmpty);
+              //   print(value);
+              //   if (!usernameRegExp.hasMatch(value!) ||
+              //       inputText.trim().isEmpty) {
+              //     return 'Only letters and a single space between words are allowed';
+              //   }
+              //   return null;
+              // }
+              else if (widget.validator == "LastName") {
+                if (value == null || value.trim().isEmpty) {
+                  return 'LastName cannot be empty';
+                }
+                final trimmedValue = value.trim();
+                final nameRegExp = RegExp(r'^[a-zA-Z]+(?: [a-zA-Z]+)*$');
+                if (!nameRegExp.hasMatch(trimmedValue)) {
+                  return 'Only letters and single spaces between words are allowed';
+                }
+                return null;
+                // // Updated regex to allow letters, numbers, underscores, and spaces
+                // // final usernameRegExp = RegExp(r'^[a-zA-Z0-9_ ]+$');
+                // print(widget.validator);
+                // // final usernameRegExp = RegExp(r'^[a-zA-Z0-9_]+$');
+                //
+                // final usernameRegExp = RegExp(r'^[a-zA-Z]+( [a-zA-Z]+)*$');
+                //
+                // print("(((((((+++++++++++++++++)))))))");
+                // print(inputText.isEmpty);
+                // if (inputText.trim().isEmpty) {
+                //   return 'Last name cannot be empty';
+                // }
+                // print(widget.controller!.text.isEmpty);
+                // print(value);
+                // if (!usernameRegExp.hasMatch(value!) ||
+                //     inputText.trim().isEmpty) {
+                //   return 'Only letters and a single space between words are allowed';
+                // }
+                // return null;
               } else if (widget.validator == "ConfirmPassword1") {
                 print("(((((((+++++++++++++++++)))))))");
                 print(value);

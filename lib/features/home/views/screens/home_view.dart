@@ -42,7 +42,7 @@ class HomeView extends StatelessWidget {
     return Scaffold(
       appBar: PreferredSize(
         preferredSize: Size.fromHeight(AppSizer.appBarHeight),
-        child:  HomeAppBar(),
+        child: HomeAppBar(),
       ),
       body: RefreshIndicator(
           color: AppColor.primaryColor1,
@@ -77,11 +77,30 @@ class HomeView extends StatelessWidget {
                           );
                         },
                         child: controller.isUpgradePlanCardVisible.value
-                            ? CustomContainer(
+                            ? Container(
+                                decoration: BoxDecoration(
+                                  color: AppColor.cardBackGroundBlueColor,
+                                  borderRadius: BorderRadius.circular(
+                                    width * 0.02,
+                                  ),
+                                  border: Border.all(
+                                    color: AppColor.primaryColor2,
+                                  ),
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: AppColor.cardBackGroundBlueColor
+                                          .withOpacity(0.3),
+                                      spreadRadius: 2,
+                                      blurRadius: 5,
+                                      offset: const Offset(
+                                          0, 3), // changes position of shadow
+                                    ),
+                                  ],
+                                ),
+
                                 key: ValueKey('upgradePlanCard'),
                                 // Important for AnimatedSwitcher
                                 child: Stack(
-
                                   children: [
                                     Padding(
                                       padding: EdgeInsets.symmetric(
@@ -115,8 +134,7 @@ class HomeView extends StatelessWidget {
                                               context.goNamed(AppRoute
                                                   .subscriptionPlan.name);
                                             },
-                                            horizontalPadding: width * 0.32,
-                                            verticalPadding: height * 0.01,
+                                            horizontalPadding: width * 0.1,
                                           ),
                                         ],
                                       ),

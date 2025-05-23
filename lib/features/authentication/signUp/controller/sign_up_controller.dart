@@ -200,8 +200,7 @@ class SignUpController extends GetxController {
       if (response['status'] == "success") {
         print("Sign-up successful: ${response['message']}");
 //        authController.setUser(User.fromJson(response['data'])); // Set User Data
-        authController
-            .setUser(User.fromJson(response['data'])); // Set User Data
+        authController.setUser(User.fromJson(response['data'])); // Set User Data
         await prefs.setToken(response['token']); // Save Token
         await prefs.setDeviceToken(deviceToken ?? ""); // Save Device Token
         await prefs.setUserId(response['data']['id'].toString());

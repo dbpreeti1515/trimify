@@ -12,7 +12,9 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 
 class LoginScreenView extends StatelessWidget {
-  const LoginScreenView({super.key});
+  LoginScreenView({super.key});
+
+  final formKey = GlobalKey<FormState>();
 
   @override
   Widget build(BuildContext context) {
@@ -54,7 +56,7 @@ class LoginScreenView extends StatelessWidget {
                     _buildHeaderText(width),
                     SizedBox(height: height * 0.04),
                     Form(
-                      key: controller.formkey,
+                      key: formKey,
                       child: Column(
                         children: [
                           MyTextFeild(
@@ -75,9 +77,12 @@ class LoginScreenView extends StatelessWidget {
                     const ForgotPasswordWidget(),
                     SizedBox(height: height * 0.01),
                     CustomeButton(
-                      text: 'Login',
-                      onPressed: () => controller.signIn(context),
-                    ),
+                        text: 'Login',
+                        onPressed: () {
+                          if (formKey.currentState!.validate()) {
+                            controller.signIn(context);
+                          }
+                        }),
                     SizedBox(height: height * 0.02),
                     // Spacing before terms and conditions
                     _buildTermsAndConditionsText(context),

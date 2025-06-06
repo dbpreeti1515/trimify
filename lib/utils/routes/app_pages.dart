@@ -137,7 +137,7 @@ class AppGoRouter {
       // ** Auth
       _createRoute('/', const SplashScreenView()),
       _createRoute(AppRoutes.ONBORDING_SCREEN, OnboardingScreenView()),
-      _createRoute(AppRoutes.LOGIN_SCREEN, const LoginScreenView()),
+      _createRoute(AppRoutes.LOGIN_SCREEN,  LoginScreenView()),
       _createRoute(AppRoutes.GenderScreen, GenderScreen()),
       // 👈 NEW ROUTE
       _createRoute(AppRoutes.NEW_ONBORDING_SCREEN, NewOnboardingScreen()),

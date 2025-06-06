@@ -40,7 +40,6 @@ class AuthController extends GetxController {
 
   final emailController = TextEditingController(text: "");
   final passwordController = TextEditingController(text: "");
-  final formkey = GlobalKey<FormState>();
 
   RxBool isSignInLoading = false.obs;
   RxBool isLogoutLoading = false.obs;
@@ -186,10 +185,6 @@ class AuthController extends GetxController {
     String? deviceToken = await NotificationService().getToken();
 
     try {
-      // -- Form Validation
-      if (!formkey.currentState!.validate()) {
-        return;
-      }
 
       // -- Start Overlay Loading
       context.loaderOverlay.show();

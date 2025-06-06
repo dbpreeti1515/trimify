@@ -131,6 +131,7 @@ class HomeController extends GetxController {
       isLoadingExpireCard.value = false;
     } catch (e) {
       isLoadingExpireCard.value = false;
+
       errorMessageExpireCard.value = '${e.toString()} Please try again later.';
       print('Error fetching expire card info: $e');
     }

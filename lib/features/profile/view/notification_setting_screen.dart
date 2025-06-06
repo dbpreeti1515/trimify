@@ -30,11 +30,13 @@ class NotificationSettingScreen extends StatelessWidget {
                   text: 'Push Notifications',
                   fontSize: AppSizer.width * 0.04,
                 ),
+
                 Switch(
-                  value: notificationController.isNotificationOn,
+                  value: notificationController.notificationStatus.value,
                   activeColor: AppColor.primaryColor1,
                   onChanged: (_) {
-                    notificationController.toogleNotification(context);
+                    notificationController.toggleNotification(context);
+                    // notificationController.toogleNotification(context);
                   },
                 ),
               ],

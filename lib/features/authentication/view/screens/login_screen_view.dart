@@ -28,16 +28,17 @@ class LoginScreenView extends StatelessWidget {
       appBar: AppBar(
         toolbarHeight: height * 0.03,
         backgroundColor: AppColor.appBackgroundColor,
-        leading: IconButton(
-          onPressed: () {
-            Navigator.pop(context);
-          },
-          icon: Icon(
-            Icons.arrow_back_ios,
-            color: AppColor.primaryColor1,
-            size: width * 0.05,
-          ),
-        ),
+        automaticallyImplyLeading: false,
+        // leading: IconButton(
+        //   onPressed: () {
+        //     Navigator.pop(context);
+        //   },
+        //   icon: Icon(
+        //     Icons.arrow_back_ios,
+        //     color: AppColor.primaryColor1,
+        //     size: width * 0.05,
+        //   ),
+        // ),
       ),
       body: SingleChildScrollView(
         child: SizedBox(

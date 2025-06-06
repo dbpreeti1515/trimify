@@ -40,17 +40,17 @@ class NotificationSettingScreen extends StatelessWidget {
               ],
             ),
             // Error message display
-            if (notificationController.errorMessage.isNotEmpty)
-              Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: Text(
-                  notificationController.errorMessage,
-                  style: TextStyle(
-                    color: Colors.red,
-                    fontSize: AppSizer.width * 0.035,
-                  ),
-                ),
-              ),
+            // if (notificationController.errorMessage.isNotEmpty)
+            //   Padding(
+            //     padding: const EdgeInsets.all(8.0),
+            //     child: Text(
+            //       notificationController.errorMessage,
+            //       style: TextStyle(
+            //         color: Colors.red,
+            //         fontSize: AppSizer.width * 0.035,
+            //       ),
+            //     ),
+            //   ),
           ],
         ),
       ),

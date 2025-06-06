@@ -313,123 +313,123 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          SizedBox(
-                            height: AppSizer.height * 0.015,
-                          ),
-                          MyManropeText(
-                            text: 'Your Information',
-                            color: AppColor.primaryColor2,
-                          ),
-                          SizedBox(
-                            height: AppSizer.height * 0.01,
-                          ),
-                          ImageTitleCard(
-                            onTap: () {
-                              // context.pushNamed(
-                              //     AppRoute.updateBasicInformation.name);
-                              context.pushNamed(
-                                AppRoute.updateBasicInformation.name,
-                                extra: {
-                                  'firstName': controller
-                                      .newUserData.value?.data?.firstName,
-                                  'lastName': controller
-                                      .newUserData.value?.data?.lastName,
-                                  'phone': controller
-                                      .newUserData.value?.data?.mobileNo,
-                                  'gender': controller
-                                      .newUserData.value?.data?.gender,
-                                },
-                              );
-
-                              // context.push(AppRoutes.CHANGE_PASSWORD_SCREEN);
-                            },
-                            heading: 'Personal Information',
-                            svg: 'assets/profileIcons/person_icon.svg',
-                          ),
-                          SizedBox(
-                            height: AppSizer.height * 0.01,
-                          ),
-                          MyManropeText(
-                            text: 'Your Fitness Details',
-                            color: AppColor.primaryColor2,
-                          ),
-                          SizedBox(
-                            height: AppSizer.height * 0.01,
-                          ),
-                          ImageTitleCard(
-                            onTap: () {
-                              print(controller
-                                  .newUserData.value?.data?.weightGoal);
-                              print("uyuyuyuy");
-
-                              context.pushNamed(
-                                AppRoute.updateTargetWeight.name,
-                                extra: {
-                                  'weightTargetUnit': controller
-                                      .newUserData.value?.data?.weightGoalUnit,
-                                  'targetWeight': controller
-                                      .newUserData.value?.data?.weightGoal,
-                                },
-                              );
-                            },
-                            heading: 'Update Target Weight',
-                            svg: 'assets/profileIcons/target_weight_icon.svg',
-                          ),
-                          ImageTitleCard(
-                            onTap: () {
-                              context.pushNamed(
-                                AppRoute.editCurrentWeightHeight.name,
-                                extra: {
-                                  'currentWeightUnit': controller
-                                      .newUserData.value?.data?.weightUnit,
-                                  'currentHeightUnit': controller
-                                      .newUserData.value?.data?.heightUnit,
-                                  'currentHeight': controller
-                                      .newUserData.value?.data?.height,
-                                  'currentWeight': controller
-                                      .newUserData.value?.data?.weight,
-                                },
-                              );
-                              // context.push(AppRoutes.CHANGE_PASSWORD_SCREEN);
-                            },
-                            heading: 'Edit Current Weight & Height',
-                            svg:
-                                'assets/profileIcons/edit_current_weight_height.svg',
-                          ),
-                          SizedBox(
-                            height: AppSizer.height * 0.02,
-                          ),
-                          MyManropeText(
-                            text: 'Your plans',
-                            color: AppColor.primaryColor2,
-                          ),
-                          SizedBox(
-                            height: AppSizer.height * 0.01,
-                          ),
-                          ImageTitleCard(
-                            onTap: () {
-                              context.pushNamed(AppRoute.subscriptionPlan.name);
-                              // context.push(AppRoutes.CHANGE_PASSWORD_SCREEN);
-                            },
-                            heading: 'Subscription Plans',
-                            svg: 'assets/profileIcons/dolarIcon.svg',
-                          ),
-                          ImageTitleCard(
-                            onTap: () {
-                              context.pushNamed(AppRoute.paymentHistory.name);
-                              // context.push(AppRoutes.CHANGE_PASSWORD_SCREEN);
-                            },
-                            heading: 'Purchase history',
-                            svg:
-                                'assets/profileIcons/purchage_history_icon.svg',
-                          ),
-                          SizedBox(
-                            height: AppSizer.height * 0.02,
-                          ),
-                          MyManropeText(
-                            text: 'Account Settings',
-                            color: AppColor.primaryColor2,
-                          ),
+                          // SizedBox(
+                          //   height: AppSizer.height * 0.015,
+                          // ),
+                          // MyManropeText(
+                          //   text: 'Your Information',
+                          //   color: AppColor.primaryColor2,
+                          // ),
+                          // SizedBox(
+                          //   height: AppSizer.height * 0.01,
+                          // ),
+                          // ImageTitleCard(
+                          //   onTap: () {
+                          //     // context.pushNamed(
+                          //     //     AppRoute.updateBasicInformation.name);
+                          //     context.pushNamed(
+                          //       AppRoute.updateBasicInformation.name,
+                          //       extra: {
+                          //         'firstName': controller
+                          //             .newUserData.value?.data?.firstName,
+                          //         'lastName': controller
+                          //             .newUserData.value?.data?.lastName,
+                          //         'phone': controller
+                          //             .newUserData.value?.data?.mobileNo,
+                          //         'gender': controller
+                          //             .newUserData.value?.data?.gender,
+                          //       },
+                          //     );
+                          //
+                          //     // context.push(AppRoutes.CHANGE_PASSWORD_SCREEN);
+                          //   },
+                          //   heading: 'Personal Information',
+                          //   svg: 'assets/profileIcons/person_icon.svg',
+                          // ),
+                          // SizedBox(
+                          //   height: AppSizer.height * 0.01,
+                          // ),
+                          // MyManropeText(
+                          //   text: 'Your Fitness Details',
+                          //   color: AppColor.primaryColor2,
+                          // ),
+                          // SizedBox(
+                          //   height: AppSizer.height * 0.01,
+                          // ),
+                          // ImageTitleCard(
+                          //   onTap: () {
+                          //     print(controller
+                          //         .newUserData.value?.data?.weightGoal);
+                          //     print("uyuyuyuy");
+                          //
+                          //     context.pushNamed(
+                          //       AppRoute.updateTargetWeight.name,
+                          //       extra: {
+                          //         'weightTargetUnit': controller
+                          //             .newUserData.value?.data?.weightGoalUnit,
+                          //         'targetWeight': controller
+                          //             .newUserData.value?.data?.weightGoal,
+                          //       },
+                          //     );
+                          //   },
+                          //   heading: 'Update Target Weight',
+                          //   svg: 'assets/profileIcons/target_weight_icon.svg',
+                          // ),
+                          // ImageTitleCard(
+                          //   onTap: () {
+                          //     context.pushNamed(
+                          //       AppRoute.editCurrentWeightHeight.name,
+                          //       extra: {
+                          //         'currentWeightUnit': controller
+                          //             .newUserData.value?.data?.weightUnit,
+                          //         'currentHeightUnit': controller
+                          //             .newUserData.value?.data?.heightUnit,
+                          //         'currentHeight': controller
+                          //             .newUserData.value?.data?.height,
+                          //         'currentWeight': controller
+                          //             .newUserData.value?.data?.weight,
+                          //       },
+                          //     );
+                          //     // context.push(AppRoutes.CHANGE_PASSWORD_SCREEN);
+                          //   },
+                          //   heading: 'Edit Current Weight & Height',
+                          //   svg:
+                          //       'assets/profileIcons/edit_current_weight_height.svg',
+                          // ),
+                          // SizedBox(
+                          //   height: AppSizer.height * 0.02,
+                          // ),
+                          // MyManropeText(
+                          //   text: 'Your plans',
+                          //   color: AppColor.primaryColor2,
+                          // ),
+                          // SizedBox(
+                          //   height: AppSizer.height * 0.01,
+                          // ),
+                          // ImageTitleCard(
+                          //   onTap: () {
+                          //     context.pushNamed(AppRoute.subscriptionPlan.name);
+                          //     // context.push(AppRoutes.CHANGE_PASSWORD_SCREEN);
+                          //   },
+                          //   heading: 'Subscription Plans',
+                          //   svg: 'assets/profileIcons/dolarIcon.svg',
+                          // ),
+                          // ImageTitleCard(
+                          //   onTap: () {
+                          //     context.pushNamed(AppRoute.paymentHistory.name);
+                          //     // context.push(AppRoutes.CHANGE_PASSWORD_SCREEN);
+                          //   },
+                          //   heading: 'Purchase history',
+                          //   svg:
+                          //       'assets/profileIcons/purchage_history_icon.svg',
+                          // ),
+                          // SizedBox(
+                          //   height: AppSizer.height * 0.02,
+                          // ),
+                          // MyManropeText(
+                          //   text: 'Account Settings',
+                          //   color: AppColor.primaryColor2,
+                          // ),
                           SizedBox(
                             height: AppSizer.height * 0.01,
                           ),

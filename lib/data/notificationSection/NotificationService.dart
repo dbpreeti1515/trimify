@@ -142,9 +142,23 @@ class NotificationService {
   }
 
   Future<String?> getToken() async {
-    String? token = await _firebaseMessaging.getToken();
-    print("FCM Token: $token");
-    return token;
+
+      // String? token = await _firebaseMessaging.getToken();
+      // print("FCM Token: $token");
+      // return token;
+      //
+      //
+    //
+    //
+    try{
+      String? token = await _firebaseMessaging.getToken();
+      print("FCM Token: $token");
+      return token;
+    }catch(e){
+      print(e);
+     return "k";
+    }
+
   }
 
   void _setupTokenRefreshHandler() {

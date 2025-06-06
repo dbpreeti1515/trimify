@@ -62,101 +62,101 @@ class HomeView extends StatelessWidget {
                     ),
                     physics: const BouncingScrollPhysics(),
                     children: [
-                      AnimatedSwitcher(
-                        duration: Duration(milliseconds: 300),
-                        transitionBuilder:
-                            (Widget child, Animation<double> animation) {
-                          // Fade + slide transition example
-                          return FadeTransition(
-                            opacity: animation,
-                            child: SizeTransition(
-                              sizeFactor: animation,
-                              axisAlignment: -1.0,
-                              child: child,
-                            ),
-                          );
-                        },
-                        child: controller.isUpgradePlanCardVisible.value
-                            ? Container(
-                                decoration: BoxDecoration(
-                                  color: AppColor.cardBackGroundBlueColor,
-                                  borderRadius: BorderRadius.circular(
-                                    width * 0.02,
-                                  ),
-                                  border: Border.all(
-                                    color: AppColor.primaryColor2,
-                                  ),
-                                  boxShadow: [
-                                    BoxShadow(
-                                      color: AppColor.cardBackGroundBlueColor
-                                          .withOpacity(0.3),
-                                      spreadRadius: 2,
-                                      blurRadius: 5,
-                                      offset: const Offset(
-                                          0, 3), // changes position of shadow
-                                    ),
-                                  ],
-                                ),
-
-                                key: ValueKey('upgradePlanCard'),
-                                // Important for AnimatedSwitcher
-                                child: Stack(
-                                  children: [
-                                    Padding(
-                                      padding: EdgeInsets.symmetric(
-                                        horizontal: width * 0.04,
-                                        vertical: height * 0.015,
-                                      ),
-                                      child: Column(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.center,
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          MyManropeText(
-                                            text:
-                                                "Your Fitness Plan Expires in ${controller.expireCardInfo.value?.data?.daysLeft} Days",
-                                            fontSize: AppSizer.fontSize16,
-                                            fontWeight: FontWeight.w800,
-                                            color: AppColor.cardOrange,
-                                          ),
-                                          SizedBox(height: height * 0.001),
-                                          MyManropeText(
-                                            text:
-                                                "Stay on track with your goals — renew your plan now!",
-                                            fontSize: AppSizer.fontSize12,
-                                            fontWeight: FontWeight.w600,
-                                          ),
-                                          SizedBox(height: height * 0.01),
-                                          CustomeButton(
-                                            text: "Renew Now",
-                                            onPressed: () {
-                                              context.goNamed(AppRoute
-                                                  .subscriptionPlan.name);
-                                            },
-                                            horizontalPadding: width * 0.1,
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                    Align(
-                                      alignment: Alignment.topRight,
-                                      child: IconButton(
-                                        onPressed: () {
-                                          controller.isUpgradePlanCardVisible
-                                              .value = false;
-                                        },
-                                        icon: Icon(
-                                          Icons.close,
-                                          color: AppColor.greyTextColor,
-                                        ),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              )
-                            : SizedBox.shrink(),
-                      ),
+                      // AnimatedSwitcher(
+                      //   duration: Duration(milliseconds: 300),
+                      //   transitionBuilder:
+                      //       (Widget child, Animation<double> animation) {
+                      //     // Fade + slide transition example
+                      //     return FadeTransition(
+                      //       opacity: animation,
+                      //       child: SizeTransition(
+                      //         sizeFactor: animation,
+                      //         axisAlignment: -1.0,
+                      //         child: child,
+                      //       ),
+                      //     );
+                      //   },
+                      //   child: controller.isUpgradePlanCardVisible.value
+                      //       ? Container(
+                      //           decoration: BoxDecoration(
+                      //             color: AppColor.cardBackGroundBlueColor,
+                      //             borderRadius: BorderRadius.circular(
+                      //               width * 0.02,
+                      //             ),
+                      //             border: Border.all(
+                      //               color: AppColor.primaryColor2,
+                      //             ),
+                      //             boxShadow: [
+                      //               BoxShadow(
+                      //                 color: AppColor.cardBackGroundBlueColor
+                      //                     .withOpacity(0.3),
+                      //                 spreadRadius: 2,
+                      //                 blurRadius: 5,
+                      //                 offset: const Offset(
+                      //                     0, 3), // changes position of shadow
+                      //               ),
+                      //             ],
+                      //           ),
+                      //
+                      //           key: ValueKey('upgradePlanCard'),
+                      //           // Important for AnimatedSwitcher
+                      //           child: Stack(
+                      //             children: [
+                      //               Padding(
+                      //                 padding: EdgeInsets.symmetric(
+                      //                   horizontal: width * 0.04,
+                      //                   vertical: height * 0.015,
+                      //                 ),
+                      //                 child: Column(
+                      //                   mainAxisAlignment:
+                      //                       MainAxisAlignment.center,
+                      //                   crossAxisAlignment:
+                      //                       CrossAxisAlignment.start,
+                      //                   children: [
+                      //                     MyManropeText(
+                      //                       text:
+                      //                           "Your Fitness Plan Expires in ${controller.expireCardInfo.value?.data?.daysLeft} Days",
+                      //                       fontSize: AppSizer.fontSize16,
+                      //                       fontWeight: FontWeight.w800,
+                      //                       color: AppColor.cardOrange,
+                      //                     ),
+                      //                     SizedBox(height: height * 0.001),
+                      //                     MyManropeText(
+                      //                       text:
+                      //                           "Stay on track with your goals — renew your plan now!",
+                      //                       fontSize: AppSizer.fontSize12,
+                      //                       fontWeight: FontWeight.w600,
+                      //                     ),
+                      //                     SizedBox(height: height * 0.01),
+                      //                     CustomeButton(
+                      //                       text: "Renew Now",
+                      //                       onPressed: () {
+                      //                         context.goNamed(AppRoute
+                      //                             .subscriptionPlan.name);
+                      //                       },
+                      //                       horizontalPadding: width * 0.1,
+                      //                     ),
+                      //                   ],
+                      //                 ),
+                      //               ),
+                      //               Align(
+                      //                 alignment: Alignment.topRight,
+                      //                 child: IconButton(
+                      //                   onPressed: () {
+                      //                     controller.isUpgradePlanCardVisible
+                      //                         .value = false;
+                      //                   },
+                      //                   icon: Icon(
+                      //                     Icons.close,
+                      //                     color: AppColor.greyTextColor,
+                      //                   ),
+                      //                 ),
+                      //               ),
+                      //             ],
+                      //           ),
+                      //         )
+                      //       : SizedBox.shrink(),
+                      // ),
                       SizedBox(
                         height: height * 0.01,
                       ),

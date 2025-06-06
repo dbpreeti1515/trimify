@@ -96,27 +96,29 @@ class AuthController extends GetxController {
 
         print(user);
         print("((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((");
-        if (user.isPlanActive == true) {
           context.pushReplacement(AppRoutes.HOME);
-        } else {
-          context.go(AppRoutes.SUBSCRIPTION_BUY_SCREEN);
-        }
+
+        // if (user.isPlanActive == true) {
+        //   context.pushReplacement(AppRoutes.HOME);
+        // } else {
+        //   context.go(AppRoutes.SUBSCRIPTION_BUY_SCREEN);
+        // }
         // context.pushReplacement(AppRoutes.LOGIN_SCREEN);
       }
     } else {
       // context.go(AppRoutes.SUBSCRIPTION_BUY_SCREEN);
 
-      context.pushReplacement(AppRoutes.NEW_ONBORDING_SCREEN);
+      // context.pushReplacement(AppRoutes.NEW_ONBORDING_SCREEN);
 
-      // if (isFirstTime) {
-      //   if (context.mounted) {
-      //     context.pushReplacement(AppRoutes.ONBORDING_SCREEN);
-      //   }
-      // } else {
-      //
-      //   if (context.mounted) context.pushReplacement(AppRoutes.LOGIN_SCREEN);
-      //   // context.pushReplacement(AppRoutes.BOTTOM_NAVIGATION_BAR);
-      // }
+      if (isFirstTime) {
+        if (context.mounted) {
+          context.pushReplacement(AppRoutes.ONBORDING_SCREEN);
+        }
+      } else {
+
+        if (context.mounted) context.pushReplacement(AppRoutes.LOGIN_SCREEN);
+        // context.pushReplacement(AppRoutes.BOTTOM_NAVIGATION_BAR);
+      }
     }
   }
 
@@ -182,12 +184,12 @@ class AuthController extends GetxController {
 
   // --------------------- Sign In ------------------------------
   Future<void> signIn(BuildContext context) async {
-    String? deviceToken = await NotificationService().getToken();
 
     try {
 
       // -- Start Overlay Loading
       context.loaderOverlay.show();
+      String? deviceToken = await NotificationService().getToken();
 
       // -- Prepare Body
       final body = {
@@ -202,7 +204,8 @@ class AuthController extends GetxController {
         await prefs.setToken(value['token']); // Save Token
         await prefs.setDeviceToken(deviceToken ?? ""); // Save Device Token
         await prefs.setUserId(value['data']['id'].toString());
-        if (user.isPlanActive == true) {
+
+
           if (context.mounted) {
             context.pushReplacement("/home");
           }
@@ -213,10 +216,33 @@ class AuthController extends GetxController {
               message: user.name ?? "Guest",
             );
           }
-        } else {
-          context.go(AppRoutes.SUBSCRIPTION_BUY_SCREEN);
+
+        // if (user.isPlanActive == true) {
+        //   if (context.mounted) {
+        //     context.pushReplacement("/home");
+        //   }
+        //   if (context.mounted) {
+        //     AppSnackBar.showSnackbar(
+        //       context: context,
+        //       title: "Welcome Back!",
+        //       message: user.name ?? "Guest",
+        //     );
+        //   }
+        // } else {
+        //   context.go(AppRoutes.SUBSCRIPTION_BUY_SCREEN);
+        // }
+      }).catchError((e){
+
+        if (context.mounted) {
+          AppSnackBar.showSnackbar(
+            type: SnackbarType.error,
+            context: context,
+            title: "Oh Snap!",
+            message: e.toString(),
+          );
         }
       });
+
       SetTimeZone().sendCurrentTimezone(context);
       clearControllers();
     } catch (error, stackTrace) {
@@ -225,7 +251,7 @@ class AuthController extends GetxController {
           type: SnackbarType.error,
           context: context,
           title: "Oh Snap!",
-          message: error.toString(),
+          message: "Something went wrong",
         );
       }
       onErrorHandler(error, stackTrace);
@@ -256,7 +282,7 @@ class AuthController extends GetxController {
         Get.delete<BottomNavigationBarController>();
       }
       if (context.mounted)
-        context.pushReplacement(AppRoutes.NEW_ONBORDING_SCREEN);
+        context.pushReplacement(AppRoutes.LOGIN_SCREEN);
     } catch (error, stackTrace) {
       printError(info: "Catch Error: $error");
       onErrorHandler(error, stackTrace);

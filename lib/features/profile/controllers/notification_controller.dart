@@ -42,6 +42,8 @@ class NotificationController extends GetxController {
   }
 
   void toogleNotificationStatus(Map<String, dynamic> data) {
+
+
     AppSnackBar.showSnackbar(
       context: context,
       title: "Success",
@@ -65,6 +67,8 @@ class NotificationController extends GetxController {
       );
       if (con.mounted) con.loaderOverlay.hide();
     } catch (error, stackTrace) {
+      // print(data)
+
       "error $error, stackTrace $stackTrace".log();
     }
   }

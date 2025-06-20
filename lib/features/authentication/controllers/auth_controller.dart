@@ -86,13 +86,13 @@ class AuthController extends GetxController {
 
   // --------------------- Screen Redirect ------------------------------
   Future<void> screenRedirect() async {
-    SetTimeZone().sendCurrentTimezone(context);
     final isAuth = await authentication();
     final isFirstTime = await prefs.getIsFirstTime();
     if (isAuth) {
       if (context.mounted) {
         // context.pushReplacement(AppRoutes.GenderScreen);
         // context.pushReplacement("/home");
+        SetTimeZone().sendCurrentTimezone(context);
 
         print(user);
         print("((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((");
@@ -195,7 +195,7 @@ class AuthController extends GetxController {
       final body = {
         "email": emailController.text,
         "password": passwordController.text,
-        "device_token": deviceToken ?? "",
+        "device_token": deviceToken ?? "k",
       };
 
       // -- Calling API for Sign In

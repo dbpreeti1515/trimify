@@ -155,7 +155,7 @@ class NotificationService {
       print("FCM Token: $token");
       return token;
     }catch(e){
-      print(e);
+
      return "k";
     }
 

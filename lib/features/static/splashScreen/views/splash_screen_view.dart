@@ -37,10 +37,12 @@ class _SplashScreenViewState extends State<SplashScreenView> {
     if (!Get.isRegistered<AuthController>()) {
       Get.put(AuthController(context));
     }
+    // if (!Get.isRegistered<NetworkManager>()) {
+    //   Get.put(NetworkManager(context));
+    // }
 
 
-
-    Get.put(NetworkManager(context));
+    // Get.put(NetworkManager(context));
     return Scaffold(
       backgroundColor: AppColor.primaryColor3,
       body: Center(

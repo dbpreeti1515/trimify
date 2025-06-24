@@ -1,0 +1,2 @@
+/Users/trilokshivhare/flutterDevelopment/extra/omaidapp/android/app/.cxx/RelWithDebInfo/22s5n3t6/x86/CMakeFiles/edit_cache.dir
+/Users/trilokshivhare/flutterDevelopment/extra/omaidapp/android/app/.cxx/RelWithDebInfo/22s5n3t6/x86/CMakeFiles/rebuild_cache.dir

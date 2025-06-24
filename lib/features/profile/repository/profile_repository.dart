@@ -100,6 +100,16 @@ class ProfileRepository {
       throw e;
     }
   }
+  Future<ResponseType> fetchWhiteListingCategory() async {
+    try {
+      return await services.sendHttpRequestTrilok(
+          url: AppUrls.whiteListingCategory,
+          method: HttpMethod.get,
+          );
+    } catch (e) {
+      throw e;
+    }
+  }
 
 // Future<ResponseType> getUser() async {
 //   try {

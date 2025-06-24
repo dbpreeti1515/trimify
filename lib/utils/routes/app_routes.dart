@@ -72,4 +72,5 @@ abstract class AppRoutes {
   // -- SearchMeal
   static const myNutritionSearchScreen = '/myNutritionSearchScreen';
   static const GenderScreen = '/GenderScreen';
+  static const whiteListingScreen = '/whiteListingScreen';
 }

@@ -68,6 +68,7 @@ class AppUrls {
   static Uri updateTargetWeight = setUrls("/api/target-weight-update");
   static Uri updateCurrentWeightAndHeight = setUrls("/api/weight-height-update");
   static Uri updateUserInfo = setUrls("/api/basic-info-update");
+  static Uri whiteListingCategory = setUrls("/api/whitelisting-category");
 
   // nutrition_diary
   static Uri searchMealFromProgress = setUrls("/api/meal-search");

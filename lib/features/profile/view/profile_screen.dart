@@ -466,6 +466,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             heading: 'About App',
                             svg: 'assets/profileIcons/about_appIcon.svg',
                           ),
+                          ImageTitleCard(
+                            onTap: () {
+                              context.pushNamed(AppRoute.whiteListingScreen.name);
+                              // context.push(AppRoutes.ABOUT_APP_SCREEN);
+                            },
+                            heading: 'pdf',
+                            svg: 'assets/profileIcons/about_appIcon.svg',
+                          ),
                           SizedBox(
                             height: AppSizer.height * 0.02,
                           ),

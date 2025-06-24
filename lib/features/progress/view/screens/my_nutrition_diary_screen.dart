@@ -394,6 +394,7 @@ class BuildSearchResults extends StatelessWidget {
             controller.numberOfServing.value = newServings;
           },
           onTap: () {
+            print("111111");
             controller.addMeal(mealId, contextt);
             context.pop();
           },

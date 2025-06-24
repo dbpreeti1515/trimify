@@ -142,6 +142,7 @@ class MyNutritionDiaryController extends GetxController
         String message = response['message']; // Get the message
 
         if (status == 'error') {
+          print("!!!!!!!!!!!");
           AppSnackBar.showSnackbar(
               type: SnackbarType.warning, title: message, context: context);
         } else if (status == 'success') {

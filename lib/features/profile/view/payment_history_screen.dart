@@ -1,6 +1,7 @@
 import 'package:desa/features/profile/controllers/payment_history_controller.dart';
 import 'package:desa/utils/components/error_display/erroe_dispaly.dart';
 import 'package:desa/utils/components/text/app_text.dart';
+import 'package:desa/utils/components/warning_dispaly.dart';
 import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
 import 'package:flutter/material.dart';
@@ -10,16 +11,30 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:shimmer/shimmer.dart';
 
-class PaymentHistoryScreen extends StatelessWidget {
+class PaymentHistoryScreen extends StatefulWidget {
   const PaymentHistoryScreen({super.key});
 
+  @override
+  State<PaymentHistoryScreen> createState() => _PaymentHistoryScreenState();
+}
+
+class _PaymentHistoryScreenState extends State<PaymentHistoryScreen> {
+
+
+  final PaymentHistoryController controller =
+  Get.put(PaymentHistoryController());
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    controller.fetchPaymentHistory(context);
+
+  }
   @override
   Widget build(BuildContext context) {
     var width = MediaQuery.sizeOf(context).width;
     var height = MediaQuery.sizeOf(context).height;
-    final PaymentHistoryController controller =
-        Get.put(PaymentHistoryController());
-    controller.fetchPaymentHistory();
+
     return ReusableScreenStructure(
       title: 'Purchase history',
       description: 'Track Your Past Payments and Purchases  ',
@@ -29,17 +44,15 @@ class PaymentHistoryScreen extends StatelessWidget {
         }
         if (controller.errorMessage.isNotEmpty) {
           return ErrorDisplay(
-              onTap: controller.fetchPaymentHistory,
+              onTap: (){controller.fetchPaymentHistory(context);},
               errorMessage: controller.errorMessage.value);
         }
 
         if (controller.paymentHistoryData.value == null ||
             controller.paymentHistoryData.value!.data!.isEmpty) {
-          return ErrorDisplay(
-              onTap: controller.fetchPaymentHistory,
-              errorMessage: "No FAQs available.");
-          // return Center(child: Text('No FAQs available.'));
-        }
+          return WarningDisplay(
+             warningMessage: 'No Data',
+          );        }
         return ListView.builder(
           shrinkWrap: true,
           padding: EdgeInsets.zero,

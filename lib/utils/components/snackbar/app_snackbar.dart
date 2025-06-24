@@ -16,6 +16,10 @@ class AppSnackBar {
     SnackbarType type = SnackbarType.success, // Default type is success
   })
   {
+
+    if (!context.mounted) {
+      return;
+    }
     final width = MediaQuery.sizeOf(context).width;
 
     // Determine the color and icon based on the type

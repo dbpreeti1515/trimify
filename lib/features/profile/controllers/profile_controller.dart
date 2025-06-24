@@ -15,15 +15,12 @@ class ProfileController extends GetxController {
     newUserLoading.value = true; // Start loading indicatorl
 
     
-    
-    print(
-        "-------------*/*********************///8/*////*////*//////////////////*/*/*/*/*/*/**/*");
+
     newUserData.value = null; // Reset previous user data
     newUserErrorMessage.value = ''; // Clear previous error
     try {
       final response = await profileRepository.getNewUser();
-print("ytytytytyty");
-      print(response);
+
       if (response.isNotEmpty) {
         newUserData.value = NewUserModel.fromJson(response);
         authController.authentication();

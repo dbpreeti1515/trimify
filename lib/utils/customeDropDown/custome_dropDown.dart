@@ -122,12 +122,12 @@ class _CustomDropdownState extends State<CustomDropdown> {
     return GestureDetector(
       onTap: _toggleDropdown,
       child: Container(
-        width: AppSizer.width * 0.22,
+        width: AppSizer.width * 0.23,
         height: AppSizer.height * 0.002,
         padding: EdgeInsets.symmetric(horizontal: AppSizer.vertical1),
         margin: EdgeInsets.symmetric(
           horizontal: AppSizer.horizontal10,
-          vertical: AppSizer.height * 0.008,
+          vertical: AppSizer.height * 0.009,
         ),
         decoration: BoxDecoration(
           border: Border.all(color: Colors.blue),

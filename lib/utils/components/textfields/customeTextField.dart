@@ -228,7 +228,7 @@ class _MyTextFeildState extends State<MyTextFeild> {
               // }
               else if (widget.validator == "LastName") {
                 if (value == null || value.trim().isEmpty) {
-                  return 'LastName cannot be empty';
+                  return 'Last Name cannot be empty';
                 }
                 final trimmedValue = value.trim();
                 final nameRegExp = RegExp(r'^[a-zA-Z]+(?: [a-zA-Z]+)*$');

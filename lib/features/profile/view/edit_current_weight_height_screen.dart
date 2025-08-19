@@ -178,8 +178,8 @@ class EditCurrentWeightHeightScreen extends StatelessWidget {
               heightSection(),
               SizedBox(height: height * 0.025),
               weightSection(),
-              SizedBox(height: height * 0.01),
-              bmiResult(),
+              SizedBox(height: height * 0.015),
+              Center(child: bmiResult()),
               SizedBox(height: height * 0.02),
               Align(
                 alignment: Alignment.bottomCenter,

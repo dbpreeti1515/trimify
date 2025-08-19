@@ -1,5 +1,4 @@
 import 'package:desa/features/authentication/controllers/auth_controller.dart';
-import 'package:desa/features/authentication/signUp/controller/sign_up_controller.dart';
 import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/utils/network/network_controller.dart';
 import 'package:flutter/material.dart';
@@ -7,7 +6,6 @@ import 'package:flutter_svg/flutter_svg.dart';
 
 import 'package:get/get.dart';
 
-import '../controllers/splash_screen_controller.dart';
 
 class SplashScreenView extends StatefulWidget {
   const SplashScreenView({super.key});

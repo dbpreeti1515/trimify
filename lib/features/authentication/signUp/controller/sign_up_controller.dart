@@ -30,8 +30,8 @@ class SignUpController extends GetxController {
   RxString weightUnit = 'kg'.obs;
   final RxString calculatedBmi = "0.0".obs;
 
-  final RxList<RulerRange> heightRanges = [
-    const RulerRange(begin: 0, end: 300, scale: 0.1)
+   RxList<RulerRange> heightRanges = [
+    const RulerRange(begin: 0, end: 336, scale: 0.1)
   ].obs; // Range for height
 
   final RxList<RulerRange> weightRanges = [
@@ -41,25 +41,52 @@ class SignUpController extends GetxController {
   // BMI Calculation
   double calculateBMI(
       double weight, String weightUnit, double height, String heightUnit) {
+
     if (height == 0) {
       return 0; // Return 0 for invalid height
     }
 
     // Convert weight to kg if in lbs
     if (weightUnit.toLowerCase() == 'lbs') {
-      weight = weight * 0.453592;
+      weight = weight * 0.453592; // lbs to kg
     }
 
-    // Convert height to meters based on the unit
+    // Convert height to meters if in feet or centimeters
     if (heightUnit.toLowerCase() == 'ft') {
       height = height * 0.3048; // feet to meters
     } else if (heightUnit.toLowerCase() == 'cm') {
       height = height / 100; // cm to meters
     }
-    double bmi = weight / (height * height); // BMI formula
-    return double.parse(
-        bmi.toStringAsFixed(2)); // Return BMI with 2 decimal precision
+
+    // Apply the formula: BMI = Weight (kg) / (Height (m)²)
+    double bmi = weight / (height * height);
+
+    // Return BMI with 2 decimal precision
+    return double.parse(bmi.toStringAsFixed(1));
   }
+
+  // double calculateBMI(
+  //     double weight, String weightUnit, double height, String heightUnit)
+  // {
+  //   if (height == 0) {
+  //     return 0; // Return 0 for invalid height
+  //   }
+  //
+  //   // Convert weight to kg if in lbs
+  //   if (weightUnit.toLowerCase() == 'lbs') {
+  //     weight = weight * 0.453592;
+  //   }
+  //
+  //   // Convert height to meters based on the unit
+  //   if (heightUnit.toLowerCase() == 'ft') {
+  //     height = height * 0.3048; // feet to meters
+  //   } else if (heightUnit.toLowerCase() == 'cm') {
+  //     height = height / 100; // cm to meters
+  //   }
+  //   double bmi = weight / (height * height); // BMI formula
+  //   return double.parse(
+  //       bmi.toStringAsFixed(2)); // Return BMI with 2 decimal precision
+  // }
 
   // ===================== Gender Selection Section ====================
   var selectedGender = ''.obs;

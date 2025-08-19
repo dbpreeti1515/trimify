@@ -86,13 +86,13 @@ class AuthController extends GetxController {
 
   // --------------------- Screen Redirect ------------------------------
   Future<void> screenRedirect() async {
-    SetTimeZone().sendCurrentTimezone(context);
     final isAuth = await authentication();
     final isFirstTime = await prefs.getIsFirstTime();
     if (isAuth) {
       if (context.mounted) {
         // context.pushReplacement(AppRoutes.GenderScreen);
         // context.pushReplacement("/home");
+        SetTimeZone().sendCurrentTimezone(context);
 
         print(user);
         print("((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((");
@@ -105,9 +105,9 @@ class AuthController extends GetxController {
       }
     } else {
       // context.go(AppRoutes.SUBSCRIPTION_BUY_SCREEN);
-
-      context.pushReplacement(AppRoutes.NEW_ONBORDING_SCREEN);
-
+if(context.mounted) {
+  context.pushReplacement(AppRoutes.NEW_ONBORDING_SCREEN);
+}
       // if (isFirstTime) {
       //   if (context.mounted) {
       //     context.pushReplacement(AppRoutes.ONBORDING_SCREEN);
@@ -130,7 +130,7 @@ class AuthController extends GetxController {
         ("Token Verified 🔥🔥🔥🔥🔥").log("Auth-Auth_Controller");
         ("User: $value").log("User Data"); // Print User Data
         prefs.printToken();
-        
+
         print(value['data']);
         setUser(User.fromJson(value['data'])); // Set User Data
         return true;
@@ -185,7 +185,6 @@ class AuthController extends GetxController {
     String? deviceToken = await NotificationService().getToken();
 
     try {
-
       // -- Start Overlay Loading
       context.loaderOverlay.show();
 

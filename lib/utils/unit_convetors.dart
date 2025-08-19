@@ -63,18 +63,43 @@ double convertWeightUnit(String unit, double value) {
 //   }
 // }
 
+
+
+
+
 double convertHeightUnit(String unit, double value) {
   print("***");
   print(unit);
   print(value);
+
+  double result;
+
   if (unit.toLowerCase() == 'cm') {
     // Convert centimeters to feet
-    return value / 30.48;  // 1 ft = 30.48 cm
+    result = value / 30.48;  // 1 ft = 30.48 cm
   } else if (unit.toLowerCase() == 'ft' || unit.toLowerCase() == 'feet') {
     // Convert feet to centimeters
-    return value * 30.48;
+    result = value * 30.48;
   } else {
     throw ArgumentError('Unsupported unit: $unit');
   }
+
+  // Return the result with 2 decimal places
+  return double.parse(result.toStringAsFixed(2));
 }
+
+// double convertHeightUnit(String unit, double value) {
+//   print("***");
+//   print(unit);
+//   print(value);
+//   if (unit.toLowerCase() == 'cm') {
+//     // Convert centimeters to feet
+//     return value / 30.48;  // 1 ft = 30.48 cm
+//   } else if (unit.toLowerCase() == 'ft' || unit.toLowerCase() == 'feet') {
+//     // Convert feet to centimeters
+//     return value * 30.48;
+//   } else {
+//     throw ArgumentError('Unsupported unit: $unit');
+//   }
+// }
 

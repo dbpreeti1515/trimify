@@ -32,7 +32,7 @@ class UpdateProfileController extends GetxController {
   final weightUnit = 'kg'.obs;
   final calculatedBmi = "0.0".obs;
   final heightRanges =
-      <RulerRange>[const RulerRange(begin: 0, end: 300, scale: 0.1)].obs;
+      <RulerRange>[const RulerRange(begin: 0, end: 336, scale: 0.1)].obs;
   final weightRanges =
       <RulerRange>[const RulerRange(begin: 0, end: 300, scale: 0.1)].obs;
 

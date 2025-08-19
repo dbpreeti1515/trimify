@@ -7,186 +7,186 @@ import 'package:desa/utils/helper/flutter_ruler_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
-class RulerPickerWidget extends StatefulWidget {
-  final String label;
-  final RxDouble currentValue;
-  final RxList<RulerRange> ranges;
-  final Function(double) onValueChanged;
-  final String unit;
-  final double minValue;
-  final double maxValue;
-  final Color backgroundColor;
-  final Color backgroundColor2;
+  class RulerPickerWidget extends StatefulWidget {
+    final String label;
+    final RxDouble currentValue;
+    final RxList<RulerRange> ranges;
+    final Function(double) onValueChanged;
+    final String unit;
+    final double minValue;
+    final double maxValue;
+    final Color backgroundColor;
+    final Color backgroundColor2;
 
-  const RulerPickerWidget({
-    Key? key,
-    required this.label,
-    required this.currentValue,
-    required this.ranges,
-    required this.onValueChanged,
-    required this.unit,
-    required this.minValue,
-    required this.maxValue,
-    this.backgroundColor = AppColor.cardBackGroundBlueColor,
-    this.backgroundColor2 = AppColor.cardBackGroundBlueColor,
-  }) : super(key: key);
+    const RulerPickerWidget({
+      Key? key,
+      required this.label,
+      required this.currentValue,
+      required this.ranges,
+      required this.onValueChanged,
+      required this.unit,
+      required this.minValue,
+      required this.maxValue,
+      this.backgroundColor = AppColor.cardBackGroundBlueColor,
+      this.backgroundColor2 = AppColor.cardBackGroundBlueColor,
+    }) : super(key: key);
 
-  @override
-  _RulerPickerWidgetState createState() => _RulerPickerWidgetState();
-}
+    @override
+    _RulerPickerWidgetState createState() => _RulerPickerWidgetState();
+  }
 
-class _RulerPickerWidgetState extends State<RulerPickerWidget> {
-  late RulerPickerController _controller;
-  late RxDouble currentValueSub;
-  bool _isUserInteracting = false;
-  Timer? _interactionResetTimer;
+  class _RulerPickerWidgetState extends State<RulerPickerWidget> {
+    late RulerPickerController _controller;
+    late RxDouble currentValueSub;
+    bool _isUserInteracting = false;
+    Timer? _interactionResetTimer;
 
-  @override
-  void initState() {
-    super.initState();
-    _controller = RulerPickerController(value: 0.0);
+    @override
+    void initState() {
+      super.initState();
+      _controller = RulerPickerController(value: 0.0);
 
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      _controller.value = widget.currentValue.value;
-    });
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        _controller.value = widget.currentValue.value;
+      });
 
-    currentValueSub = widget.currentValue;
-    ever(currentValueSub, (double val) {
-      if (!_isUserInteracting && _controller.value != val) {
-        WidgetsBinding.instance.addPostFrameCallback((_) {
+      currentValueSub = widget.currentValue;
+      ever(currentValueSub, (double val) {
+        if (!_isUserInteracting && _controller.value != val) {
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            if (!_isUserInteracting && _controller.value != val) {
+              _controller.value = val;
+            }
+          });
+        }
+      });
+    }
+
+
+    @override
+    void didUpdateWidget(covariant RulerPickerWidget oldWidget) {
+      super.didUpdateWidget(oldWidget);
+      if (oldWidget.currentValue != widget.currentValue) {
+        currentValueSub = widget.currentValue;
+        ever(currentValueSub, (double val) {
           if (!_isUserInteracting && _controller.value != val) {
             _controller.value = val;
           }
         });
       }
-    });
-  }
-
-
-  @override
-  void didUpdateWidget(covariant RulerPickerWidget oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (oldWidget.currentValue != widget.currentValue) {
-      currentValueSub = widget.currentValue;
-      ever(currentValueSub, (double val) {
-        if (!_isUserInteracting && _controller.value != val) {
-          _controller.value = val;
-        }
-      });
     }
-  }
 
-  void _onValueChanged(double val) {
-    // User started interacting — prevent programmatic updates for a short time
-    _isUserInteracting = true;
+    void _onValueChanged(double val) {
+      // User started interacting — prevent programmatic updates for a short time
+      _isUserInteracting = true;
 
-    // Cancel previous timer if still running
-    _interactionResetTimer?.cancel();
+      // Cancel previous timer if still running
+      _interactionResetTimer?.cancel();
 
-    // Reset flag after user stops interacting for 300ms
-    _interactionResetTimer = Timer(const Duration(milliseconds: 300), () {
-      _isUserInteracting = false;
-    });
+      // Reset flag after user stops interacting for 300ms
+      _interactionResetTimer = Timer(const Duration(milliseconds: 300), () {
+        _isUserInteracting = false;
+      });
 
-    // Notify parent of the value change
-    widget.onValueChanged(val);
-  }
+      // Notify parent of the value change
+      widget.onValueChanged(val);
+    }
 
-  @override
-  void dispose() {
-    _interactionResetTimer?.cancel();
-    super.dispose();
-  }
+    @override
+    void dispose() {
+      _interactionResetTimer?.cancel();
+      super.dispose();
+    }
 
-  @override
-  Widget build(BuildContext context) {
-    final height = MediaQuery.of(context).size.height;
-    final width = MediaQuery.of(context).size.width;
+    @override
+    Widget build(BuildContext context) {
+      final height = MediaQuery.of(context).size.height;
+      final width = MediaQuery.of(context).size.width;
 
-    print(widget.currentValue.value);
-    print("++++${widget.currentValue.value}");
-    return Center(
-      child: Obx(
-            () => Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: <Widget>[
-            SizedBox(
-              height: height * 0.034,
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.end,
+      print(widget.currentValue.value);
+      print("++++${widget.currentValue.value}");
+      return Center(
+        child: Obx(
+              () => Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: <Widget>[
+              SizedBox(
+                height: height * 0.034,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    MyManropeText(
+                      text: widget.currentValue.value.toString(),
+                      fontSize: width * 0.06,
+                      color: AppColor.primaryColor2,
+                    ),
+                    SizedBox(width: width * 0.02),
+                    MyManropeText(
+                      text: widget.unit,
+                      fontSize: width * 0.035,
+                      color: AppColor.black,
+                    ),
+                  ],
+                ),
+              ),
+              Stack(
                 children: [
-                  MyManropeText(
-                    text: widget.currentValue.value.toString(),
-                    fontSize: width * 0.06,
-                    color: AppColor.primaryColor2,
+                  SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    child: RulerPicker(
+                      rulerBackgroundColor: widget.backgroundColor,
+                      controller: _controller,
+                      ranges: widget.ranges,
+                      scaleLineStyleList: [
+                        ScaleLineStyle(
+                          color: Colors.black,
+                          width: 1.5,
+                          height: height * 0.042,
+                          scale: 0,
+                        ),
+                        ScaleLineStyle(
+                          color: Colors.black.withOpacity(0.75),
+                          width: 1,
+                          height: height * 0.026,
+                          scale: 5,
+                        ),
+                        ScaleLineStyle(
+                          color: Colors.grey,
+                          width: 1,
+                          height: height * 0.016,
+                          scale: -1,
+                        ),
+                      ],
+                      onBuildRulerScaleText: (index, value) {
+                        return value.toInt().toString();
+                      },
+                      onValueChanged: (value) {
+                        _onValueChanged(double.parse(value.toString()));
+                      },
+                      rulerMarginTop: height * 0.029,
+                      height: height * 0.125,
+                      width: MediaQuery.of(context).size.width,
+                      rulerScaleTextStyle: GoogleFonts.montserrat(
+                        color: Colors.grey,
+                        fontWeight: FontWeight.w700,
+                        fontSize: width * 0.03,
+                      ),
+                    ),
                   ),
-                  SizedBox(width: width * 0.02),
-                  MyManropeText(
-                    text: widget.unit,
-                    fontSize: width * 0.035,
-                    color: AppColor.black,
+                  Container(
+                    color: widget.backgroundColor2,
+                    height: height * 0.025,
+                    width: width,
                   ),
                 ],
               ),
-            ),
-            Stack(
-              children: [
-                SingleChildScrollView(
-                  scrollDirection: Axis.horizontal,
-                  child: RulerPicker(
-                    rulerBackgroundColor: widget.backgroundColor,
-                    controller: _controller,
-                    ranges: widget.ranges,
-                    scaleLineStyleList: [
-                      ScaleLineStyle(
-                        color: Colors.black,
-                        width: 1.5,
-                        height: height * 0.042,
-                        scale: 0,
-                      ),
-                      ScaleLineStyle(
-                        color: Colors.black.withOpacity(0.75),
-                        width: 1,
-                        height: height * 0.026,
-                        scale: 5,
-                      ),
-                      ScaleLineStyle(
-                        color: Colors.grey,
-                        width: 1,
-                        height: height * 0.016,
-                        scale: -1,
-                      ),
-                    ],
-                    onBuildRulerScaleText: (index, value) {
-                      return value.toInt().toString();
-                    },
-                    onValueChanged: (value) {
-                      _onValueChanged(double.parse(value.toString()));
-                    },
-                    rulerMarginTop: height * 0.029,
-                    height: height * 0.125,
-                    width: MediaQuery.of(context).size.width,
-                    rulerScaleTextStyle: GoogleFonts.montserrat(
-                      color: Colors.grey,
-                      fontWeight: FontWeight.w700,
-                      fontSize: width * 0.03,
-                    ),
-                  ),
-                ),
-                Container(
-                  color: widget.backgroundColor2,
-                  height: height * 0.025,
-                  width: width,
-                ),
-              ],
-            ),
-          ],
+            ],
+          ),
         ),
-      ),
-    );
+      );
+    }
   }
-}
 // class RulerPickerWidget extends StatelessWidget {
 //   final String label;
 //   final RxDouble currentValue;

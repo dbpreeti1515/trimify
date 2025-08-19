@@ -5,6 +5,8 @@ import 'package:desa/utils/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+
+import '../../../../utils/components/buttons/how_we_make_recommendations_button.dart';
   class AreYouVegetarianScreen extends StatelessWidget {
      AreYouVegetarianScreen({super.key});
 
@@ -93,6 +95,10 @@ import 'package:go_router/go_router.dart';
                   },
                 ),
               ),
+              const RecommendationsButton(),
+
+
+              SizedBox(height: height * 0.045),
 
               // Next button
 

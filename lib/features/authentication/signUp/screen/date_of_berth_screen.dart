@@ -14,7 +14,7 @@ class DateOfBirthScreen extends StatefulWidget {
 }
 
 class _DateOfBirthScreenState extends State<DateOfBirthScreen> {
-  DateTime _selectedDate = DateTime.now();
+  DateTime _selectedDate = DateTime.now().subtract(Duration(days: 365 * 10));
   final controller = Get.find<SignUpController>();
 
   @override
@@ -54,7 +54,7 @@ class _DateOfBirthScreenState extends State<DateOfBirthScreen> {
             child: ScrollDatePicker(
               selectedDate: _selectedDate,
               locale: Locale('en'),
-              maximumDate: DateTime.now(),
+              maximumDate: DateTime.now().subtract(Duration(days: 365 * 10)), // Set to 10 years ago
               minimumDate: DateTime(1900),
               onDateTimeChanged: (DateTime value) {
                 setState(() {

@@ -2,7 +2,6 @@ import 'package:desa/features/water/controllers/water_goal_controller.dart';
 import 'package:desa/features/water/view/widgets/water_moniter_graph_section.dart';
 import 'package:desa/features/water/view/widgets/water_moniter_today_intake_section.dart';
 import 'package:desa/features/water/view/widgets/water_monitor_record_water_section.dart';
-import 'package:desa/features/weight/view/widgets/weight_summary_chat.dart';
 import 'package:desa/utils/components/appbar/transparent_appBar.dart';
 import 'package:desa/utils/components/buttons/how_we_make_recommendations_button.dart';
 import 'package:desa/utils/components/container/disclaimer_container.dart';
@@ -13,11 +12,9 @@ import 'package:desa/utils/constants/app_strings.dart';
 import 'package:desa/utils/loaders/loader/animated_loader.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 class WaterMonitorScreen extends StatelessWidget {
   const WaterMonitorScreen({super.key});
-
   @override
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;

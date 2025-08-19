@@ -1,5 +1,6 @@
 import 'package:desa/features/authentication/signUp/controller/sign_up_controller.dart';
 import 'package:desa/utils/components/buttons/customeElevatedButton.dart';
+import 'package:desa/utils/components/snackbar/app_snackbar.dart';
 import 'package:desa/utils/components/text/app_text.dart';
 import 'package:desa/utils/components/textfields/customeTextField.dart';
 import 'package:desa/utils/constants/app_colors.dart';
@@ -7,6 +8,8 @@ import 'package:desa/utils/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+
+import '../../../../utils/components/buttons/how_we_make_recommendations_button.dart';
 
 class FluidRestrictionsScreen extends StatelessWidget {
   FluidRestrictionsScreen({super.key});
@@ -113,7 +116,10 @@ class FluidRestrictionsScreen extends StatelessWidget {
                 },
               ),
             ),
+            const RecommendationsButton(),
 
+
+            SizedBox(height: height * 0.045),
             // Next button
           ],
         ),
@@ -165,12 +171,31 @@ class FluidRestrictionsScreen extends StatelessWidget {
                         text: "Save",
                         onPressed: () {
                           if (formKey.currentState!.validate()) {
-                            Navigator.pop(context); // Close bottom sheet
-                            context.push(AppRoutes.ARE_YOU_VEGETARIAN_SCREEN);
+                            // Check if the value is greater than 0
+                            if (int.parse(controller.fluidRestrictionController.text) <= 0) {
+                              // Show error or prevent navigation
+
+                              AppSnackBar.showToast(message: "Value must be greater than 0");
+
+                            } else {
+                              Navigator.pop(context); // Close bottom sheet
+                              context.push(AppRoutes.ARE_YOU_VEGETARIAN_SCREEN);
+                            }
                           }
                         },
                         horizontalPadding: width * 0.4,
-                      ),
+                      )
+
+                      // CustomeButton(
+                      //   text: "Save",
+                      //   onPressed: () {
+                      //     if (formKey.currentState!.validate()) {
+                      //       Navigator.pop(context); // Close bottom sheet
+                      //       context.push(AppRoutes.ARE_YOU_VEGETARIAN_SCREEN);
+                      //     }
+                      //   },
+                      //   horizontalPadding: width * 0.4,
+                      // ),
                     ],
                   ),
                 ),

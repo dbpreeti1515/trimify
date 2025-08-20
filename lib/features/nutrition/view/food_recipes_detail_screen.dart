@@ -365,7 +365,7 @@ class FoodRecipesDetailScreen extends StatelessWidget {
       builder: (BuildContext context) {
         return AddMealBottomSheet(
           mealTypes: const ['Breakfast', 'Lunch', 'Dinner', 'Snacks'],
-          quantities: const ['50 g', '100 g', '150 g', '250 g'],
+          // quantities: const ['50 g', '100 g', '150 g', '250 g'],
           initialServings: 1,
           selectedMealType: mealType,
           onMealTypeSelected: (selectedMeal) {
@@ -382,9 +382,7 @@ class FoodRecipesDetailScreen extends StatelessWidget {
 
             controller.addMeal(mealId, contextt);
 
-            print(controller.selectedQuantity.value);
-            print(controller.numberOfServing.value);
-            print(controller.selectedMealType.value);
+
             context.pop();
           },
         );

@@ -9,7 +9,7 @@ import 'package:flutter/services.dart'
 
 class AddMealBottomSheet extends StatefulWidget {
   final List<String> mealTypes;
-  final List<String> quantities;
+  final List<String>? quantities;
   final int initialServings;
   final Function(String) onMealTypeSelected;
   final Function(String) onQuantitySelected;
@@ -24,7 +24,7 @@ class AddMealBottomSheet extends StatefulWidget {
   const AddMealBottomSheet({
     Key? key,
     required this.mealTypes,
-    required this.quantities,
+     this.quantities,
     required this.initialServings,
     required this.onMealTypeSelected,
     required this.onQuantitySelected,
@@ -106,6 +106,9 @@ class _AddMealBottomSheetState extends State<AddMealBottomSheet> {
           SizedBox(height: height * 0.02),
 
           // Quantity Selection
+
+
+          if(widget.quantities?.isNotEmpty?? false)...[
           MyManropeText(
             text: 'Add Qty:',
             color: AppColor.primaryColor2,
@@ -122,7 +125,7 @@ class _AddMealBottomSheetState extends State<AddMealBottomSheet> {
                 Wrap(
                   spacing: 3,
                   runSpacing: 7.0,
-                  children: widget.quantities.map((quantity) {
+                  children: widget.quantities!.map((quantity) {
                     bool isSelected = _selectedQuantity == quantity;
                     return GestureDetector(
                       onTap: () {
@@ -270,7 +273,7 @@ class _AddMealBottomSheetState extends State<AddMealBottomSheet> {
               ],
             ),
           ),
-
+],
           SizedBox(height: height * 0.02),
 
           // Servings Selection

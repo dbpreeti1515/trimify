@@ -178,7 +178,7 @@ class SelectProgramScreen extends StatelessWidget {
               final program = controller.nutritionAllProgramData.value!.data![index];
 
               return SizedBox(
-                height: height*0.2,
+                height: height*0.3,
                 child: Obx(() {
                   final isSelected = controller.selectedProgramIndex.value == index;
 
@@ -206,8 +206,10 @@ class SelectProgramScreen extends StatelessWidget {
                             // Background image
                             CustomNetworkImage(
                               imageUrl: program.image ?? '',
-                              height: height,
-                              width: width,
+                              // height: 20,
+                              // width: 20,
+
+
                               fit: BoxFit.fill,
                             ),
 

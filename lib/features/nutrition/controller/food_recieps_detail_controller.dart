@@ -64,7 +64,7 @@ class FoodRecipesDetailController extends GetxController {
     print(selectedMealType.value);
     MapSS body = {
       "meal_id": mealId,
-      "quantity": selectedQuantity.value.trim(),
+      "quantity": 0.toString(),
       "meal_type": selectedMealType.value.trim(),
       "servings": numberOfServing.value.toString()
     };

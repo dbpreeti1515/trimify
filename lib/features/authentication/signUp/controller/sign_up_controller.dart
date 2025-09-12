@@ -318,7 +318,8 @@ class SignUpController extends GetxController {
   final isSubscriptionLoading = false.obs;
 
   Future<void> handlePayment(BuildContext context, String amount,
-      String currency, String planId) async {
+      String currency, String planId) async
+  {
     isSubscriptionLoading.value = true;
 
     try {

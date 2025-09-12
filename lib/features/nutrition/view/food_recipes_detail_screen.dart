@@ -138,7 +138,7 @@ class FoodRecipesDetailScreen extends StatelessWidget {
                                   MyManropeText(
                                     text: 'Nutritional Information',
                                     color: AppColor.primaryColor2,
-                                    fontSize: AppSizer.fontSize16,
+                                    fontSize: width * 0.038,
                                   ),
                                   Container(
                                     padding: EdgeInsets.symmetric(
@@ -153,22 +153,24 @@ class FoodRecipesDetailScreen extends StatelessWidget {
                                     child: Row(
                                       children: [
                                         SvgPicture.asset(
-                                            "assets/nutritionIcons/serving.svg"),
+                                          "assets/nutritionIcons/serving.svg",
+                                          width: width * 0.05,
+                                          height: height * 0.02,
+                                        ),
                                         SizedBox(
                                           width: width * 0.015,
                                         ),
                                         MyManropeText(
                                           text: 'Serving(s): ',
                                           color: AppColor.primaryColor1,
-                                          fontSize: AppSizer.fontSize14,
+                                          fontSize: width * 0.032,
                                           fontWeight: FontWeight.w700,
                                         ),
                                         MyManropeText(
                                           text: '${foodData.mealServing}',
                                           color: AppColor.primaryColor1,
-                                          fontSize: AppSizer.fontSize14,
+                                          fontSize: width * 0.032,
                                           fontWeight: FontWeight.w800,
-
                                         ),
                                       ],
                                     ),
@@ -381,7 +383,6 @@ class FoodRecipesDetailScreen extends StatelessWidget {
             // Handle any other onChange logic if needed
 
             controller.addMeal(mealId, contextt);
-
 
             context.pop();
           },

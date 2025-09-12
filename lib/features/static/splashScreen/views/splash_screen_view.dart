@@ -45,7 +45,7 @@ class _SplashScreenViewState extends State<SplashScreenView> {
         child: SizedBox(
           width: width * 0.35,
           height: width * 0.35,
-          child: SvgPicture.asset('assets/logo/app_icon_new.svg'),
+          child: SvgPicture.asset('assets/newOnboardingVideo/Trimify White.svg'),
         ),
       ),
     );

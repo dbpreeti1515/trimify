@@ -66,7 +66,8 @@ class AppUrls {
   static Uri getPaymentHistory = setUrls("/api/transaction");
   static Uri getNewUser = setUrls("/api/get-user-new");
   static Uri updateTargetWeight = setUrls("/api/target-weight-update");
-  static Uri updateCurrentWeightAndHeight = setUrls("/api/weight-height-update");
+  static Uri updateCurrentWeightAndHeight =
+      setUrls("/api/weight-height-update");
   static Uri updateUserInfo = setUrls("/api/basic-info-update");
   static Uri whiteListingCategory = setUrls("/api/whitelisting-category");
 
@@ -88,6 +89,11 @@ class AppUrls {
   static Uri recordWeight = setUrls("/api/add-weight");
   static Uri weightWeekSummary = setUrls("/api/weight-tracking");
   static Uri weightSummaryGraph = setUrls("/api/weight-tracking-graph");
+
+  //steps
+  static Uri getSteps = setUrls("/api/steps");
+  static Uri addSteps = setUrls("/api/add-steps");
+  static Uri getGraphData = setUrls("/api/steps-graph");
 
   // -- Notification
   static Uri notificationToggle = setUrls("/api/notification-status");

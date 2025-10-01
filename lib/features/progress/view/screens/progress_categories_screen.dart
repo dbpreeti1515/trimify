@@ -64,6 +64,13 @@ class ProgressCategoriesScreen extends StatelessWidget {
                       AppImages.weightBanner,
                       () => context.pushNamed(AppRoute.weightMonitor.name),
                     ),
+                    buildSections(
+                      context,
+                      AppStrings.stepCounterHeading,
+                      AppStrings.stepCounterSubHeading,
+                      AppImages.stepBanner,
+                      () => context.pushNamed(AppRoute.stepCounterScreen.name),
+                    ),
                   ],
                 ),
               ),

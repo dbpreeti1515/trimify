@@ -23,6 +23,8 @@ import 'package:go_router/go_router.dart';
 import 'package:shimmer/shimmer.dart';
 
 import '../../controllers/home_water_controller.dart';
+import '../../../stepCounter/widget/stepCounterWidget/view/step_counter_widget.dart';
+import '../widgets/step_counter.dart';
 
 class HomeView extends StatelessWidget {
   HomeView({super.key});
@@ -42,7 +44,7 @@ class HomeView extends StatelessWidget {
     return Scaffold(
       appBar: PreferredSize(
         preferredSize: Size.fromHeight(AppSizer.appBarHeight),
-        child: HomeAppBar(),
+        child: const HomeAppBar(),
       ),
       body: RefreshIndicator(
           color: AppColor.primaryColor1,
@@ -63,7 +65,7 @@ class HomeView extends StatelessWidget {
                     physics: const BouncingScrollPhysics(),
                     children: [
                       AnimatedSwitcher(
-                        duration: Duration(milliseconds: 300),
+                        duration: const Duration(milliseconds: 300),
                         transitionBuilder:
                             (Widget child, Animation<double> animation) {
                           // Fade + slide transition example
@@ -98,7 +100,7 @@ class HomeView extends StatelessWidget {
                                   ],
                                 ),
 
-                                key: ValueKey('upgradePlanCard'),
+                                key: const ValueKey('upgradePlanCard'),
                                 // Important for AnimatedSwitcher
                                 child: Stack(
                                   children: [
@@ -146,7 +148,7 @@ class HomeView extends StatelessWidget {
                                           controller.isUpgradePlanCardVisible
                                               .value = false;
                                         },
-                                        icon: Icon(
+                                        icon: const Icon(
                                           Icons.close,
                                           color: AppColor.greyTextColor,
                                         ),
@@ -155,7 +157,7 @@ class HomeView extends StatelessWidget {
                                   ],
                                 ),
                               )
-                            : SizedBox.shrink(),
+                            : const SizedBox.shrink(),
                       ),
                       SizedBox(
                         height: height * 0.01,
@@ -170,6 +172,9 @@ class HomeView extends StatelessWidget {
                         const HomeWaterSection(),
                         spacer,
                       ],
+
+                      StepCounter(),
+                      spacer,
 
                       controller.showSessionCard.value
                           ? _buildExerciseRoutineCard(width, height, controller)

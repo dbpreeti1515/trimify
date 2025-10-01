@@ -1,25 +1,17 @@
-import 'package:desa/features/authentication/signUp/controller/sign_up_controller.dart';
 import 'package:desa/features/profile/controllers/subscriptin_controller.dart';
-import 'package:desa/utils/components/error_display/erroe_dispaly.dart';
 import 'package:desa/utils/components/text/app_text.dart';
-import 'package:desa/utils/components/warning_dispaly.dart';
 import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/widgets/subscriptionPlansDisplayWidget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shimmer/shimmer.dart';
-
-
 class SubscriptionScreen extends StatelessWidget {
   SubscriptionScreen({super.key});
-
   final controller = Get.put(SubscriptionController());
-
   @override
   Widget build(BuildContext context) {
     double width = MediaQuery.of(context).size.width;
     double height = MediaQuery.of(context).size.height;
-
     return Stack(
       children: [
         Scaffold(

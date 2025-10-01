@@ -13,6 +13,7 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 import 'utils/routes/app_pages.dart';
+import 'package:hive_flutter/hive_flutter.dart';
 
 final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 
@@ -31,6 +32,11 @@ void main() async {
   await Firebase.initializeApp();
   Stripe.publishableKey = stripePublishableKey; // Replace with your actual key
   await Stripe.instance.applySettings();
+  await Hive.initFlutter();
+  await Hive.openBox<int>('dailySteps');
+  await Hive.openBox<int>('baselineSteps');
+  await Hive.openBox<int>('targetSteps');
+
   FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
   await AppLocalStorage.init("user_pref");
   SystemChrome.setPreferredOrientations([

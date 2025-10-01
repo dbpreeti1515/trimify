@@ -73,6 +73,13 @@ dev_dependencies:
   flutter_launcher_icons: "^0.14.1"
   flutter_timezone: ^4.1.0
   scroll_date_picker: ^3.8.0  # Add this line
+  pedometer: ^4.1.1
+  hive: ^2.2.3
+  hive_flutter: ^1.1.0
+  health: ^13.2.0
+  url_launcher: ^6.3.2
+  permission_handler: ^12.0.1
+
 
 
 flutter_launcher_icons:
@@ -92,7 +99,7 @@ flutter:
     - assets/bottomBarSvgIcons/
     - assets/homePageIcons/
     - assets/imgs/
-    - assets/tempicons/
+#    - assets/tempicons/
     - assets/nutritionIcons/
     - assets/profileIcons/
     - assets/fitness/
@@ -111,6 +118,7 @@ flutter:
     - assets/signUpAssect/Female shapes/
     - assets/signUpAssect/Male shapes/
     - assets/signUpAssect/MaleGoalSelection/
+    - assets/step_counter/
   #--------------- LOCAL FONTS ------------------#
 # fonts:
 #   - family: Schyler

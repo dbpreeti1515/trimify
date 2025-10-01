@@ -67,6 +67,7 @@ import '../../features/authentication/view/screens/login_screen_view.dart';
 import '../../features/home/views/screens/home_fitness_section_view_more.dart';
 import '../../features/static/onbordingScreen/views/screen/onbording_screen_view.dart';
 import '../../features/static/splashScreen/views/splash_screen_view.dart';
+import '../../features/stepCounter/view/step_counter_screen.dart';
 
 part 'app_routes.dart';
 
@@ -112,6 +113,7 @@ enum AppRoute {
   recipeScreen,
   waterMonitor,
   weightMonitor,
+  stepCounterScreen,
 
   // -- Profile
   profile,
@@ -565,6 +567,13 @@ class AppGoRouter {
                     name: AppRoute.weightMonitor.name,
                     pageBuilder: (context, state) => const NoTransitionPage(
                       child: WeightMonitorScreen(),
+                    ),
+                  ),
+                  GoRoute(
+                    path: AppRoutes.stepCounterScreen,
+                    name: AppRoute.stepCounterScreen.name,
+                    pageBuilder: (context, state) => NoTransitionPage(
+                      child: StepCounterScreen(),
                     ),
                   ),
                 ],

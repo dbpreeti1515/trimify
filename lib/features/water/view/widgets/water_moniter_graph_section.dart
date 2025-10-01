@@ -55,7 +55,8 @@ class _WaterMoniterGraphSectionState extends State<WaterMoniterGraphSection> {
           borderRadius: BorderRadius.circular(8),
         ),
         child: Obx(
-          () => Column(
+          () =>
+              Column(
             children: [
               // -- Heading and Select Week Button
               Row(

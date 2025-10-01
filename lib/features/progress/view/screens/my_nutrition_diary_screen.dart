@@ -39,6 +39,7 @@ class MyNutritionDiaryScreen extends StatelessWidget {
     }
 
     return Scaffold(
+
       appBar: const TransparentAppBar(),
       body: RefreshIndicator(
         onRefresh: refreshData,

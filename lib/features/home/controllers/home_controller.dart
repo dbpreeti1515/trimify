@@ -8,10 +8,15 @@ import 'package:desa/features/progress/controllers/my_nutrition_diary_controller
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 
+import '../../stepCounter/widget/stepCounterWidget/controller/stepCounter_widget_controller.dart'
+    show StepCounterWidgetController;
 import '../model/expire_card_model.dart' show ExpireCardModel;
 
 class HomeController extends GetxController {
   static HomeController get instance => Get.find();
+
+  StepCounterWidgetController stepCounterWidgetController =
+      Get.put(StepCounterWidgetController());
 
   @override
   void onInit() {
@@ -59,8 +64,10 @@ class HomeController extends GetxController {
     fetchExpireCardInformation();
     final qController = QuotesController.instance;
     final nController = Get.put(MyNutritionDiaryController());
+    // stepCounterWidgetController.getSteps();
     final wController = HomeWaterController.intance;
     await qController.fetchQuotes();
+
     isLoadingAnimation.value = false;
     nController.fetchTodayDietSummaryData();
     wController.fetchWaterGoal();

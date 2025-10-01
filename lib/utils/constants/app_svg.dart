@@ -64,6 +64,15 @@ class AppSvg {
   static const String searchIcon = 'assets/nutritionIcons/searchIcon.svg';
   static const String introductionScreenImage =
       'assets/nutritionIcons/introduction_Screen_image.svg';
+
+
+  //step counter
+
+  static const String shoeIcon = "assets/step_counter/shoe_SC.svg";
+  static const String fireIcon = "assets/step_counter/fire_SC.svg";
+  static const String locationIcon = "assets/step_counter/location_SC.svg";
+
+
 }
 
 // class AppSvg {

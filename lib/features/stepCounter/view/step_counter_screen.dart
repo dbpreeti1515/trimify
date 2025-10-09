@@ -7,7 +7,6 @@ import '../../../utils/components/container/disclaimer_container.dart';
 import '../../../utils/components/text/app_text.dart';
 import '../../../utils/constants/app_colors.dart';
 import '../../../utils/constants/app_sizer.dart';
-import '../../../utils/constants/app_strings.dart';
 import '../controller/step_counter_controller.dart';
 import '../widget/stepCounterGraphSection/view/stepCounter_graph.dart';
 
@@ -38,13 +37,13 @@ await controller.fetchGraphData();
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       MySofiaSansText(
-                        text: AppStrings.weightMonitor,
+                        text: "Track Your Steps",
                         fontSize: AppSizer.fontSize30,
                         fontWeight: FontWeight.w800,
                       ),
                       SizedBox(height: height * 0.01),
                       MyManropeText(
-                        text: AppStrings.weightMonitorSubHeading,
+                        text: "Count your steps throughout the day and hit your fitness targets",
                         color: AppColor.bodyTextColor,
                         height: width * 0.004,
                         fontWeight: FontWeight.w700,

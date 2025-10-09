@@ -13,6 +13,7 @@ import 'package:desa/features/authentication/signUp/screen/personal_details_scre
 import 'package:desa/features/authentication/signUp/screen/select_program_screen.dart';
 import 'package:desa/features/authentication/signUp/screen/subscription_screen.dart';
 import 'package:desa/features/authentication/signUp/screen/target_weight_screen.dart';
+import 'package:desa/features/chatBoat/view/chat_screen.dart';
 import 'package:desa/features/home/views/screens/home_discover_view_more.dart';
 import 'package:desa/features/home/views/screens/home_view.dart';
 import 'package:desa/features/home/views/screens/single_blog_by_id_screen.dart';
@@ -132,6 +133,7 @@ enum AppRoute {
 
   editCurrentWeightHeight,
   whiteListingScreen,
+  chatScreen,
 }
 
 class AppGoRouter {
@@ -172,6 +174,7 @@ class AppGoRouter {
           AppRoutes.TERMS_AND_CONDITION_SCREEN, TermsAndConditionScreen()),
       _createRoute(AppRoutes.PRIVACY_POLICY_SCREEN, PrivacyPolicyScreen()),
       _createRoute(AppRoutes.SelectProgramScreen, SelectProgramScreen()),
+      _createRoute(AppRoutes.chatScreen, ChatScreen()),
 
       // _createRoute(
       //     AppRoutes.BOTTOM_NAVIGATION_BAR, const BottomNavigationBarView()),
@@ -182,6 +185,7 @@ class AppGoRouter {
         ),
         branches: [
           // -- HOME
+
           StatefulShellBranch(
             navigatorKey: _homeNavigatorKey,
             routes: [

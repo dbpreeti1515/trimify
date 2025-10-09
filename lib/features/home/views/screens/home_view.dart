@@ -46,6 +46,12 @@ class HomeView extends StatelessWidget {
         preferredSize: Size.fromHeight(AppSizer.appBarHeight),
         child: const HomeAppBar(),
       ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () {
+          context.push(AppRoutes.chatScreen);
+        },
+        child: const Icon(Icons.add),
+      ),
       body: RefreshIndicator(
           color: AppColor.primaryColor1,
           onRefresh: () async {

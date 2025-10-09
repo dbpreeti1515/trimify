@@ -74,4 +74,5 @@ abstract class AppRoutes {
   static const GenderScreen = '/GenderScreen';
   static const whiteListingScreen = '/whiteListingScreen';
   static const stepCounterScreen = '/stepCounterScreen';
+  static const chatScreen = '/chatScreen';
 }

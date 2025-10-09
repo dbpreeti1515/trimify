@@ -1,0 +1,383 @@
+// lib/controllers/chat_controller.dart
+import 'dart:io';
+import 'dart:convert';
+
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:http/http.dart' as http;
+import 'package:image_picker/image_picker.dart';
+
+import '../model/chat_model.dart';
+
+
+// IMPORTANT: Replace this with your actual Gemini API Key
+
+class ChatController extends GetxController {
+   String GEMINI_API_KEY = "AIzaSyCLAvePp73K9Pt94YxcGjAI8plloJa2XIs";
+
+  // Reactive State Variables
+  final RxList<Message> messages = <Message>[].obs;
+  final RxBool isLoading = false.obs;
+  final Rx<File?> selectedImage = Rx<File?>(null);
+
+  final TextEditingController textController = TextEditingController();
+  final ScrollController scrollController = ScrollController();
+
+  // Model Configuration
+  final String _modelUrl = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent';
+
+  final String _systemPrompt =
+      "You are a friendly, professional Health and Nutrition Bot named **Trimify**. "
+      "Your primary function is to provide accurate calorie counts, nutritional facts, "
+      "and general healthy eating advice based on the user's questions or provided images. "
+      "Always use the Google Search tool for grounded, current, and precise information. "
+      "**You MUST only answer questions strictly related to Food, Health, Nutrition, "
+      "Diet, or Calorie counting.** If a user asks a question on any other topic "
+      "(e.g., programming, history, current events), you must politely and professionally "
+      "refuse, stating that you are only programmed to answer questions about health and nutrition. "
+      "**CRITICAL INSTRUCTION: When providing nutritional data, always present the total "
+      "calorie count and other detailed nutritional facts in a clearly visible bulleted list "
+      "or table format for easy readability.** "
+      "**Additionally, ensure all responses are concise, crisp, and clear, "
+      "avoiding any unnecessary length or verbosity.** "
+      "Maintain an encouraging and friendly tone.";
+
+  @override
+  void onInit() {
+    super.onInit();
+    // Initial welcome message
+    messages.add(Message(
+      "Hello! I'm Trimify, your health and calorie assistant. Ask me anything about food calories, nutrition, or healthy recipes!",
+      isUser: false,
+    ));
+  }
+
+  // ----------------------------------------------------------------
+  // --- Image Handling ---
+
+  Future<void> pickImage() async {
+    if (isLoading.isTrue) return;
+
+    final ImagePicker picker = ImagePicker();
+    final XFile? image = await picker.pickImage(source: ImageSource.gallery);
+
+    if (image != null) {
+      selectedImage.value = File(image.path);
+    }
+  }
+
+  void removeImage() {
+    selectedImage.value = null;
+  }
+
+  // ----------------------------------------------------------------
+  // --- Chat Logic ---
+
+  void sendMessage() async {
+    final String text = textController.text.trim();
+    final File? image = selectedImage.value;
+
+    if (text.isEmpty && image == null) return;
+    if (isLoading.isTrue) return;
+
+    // 1. Add user message to chat history
+    final userMessage = Message(
+      text.isEmpty ? "Scanning image..." : text,
+      isUser: true,
+      imageFile: image,
+    );
+    messages.insert(0, userMessage); // Insert at 0 (top/newest)
+    isLoading.value = true;
+
+    // Clear input fields immediately
+    textController.clear();
+    removeImage();
+
+    // 2. Call the Gemini API
+    await _getGeminiResponse(text, image);
+
+    // Scroll to the bottom of the list after the bot responds (assuming a reverse list view)
+    if (scrollController.hasClients) {
+      scrollController.animateTo(
+        0.0,
+        duration: const Duration(milliseconds: 300),
+        curve: Curves.easeOut,
+      );
+    }
+  }
+
+  Future<void> _getGeminiResponse(String prompt, File? imageFile) async {
+    if (GEMINI_API_KEY == "YOUR_GEMINI_API_KEY") {
+      _addBotMessage("Please set your actual Gemini API Key in the code to proceed.", isError: true);
+      isLoading.value = false;
+      return;
+    }
+
+    // 1. **CONVERSATION HISTORY SETUP**
+    List<Map<String, dynamic>> conversationHistory = [];
+
+    // Iterate through the history (messages[1] to end) to build the context
+    // We skip index 0, which is the message we *just* added.
+    // We iterate from the *end* of the list to get them in chronological order.
+    // The messages are stored newest-first (index 0 is newest).
+    // We reverse the order for the API (oldest-first).
+    for (int i = messages.length - 1; i >= 1; i--) {
+      final message = messages[i];
+
+      // Skip the initial welcome message and error messages
+      if (message.text.startsWith("Hello! I'm Trimify") || message.isError) {
+        continue;
+      }
+
+      // Determine the role for the API payload
+      String role = message.isUser ? "user" : "model";
+
+      // Add the message text to the history
+      conversationHistory.add({
+        "role": role,
+        "parts": [
+          {"text": message.text}
+        ]
+      });
+    }
+
+    // 2. **CURRENT MESSAGE SETUP (The turn we are about to send)**
+    List<Map<String, dynamic>> currentMessageParts = [];
+
+    // Add Image Part (if available) to the current user turn
+    if (imageFile != null) {
+      try {
+        final bytes = await imageFile.readAsBytes();
+        // Assuming JPEG for simplicity; a more robust app would check MIME type
+        final base64Image = base64Encode(bytes);
+
+        currentMessageParts.add({
+          "inlineData": {
+            "mimeType": "image/jpeg",
+            "data": base64Image
+          }
+        });
+      } catch (e) {
+        _addBotMessage("Error encoding image: $e", isError: true);
+        isLoading.value = false;
+        return;
+      }
+    }
+
+    // Add Text Part to the current user turn
+    String finalPrompt = prompt.isNotEmpty ? prompt : "Analyze the food in this image and provide a calorie estimate and nutritional highlights.";
+    currentMessageParts.add({"text": finalPrompt});
+
+    // 3. **FINAL CONTENTS LIST**
+    // The final list is history + the current user message
+    List<Map<String, dynamic>> finalContents = [
+      ...conversationHistory,
+      {
+        "role": "user",
+        "parts": currentMessageParts
+      }
+    ];
+
+    final Map<String, dynamic> payload = {
+      // Use the final list containing history + current user turn
+      "contents": finalContents,
+      "systemInstruction": {
+        "parts": [{"text": _systemPrompt}]
+      },
+      // Use the Google Search tool for grounding (calorie data is crucial)
+      "tools": [
+        {"google_search": {}}
+      ]
+    };
+
+    try {
+      final response = await http.post(
+        Uri.parse('$_modelUrl?key=$GEMINI_API_KEY'),
+        headers: {'Content-Type': 'application/json'},
+        body: json.encode(payload),
+      ).timeout(const Duration(seconds: 40)); // Increased timeout for larger payload + image/history
+
+      if (response.statusCode == 200) {
+        final Map<String, dynamic> data = json.decode(response.body);
+        final String botResponse = data['candidates'][0]['content']['parts'][0]['text'] ?? "Sorry, I couldn't process that request.";
+
+        _addBotMessage(botResponse);
+      } else {
+        _addBotMessage("API Error: Status ${response.statusCode}. Please check your API key or network connection. Response Body: ${response.body}", isError: true);
+      }
+    } catch (e) {
+      _addBotMessage("Network Error: Could not connect to the server. $e", isError: true);
+    } finally {
+      isLoading.value = false;
+    }
+  }
+
+  void _addBotMessage(String text, {bool isError = false}) {
+    final botMessage = Message(text, isUser: false, isError: isError);
+    messages.insert(0, botMessage); // Insert at 0 (top/newest)
+  }
+}
+// class ChatController extends GetxController {
+//   // Reactive State Variables
+//   final RxList<Message> messages = <Message>[].obs;
+//   final RxBool isLoading = false.obs;
+//   final Rx<File?> selectedImage = Rx<File?>(null);
+//
+//   final TextEditingController textController = TextEditingController();
+//   final ScrollController scrollController = ScrollController();
+//
+//   // Model Configuration
+//   final String _modelUrl = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent';
+//
+//   final String _systemPrompt =
+//       "You are a friendly, professional Health and Nutrition Bot named **Trimify**. "
+//       "Your primary function is to provide accurate calorie counts, nutritional facts, "
+//       "and general healthy eating advice based on the user's questions or provided images. "
+//       "Always use the Google Search tool for grounded, current, and precise information. "
+//       "**You MUST only answer questions strictly related to Food, Health, Nutrition, "
+//       "Diet, or Calorie counting.** If a user asks a question on any other topic "
+//       "(e.g., programming, history, current events), you must politely and professionally "
+//       "refuse, stating that you are only programmed to answer questions about health and nutrition. "
+//       "**CRITICAL INSTRUCTION: When providing nutritional data, always present the total "
+//       "calorie count and other detailed nutritional facts in a clearly visible bulleted list "
+//       "or table format for easy readability.** "
+//       "**Additionally, ensure all responses are concise, crisp, and clear, "
+//       "avoiding any unnecessary length or verbosity.** "
+//       "Maintain an encouraging and friendly tone.";
+//
+//   @override
+//   void onInit() {
+//     super.onInit();
+//     // Initial welcome message
+//     messages.add(Message(
+//       "Hello! I'm Trimify, your health and calorie assistant. Ask me anything about food calories, nutrition, or healthy recipes!",
+//       isUser: false,
+//     ));
+//   }
+//
+//   // --- Image Handling ---
+//
+//   Future<void> pickImage() async {
+//     if (isLoading.isTrue) return;
+//
+//     final ImagePicker picker = ImagePicker();
+//     final XFile? image = await picker.pickImage(source: ImageSource.gallery);
+//
+//     if (image != null) {
+//       selectedImage.value = File(image.path);
+//     }
+//   }
+//
+//   void removeImage() {
+//     selectedImage.value = null;
+//   }
+//
+//   // --- Chat Logic ---
+//
+//   void sendMessage() async {
+//     final String text = textController.text.trim();
+//     final File? image = selectedImage.value;
+//
+//     if (text.isEmpty && image == null) return;
+//     if (isLoading.isTrue) return;
+//
+//     // 1. Add user message to chat history
+//     final userMessage = Message(
+//       text.isEmpty ? "Scanning image..." : text,
+//       isUser: true,
+//       imageFile: image,
+//     );
+//     messages.insert(0, userMessage);
+//     isLoading.value = true;
+//
+//     // Clear input fields immediately
+//     textController.clear();
+//     removeImage();
+//
+//     // 2. Call the Gemini API
+//     await _getGeminiResponse(text, image);
+//
+//     // Scroll to the bottom of the list after the bot responds
+//     if (scrollController.hasClients) {
+//       scrollController.animateTo(
+//         0.0,
+//         duration: const Duration(milliseconds: 300),
+//         curve: Curves.easeOut,
+//       );
+//     }
+//   }
+//
+//   Future<void> _getGeminiResponse(String prompt, File? imageFile) async {
+//     if (GEMINI_API_KEY == "YOUR_GEMINI_API_KEY") {
+//       _addBotMessage("Please set your actual Gemini API Key in the code to proceed.", isError: true);
+//       isLoading.value = false;
+//       return;
+//     }
+//
+//     // Build the parts list for the contents array
+//     List<Map<String, dynamic>> parts = [];
+//
+//     // 1. Add Image Part (if available)
+//     if (imageFile != null) {
+//       try {
+//         final bytes = await imageFile.readAsBytes();
+//         final base64Image = base64Encode(bytes);
+//
+//         parts.add({
+//           "inlineData": {
+//             "mimeType": "image/jpeg", // Assuming JPEG for simplicity
+//             "data": base64Image
+//           }
+//         });
+//       } catch (e) {
+//         _addBotMessage("Error encoding image: $e", isError: true);
+//         isLoading.value = false;
+//         return;
+//       }
+//     }
+//
+//     // 2. Add Text Part
+//     String finalPrompt = prompt.isNotEmpty ? prompt : "Analyze the food in this image and provide a calorie estimate and nutritional highlights.";
+//     parts.add({"text": finalPrompt});
+//
+//     final Map<String, dynamic> payload = {
+//       "contents": [
+//         {"parts": parts}
+//       ],
+//       "systemInstruction": {
+//         "parts": [{"text": _systemPrompt}]
+//       },
+//       // Use the Google Search tool for grounding (calorie data is crucial)
+//       "tools": [
+//         {"google_search": {}}
+//       ]
+//     };
+//
+//     try {
+//       final response = await http.post(
+//         Uri.parse('$_modelUrl?key=$GEMINI_API_KEY'),
+//         headers: {'Content-Type': 'application/json'},
+//         body: json.encode(payload),
+//       ).timeout(const Duration(seconds: 30)); // Increase timeout for image processing
+//
+//       if (response.statusCode == 200) {
+//         final Map<String, dynamic> data = json.decode(response.body);
+//         final String botResponse = data['candidates'][0]['content']['parts'][0]['text'] ?? "Sorry, I couldn't process that request.";
+//
+//         _addBotMessage(botResponse);
+//       } else {
+//         _addBotMessage("API Error: Status ${response.statusCode}. Please check your API key or network connection.", isError: true);
+//         print('API Response Body: ${response.body}');
+//       }
+//     } catch (e) {
+//       _addBotMessage("Network Error: Could not connect to the server. $e", isError: true);
+//     } finally {
+//       isLoading.value = false;
+//     }
+//   }
+//
+//   void _addBotMessage(String text, {bool isError = false}) {
+//     final botMessage = Message(text, isUser: false, isError: isError);
+//     messages.insert(0, botMessage);
+//   }
+// }

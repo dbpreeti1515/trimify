@@ -13,7 +13,7 @@ import Firebase
     _ application: UIApplication,
     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
   ) -> Bool {
-    // Initialize Firebase
+    // Initialize Firebase  
     FirebaseApp.configure()
 
     // Register for push notifications

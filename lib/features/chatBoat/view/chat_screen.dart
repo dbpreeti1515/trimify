@@ -1,44 +1,51 @@
+import 'package:desa/utils/components/text/app_text.dart';
+import 'package:desa/utils/constants/app_sizer.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
+import '../../../utils/constants/app_colors.dart';
 import '../controller/chat_controller.dart';
 import '../model/chat_model.dart';
+
 class ChatScreen extends StatelessWidget {
   const ChatScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    // Initialize the controller and keep it alive throughout the app
     final controller = Get.put(ChatController());
     final screenWidth = MediaQuery.of(context).size.width;
-
+    final height = MediaQuery.of(context).size.height;
     return Scaffold(
+      backgroundColor: AppColor.cardBackGroundBlueColor,
       appBar: AppBar(
-        title: const Text(
-            'Trimify',
-            style: TextStyle(fontWeight: FontWeight.bold, color: Colors.white)
+        backgroundColor: AppColor.cardBackGroundBlueColor,
+        surfaceTintColor: AppColor.appBackgroundColor,
+        title: MyManropeText(
+          text: "Trimify Care Chat",
+          fontSize: screenWidth * 0.06,
         ),
-        foregroundColor: Colors.white,
-        backgroundColor: Colors.teal,
-        elevation: 4,
       ),
       body: Column(
         children: <Widget>[
-          // Chat Messages List
           Expanded(
             child: Obx(() => ListView.builder(
-              controller: controller.scrollController,
-              padding: const EdgeInsets.all(8.0),
-              reverse: true, // New messages appear at the bottom
-              itemBuilder: (_, int index) => _buildMessage(controller.messages[index], screenWidth),
-              itemCount: controller.messages.length,
-            )),
+                  controller: controller.scrollController,
+                  padding: EdgeInsets.all(screenWidth * 0.025),
+                  reverse: true,
+                  itemBuilder: (_, int index) =>
+                      _buildMessage(controller.messages[index], screenWidth),
+                  itemCount: controller.messages.length,
+                )),
           ),
           const Divider(height: 1.0),
           // Input Area
           Container(
-            decoration: BoxDecoration(color: Theme.of(context).cardColor),
-            child: _buildInputComposer(controller),
+            decoration: BoxDecoration(color: AppColor.transparent),
+            child: _buildInputComposer(controller, screenWidth, height),
           ),
+          SizedBox(
+            height: height * 0.02,
+          )
         ],
       ),
     );
@@ -50,35 +57,38 @@ class ChatScreen extends StatelessWidget {
       margin: const EdgeInsets.symmetric(vertical: 10.0),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisAlignment: message.isUser ? MainAxisAlignment.end : MainAxisAlignment.start,
+        mainAxisAlignment:
+            message.isUser ? MainAxisAlignment.end : MainAxisAlignment.start,
         children: <Widget>[
           if (!message.isUser) // Bot Avatar
             Padding(
-              padding: const EdgeInsets.only(right: 8.0),
+              padding: const EdgeInsets.all(5),
               child: CircleAvatar(
-                backgroundColor: message.isError ? Colors.red.shade300 : Colors.teal.shade400,
-                child: Icon(
-                  message.isError ? Icons.warning_amber : Icons.local_hospital_outlined,
-                  color: Colors.white,
-                  size: screenWidth * 0.05, // Responsive size
-                ),
-              ),
+                  backgroundColor: message.isError
+                      ? Colors.red.shade300
+                      : AppColor.primaryColor2,
+                  child: SvgPicture.asset("assets/homePageIcons/staricon.svg")),
             ),
           Flexible(
             child: Container(
               padding: const EdgeInsets.all(12.0),
-              constraints: BoxConstraints(maxWidth: screenWidth * 0.75), // Max width for chat bubble
+              constraints: BoxConstraints(maxWidth: screenWidth * 0.75),
+              // Max width for chat bubble
               decoration: BoxDecoration(
                 color: message.isError
                     ? Colors.red.shade50
                     : message.isUser
-                    ? Colors.teal.shade100
-                    : Colors.grey.shade200,
+                        ? AppColor.primaryColor2
+                        : Colors.white,
                 borderRadius: BorderRadius.only(
                   topLeft: const Radius.circular(16),
                   topRight: const Radius.circular(16),
-                  bottomLeft: message.isUser ? const Radius.circular(16) : const Radius.circular(4),
-                  bottomRight: message.isUser ? const Radius.circular(4) : const Radius.circular(16),
+                  bottomLeft: message.isUser
+                      ? const Radius.circular(16)
+                      : const Radius.circular(4),
+                  bottomRight: message.isUser
+                      ? const Radius.circular(4)
+                      : const Radius.circular(16),
                 ),
                 boxShadow: [
                   BoxShadow(
@@ -107,13 +117,16 @@ class ChatScreen extends StatelessWidget {
                       ),
                     ),
                   // Display text
-                  Text(
-                    message.text,
-                    style: TextStyle(
-                      fontSize: screenWidth * 0.04, // Responsive text size
-                      color: message.isError ? Colors.red.shade800 : Colors.black87,
-                      fontStyle: message.isError ? FontStyle.italic : FontStyle.normal,
-                    ),
+
+                  MyManropeText(
+                    text: message.text,
+                    fontWeight: FontWeight.w500,
+                    maxLines: 10000,
+                    color: message.isError
+                        ? Colors.red.shade800
+                        : message.isUser
+                            ? AppColor.white
+                            : Colors.black,
                   ),
                 ],
               ),
@@ -126,84 +139,118 @@ class ChatScreen extends StatelessWidget {
   }
 
   // UI for the message input field
-  Widget _buildInputComposer(ChatController controller) {
+  Widget _buildInputComposer(
+      ChatController controller, double width, double height) {
     return Obx(() => Container(
-      padding: const EdgeInsets.all(8.0),
-      decoration: const BoxDecoration(
-        border: Border(top: BorderSide(color: Colors.grey, width: 0.5)),
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          // Selected Image Preview
-          if (controller.selectedImage.value != null)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 8.0),
-              child: Row(
-                children: [
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(8.0),
-                    child: Image.file(
-                      controller.selectedImage.value!,
-                      height: 50,
-                      width: 50,
-                      fit: BoxFit.cover,
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: Text(
-                      'Image selected: Ready to send',
-                      style: TextStyle(color: Colors.teal.shade700),
-                    ),
-                  ),
-                  IconButton(
-                    icon: const Icon(Icons.close, color: Colors.red),
-                    onPressed: controller.removeImage,
-                  ),
-                ],
-              ),
-            ),
+          padding: EdgeInsets.all(8.0),
+          decoration: const BoxDecoration(
+            border: Border(top: BorderSide(color: Colors.grey, width: 0.5)),
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              // Selected Image Preview
+              if (controller.selectedImage.value != null)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 8.0),
+                  child: Row(
+                    children: [
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(8.0),
+                        child: Image.file(
+                          controller.selectedImage.value!,
+                          height: 50,
+                          width: 50,
+                          fit: BoxFit.cover,
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: MyManropeText(
+                          text: "Image selected: Ready to send",
+                          color: AppColor.primaryColor2,
+                          fontWeight: FontWeight.w500,
+                        ),
 
-          // Text Input Row
-          Row(
-            children: <Widget>[
-              // Image Picker Button
-              IconButton(
-                icon: const Icon(Icons.photo_library, color: Colors.teal),
-                onPressed: controller.isLoading.isTrue ? null : controller.pickImage,
-              ),
-              Flexible(
-                child: TextField(
-                  controller: controller.textController,
-                  onSubmitted: (_) => controller.sendMessage(),
-                  decoration: InputDecoration.collapsed(
-                    hintText: controller.isLoading.isTrue
-                        ? "Waiting for response..."
-                        : "Ask about food calories or attach image...",
+                        // Text(
+                        //   'Image selected: Ready to send',
+                        //   style: TextStyle(color: Colors.teal.shade700),
+                        // ),
+                      ),
+                      IconButton(
+                        icon: const Icon(Icons.close, color: Colors.red),
+                        onPressed: controller.removeImage,
+                      ),
+                    ],
                   ),
-                  enabled: controller.isLoading.isFalse,
                 ),
-              ),
-              // Send Button
-              Container(
-                margin: const EdgeInsets.symmetric(horizontal: 4.0),
-                child: IconButton(
-                  icon: controller.isLoading.isTrue
-                      ? Container(
-                      width: 20,
-                      height: 20,
-                      child: Center(child: const CircularProgressIndicator(strokeWidth: 2)))
-                      : const Icon(Icons.send, color: Colors.teal),
-                  onPressed: controller.isLoading.isTrue
-                      ? null
-                      : () => controller.sendMessage(),
+
+              // Text Input Row
+              SizedBox(
+                width: AppSizer.width * 0.88,
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Container(
+                        padding: EdgeInsets.symmetric(horizontal: width * 0.02),
+                        decoration: BoxDecoration(
+                            color: AppColor.white,
+                            borderRadius: BorderRadius.circular(width * 0.03)),
+                        child: Row(
+                          children: [
+                            Expanded(
+                              child: TextField(
+                                controller: controller.textController,
+                                onSubmitted: (_) => controller.sendMessage(),
+                                decoration: InputDecoration.collapsed(
+                                  hintText: controller.isLoading.isTrue
+                                      ? "Waiting for response..."
+                                      : "Type your message...",
+                                ),
+                                enabled: controller.isLoading.isFalse,
+                              ),
+                            ),
+                            IconButton(
+                              icon: SvgPicture.asset(
+                                  "assets/homePageIcons/clipIcon.svg"),
+                              onPressed: controller.isLoading.isTrue
+                                  ? null
+                                  : controller.pickImage,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    SizedBox(
+                      width: width * 0.035,
+                    ),
+                    Container(
+                      decoration: BoxDecoration(
+                          color: AppColor.primaryColor1,
+                          shape: BoxShape.circle),
+                      // margin: const EdgeInsets.symmetric(horizontal: 2.0),
+                      child: IconButton(
+                        icon: SizedBox(
+                          child: controller.isLoading.isTrue
+                              ? Center(child: const CircularProgressIndicator(strokeWidth: 2, color: AppColor.white,))
+                              : Center(
+                                  child: SvgPicture.asset(
+                                    "assets/homePageIcons/send.svg",
+                                    width: width * 0.045,
+                                    height: height * 0.025,
+                                  ),
+                                ),
+                        ),
+                        onPressed: controller.isLoading.isTrue
+                            ? null
+                            : () => controller.sendMessage(),
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ],
           ),
-        ],
-      ),
-    ));
+        ));
   }
 }

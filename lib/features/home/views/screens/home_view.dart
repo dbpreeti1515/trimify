@@ -18,6 +18,7 @@ import 'package:desa/utils/extensions/extensions.dart';
 import 'package:desa/utils/loaders/loader/animated_loader.dart';
 import 'package:desa/utils/routes/app_pages.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shimmer/shimmer.dart';
@@ -47,10 +48,27 @@ class HomeView extends StatelessWidget {
         child: const HomeAppBar(),
       ),
       floatingActionButton: FloatingActionButton(
+        shape: const CircleBorder(),
+        backgroundColor: AppColor.primaryColor2,
         onPressed: () {
           context.push(AppRoutes.chatScreen);
         },
-        child: const Icon(Icons.add),
+        child: Container(
+          padding: EdgeInsets.all(width * 0.029),
+          // space between white ring and button edge
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            border: Border.all(
+              color: Colors.white, // white ring
+              width: 1, // ring thickness
+            ),
+          ),
+          child: SvgPicture.asset(
+            "assets/homePageIcons/staricon.svg",
+            height: height * 0.03,
+            fit: BoxFit.contain,
+          ),
+        ),
       ),
       body: RefreshIndicator(
           color: AppColor.primaryColor1,

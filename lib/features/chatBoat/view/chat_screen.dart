@@ -6,10 +6,8 @@ import 'package:get/get.dart';
 import '../../../utils/constants/app_colors.dart';
 import '../controller/chat_controller.dart';
 import '../model/chat_model.dart';
-
 class ChatScreen extends StatelessWidget {
   const ChatScreen({super.key});
-
   @override
   Widget build(BuildContext context) {
     final controller = Get.put(ChatController());
@@ -40,7 +38,7 @@ class ChatScreen extends StatelessWidget {
           const Divider(height: 1.0),
           // Input Area
           Container(
-            decoration: BoxDecoration(color: AppColor.transparent),
+            decoration: const BoxDecoration(color: AppColor.transparent),
             child: _buildInputComposer(controller, screenWidth, height),
           ),
           SizedBox(
@@ -67,11 +65,14 @@ class ChatScreen extends StatelessWidget {
                   backgroundColor: message.isError
                       ? Colors.red.shade300
                       : AppColor.primaryColor2,
-                  child: SvgPicture.asset("assets/homePageIcons/staricon.svg")),
+                  child: Padding(
+                    padding: const EdgeInsets.all(5),
+                    child: SvgPicture.asset("assets/homePageIcons/staricon.svg"),
+                  )),
             ),
           Flexible(
             child: Container(
-              padding: const EdgeInsets.all(12.0),
+              padding: const EdgeInsets.all(6.0),
               constraints: BoxConstraints(maxWidth: screenWidth * 0.75),
               // Max width for chat bubble
               decoration: BoxDecoration(
@@ -105,7 +106,7 @@ class ChatScreen extends StatelessWidget {
                   // Display image if sent by user
                   if (message.imageFile != null)
                     Padding(
-                      padding: const EdgeInsets.only(bottom: 8.0),
+                      padding: const EdgeInsets.only(bottom: 5.0),
                       child: ClipRRect(
                         borderRadius: BorderRadius.circular(8.0),
                         child: Image.file(
@@ -142,7 +143,7 @@ class ChatScreen extends StatelessWidget {
   Widget _buildInputComposer(
       ChatController controller, double width, double height) {
     return Obx(() => Container(
-          padding: EdgeInsets.all(8.0),
+          padding: const EdgeInsets.all(8.0),
           decoration: const BoxDecoration(
             border: Border(top: BorderSide(color: Colors.grey, width: 0.5)),
           ),
@@ -165,7 +166,7 @@ class ChatScreen extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(width: 8),
-                      Expanded(
+                      const Expanded(
                         child: MyManropeText(
                           text: "Image selected: Ready to send",
                           color: AppColor.primaryColor2,
@@ -225,14 +226,14 @@ class ChatScreen extends StatelessWidget {
                       width: width * 0.035,
                     ),
                     Container(
-                      decoration: BoxDecoration(
+                      decoration: const BoxDecoration(
                           color: AppColor.primaryColor1,
                           shape: BoxShape.circle),
                       // margin: const EdgeInsets.symmetric(horizontal: 2.0),
                       child: IconButton(
                         icon: SizedBox(
                           child: controller.isLoading.isTrue
-                              ? Center(child: const CircularProgressIndicator(strokeWidth: 2, color: AppColor.white,))
+                              ? const Center(child: CircularProgressIndicator(strokeWidth: 2, color: AppColor.white,))
                               : Center(
                                   child: SvgPicture.asset(
                                     "assets/homePageIcons/send.svg",

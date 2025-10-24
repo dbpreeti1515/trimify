@@ -35,6 +35,8 @@ class QuotesController extends GetxController {
   }
 
   void setQuots(Map<String, dynamic> data) {
+    print(data);
+    print("@#@#@#@#");
     _quote.value = data['data'];
   }
 

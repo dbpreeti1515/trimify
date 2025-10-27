@@ -66,4 +66,14 @@ class HomeRepository {
       throw e;
     }
   }
+  Future<ResponseType> getPrompt() async {
+    try {
+      return await services.sendHttpRequestTrilok(
+        url: AppUrls.getPrompt,
+        method: HttpMethod.get,
+      );
+    } catch (e) {
+      throw e;
+    }
+  }
 }

@@ -6,11 +6,9 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
 import 'package:image_picker/image_picker.dart';
-
 import '../../home/repository/home_repository.dart';
 import '../model/chat_model.dart';
 import '../model/promt_data_model.dart'; // PromptModel
-
 class ChatController extends GetxController {
   // IMPORTANT: Replace this with your actual Gemini API Key
   String GEMINI_API_KEY = "AIzaSyCLAvePp73K9Pt94YxcGjAI8plloJa2XIs";

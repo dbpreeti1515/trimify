@@ -6,12 +6,14 @@ import 'package:get/get.dart';
 import '../../../utils/constants/app_colors.dart';
 import '../controller/chat_controller.dart';
 import '../model/chat_model.dart';
+
 class ChatScreen extends StatelessWidget {
   const ChatScreen({super.key});
+
   @override
   Widget build(BuildContext context) {
     final controller = Get.put(ChatController());
-    final screenWidth = MediaQuery.of(context).size.width;
+    final width = MediaQuery.of(context).size.width;
     final height = MediaQuery.of(context).size.height;
     return Scaffold(
       backgroundColor: AppColor.cardBackGroundBlueColor,
@@ -19,8 +21,8 @@ class ChatScreen extends StatelessWidget {
         backgroundColor: AppColor.cardBackGroundBlueColor,
         surfaceTintColor: AppColor.appBackgroundColor,
         title: MyManropeText(
-          text: "Trimify Care Chat",
-          fontSize: screenWidth * 0.06,
+          text: "Trimify Chat",
+          fontSize: width * 0.06,
         ),
       ),
       body: Column(
@@ -28,10 +30,10 @@ class ChatScreen extends StatelessWidget {
           Expanded(
             child: Obx(() => ListView.builder(
                   controller: controller.scrollController,
-                  padding: EdgeInsets.all(screenWidth * 0.025),
+                  padding: EdgeInsets.all(width * 0.025),
                   reverse: true,
                   itemBuilder: (_, int index) =>
-                      _buildMessage(controller.messages[index], screenWidth),
+                      _buildMessage(controller.messages[index], width, height),
                   itemCount: controller.messages.length,
                 )),
           ),
@@ -39,7 +41,7 @@ class ChatScreen extends StatelessWidget {
           // Input Area
           Container(
             decoration: const BoxDecoration(color: AppColor.transparent),
-            child: _buildInputComposer(controller, screenWidth, height),
+            child: _buildInputComposer(controller, width, height, context),
           ),
           SizedBox(
             height: height * 0.02,
@@ -50,9 +52,9 @@ class ChatScreen extends StatelessWidget {
   }
 
   // UI for a single chat bubble
-  Widget _buildMessage(Message message, double screenWidth) {
+  Widget _buildMessage(Message message, double width, double height) {
     return Container(
-      margin: const EdgeInsets.symmetric(vertical: 10.0),
+      margin: EdgeInsets.symmetric(vertical: height * 0.008),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisAlignment:
@@ -60,20 +62,22 @@ class ChatScreen extends StatelessWidget {
         children: <Widget>[
           if (!message.isUser) // Bot Avatar
             Padding(
-              padding: const EdgeInsets.all(5),
+              padding: EdgeInsets.symmetric(horizontal: width * 0.02),
               child: CircleAvatar(
                   backgroundColor: message.isError
                       ? Colors.red.shade300
                       : AppColor.primaryColor2,
                   child: Padding(
-                    padding: const EdgeInsets.all(5),
-                    child: SvgPicture.asset("assets/homePageIcons/staricon.svg"),
+                    padding: EdgeInsets.all(width * 0.018),
+                    child:
+                        SvgPicture.asset("assets/homePageIcons/staricon.svg"),
                   )),
             ),
           Flexible(
             child: Container(
-              padding: const EdgeInsets.all(6.0),
-              constraints: BoxConstraints(maxWidth: screenWidth * 0.75),
+              padding: EdgeInsets.all(
+                  message.imageFile != null ? width * 0.01 : width * 0.01),
+              constraints: BoxConstraints(maxWidth: width * 0.75),
               // Max width for chat bubble
               decoration: BoxDecoration(
                 color: message.isError
@@ -103,32 +107,31 @@ class ChatScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // Display image if sent by user
                   if (message.imageFile != null)
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 5.0),
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(8.0),
-                        child: Image.file(
-                          message.imageFile!,
-                          width: screenWidth * 0.6,
-                          height: screenWidth * 0.4,
-                          fit: BoxFit.cover,
-                        ),
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(13),
+                      child: Image.file(
+                        message.imageFile!,
+                        width: width * 0.6,
+                        height: width * 0.4,
+                        fit: BoxFit.cover,
                       ),
                     ),
-                  // Display text
-
-                  MyManropeText(
-                    text: message.text,
-                    fontWeight: FontWeight.w500,
-                    maxLines: 10000,
-                    color: message.isError
-                        ? Colors.red.shade800
-                        : message.isUser
-                            ? AppColor.white
-                            : Colors.black,
-                  ),
+                  if (message.text.isNotEmpty)
+                    Padding(
+                      padding: EdgeInsets.symmetric(
+                          vertical: height * 0.0035, horizontal: width * 0.006),
+                      child: MyManropeText(
+                        text: message.text,
+                        fontWeight: FontWeight.w500,
+                        maxLines: 10000,
+                        color: message.isError
+                            ? Colors.red.shade800
+                            : message.isUser
+                                ? AppColor.white
+                                : Colors.black,
+                      ),
+                    ),
                 ],
               ),
             ),
@@ -139,13 +142,13 @@ class ChatScreen extends StatelessWidget {
     );
   }
 
-  // UI for the message input field
-  Widget _buildInputComposer(
-      ChatController controller, double width, double height) {
+  Widget _buildInputComposer(ChatController controller, double width,
+      double height, BuildContext context) {
     return Obx(() => Container(
-          padding: const EdgeInsets.all(8.0),
-          decoration: const BoxDecoration(
-            border: Border(top: BorderSide(color: Colors.grey, width: 0.5)),
+          padding: EdgeInsets.symmetric(vertical: height * 0.013),
+          decoration: BoxDecoration(
+            border: Border(
+                top: BorderSide(color: Colors.grey, width: width * 0.001)),
           ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -153,7 +156,7 @@ class ChatScreen extends StatelessWidget {
               // Selected Image Preview
               if (controller.selectedImage.value != null)
                 Padding(
-                  padding: const EdgeInsets.only(bottom: 8.0),
+                  padding:  EdgeInsets.only(bottom: height*0.01),
                   child: Row(
                     children: [
                       ClipRRect(
@@ -216,7 +219,7 @@ class ChatScreen extends StatelessWidget {
                                   "assets/homePageIcons/clipIcon.svg"),
                               onPressed: controller.isLoading.isTrue
                                   ? null
-                                  : controller.pickImage,
+                                  : () => controller.pickImage(context),
                             ),
                           ],
                         ),
@@ -233,7 +236,11 @@ class ChatScreen extends StatelessWidget {
                       child: IconButton(
                         icon: SizedBox(
                           child: controller.isLoading.isTrue
-                              ? const Center(child: CircularProgressIndicator(strokeWidth: 2, color: AppColor.white,))
+                              ? const Center(
+                                  child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                  color: AppColor.white,
+                                ))
                               : Center(
                                   child: SvgPicture.asset(
                                     "assets/homePageIcons/send.svg",

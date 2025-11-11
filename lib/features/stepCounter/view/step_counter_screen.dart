@@ -24,8 +24,7 @@ class StepCounterScreen extends StatelessWidget {
         appBar: const TransparentAppBar(),
         body: RefreshIndicator(
           onRefresh: ()async{
-await controller.fetchGraphData();
-          },
+          await controller.fetchGraphData();},
           child: SingleChildScrollView(
             child: Column(
               children: [
@@ -61,7 +60,6 @@ await controller.fetchGraphData();
                 const DisclaimerContainer(
                     disclaimer:
                         'If you have any medical conditions that restrict physical activity or step goals, please follow the guidance of your healthcare provider.'),
-
                 StepCounterGraph()
 
               ],

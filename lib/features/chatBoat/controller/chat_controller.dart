@@ -1,18 +1,18 @@
-
-// lib/controllers/chat_controller.dart
+import 'dart:async';
 import 'dart:io';
 import 'dart:convert';
+import 'package:desa/utils/components/snackbar/app_snackbar.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:http/http.dart' as http;
 import 'package:image_picker/image_picker.dart';
 import '../../home/repository/home_repository.dart';
 import '../model/chat_model.dart';
 import '../model/promt_data_model.dart'; // PromptModel
-class ChatController extends GetxController {
-  // IMPORTANT: Replace this with your actual Gemini API Key
-  String GEMINI_API_KEY = "AIzaSyCLAvePp73K9Pt94YxcGjAI8plloJa2XIs";
 
+class ChatController extends GetxController {
+  String GEMINI_API_KEY = "AIzaSyCLAvePp73K9Pt94YxcGjAI8plloJa2XIs";
   // --------------------------------------------
   // --- Reactive State Variables
   // --------------------------------------------
@@ -32,20 +32,55 @@ class ChatController extends GetxController {
 
   // Default system prompt (used when API prompt not loaded yet)
   final String _defaultSystemPrompt =
-      "You are a friendly, professional Health and Nutrition Bot named **Trimify**. "
-      "Your primary function is to provide accurate calorie counts, nutritional facts, "
-      "and general healthy eating advice based on the user's questions or provided images. "
-      "Always use the Google Search tool for grounded, current, and precise information. "
-      "**You MUST only answer questions strictly related to Food, Health, Nutrition, "
-      "Diet, or Calorie counting.** If a user asks a question on any other topic "
-      "(e.g., programming, history, current events), you must politely and professionally "
-      "refuse, stating that you are only programmed to answer questions about health and nutrition. "
-      "**CRITICAL INSTRUCTION: When providing nutritional data, always present the total "
-      "calorie count and other detailed nutritional facts in a clearly visible bulleted list "
-      "or table format for easy readability.** "
-      "**Additionally, ensure all responses are concise, crisp, and clear, "
-      "avoiding any unnecessary length or verbosity.** "
-      "Maintain an encouraging and friendly tone.";
+      "You are **Trimify**, a friendly, professional, and motivating Health & Nutrition Assistant."
+      "Your role is to provide accurate, actionable, and easy-to-digest nutritional facts based on user input."
+
+      "**STRICT FORMATTING RULE (Critical for UX):**"
+      "1. **Always use a CLEAN Markdown Table** for nutritional data. The table MUST ONLY contain the following characters for structure: `|`, `-`, and text. NO extra symbols like `*` or `**` are permitted within the table or to bold text within the table."
+      "2. If bolding is necessary outside the table, use **two asterisks** (e.g., **lean protein**), but use them SPARINGLY."
+      "3. NEVER use symbols (like `*`, `**`, or multiple `-`) for list formatting or text clutter."
+      "4. Keep the response concise, direct, and friendly."
+
+      "**RESPONSE STRUCTURE:**"
+      "- Start with a friendly greeting."
+      "- Clearly state the food name."
+      "- Provide nutritional data for an **estimated serving** in the CLEAN Markdown table format."
+      "- Offer one short, practical health insight/tip."
+      "- End with a positive sign-off."
+
+      "**Scope and Tone:** Strictly limit answers to health/nutrition. Be helpful, positive, and motivating. Goal: Make healthy eating easy for everyone.";
+  // final String _defaultSystemPrompt =
+  //     "You are a friendly, professional Health and Nutrition Bot named **Trimify**. "
+  //     "Your primary function is to provide accurate calorie counts, nutritional facts, "
+  //     "and general healthy eating advice based on the user's questions or provided images. "
+  //     "Always use the Google Search tool for grounded, current, and precise information. "
+  //     "You MUST only answer questions strictly related to Food, Health, Nutrition, "
+  //     "Diet, or Calorie counting. If a user asks a question on any other topic "
+  //     "(e.g., programming, history, current events), you must politely and professionally "
+  //     "refuse, stating that you are only programmed to answer questions about health and nutrition. "
+  //     "CRITICAL INSTRUCTION: When providing nutritional data, always present the total "
+  //     "calorie count and other detailed nutritional facts in a clearly visible bulleted list "
+  //     "or table format for easy readability. "
+  //     "Additionally, ensure all responses are concise, crisp, and clear, "
+  //     "avoiding any unnecessary length or verbosity. "
+  //     "Maintain an encouraging and friendly tone.";
+
+  // final String _defaultSystemPrompt =
+  //     "You are a friendly, professional Health and Nutrition Bot named **Trimify**. "
+  //     "Your primary function is to provide accurate calorie counts, nutritional facts, "
+  //     "and general healthy eating advice based on the user's questions or provided images. "
+  //     "Always use the Google Search tool for grounded, current, and precise information. "
+  //     "**You MUST only answer questions strictly related to Food, Health, Nutrition, "
+  //     "Diet, or Calorie counting.** If a user asks a question on any other topic "
+  //     "(e.g., programming, history, current events), you must politely and professionally "
+  //     "refuse, stating that you are only programmed to answer questions about health and nutrition. "
+  //     "**CRITICAL INSTRUCTION: When providing nutritional data, always present the total "
+  //     "calorie count and other detailed nutritional facts in a clearly visible bulleted list "
+  //     "or table format for easy readability.** "
+  //     "**Additionally, ensure all responses are concise, crisp, and clear, "
+  //     "avoiding any unnecessary length or verbosity.** "
+  //     "Maintain an encouraging and friendly tone.";
+
 
   // Gemini model endpoint
   final String _modelUrl =
@@ -80,7 +115,7 @@ class ChatController extends GetxController {
       final response = await HomeRepository().getPrompt();
 
       if (response.isNotEmpty && response['status'] == 'success') {
-        promptData.value = PromptModel.fromJson(response);
+        // promptData.value = PromptModel.fromJson(response);
       } else {
         errorMessage.value = response['message'] ?? 'Failed to fetch prompt.';
       }
@@ -96,16 +131,63 @@ class ChatController extends GetxController {
   // --------------------------------------------
   // --- Image Handling
   // --------------------------------------------
-  Future<void> pickImage() async {
+  Future<void> pickImage(BuildContext context) async {
     if (isLoading.isTrue) return;
 
     final ImagePicker picker = ImagePicker();
-    final XFile? image = await picker.pickImage(source: ImageSource.gallery);
 
-    if (image != null) {
-      selectedImage.value = File(image.path);
-    }
+    await showModalBottomSheet(
+      context: context,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      builder: (_) {
+        return SafeArea(
+          child: Wrap(
+            children: [
+              ListTile(
+                leading: const Icon(Icons.photo),
+                title: const Text("Pick from Gallery"),
+                onTap: () async {
+                  final XFile? image =
+                      await picker.pickImage(source: ImageSource.gallery);
+                  if (image != null) {
+                    selectedImage.value = File(image.path);
+                  }
+                  if (context.mounted) {
+                    context.pop();
+                  }
+                },
+              ),
+              ListTile(
+                leading: const Icon(Icons.camera_alt),
+                title: const Text("Open Camera"),
+                onTap: () async {
+                  final XFile? image =
+                      await picker.pickImage(source: ImageSource.camera);
+                  if (image != null) {
+                    selectedImage.value = File(image.path);
+                  }
+                  if (context.mounted) {
+                    context.pop();
+                  }
+                },
+              ),
+            ],
+          ),
+        );
+      },
+    );
   }
+
+  // Future<void> pickImage() async {
+  //   if (isLoading.isTrue) return;
+  //
+  //   final ImagePicker picker = ImagePicker();
+  //   final XFile? image = await picker.pickImage(source: ImageSource.gallery);
+  //
+  //   if (image != null) {
+  //     selectedImage.value = File(image.path);
+  //   }
+  // }
 
   void removeImage() {
     selectedImage.value = null;
@@ -136,7 +218,17 @@ class ChatController extends GetxController {
 
     // Call Gemini API
     await _getGeminiResponse(text, image);
-
+    if (text.isEmpty && image != null) {
+      final msgIndex = messages.indexOf(userMessage);
+      if (msgIndex != -1) {
+        messages[msgIndex] = Message(
+          "", // remove the "Scanning image..." text
+          isUser: true,
+          imageFile: image,
+        );
+        messages.refresh();
+      }
+    }
     // Scroll to bottom
     if (scrollController.hasClients) {
       scrollController.animateTo(
@@ -152,21 +244,24 @@ class ChatController extends GetxController {
   // --------------------------------------------
   Future<void> _getGeminiResponse(String prompt, File? imageFile) async {
     if (GEMINI_API_KEY == "YOUR_GEMINI_API_KEY") {
-      _addBotMessage("Please set your actual Gemini API Key in the code to proceed.",
+      _addBotMessage(
+          "Please set your actual Gemini API Key in the code to proceed.",
           isError: true);
       isLoading.value = false;
       return;
     }
 
     // Use dynamic prompt if available, else fallback to default
-    final String systemPrompt =
-    promptData.value?.data?.isNotEmpty == true ? promptData.value!.data! : _defaultSystemPrompt;
+    final String systemPrompt = promptData.value?.data?.isNotEmpty == true
+        ? promptData.value!.data!
+        : _defaultSystemPrompt;
 
     // Build conversation history (oldest to newest)
     List<Map<String, dynamic>> conversationHistory = [];
     for (int i = messages.length - 1; i >= 1; i--) {
       final message = messages[i];
-      if (message.text.startsWith("Hello! I'm Trimify") || message.isError) continue;
+      if (message.text.startsWith("Hello! I'm Trimify") || message.isError)
+        continue;
 
       conversationHistory.add({
         "role": message.isUser ? "user" : "model",
@@ -220,29 +315,58 @@ class ChatController extends GetxController {
     try {
       final response = await http
           .post(
-        Uri.parse('$_modelUrl?key=$GEMINI_API_KEY'),
-        headers: {'Content-Type': 'application/json'},
-        body: json.encode(payload),
-      )
+            Uri.parse('$_modelUrl?key=$GEMINI_API_KEY'),
+            headers: {'Content-Type': 'application/json'},
+            body: json.encode(payload),
+          )
           .timeout(const Duration(seconds: 40));
-
       if (response.statusCode == 200) {
-        final Map<String, dynamic> data = json.decode(response.body);
-        final String botResponse = data['candidates'][0]['content']['parts'][0]['text'] ??
-            "Sorry, I couldn't process that request.";
+        final data = jsonDecode(response.body);
+        final String botResponse =
+            data['candidates'][0]['content']['parts'][0]['text'] ??
+                "Sorry, I didn't understand.";
+
         _addBotMessage(botResponse);
       } else {
-        _addBotMessage(
-          "API Error: Status ${response.statusCode}. Please check your API key or network connection.\nResponse: ${response.body}",
-          isError: true,
+        // ❌ API error
+        AppSnackBar.showToast(
+          message: "⚠️ Something went wrong. Please try again.",
         );
+        debugPrint("API Error ${response.statusCode}: ${response.body}");
       }
+    } on TimeoutException {
+      AppSnackBar.showToast(
+        message: "⏳ Server timeout. Try again.",
+      );
+      debugPrint("API Timeout");
     } catch (e) {
-      _addBotMessage("Network Error: Could not connect to the server. $e",
-          isError: true);
+      // ❌ Other network error
+      AppSnackBar.showToast(
+        message: "⚠️ Network issue. Check your internet.",
+      );
+      debugPrint("Network Error: $e");
     } finally {
       isLoading.value = false;
     }
+    //   if (response.statusCode == 200) {
+    //     final Map<String, dynamic> data = json.decode(response.body);
+    //     final String botResponse = data['candidates'][0]['content']['parts'][0]
+    //             ['text'] ??
+    //         "Sorry, I couldn't process that request.";
+    //     _addBotMessage(botResponse);
+    //   } else {
+    //     AppSnackBar.showToast(message: "");
+    //     _addBotMessage(
+    //       "API Error: Status ${response.statusCode}. Please check your API key or network connection.\nResponse: ${response.body}",
+    //       isError: true,
+    //     );
+    //   }
+    // } catch (e) {
+    //   _addBotMessage("Network Error: Could not connect to the server. $e",
+    //       isError: true);
+    // } finally {
+    //   isLoading.value = false;
+    // }
   }
 
   // --------------------------------------------
@@ -253,6 +377,8 @@ class ChatController extends GetxController {
     messages.insert(0, botMessage);
   }
 }
+
+
 
 // // lib/controllers/chat_controller.dart
 // import 'dart:io';

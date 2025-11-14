@@ -91,14 +91,16 @@ class _SearchMealCardState extends State<SearchMealCard> {
                         ),
                       ),
                       SizedBox(width: width * 0.03),
+
                       Container(
                         width: width * 0.35,
+                        // color: Colors.red,
                         child: MyManropeText(
                           text: widget.title,
                           color: AppColor.primaryColor1,
                           fontWeight: FontWeight.w900,
-                          fontSize: AppSizer.fontSize13,
-                          maxLines: 2,
+                          fontSize: width * 0.03,
+                          maxLines: 3,
                         ),
                       ),
                       // SizedBox(width: width * 0.015),

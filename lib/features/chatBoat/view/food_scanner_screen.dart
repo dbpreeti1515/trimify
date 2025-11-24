@@ -1,0 +1,483 @@
+import 'dart:io';
+import 'package:desa/utils/constants/app_colors.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:get/get.dart';
+import 'package:camera/camera.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:go_router/go_router.dart'; // <-- ADD THIS IMPORT for navigation
+import 'package:image_picker/image_picker.dart';
+import '../controller/chat_controller.dart'; // <-- ADD THIS IMPORT to your ChatController
+
+class FoodScannerScreen extends StatefulWidget {
+  const FoodScannerScreen({Key? key}) : super(key: key);
+
+  @override
+  _FoodScannerScreenState createState() => _FoodScannerScreenState();
+}
+
+class _FoodScannerScreenState extends State<FoodScannerScreen> {
+  // --- Find the ChatController instance using GetX
+  final ChatController chatController = Get.put(ChatController());
+
+  int _selectedMealOption = 0;
+  CameraController? _cameraController;
+  late Future<void> _initializeControllerFuture;
+  final ImagePicker _picker = ImagePicker();
+
+  @override
+  void initState() {
+    super.initState();
+    _initializeCamera();
+  }
+
+  Future<void> _initializeCamera() async {
+    final cameras = await availableCameras();
+    final firstCamera = cameras.first;
+
+    _cameraController = CameraController(
+      firstCamera,
+      ResolutionPreset.high,
+    );
+
+    _initializeControllerFuture = _cameraController!.initialize();
+    if (mounted) {
+      setState(() {});
+    }
+  }
+
+  @override
+  void dispose() {
+    _cameraController?.dispose();
+    super.dispose();
+  }
+
+  // --- HELPER FUNCTION TO PROCESS THE IMAGE AND NAVIGATE ---
+  // This avoids code duplication for gallery and camera actions.
+  void _processImageAndNavigate(XFile imageFile) {
+    if (mounted) {
+      // 1. Set the image in the ChatController
+      chatController.selectedImage.value = File(imageFile.path);
+
+      // 2. Call the sendMessage method to trigger the API call
+      chatController.sendMessage();
+
+      // 3. Pop the scanner screen to return to the chat screen
+      context.pop();
+    }
+  }
+
+  Future<void> _pickImageFromGallery() async {
+    final XFile? image = await _picker.pickImage(source: ImageSource.gallery);
+    if (image != null) {
+      // --- UPDATE THIS ---
+      _processImageAndNavigate(image);
+    }
+  }
+
+  Future<void> _takePicture() async {
+    // This is the fix for your camera button not "working".
+    // It will now take a picture, pass it to the controller, and navigate back.
+    if (_cameraController == null || !_cameraController!.value.isInitialized) {
+      print('Error: camera is not initialized');
+      return;
+    }
+    try {
+      await _initializeControllerFuture;
+      final XFile image = await _cameraController!.takePicture();
+      // --- UPDATE THIS ---
+      _processImageAndNavigate(image);
+    } catch (e) {
+      print('Error taking picture: $e');
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Error taking picture: $e')),
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      extendBodyBehindAppBar: true,
+      appBar: AppBar(
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        leading: IconButton(
+          icon: const Icon(Icons.close, color: Colors.white),
+          onPressed: () => Navigator.of(context).pop(),
+        ),
+        actions: [
+          IconButton(
+            icon: const Icon(CupertinoIcons.light_max, color: Colors.white),
+            onPressed: () {},
+          ),
+        ],
+      ),
+      body: Stack(
+        children: [
+          _cameraController == null
+              ? const Center(child: CircularProgressIndicator())
+              : FutureBuilder<void>(
+            future: _initializeControllerFuture,
+            builder: (context, snapshot) {
+              if (snapshot.connectionState == ConnectionState.done) {
+                return Positioned.fill(
+                  child: CameraPreview(_cameraController!),
+                );
+              } else {
+                return const Center(child: CircularProgressIndicator());
+              }
+            },
+          ),
+        ],
+      ),
+      bottomSheet: Container(
+        padding: const EdgeInsets.all(20),
+        decoration: const BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.only(
+            topLeft: Radius.circular(20),
+            topRight: Radius.circular(20),
+          ),
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            CupertinoSlidingSegmentedControl<int>(
+              backgroundColor: Colors.black.withOpacity(0.5),
+              thumbColor: AppColor.primaryColor2,
+              groupValue: _selectedMealOption,
+              onValueChanged: (int? value) {
+                setState(() {
+                  _selectedMealOption = value!;
+                });
+              },
+              children: const {
+                0: Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+                  child: Text('Breakfast', style: TextStyle(color: Colors.white)),
+                ),
+                1: Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+                  child: Text('Lunch', style: TextStyle(color: Colors.white)),
+                ),
+                2: Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+                  child: Text('Dinner', style: TextStyle(color: Colors.white)),
+                ),
+                3: Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+                  child: Text('Snacks', style: TextStyle(color: Colors.white)),
+                ),
+              },
+            ),
+            const SizedBox(height: 20),
+            const Text(
+              'Snap a photo, AI Meal Scan\nwill log your meal in seconds',
+              textAlign: TextAlign.center,
+              style: TextStyle(fontSize: 16),
+            ),
+            const SizedBox(height: 30),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: [
+                IconButton(
+                  icon: const Icon(Icons.image_outlined, size: 40, color: AppColor.primaryColor2),
+                  onPressed: _pickImageFromGallery,
+                ),
+                Container(
+                  padding: const EdgeInsets.all(4),
+                  decoration: BoxDecoration(
+                    color: AppColor.primaryColor2,
+                    shape: BoxShape.circle,
+                  ),
+                  child: IconButton(
+                    icon: SvgPicture.asset("assets/homePageIcons/ai_image_scan.svg"),
+                    onPressed: _takePicture, // This will now work as expected
+                  ),
+                ),
+                IconButton(
+                  icon: const Icon(Icons.help_outline, size: 40, color: AppColor.primaryColor2),
+                  onPressed: () {},
+                ),
+              ],
+            ),
+            const SizedBox(height: 20),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+
+// import 'package:desa/utils/constants/app_colors.dart';
+// import 'package:flutter/material.dart';
+// import 'package:flutter/cupertino.dart';
+// import 'package:camera/camera.dart';
+// import 'package:flutter_svg/flutter_svg.dart';
+// import 'package:image_picker/image_picker.dart';
+//
+// class FoodScannerScreen extends StatefulWidget {
+//   const FoodScannerScreen({Key? key}) : super(key: key);
+//
+//   @override
+//   _FoodScannerScreenState createState() => _FoodScannerScreenState();
+// }
+//
+// class _FoodScannerScreenState extends State<FoodScannerScreen> {
+//   int _selectedMealOption = 0;
+//   int _selectedScanOption = 0;
+//   CameraController? _cameraController;
+//   late Future<void> _initializeControllerFuture;
+//   final ImagePicker _picker = ImagePicker();
+//
+//   @override
+//   void initState() {
+//     super.initState();
+//     _initializeCamera();
+//   }
+//
+//   Future<void> _initializeCamera() async {
+//     // Obtain a list of the available cameras on the device.
+//     final cameras = await availableCameras();
+//     // Get a specific camera from the list of available cameras.
+//     final firstCamera = cameras.first;
+//
+//     _cameraController = CameraController(
+//       firstCamera,
+//       ResolutionPreset.high,
+//     );
+//
+//     // Next, initialize the controller. This returns a Future.
+//     _initializeControllerFuture = _cameraController!.initialize();
+//     // We need to call setState to rebuild the widget with the camera preview.
+//     if (mounted) {
+//       setState(() {});
+//     }
+//   }
+//
+//   @override
+//   void dispose() {
+//     // Dispose of the controller when the widget is disposed.
+//     _cameraController?.dispose();
+//     super.dispose();
+//   }
+//
+//   Future<void> _pickImageFromGallery() async {
+//     final XFile? image = await _picker.pickImage(source: ImageSource.gallery);
+//     if (image != null) {
+//       // You can now use the picked image file
+//       print('Image picked: ${image.path}');
+//       // Navigate to a new screen to show the image or process it
+//     }
+//   }
+//
+//   Future<void> _takePicture() async {
+//     try {
+//       await _initializeControllerFuture;
+//       final XFile image = await _cameraController!.takePicture();
+//       print('Picture taken: ${image.path}');
+//       // Navigate to a new screen to show the image or process it
+//     } catch (e) {
+//       print('Error taking picture: $e');
+//     }
+//   }
+//
+//   @override
+//   Widget build(BuildContext context) {
+//     return Scaffold(
+//       extendBodyBehindAppBar: true,
+//       appBar: AppBar(
+//         backgroundColor: Colors.transparent,
+//         elevation: 0,
+//         leading: IconButton(
+//           icon: const Icon(Icons.close, color: Colors.white),
+//           onPressed: () => Navigator.of(context).pop(),
+//         ),
+//         actions: [
+//           IconButton(
+//             icon: const Icon(CupertinoIcons.light_max, color: Colors.white),
+//             onPressed: () {},
+//           ),
+//         ],
+//       ),
+//       body: Stack(
+//         children: [
+//           // Camera Preview
+//           _cameraController == null
+//               ? const Center(child: CircularProgressIndicator())
+//               : FutureBuilder<void>(
+//             future: _initializeControllerFuture,
+//             builder: (context, snapshot) {
+//               if (snapshot.connectionState == ConnectionState.done) {
+//                 // If the Future is complete, display the preview.
+//                 return Positioned.fill(
+//                   child: CameraPreview(_cameraController!),
+//                 );
+//               } else {
+//                 // Otherwise, display a loading indicator.
+//                 return const Center(child: CircularProgressIndicator());
+//               }
+//             },
+//           ),
+//           // Overlay UI
+//           // Column(
+//           //   children: [
+//           //     const Spacer(),
+//           //     // Padding(
+//           //     //   padding: const EdgeInsets.symmetric(horizontal: 20.0),
+//           //     //   child: Row(
+//           //     //     mainAxisAlignment: MainAxisAlignment.spaceBetween,
+//           //     //     children: [
+//           //     //       const Text(
+//           //     //         'Remaining Scans: 3',
+//           //     //         style: TextStyle(color: Colors.white, fontSize: 16, shadows: [Shadow(blurRadius: 2.0)]),
+//           //     //       ),
+//           //     //       ElevatedButton(
+//           //     //         onPressed: () {},
+//           //     //         style: ElevatedButton.styleFrom(
+//           //     //           backgroundColor: Colors.orange,
+//           //     //           shape: RoundedRectangleBorder(
+//           //     //             borderRadius: BorderRadius.circular(20),
+//           //     //           ),
+//           //     //         ),
+//           //     //         child: const Text('Go Premium'),
+//           //     //       ),
+//           //     //     ],
+//           //     //   ),
+//           //     // ),
+//           //     // const SizedBox(height: 20),
+//           //     // Padding(
+//           //     //   padding: const EdgeInsets.symmetric(horizontal: 20.0),
+//           //     //   child: CupertinoSlidingSegmentedControl<int>(
+//           //     //     backgroundColor: Colors.black.withOpacity(0.5),
+//           //     //     thumbColor: Colors.blue,
+//           //     //     groupValue: _selectedMealOption,
+//           //     //     onValueChanged: (int? value) {
+//           //     //       setState(() {
+//           //     //         _selectedMealOption = value!;
+//           //     //       });
+//           //     //     },
+//           //     //     children: const {
+//           //     //       0: Padding(
+//           //     //         padding: EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+//           //     //         child: Text('Meal', style: TextStyle(color: Colors.white)),
+//           //     //       ),
+//           //     //       1: Padding(
+//           //     //         padding: EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+//           //     //         child: Text('Barcode', style: TextStyle(color: Colors.white)),
+//           //     //       ),
+//           //     //       2: Padding(
+//           //     //         padding: EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+//           //     //         child: Text('Label', style: TextStyle(color: Colors.white)),
+//           //     //       ),
+//           //     //       3: Padding(
+//           //     //         padding: EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+//           //     //         child: Text('Menu', style: TextStyle(color: Colors.white)),
+//           //     //       ),
+//           //     //     },
+//           //     //   ),
+//           //     // ),
+//           //     // const SizedBox(height: 20),
+//           //   ],
+//           // ),
+//         ],
+//       ),
+//       bottomSheet: Container(
+//         padding: const EdgeInsets.all(20),
+//         decoration: const BoxDecoration(
+//           color: Colors.white,
+//           borderRadius: BorderRadius.only(
+//             topLeft: Radius.circular(20),
+//             topRight: Radius.circular(20),
+//           ),
+//         ),
+//         child: Column(
+//           mainAxisSize: MainAxisSize.min,
+//           children: [
+//             CupertinoSlidingSegmentedControl<int>(
+//               backgroundColor: Colors.black.withOpacity(0.5),
+//               thumbColor: AppColor.primaryColor2,
+//               groupValue: _selectedMealOption,
+//               onValueChanged: (int? value) {
+//                 setState(() {
+//                   _selectedMealOption = value!;
+//                 });
+//               },
+//               children: const {
+//                 0: Padding(
+//                   padding: EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+//                   child: Text('Breakfast', style: TextStyle(color: Colors.white)),
+//                 ),
+//                 1: Padding(
+//                   padding: EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+//                   child: Text('Lunch', style: TextStyle(color: Colors.white)),
+//                 ),
+//                 2: Padding(
+//                   padding: EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+//                   child: Text('Dinner', style: TextStyle(color: Colors.white)),
+//                 ),
+//                 3: Padding(
+//                   padding: EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+//                   child: Text('Snacks', style: TextStyle(color: Colors.white)),
+//                 ),
+//               },
+//             ),
+//             // CupertinoSlidingSegmentedControl<int>(
+//             //   groupValue: _selectedScanOption,
+//             //   onValueChanged: (int? value) {
+//             //     setState(() {
+//             //       _selectedScanOption = value!;
+//             //     });
+//             //   },
+//             //   children: const {
+//             //     0: Padding(
+//             //       padding: EdgeInsets.symmetric(horizontal: 40, vertical: 10),
+//             //       child: Text('Photo'),
+//             //     ),
+//             //     1: Padding(
+//             //       padding: EdgeInsets.symmetric(horizontal: 40, vertical: 10),
+//             //       child: Text('Photo & Hint'),
+//             //     ),
+//             //   },
+//             // ),
+//             const SizedBox(height: 20),
+//             const Text(
+//               'Snap a photo, AI Meal Scan\nwill log your meal in seconds',
+//               textAlign: TextAlign.center,
+//               style: TextStyle(fontSize: 16),
+//             ),
+//             const SizedBox(height: 30),
+//             Row(
+//               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+//               children: [
+//                 IconButton(
+//                   icon: const Icon(Icons.image_outlined, size: 40, color: AppColor.primaryColor2),
+//                   onPressed: _pickImageFromGallery,
+//                 ),
+//                 Container(
+//                   padding: const EdgeInsets.all(4),
+//                   decoration: BoxDecoration(
+//                     color: AppColor.primaryColor2,
+//                     shape: BoxShape.circle,
+//                   ),
+//                   child: IconButton(
+//                     // icon: const Icon(Icons.center_focus_strong_outlined, size: 40, color: Colors.white),
+//                     icon: SvgPicture.asset("assets/homePageIcons/ai_image_scan.svg"),
+//                     onPressed: _takePicture,
+//                   ),
+//                 ),
+//                 IconButton(
+//                   icon: const Icon(Icons.help_outline, size: 40, color: AppColor.primaryColor2),
+//                   onPressed: () {},
+//                 ),
+//               ],
+//             ),
+//             const SizedBox(height: 20),
+//           ],
+//         ),
+//       ),
+//     );
+//   }
+// }

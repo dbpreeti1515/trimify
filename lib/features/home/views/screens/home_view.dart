@@ -64,7 +64,7 @@ class HomeView extends StatelessWidget {
             ),
           ),
           child: SvgPicture.asset(
-            "assets/homePageIcons/staricon.svg",
+            "assets/homePageIcons/ai_image_scan.svg",
             height: height * 0.03,
             fit: BoxFit.contain,
           ),

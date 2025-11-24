@@ -1,0 +1,10 @@
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Scanning corners -->
+  <path d="M2 6 V2 H6" stroke="white" stroke-width="2" stroke-linecap="round"/>
+  <path d="M26 2 H30 V6" stroke="white" stroke-width="2" stroke-linecap="round"/>
+  <path d="M2 26 V30 H6" stroke="white" stroke-width="2" stroke-linecap="round"/>
+  <path d="M26 30 H30 V26" stroke="white" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Centered big AI star -->
+  <path d="M19.5517 7.90996L18.4977 10.8368C17.327 14.0853 14.7689 16.6433 11.5205 17.8141L8.59361 18.868C8.3298 18.9638 8.3298 19.3379 8.59361 19.4324L11.5205 20.4863C14.7689 21.6571 17.327 24.2152 18.4977 27.4636L19.5517 30.3905C19.6475 30.6543 20.0216 30.6543 20.1161 30.3905L21.17 27.4636C22.3407 24.2152 24.8988 21.6571 28.1472 20.4863L31.0741 19.4324C31.3379 19.3366 31.3379 18.9625 31.0741 18.868L28.1472 17.8141C24.8988 16.6433 22.3407 14.0853 21.17 10.8368L20.1161 7.90996C20.0216 7.64484 19.6475 7.64484 19.5517 7.90996Z" fill="white" transform="translate(-3.8339 -3.1496)"/>
+</svg>

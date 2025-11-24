@@ -1,3 +1,4 @@
+import 'package:desa/features/chatBoat/view/food_scanner_screen.dart';
 import 'package:desa/utils/components/text/app_text.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
 import 'package:flutter/material.dart';
@@ -191,7 +192,7 @@ class ChatScreen extends StatelessWidget {
 
               // Text Input Row
               SizedBox(
-                width: AppSizer.width * 0.88,
+                width: AppSizer.width * 0.9,
                 child: Row(
                   children: [
                     Expanded(
@@ -221,12 +222,20 @@ class ChatScreen extends StatelessWidget {
                                   ? null
                                   : () => controller.pickImage(context),
                             ),
+                            // IconButton(
+                            //   icon: SvgPicture.asset(
+                            //     color: Colors.black,
+                            //       "assets/homePageIcons/ai_image_scan.svg"),
+                            //   onPressed: () {
+                            //     Navigator.of(context).push(MaterialPageRoute(builder: (context) => FoodScannerScreen()));
+                            //   },
+                            // ),
                           ],
                         ),
                       ),
                     ),
                     SizedBox(
-                      width: width * 0.035,
+                      width: width * 0.02,
                     ),
                     Container(
                       decoration: const BoxDecoration(
@@ -252,6 +261,35 @@ class ChatScreen extends StatelessWidget {
                         onPressed: controller.isLoading.isTrue
                             ? null
                             : () => controller.sendMessage(),
+                      ),
+                    ),
+                    SizedBox(
+                      width: width * 0.02,
+                    ),
+                    Container(
+                      decoration: const BoxDecoration(
+                          color: AppColor.primaryColor1,
+                          shape: BoxShape.circle),
+                      // margin: const EdgeInsets.symmetric(horizontal: 2.0),
+                      child: IconButton(
+                        icon: SizedBox(
+                          child: controller.isLoading.isTrue
+                              ? const Center(
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2,
+                                color: AppColor.white,
+                              ))
+                              : Center(
+                            child: SvgPicture.asset(
+                              "assets/homePageIcons/ai_image_scan.svg",
+                              width: width * 0.045,
+                              height: height * 0.025,
+                            ),
+                          ),
+                        ),
+                        onPressed: controller.isLoading.isTrue
+                            ? null
+                            : () => Navigator.of(context).push(MaterialPageRoute(builder: (context) => FoodScannerScreen())),
                       ),
                     ),
                   ],

@@ -63,4 +63,13 @@ class NutritionDiaryRepository {
       throw e;
     }
   }
+
+  Future<ResponseType> addScannedMeal(MapSS body) async {
+    try {
+      return await services.sendHttpRequestTrilok(
+          url: AppUrls.addScannedMeal, method: HttpMethod.post, body: body);
+    } catch (e) {
+      throw e;
+    }
+  }
 }

@@ -1,0 +1,129 @@
+import 'dart:convert';
+import 'dart:io';
+import 'package:desa/data/datasources/remote/network_api_service.dart';
+import 'package:desa/features/chatBoat/model/scanned_meal_data.dart';
+import 'package:desa/features/progress/repository/nutrition_diary_repository.dart';
+import 'package:desa/utils/components/snackbar/app_snackbar.dart';
+import 'package:desa/utils/constants/enum.dart';
+import 'package:desa/utils/routes/app_pages.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
+import 'package:http/http.dart' as http;
+import '../view/meal_confirmation_screen.dart'; // We will create this next
+
+class FoodScanController extends GetxController {
+  String GEMINI_API_KEY = "AIzaSyBToYe6pQMOh8ugFK5P3umrLrfTqBcJF8k";
+
+  final RxBool isLoading = false.obs;
+  final Rxn<ScannedMealData> scannedData = Rxn<ScannedMealData>();
+  final RxString errorMessage = ''.obs;
+  final RxString imageUrl = ''.obs;
+
+  final String _modelUrl =
+      'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent';
+
+  final String _systemPrompt =
+      "Analyze the food in the image. Your response MUST ONLY be a valid JSON object. Do not include any other text, greetings, or markdown. The JSON object must contain these exact keys with string values: 'title', 'calories', 'protein', 'fats', 'carbs'. Example: {\"title\": \"Chicken Salad\", \"calories\": \"350\", \"protein\": \"30\", \"fats\": \"15\", \"carbs\": \"25\"}";
+
+  Future<void> scanImageAndGetData(File imageFile, BuildContext context) async {
+    isLoading.value = true;
+    errorMessage.value = '';
+    scannedData.value = null;
+    imageUrl.value = imageFile.path;
+
+    try {
+      // --- STEP 5: Read the image file into bytes and encode it ---
+      final bytes = await imageFile.readAsBytes();
+      final base64Image = base64Encode(bytes);
+
+      // --- STEP 6: Create the API payload, embedding the encoded image ---
+      final Map<String, dynamic> payload = {
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              // The picked image data is placed right here for the API to process.
+              {"inlineData": {"mimeType": "image/jpeg", "data": base64Image}},
+              {"text": "Analyze this food."}
+            ]
+          }
+        ],
+        "systemInstruction": {
+          "parts": [
+            {"text": _systemPrompt}
+          ]
+        },
+      };
+
+      // --- STEP 7: Send the request with the image to the Gemini API ---
+      final response = await http.post(
+        Uri.parse('$_modelUrl?key=$GEMINI_API_KEY'),
+        headers: {'Content-Type': 'application/json'},
+        body: json.encode(payload),
+      );
+
+      if (response.statusCode == 200) {
+        final data = jsonDecode(response.body);
+        final String botResponseText =
+        data['candidates'][0]['content']['parts'][0]['text'];
+        final Map<String, dynamic> mealJson = json.decode(botResponseText);
+        scannedData.value = ScannedMealData.fromJson(mealJson);
+
+        // Get.to(() => MealConfirmationScreen());
+        Navigator.of(context).push(MaterialPageRoute(builder: (context) => MealConfirmationScreen()));
+      } else {
+        errorMessage.value = "Error from API: ${response.statusCode}";
+        Get.snackbar("Error", "Could not analyze the image. Please try again.");
+      }
+    } catch (e) {
+      errorMessage.value = "An error occurred: $e";
+      Get.snackbar("Error", "An unexpected error occurred. Please check your connection.");
+      print("Error in scanImageAndGetData: $e");
+    } finally {
+      isLoading.value = false;
+    }
+  }
+
+  // --- Logic for the confirmation screen ---
+  var selectedMealType = 'Breakfast'.obs;
+  var numberOfServing = 1.obs;
+
+  Future<void> addScannedMealToDiary(BuildContext context) async {
+    if (scannedData.value == null) {
+      AppSnackBar.showToast(message: "No meal data available.");
+      return;
+    }
+
+    final meal = scannedData.value!;
+    MapSS body = {
+      "quantity": "100", // You can add a text field for this on the confirmation screen if needed
+      "meal_type": selectedMealType.value.trim(),
+      "servings": numberOfServing.value.toString(),
+      "Meal_title": meal.title,
+      "Meal_Image_url": imageUrl.value, // No image URL from Gemini
+      "Meal_Protien_In_gm": meal.protein,
+      "Meal_Fats_In_gm": meal.fats,
+      "Meal_Carbs_In_gm": meal.carbs,
+      "Meal_Calories_In_gm": meal.calories,
+    };
+
+    try {
+      final ResponseType response = await NutritionDiaryRepository().addScannedMeal(body);
+      if (response['status'] == 'success') {
+        AppSnackBar.showSnackbar(
+            type: SnackbarType.success, title: response['message'], context: context);
+        // Navigate back two screens (past confirmation and scanner)
+        // Get.close(2);
+        context.pop();
+        context.pop();
+      } else {
+        AppSnackBar.showSnackbar(
+            type: SnackbarType.warning, title: response['message'], context: context);
+      }
+    } catch (e) {
+      AppSnackBar.showSnackbar(
+          type: SnackbarType.error, title: "Failed to add meal.", context: context);
+    }
+  }
+}

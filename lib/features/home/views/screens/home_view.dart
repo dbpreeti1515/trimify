@@ -1,3 +1,4 @@
+import 'package:desa/features/chatBoat/view/food_scanner_screen.dart';
 import 'package:desa/features/home/controllers/home_controller.dart';
 import 'package:desa/features/home/views/widgets/Info_card.dart';
 import 'package:desa/features/home/views/widgets/custome_listTile.dart';
@@ -51,7 +52,8 @@ class HomeView extends StatelessWidget {
         shape: const CircleBorder(),
         backgroundColor: AppColor.primaryColor2,
         onPressed: () {
-          context.push(AppRoutes.chatScreen);
+          // context.push(AppRoutes.chatScreen);
+          Navigator.of(context).push(MaterialPageRoute(builder: (context) => FoodScannerScreen()));
         },
         child: Container(
           padding: EdgeInsets.all(width * 0.029),

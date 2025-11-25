@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'package:desa/features/chatBoat/controller/food_scan_controller.dart';
 import 'package:desa/utils/constants/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
@@ -19,6 +20,7 @@ class FoodScannerScreen extends StatefulWidget {
 class _FoodScannerScreenState extends State<FoodScannerScreen> {
   // --- Find the ChatController instance using GetX
   final ChatController chatController = Get.put(ChatController());
+  final FoodScanController controller = Get.put(FoodScanController());
 
   int _selectedMealOption = 0;
   CameraController? _cameraController;
@@ -54,44 +56,39 @@ class _FoodScannerScreenState extends State<FoodScannerScreen> {
 
   // --- HELPER FUNCTION TO PROCESS THE IMAGE AND NAVIGATE ---
   // This avoids code duplication for gallery and camera actions.
-  void _processImageAndNavigate(XFile imageFile) {
-    if (mounted) {
-      // 1. Set the image in the ChatController
-      chatController.selectedImage.value = File(imageFile.path);
+  // void _processImageAndNavigate(XFile imageFile) {
+  //   if (mounted) {
+  //     // 1. Set the image in the ChatController
+  //     chatController.selectedImage.value = File(imageFile.path);
+  //
+  //     // 2. Call the sendMessage method to trigger the API call
+  //     chatController.sendMessage();
+  //
+  //     // 3. Pop the scanner screen to return to the chat screen
+  //     context.pop();
+  //   }
+  // }
 
-      // 2. Call the sendMessage method to trigger the API call
-      chatController.sendMessage();
-
-      // 3. Pop the scanner screen to return to the chat screen
-      context.pop();
-    }
+  // --- MODIFIED: Trigger the new controller ---
+  Future<void> _processImage(XFile imageFile) async {
+    await controller.scanImageAndGetData(File(imageFile.path), context);
   }
 
   Future<void> _pickImageFromGallery() async {
     final XFile? image = await _picker.pickImage(source: ImageSource.gallery);
     if (image != null) {
       // --- UPDATE THIS ---
-      _processImageAndNavigate(image);
+      await _processImage(image);
     }
   }
 
   Future<void> _takePicture() async {
-    // This is the fix for your camera button not "working".
-    // It will now take a picture, pass it to the controller, and navigate back.
-    if (_cameraController == null || !_cameraController!.value.isInitialized) {
-      print('Error: camera is not initialized');
-      return;
-    }
+    if (_cameraController == null || !_cameraController!.value.isInitialized) return;
     try {
-      await _initializeControllerFuture;
       final XFile image = await _cameraController!.takePicture();
-      // --- UPDATE THIS ---
-      _processImageAndNavigate(image);
+      await _processImage(image);
     } catch (e) {
       print('Error taking picture: $e');
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Error taking picture: $e')),
-      );
     }
   }
 
@@ -129,6 +126,25 @@ class _FoodScannerScreenState extends State<FoodScannerScreen> {
               }
             },
           ),
+
+          // --- NEW: Loading Overlay ---
+          if (controller.isLoading.value)
+            Container(
+              color: Colors.black.withOpacity(0.5),
+              child: const Center(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    CircularProgressIndicator(),
+                    SizedBox(height: 16),
+                    Text(
+                      "Analyzing your meal...",
+                      style: TextStyle(color: Colors.white, fontSize: 16),
+                    ),
+                  ],
+                ),
+              ),
+            ),
         ],
       ),
       bottomSheet: Container(

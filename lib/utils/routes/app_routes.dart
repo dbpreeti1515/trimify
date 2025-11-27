@@ -75,4 +75,6 @@ abstract class AppRoutes {
   static const whiteListingScreen = '/whiteListingScreen';
   static const stepCounterScreen = '/stepCounterScreen';
   static const chatScreen = '/chatScreen';
+  static const foodScannerScreen = '/foodScannerScreen';
+  static const mealConfirmationSCreen = '/mealConfirmationScreen';
 }

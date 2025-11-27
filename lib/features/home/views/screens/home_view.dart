@@ -53,7 +53,8 @@ class HomeView extends StatelessWidget {
         backgroundColor: AppColor.primaryColor2,
         onPressed: () {
           // context.push(AppRoutes.chatScreen);
-          Navigator.of(context).push(MaterialPageRoute(builder: (context) => FoodScannerScreen()));
+          context.push(AppRoutes.foodScannerScreen);
+          // Navigator.of(context).push(MaterialPageRoute(builder: (context) => FoodScannerScreen()));
         },
         child: Container(
           padding: EdgeInsets.all(width * 0.029),

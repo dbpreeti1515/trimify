@@ -14,6 +14,8 @@ import 'package:desa/features/authentication/signUp/screen/select_program_screen
 import 'package:desa/features/authentication/signUp/screen/subscription_screen.dart';
 import 'package:desa/features/authentication/signUp/screen/target_weight_screen.dart';
 import 'package:desa/features/chatBoat/view/chat_screen.dart';
+import 'package:desa/features/chatBoat/view/food_scanner_screen.dart';
+import 'package:desa/features/chatBoat/view/meal_confirmation_screen.dart';
 import 'package:desa/features/home/views/screens/home_discover_view_more.dart';
 import 'package:desa/features/home/views/screens/home_view.dart';
 import 'package:desa/features/home/views/screens/single_blog_by_id_screen.dart';
@@ -175,6 +177,8 @@ class AppGoRouter {
       _createRoute(AppRoutes.PRIVACY_POLICY_SCREEN, PrivacyPolicyScreen()),
       _createRoute(AppRoutes.SelectProgramScreen, SelectProgramScreen()),
       _createRoute(AppRoutes.chatScreen, ChatScreen()),
+      _createRoute(AppRoutes.foodScannerScreen, FoodScannerScreen()),
+      _createRoute(AppRoutes.mealConfirmationSCreen, MealConfirmationScreen()),
 
       // _createRoute(
       //     AppRoutes.BOTTOM_NAVIGATION_BAR, const BottomNavigationBarView()),

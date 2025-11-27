@@ -70,8 +70,8 @@ class FoodScanController extends GetxController {
         final Map<String, dynamic> mealJson = json.decode(botResponseText);
         scannedData.value = ScannedMealData.fromJson(mealJson);
 
-        // Get.to(() => MealConfirmationScreen());
-        Navigator.of(context).push(MaterialPageRoute(builder: (context) => MealConfirmationScreen()));
+        context.pushNamed(AppRoutes.mealConfirmationSCreen);
+        // Navigator.of(context).push(MaterialPageRoute(builder: (context) => MealConfirmationScreen()));
       } else {
         errorMessage.value = "Error from API: ${response.statusCode}";
         Get.snackbar("Error", "Could not analyze the image. Please try again.");

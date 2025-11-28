@@ -8,6 +8,7 @@ import 'package:camera/camera.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart'; // <-- ADD THIS IMPORT for navigation
 import 'package:image_picker/image_picker.dart';
+import 'package:loader_overlay/loader_overlay.dart';
 import '../controller/chat_controller.dart'; // <-- ADD THIS IMPORT to your ChatController
 
 class FoodScannerScreen extends StatefulWidget {
@@ -22,7 +23,6 @@ class _FoodScannerScreenState extends State<FoodScannerScreen> {
   final ChatController chatController = Get.put(ChatController());
   final FoodScanController controller = Get.put(FoodScanController());
 
-  int _selectedMealOption = 0;
   CameraController? _cameraController;
   late Future<void> _initializeControllerFuture;
   final ImagePicker _picker = ImagePicker();
@@ -69,25 +69,32 @@ class _FoodScannerScreenState extends State<FoodScannerScreen> {
   //   }
   // }
 
-  // --- MODIFIED: Trigger the new controller ---
-  Future<void> _processImage(XFile imageFile) async {
-    await controller.scanImageAndGetData(File(imageFile.path), context);
-  }
+  /// --- MODIFIED: Trigger the new controller ---
+  // Future<void> _processImage(XFile imageFile) async {
+  //   await controller.scanImageAndGetData(File(imageFile.path), context);
+  // }
 
-  Future<void> _pickImageFromGallery() async {
+  Future<void> _pickImageFromGallery(BuildContext context) async {
     final XFile? image = await _picker.pickImage(source: ImageSource.gallery);
     if (image != null) {
       // --- UPDATE THIS ---
-      await _processImage(image);
+      // await _processImage(image);
+      context.loaderOverlay.show();
+      controller.scannedImage = File(image.path);
+      await controller.scanImageAndGetData(File(image.path), context);
     }
   }
 
-  Future<void> _takePicture() async {
+  Future<void> _takePicture(BuildContext context) async {
     if (_cameraController == null || !_cameraController!.value.isInitialized) return;
     try {
+      context.loaderOverlay.show();
       final XFile image = await _cameraController!.takePicture();
-      await _processImage(image);
+      // await _processImage(image);
+      controller.scannedImage = File(image.path);
+      await controller.scanImageAndGetData(File(image.path), context);
     } catch (e) {
+      context.loaderOverlay.hide();
       print('Error taking picture: $e');
     }
   }
@@ -99,16 +106,30 @@ class _FoodScannerScreenState extends State<FoodScannerScreen> {
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
-        leading: IconButton(
-          icon: const Icon(Icons.close, color: Colors.white),
-          onPressed: () => Navigator.of(context).pop(),
-        ),
-        actions: [
-          IconButton(
-            icon: const Icon(CupertinoIcons.light_max, color: Colors.white),
-            onPressed: () {},
+        leading: Padding(
+          padding: const EdgeInsets.only(left: 8),
+          child: InkWell(
+            onTap: () {
+              context.pop();
+            },
+            child: CircleAvatar(
+              backgroundColor: Colors.black.withOpacity(0.5),
+              child: Icon(
+                Icons.close,
+                color: Colors.white,
+                size: 20,
+              ),
+              radius: 20,
+            ),
           ),
-        ],
+        ),
+        leadingWidth: 40,
+        // actions: [
+        //   IconButton(
+        //     icon: const Icon(CupertinoIcons.light_max, color: Colors.white),
+        //     onPressed: () {},
+        //   ),
+        // ],
       ),
       body: Stack(
         children: [
@@ -162,10 +183,10 @@ class _FoodScannerScreenState extends State<FoodScannerScreen> {
             CupertinoSlidingSegmentedControl<int>(
               backgroundColor: Colors.black.withOpacity(0.5),
               thumbColor: AppColor.primaryColor2,
-              groupValue: _selectedMealOption,
+              groupValue: controller.selectedMealOption.value,
               onValueChanged: (int? value) {
                 setState(() {
-                  _selectedMealOption = value!;
+                  controller.selectedMealOption.value = value!;
                 });
               },
               children: const {
@@ -199,7 +220,9 @@ class _FoodScannerScreenState extends State<FoodScannerScreen> {
               children: [
                 IconButton(
                   icon: const Icon(Icons.image_outlined, size: 40, color: AppColor.primaryColor2),
-                  onPressed: _pickImageFromGallery,
+                  onPressed: () {
+                    _pickImageFromGallery(context);
+                  },
                 ),
                 Container(
                   padding: const EdgeInsets.all(4),
@@ -209,7 +232,9 @@ class _FoodScannerScreenState extends State<FoodScannerScreen> {
                   ),
                   child: IconButton(
                     icon: SvgPicture.asset("assets/homePageIcons/ai_image_scan.svg"),
-                    onPressed: _takePicture, // This will now work as expected
+                    onPressed: () {
+                      _takePicture(context);
+                    }
                   ),
                 ),
                 IconButton(

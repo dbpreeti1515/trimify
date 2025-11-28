@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'package:camera/camera.dart';
 import 'package:desa/data/datasources/remote/network_api_service.dart';
 import 'package:desa/features/chatBoat/model/scanned_meal_data.dart';
 import 'package:desa/features/progress/repository/nutrition_diary_repository.dart';
@@ -10,15 +11,18 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:http/http.dart' as http;
+import 'package:loader_overlay/loader_overlay.dart';
 import '../view/meal_confirmation_screen.dart'; // We will create this next
 
 class FoodScanController extends GetxController {
   String GEMINI_API_KEY = "AIzaSyBToYe6pQMOh8ugFK5P3umrLrfTqBcJF8k";
 
   final RxBool isLoading = false.obs;
+  RxInt selectedMealOption = 0.obs;
   final Rxn<ScannedMealData> scannedData = Rxn<ScannedMealData>();
   final RxString errorMessage = ''.obs;
   final RxString imageUrl = ''.obs;
+  File? scannedImage;
 
   final String _modelUrl =
       'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent';
@@ -70,8 +74,8 @@ class FoodScanController extends GetxController {
         final Map<String, dynamic> mealJson = json.decode(botResponseText);
         scannedData.value = ScannedMealData.fromJson(mealJson);
 
-        context.pushNamed(AppRoutes.mealConfirmationSCreen);
-        // Navigator.of(context).push(MaterialPageRoute(builder: (context) => MealConfirmationScreen()));
+        // context.pushNamed(AppRoutes.mealConfirmationSCreen);
+        Navigator.of(context).push(MaterialPageRoute(builder: (context) => MealConfirmationScreen()));
       } else {
         errorMessage.value = "Error from API: ${response.statusCode}";
         Get.snackbar("Error", "Could not analyze the image. Please try again.");
@@ -82,6 +86,7 @@ class FoodScanController extends GetxController {
       print("Error in scanImageAndGetData: $e");
     } finally {
       isLoading.value = false;
+      context.loaderOverlay.hide();
     }
   }
 
@@ -94,6 +99,12 @@ class FoodScanController extends GetxController {
       AppSnackBar.showToast(message: "No meal data available.");
       return;
     }
+
+    context.loaderOverlay.show();
+
+    // switch (selectedMealOption.value) {
+    //   case
+    // }
 
     final meal = scannedData.value!;
     MapSS body = {
@@ -124,6 +135,8 @@ class FoodScanController extends GetxController {
     } catch (e) {
       AppSnackBar.showSnackbar(
           type: SnackbarType.error, title: "Failed to add meal.", context: context);
+    } finally {
+      context.loaderOverlay.hide();
     }
   }
 }

@@ -1,6 +1,7 @@
 
 import 'dart:io';
 
+import 'package:camera/camera.dart';
 import 'package:desa/features/chatBoat/controller/food_scan_controller.dart';
 import 'package:desa/features/chatBoat/model/scanned_meal_data.dart';
 import 'package:desa/utils/components/appbar/transparent_appBar.dart';
@@ -50,36 +51,72 @@ class MealConfirmationScreen extends StatelessWidget {
             return Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                AppCacheImage(
-                  image: "https://app-exersice-videos.s3.ap-southeast-2.amazonaws.com/food+images/air-fried-lemon-white-fish-with-potatoes-and-green.jpg" ?? '',
+                controller.scannedImage != null
+                ? Container(
                   height: AppSizer.height * 0.3,
                   width: AppSizer.width,
-                  fit: BoxFit.fill,
-                  isNetworkImage: true,
-                  errorWidget: Container(
-                    height: AppSizer.height * 0.3,
-                    width: AppSizer.width,
-                    color: AppColor.greyTextColor.withOpacity(0.2),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        SizedBox(height: height * 0.06),
-                        Icon(
-                          Icons.image,
-                          color: AppColor.greyTextColor,
-                          size: AppSizer.width * 0.1,
-                        ),
-                        SizedBox(height: height * 0.01),
-                        MyManropeText(
-                          text: 'Image not available',
-                          color: AppColor.black,
-                          fontSize: AppSizer.fontSize12,
-                        ),
-                      ],
+                  decoration: BoxDecoration(
+                    image: DecorationImage(
+                      fit: BoxFit.fill,
+                      image: FileImage(controller.scannedImage!),
                     ),
+                  )
+                )
+                : Container(
+                  height: AppSizer.height * 0.3,
+                  width: AppSizer.width,
+                  color: AppColor.greyTextColor.withOpacity(0.2),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      SizedBox(height: height * 0.06),
+                      Icon(
+                        Icons.image,
+                        color: AppColor.greyTextColor,
+                        size: AppSizer.width * 0.1,
+                      ),
+                      SizedBox(height: height * 0.01),
+                      MyManropeText(
+                        text: 'Image not available',
+                        color: AppColor.black,
+                        fontSize: AppSizer.fontSize12,
+                      ),
+                    ],
                   ),
                 ),
+
+
+                // AppCacheImage(
+                //   image: controller.imageUrl.value,
+                //   height: AppSizer.height * 0.3,
+                //   width: AppSizer.width,
+                //   fit: BoxFit.fill,
+                //   isNetworkImage: true,
+                //   errorWidget: Container(
+                //     height: AppSizer.height * 0.3,
+                //     width: AppSizer.width,
+                //     color: AppColor.greyTextColor.withOpacity(0.2),
+                //     child: Column(
+                //       crossAxisAlignment: CrossAxisAlignment.center,
+                //       mainAxisAlignment: MainAxisAlignment.center,
+                //       children: [
+                //         SizedBox(height: height * 0.06),
+                //         Icon(
+                //           Icons.image,
+                //           color: AppColor.greyTextColor,
+                //           size: AppSizer.width * 0.1,
+                //         ),
+                //         SizedBox(height: height * 0.01),
+                //         MyManropeText(
+                //           text: 'Image not available',
+                //           color: AppColor.black,
+                //           fontSize: AppSizer.fontSize12,
+                //         ),
+                //       ],
+                //     ),
+                //   ),
+                // ),
 
                 Padding(
                   padding: EdgeInsets.symmetric(

@@ -25,10 +25,17 @@ class FoodScanController extends GetxController {
   File? scannedImage;
 
   final String _modelUrl =
-      'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent';
+      'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent'; //https://ai.google.dev/gemini-api/docs/models#gemini-2.0-flash
+
+  // final String _systemPrompt =
+  //     "Analyze the food in the image. Your response MUST ONLY be a valid JSON object. Do not include any other text, greetings, or markdown. The JSON object must contain these exact keys with string values: 'title', 'calories', 'protein', 'fats', 'carbs'. Example: {\"title\": \"Chicken Salad\", \"calories\": \"350\", \"protein\": \"30\", \"fats\": \"15\", \"carbs\": \"25\"}";
 
   final String _systemPrompt =
-      "Analyze the food in the image. Your response MUST ONLY be a valid JSON object. Do not include any other text, greetings, or markdown. The JSON object must contain these exact keys with string values: 'title', 'calories', 'protein', 'fats', 'carbs'. Example: {\"title\": \"Chicken Salad\", \"calories\": \"350\", \"protein\": \"30\", \"fats\": \"15\", \"carbs\": \"25\"}";
+      "Analyze the image. Your response MUST ONLY be a valid JSON object. "
+      "If the image contains food, return a JSON with 'is_food: true' and the nutritional data ('title', 'calories', 'protein', 'fats', 'carbs'). "
+      "If the image does NOT contain food, return a JSON with 'is_food: false' and a brief 'reason' (e.g., 'This is a landscape.', 'This is a car.'). "
+      "Example (Food): {\"is_food\": true, \"title\": \"Chicken Salad\", \"calories\": \"350\", \"protein\": \"30\", \"fats\": \"15\", \"carbs\": \"25\"} "
+      "Example (Not Food): {\"is_food\": false, \"reason\": \"The image appears to be an animal.\"}";
 
   Future<void> scanImageAndGetData(File imageFile, BuildContext context) async {
     isLoading.value = true;
@@ -74,8 +81,23 @@ class FoodScanController extends GetxController {
         final Map<String, dynamic> mealJson = json.decode(botResponseText);
         scannedData.value = ScannedMealData.fromJson(mealJson);
 
+        // --- NEW LOGIC: Check if the image is actually food ---
+        if (scannedData.value!.isFood) {
+          isLoading.value = false;
+          Navigator.of(context).push(MaterialPageRoute(builder: (context) => MealConfirmationScreen()));
+          // return true; // Success!
+        } else {
+          // It's not food, set an error message and return failure
+          errorMessage.value = scannedData.value!.reason ?? "The image does not appear to contain food.";
+          isLoading.value = false;
+
+          /// Write logic to show a bottom sheet for no food image response.
+          // return false;
+        }
+
+
         // context.pushNamed(AppRoutes.mealConfirmationSCreen);
-        Navigator.of(context).push(MaterialPageRoute(builder: (context) => MealConfirmationScreen()));
+        // Navigator.of(context).push(MaterialPageRoute(builder: (context) => MealConfirmationScreen()));
       } else {
         errorMessage.value = "Error from API: ${response.statusCode}";
         Get.snackbar("Error", "Could not analyze the image. Please try again.");
@@ -118,6 +140,8 @@ class FoodScanController extends GetxController {
       "Meal_Carbs_In_gm": meal.carbs,
       "Meal_Calories_In_gm": meal.calories,
     };
+
+    print("Scanned Image Data : $body");
 
     try {
       final ResponseType response = await NutritionDiaryRepository().addScannedMeal(body);

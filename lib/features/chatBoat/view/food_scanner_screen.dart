@@ -9,7 +9,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart'; // <-- ADD THIS IMPORT for navigation
 import 'package:image_picker/image_picker.dart';
 import 'package:loader_overlay/loader_overlay.dart';
-import '../controller/chat_controller.dart'; // <-- ADD THIS IMPORT to your ChatController
+import '../controller/chat_controller.dart';
 
 class FoodScannerScreen extends StatefulWidget {
   const FoodScannerScreen({Key? key}) : super(key: key);

@@ -53,11 +53,11 @@ class MealConfirmationScreen extends StatelessWidget {
               children: [
                 controller.scannedImage != null
                 ? Container(
-                  height: AppSizer.height * 0.3,
+                  height: AppSizer.height * 0.4,
                   width: AppSizer.width,
                   decoration: BoxDecoration(
                     image: DecorationImage(
-                      fit: BoxFit.fill,
+                      fit: BoxFit.cover,
                       image: FileImage(controller.scannedImage!),
                     ),
                   )

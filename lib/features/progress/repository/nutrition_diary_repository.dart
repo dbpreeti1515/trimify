@@ -1,3 +1,4 @@
+import 'package:camera/camera.dart';
 import 'package:desa/data/datasources/remote/network_api_service.dart';
 import 'package:desa/utils/constants/app_urls.dart';
 import 'package:desa/utils/constants/enum.dart';
@@ -64,10 +65,13 @@ class NutritionDiaryRepository {
     }
   }
 
-  Future<ResponseType> addScannedMeal(MapSS body) async {
+  Future<ResponseType> addScannedMeal(MapSS body, XFile imageFile) async {
     try {
-      return await services.sendHttpRequestTrilok(
-          url: AppUrls.addScannedMeal, method: HttpMethod.post, body: body);
+      return await services.sendMultipartRequest(
+          url: AppUrls.addScannedMeal,
+          data: body,
+          file: {"Meal_Image_url": imageFile}
+          );
     } catch (e) {
       throw e;
     }

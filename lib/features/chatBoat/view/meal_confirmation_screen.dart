@@ -58,7 +58,7 @@ class MealConfirmationScreen extends StatelessWidget {
                   decoration: BoxDecoration(
                     image: DecorationImage(
                       fit: BoxFit.cover,
-                      image: FileImage(controller.scannedImage!),
+                      image: FileImage(File(controller.scannedImage!.path)),
                     ),
                   )
                 )

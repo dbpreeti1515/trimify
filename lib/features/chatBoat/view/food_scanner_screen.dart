@@ -80,7 +80,8 @@ class _FoodScannerScreenState extends State<FoodScannerScreen> {
       // --- UPDATE THIS ---
       // await _processImage(image);
       context.loaderOverlay.show();
-      controller.scannedImage = File(image.path);
+      controller.scannedImage = image;
+      // controller.scannedImage = File(image.path);
       await controller.scanImageAndGetData(File(image.path), context);
     }
   }
@@ -91,7 +92,8 @@ class _FoodScannerScreenState extends State<FoodScannerScreen> {
       context.loaderOverlay.show();
       final XFile image = await _cameraController!.takePicture();
       // await _processImage(image);
-      controller.scannedImage = File(image.path);
+      controller.scannedImage = image;
+      // controller.scannedImage = File(image.path);
       await controller.scanImageAndGetData(File(image.path), context);
     } catch (e) {
       context.loaderOverlay.hide();
@@ -99,14 +101,13 @@ class _FoodScannerScreenState extends State<FoodScannerScreen> {
     }
   }
 
-  /// Displays a custom bottom sheet when no food is detected in an image.
+  /// Displays a custom bottom sheet with a disclaimer about the AI's accuracy.
   ///
   /// [context] is the BuildContext from which to show the sheet.
-  /// [onSearch] is a callback for when the user taps "Search & Log Food".
-  void showNoFoodDetectedBottomSheet(BuildContext context, {VoidCallback? onSearch}) {
+  void showAiDisclaimerBottomSheet(BuildContext context) {
     showModalBottomSheet(
       context: context,
-      backgroundColor: const Color(0xFF2E2E2E), // Dark gray background
+      backgroundColor: Colors.white,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.only(
           topLeft: Radius.circular(24),
@@ -119,113 +120,62 @@ class _FoodScannerScreenState extends State<FoodScannerScreen> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              // 1. Custom Icon
-              SizedBox(
+              // 1. Icon
+              Container(
                 height: 80,
                 width: 80,
-                child: Stack(
-                  children: [
-                    Container(
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        border: Border.all(color: Colors.white54, width: 2),
-                      ),
-                      child: const Center(
-                        // An icon that represents food
-                        child: Icon(
-                          Icons.restaurant_menu_outlined,
-                          color: Colors.white54,
-                          size: 40,
-                        ),
-                      ),
-                    ),
-                    Positioned(
-                      bottom: 4,
-                      right: 4,
-                      child: Container(
-                        padding: const EdgeInsets.all(2),
-                        decoration: const BoxDecoration(
-                          color: Color(0xFF2E2E2E), // Match background to create a cutout effect
-                          shape: BoxShape.circle,
-                        ),
-                        child: const Icon(
-                          Icons.priority_high_rounded,
-                          color: Colors.white,
-                          size: 24,
-                        ),
-                      ),
-                    )
-                  ],
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  border: Border.all(color: Colors.black45, width: 2),
+                ),
+                child: Center(
+                  child: Icon(
+                    Icons.info_outline_rounded,
+                    color: AppColor.primaryColor2,
+                    size: 45,
+                  ),
                 ),
               ),
               const SizedBox(height: 16),
 
               // 2. Title
               const Text(
-                "No Foods Detected",
+                "AI Scan Information",
                 style: TextStyle(
-                  color: Colors.white,
+                  color: Colors.black,
                   fontSize: 22,
                   fontWeight: FontWeight.bold,
                 ),
               ),
               const SizedBox(height: 8),
 
-              // 3. Subtitle
+              // 3. Disclaimer Message (as requested)
               const Text(
-                "Unable to identify any foods. Please retake the photo from a different angle or with better lighting.",
+                "The AI response may be different or wrong sometimes, so kindly check before adding it to your meal.",
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  color: Colors.white70,
+                  color: Colors.black54,
                   fontSize: 16,
                   height: 1.4,
                 ),
               ),
               const SizedBox(height: 24),
 
-              // 4. Primary Button
+              // 4. "Got It" Button to close the sheet
               SizedBox(
                 width: double.infinity,
                 child: ElevatedButton(
                   onPressed: () {
-                    // Simply dismisses the sheet, allowing the user to use the camera again.
-                    Navigator.pop(context);
+                    Navigator.pop(context); // Dismiss the sheet
                   },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF4AA0D5), // Blue color from image
+                    backgroundColor: AppColor.primaryColor2, // Blue color
                     padding: const EdgeInsets.symmetric(vertical: 16),
                     shape: const StadiumBorder(),
                   ),
                   child: const Text(
-                    "Take a Picture Again",
+                    "Got It",
                     style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.white),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 12),
-
-              // 5. Secondary Button
-              SizedBox(
-                width: double.infinity,
-                child: OutlinedButton(
-                  onPressed: () {
-                    Navigator.pop(context); // Dismiss the sheet first
-                    if (onSearch != null) {
-                      onSearch(); // Execute the search callback
-                    }
-                  },
-                  style: OutlinedButton.styleFrom(
-                    side: const BorderSide(color: Color(0xFF4AA0D5), width: 2),
-                    padding: const EdgeInsets.symmetric(vertical: 16),
-                    shape: const StadiumBorder(),
-                  ),
-                  child: const Text(
-                    "Search & Log Food",
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
-                      color: Color(0xFF4AA0D5),
-                    ),
                   ),
                 ),
               ),
@@ -377,7 +327,7 @@ class _FoodScannerScreenState extends State<FoodScannerScreen> {
                 IconButton(
                   icon: const Icon(Icons.help_outline, size: 40, color: AppColor.primaryColor2),
                   onPressed: () {
-                    showNoFoodDetectedBottomSheet(context);
+                    showAiDisclaimerBottomSheet(context);
                   },
                 ),
               ],

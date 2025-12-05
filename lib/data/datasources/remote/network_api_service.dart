@@ -344,6 +344,10 @@ print("#################################");
         request.files.add(multipartFile);
       }
     }
+    print("Sending Multipart Request-----------------");
+    print('Request: ${request.method} ${request.url}');
+    print('Headers: ${request.headers}');
+    print('Body: ${request.fields} ${request.files}');
 
     try {
       final streamedResponse = await request.send();

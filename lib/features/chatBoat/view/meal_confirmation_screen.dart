@@ -6,12 +6,14 @@ import 'package:desa/features/chatBoat/controller/food_scan_controller.dart';
 import 'package:desa/features/chatBoat/model/scanned_meal_data.dart';
 import 'package:desa/utils/components/appbar/transparent_appBar.dart';
 import 'package:desa/utils/components/buttons/customeElevatedButton.dart';
+import 'package:desa/utils/components/customeBottomSheet/custome_bottom_sheet.dart';
 import 'package:desa/utils/components/image/app_cache_image.dart';
 import 'package:desa/utils/components/text/app_text.dart';
 import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 
 class MealConfirmationScreen extends StatelessWidget {
   final FoodScanController controller = Get.put(FoodScanController());
@@ -275,7 +277,40 @@ class MealConfirmationScreen extends StatelessWidget {
         child: CustomeButton(
           text: "Add to Meal",
           onPressed: () {
-            controller.addScannedMealToDiary(context);
+            // controller.addScannedMealToDiary(context);
+            showModalBottomSheet(
+              context: context,
+              backgroundColor: Colors.white,
+              shape: RoundedRectangleBorder(
+                borderRadius:
+                BorderRadius.vertical(top: Radius.circular(AppSizer.width * 0.05)),
+              ),
+              builder: (BuildContext context) {
+                return AddMealBottomSheet(
+                  mealTypes: const ['Breakfast', 'Lunch', 'Dinner', 'Snacks'],
+                  quantities: const ['50 g', '100 g', '150 g', '250 g'],
+                  initialServings: 1,
+                  selectedServings: controller.numberOfServing.value,
+                  selectedMealType: controller.selectedMealType.value,
+                  selectedQuantity: controller.selectedQuantity.value,
+                  onMealTypeSelected: (selectedMeal) {
+                    controller.selectedMealType.value = selectedMeal;
+                  },
+                  onQuantitySelected: (selectedQuantity) {
+                    controller.selectedQuantity.value = selectedQuantity;
+                  },
+                  onServingsChanged: (newServings) {
+                    controller.numberOfServing.value = newServings;
+                  },
+                  onTap: () {
+                    print("111111");
+                    // controller.addMeal(mealId, contextt);
+                    context.pop();
+                    controller.addScannedMealToDiary(context);
+                  },
+                );
+              },
+            );
           },
           horizontalPadding: width * 0.35,
         ),

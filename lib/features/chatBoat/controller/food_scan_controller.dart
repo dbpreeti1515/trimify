@@ -1,21 +1,28 @@
 import 'dart:convert';
+import 'dart:ffi';
 import 'dart:io';
 import 'package:camera/camera.dart';
 import 'package:desa/data/datasources/remote/network_api_service.dart';
 import 'package:desa/features/chatBoat/model/scanned_meal_data.dart';
+import 'package:desa/features/progress/controllers/my_nutrition_diary_controller.dart';
 import 'package:desa/features/progress/repository/nutrition_diary_repository.dart';
 import 'package:desa/utils/components/snackbar/app_snackbar.dart';
 import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/utils/constants/enum.dart';
 import 'package:desa/utils/routes/app_pages.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:http/http.dart' as http;
+import 'package:path/path.dart' as p;
 import 'package:loader_overlay/loader_overlay.dart';
+import 'package:path_provider/path_provider.dart';
 import '../view/meal_confirmation_screen.dart'; // We will create this next
 
 class FoodScanController extends GetxController {
+  final myNutritionController = Get.put(MyNutritionDiaryController());
+
   String GEMINI_API_KEY = "AIzaSyBToYe6pQMOh8ugFK5P3umrLrfTqBcJF8k";
 
   final RxBool isLoading = false.obs;
@@ -29,7 +36,7 @@ class FoodScanController extends GetxController {
       'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent';
 
   final String _systemPrompt =
-      "Analyze the food in the image. Your response MUST ONLY be a valid JSON object. Do not include any other text, greetings, or markdown. The JSON object must contain these exact keys with string values: 'is_food', 'title', 'calories', 'protein', 'fats', 'carbs', 'no_of_servings', 'approx_quantity'. Example: {\"is_food\": \"true\", \"title\": \"Chicken Salad\", \"calories\": \"350\", \"protein\": \"30\", \"fats\": \"15\", \"carbs\": \"25\", \"no_of_servings\": \"1\", \"approx_quantity\": \"100\"}";
+      "Analyze the food in the image. Your response MUST ONLY be a valid JSON object. Do not include any other text, greetings, or markdown. The JSON object must contain these exact keys with string values: 'is_food', 'title', 'calories', 'protein', 'fats', 'carbs', 'no_of_servings', 'quantity_gm'. Example: {\"is_food\": \"true\", \"title\": \"Chicken Salad\", \"calories\": \"350\", \"protein\": \"30\", \"fats\": \"15\", \"carbs\": \"25\", \"no_of_servings\": \"1\", \"quantity_gm\": \"100\"}";
 
   // final String _systemPrompt =
   //     "Analyze the food in the image. Your response MUST ONLY be a valid JSON object. Do not include any other text, greetings, or markdown. The JSON object must contain these exact keys with string values: 'is_food', 'title', 'calories', 'protein', 'fats', 'carbs', 'no_of_servings', 'approx_quantity'."
@@ -90,6 +97,7 @@ class FoodScanController extends GetxController {
         scannedData.value = ScannedMealData.fromJson(mealJson);
 
         if(scannedData.value!.isFood){
+          saveData();
           // context.pushNamed(AppRoutes.mealConfirmationSCreen);
           Navigator.of(context).push(MaterialPageRoute(
               builder: (context) => MealConfirmationScreen()));
@@ -111,18 +119,7 @@ class FoodScanController extends GetxController {
     }
   }
 
-  // --- Logic for the confirmation screen ---
-  var selectedMealType = 'Breakfast'.obs;
-  var numberOfServing = 1.obs;
-
-  Future<void> addScannedMealToDiary(BuildContext context) async {
-    if (scannedData.value == null) {
-      AppSnackBar.showToast(message: "No meal data available.");
-      return;
-    }
-
-    context.loaderOverlay.show();
-
+  void saveData() {
     switch (selectedMealOption.value) {
       case 0:
         selectedMealType.value = 'Breakfast';
@@ -137,6 +134,53 @@ class FoodScanController extends GetxController {
         selectedMealType.value = 'Snacks';
         break;
     }
+
+    numberOfServing.value = int.parse(scannedData.value?.servings ?? '1');
+    selectedQuantity.value = scannedData.value?.quantity ?? '100';
+  }
+
+  // --- NEW HELPER FUNCTION TO COMPRESS THE IMAGE ---
+  /// Compresses the given image file and returns a new, smaller XFile.
+  Future<XFile?> _compressImage(XFile file) async {
+    // 1. Get the temporary directory path
+    final tempDir = await getTemporaryDirectory();
+    final originalPath = file.path;
+
+
+    final fileExtension = p.extension(originalPath); // Get file extension (e.g., .jpg)
+
+    // 2. Create a new target path in the temp directory
+    final targetPath = p.join(tempDir.path, "${DateTime.now().millisecondsSinceEpoch}_compressed$fileExtension");
+
+    // 3. Compress the file and get the new XFile
+    final compressedFile = await FlutterImageCompress.compressAndGetFile(
+      originalPath,
+      targetPath,
+      quality: 70, // Adjust quality (0-100). Lower quality means smaller size. 70 is a good balance.
+    );
+
+    if (compressedFile != null) {
+      final originalSize = await file.length();
+      final compressedSize = await compressedFile.length();
+      print('Original Image Size: ${originalSize / 1024} KB');
+      print('Compressed Image Size: ${compressedSize / 1024} KB');
+    }
+
+    return compressedFile;
+  }
+
+  // --- Logic for the confirmation screen ---
+  var selectedMealType = 'Breakfast'.obs;
+  RxString selectedQuantity = ''.obs;
+  RxInt numberOfServing = 1.obs;
+
+  Future<void> addScannedMealToDiary(BuildContext context) async {
+    if (scannedData.value == null) {
+      AppSnackBar.showToast(message: "No meal data available.");
+      return;
+    }
+
+    context.loaderOverlay.show();
 
     final meal = scannedData.value!;
     MapSS body = {
@@ -156,6 +200,9 @@ class FoodScanController extends GetxController {
         if (response['status'] == 'success') {
           AppSnackBar.showSnackbar(
               type: SnackbarType.success, title: response['message'], context: context);
+          myNutritionController.fetchConsumedMealData();
+          myNutritionController.fetchDietSummaryData();
+          myNutritionController.fetchTodayDietSummaryData();
           // Navigate back two screens (past confirmation and scanner)
           // Get.close(2);
           context.pop();
@@ -165,7 +212,41 @@ class FoodScanController extends GetxController {
               type: SnackbarType.warning, title: response['message'], context: context);
         }
       }
-    } catch (e) {
+    }
+    // try {
+    //   XFile? imageToUpload;
+    //
+    //   if (scannedImage != null) {
+    //     // --- STEP 1: Compress the image before uploading ---
+    //     print("Compressing image...");
+    //     imageToUpload = await _compressImage(scannedImage!);
+    //   }
+    //
+    //   // --- STEP 2: Check if compression was successful ---
+    //   if (imageToUpload == null) {
+    //     AppSnackBar.showSnackbar(
+    //         type: SnackbarType.error, title: "Failed to process image.", context: context);
+    //     context.loaderOverlay.hide();
+    //     return;
+    //   }
+    //
+    //   // --- STEP 3: Use the COMPRESSED image for the API call ---
+    //   final ResponseType response = await NutritionDiaryRepository().addScannedMeal(body, imageToUpload);
+    //
+    //   if (response['status'] == 'success') {
+    //     AppSnackBar.showSnackbar(
+    //         type: SnackbarType.success, title: response['message'], context: context);
+    //     myNutritionController.fetchConsumedMealData();
+    //     myNutritionController.fetchDietSummaryData();
+    //     myNutritionController.fetchTodayDietSummaryData();
+    //     context.pop();
+    //     context.pop();
+    //   } else {
+    //     AppSnackBar.showSnackbar(
+    //         type: SnackbarType.warning, title: response['message'], context: context);
+    //   }
+    // }
+    catch (e) {
       AppSnackBar.showSnackbar(
           type: SnackbarType.error, title: "Failed to add meal.", context: context);
     } finally {

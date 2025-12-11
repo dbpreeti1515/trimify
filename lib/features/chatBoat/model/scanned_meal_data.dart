@@ -29,7 +29,7 @@ class ScannedMealData {
       fats: json['fats']?.toString() ?? '0',
       carbs: json['carbs']?.toString() ?? '0',
       servings: json['no_of_servings']?.toString() ?? '1',
-      quantity: json['approx_quantity']?.toString() ?? '0'
+      quantity: json['quantity_gm']?.toString() ?? '0'
     );
   }
 }

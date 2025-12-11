@@ -352,6 +352,7 @@ class MyNutritionDiaryController extends GetxController
       consumedMealData.refresh();
       fetchDietSummaryData();
       // fetchConsumedMealData();
+      fetchTodayDietSummaryData();
 
       isDeleteMealMeal.value = false;
     } catch (e) {

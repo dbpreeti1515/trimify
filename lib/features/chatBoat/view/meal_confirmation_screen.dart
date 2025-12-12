@@ -12,6 +12,7 @@ import 'package:desa/utils/components/text/app_text.dart';
 import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 
@@ -146,41 +147,43 @@ class MealConfirmationScreen extends StatelessWidget {
                             color: AppColor.primaryColor2,
                             fontSize: width * 0.038,
                           ),
-                          // Container(
-                          //   padding: EdgeInsets.symmetric(
-                          //       vertical: height * 0.005,
-                          //       horizontal: width * 0.02),
-                          //   decoration: BoxDecoration(
-                          //       color: AppColor.cardBackGroundBlueColor,
-                          //       border: Border.all(
-                          //           color: AppColor.primaryColor2),
-                          //       borderRadius: BorderRadius.circular(
-                          //           width * 0.02)),
-                          //   child: Row(
-                          //     children: [
-                          //       SvgPicture.asset(
-                          //         "assets/nutritionIcons/serving.svg",
-                          //         width: width * 0.05,
-                          //         height: height * 0.02,
-                          //       ),
-                          //       SizedBox(
-                          //         width: width * 0.015,
-                          //       ),
-                          //       MyManropeText(
-                          //         text: 'Serving(s): ',
-                          //         color: AppColor.primaryColor1,
-                          //         fontSize: width * 0.032,
-                          //         fontWeight: FontWeight.w700,
-                          //       ),
-                          //       MyManropeText(
-                          //         text: '${foodData.mealServing}',
-                          //         color: AppColor.primaryColor1,
-                          //         fontSize: width * 0.032,
-                          //         fontWeight: FontWeight.w800,
-                          //       ),
-                          //     ],
-                          //   ),
-                          // )
+                          Container(
+                            padding: EdgeInsets.symmetric(
+                                vertical: height * 0.005,
+                                horizontal: width * 0.02),
+                            decoration: BoxDecoration(
+                                color: AppColor.cardBackGroundBlueColor,
+                                border: Border.all(
+                                    color: AppColor.primaryColor2),
+                                borderRadius: BorderRadius.circular(
+                                    width * 0.02)),
+                            child: Row(
+                              children: [
+                                SvgPicture.asset(
+                                  "assets/nutritionIcons/serving.svg",
+                                  width: width * 0.05,
+                                  height: height * 0.02,
+                                ),
+                                SizedBox(
+                                  width: width * 0.015,
+                                ),
+                                MyManropeText(
+                                  text: 'Serving(s): ',
+                                  color: AppColor.primaryColor1,
+                                  fontSize: width * 0.032,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                                Obx(
+                                  () => MyManropeText(
+                                    text: '${controller.numberOfServing.value}',
+                                    color: AppColor.primaryColor1,
+                                    fontSize: width * 0.032,
+                                    fontWeight: FontWeight.w800,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          )
                         ],
                       ),
                       SizedBox(height: height * 0.015),

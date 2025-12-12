@@ -285,7 +285,7 @@ class MealConfirmationScreen extends StatelessWidget {
                 borderRadius:
                 BorderRadius.vertical(top: Radius.circular(AppSizer.width * 0.05)),
               ),
-              builder: (BuildContext context) {
+              builder: (BuildContext contextt) {
                 return AddMealBottomSheet(
                   mealTypes: const ['Breakfast', 'Lunch', 'Dinner', 'Snacks'],
                   quantities: const ['50 g', '100 g', '150 g', '250 g'],
@@ -305,7 +305,7 @@ class MealConfirmationScreen extends StatelessWidget {
                   onTap: () {
                     print("111111");
                     // controller.addMeal(mealId, contextt);
-                    context.pop();
+                    contextt.pop();
                     controller.addScannedMealToDiary(context);
                   },
                 );

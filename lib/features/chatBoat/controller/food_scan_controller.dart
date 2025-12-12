@@ -194,58 +194,58 @@ class FoodScanController extends GetxController {
       "Meal_Calories_In_gm": meal.calories,
     };
 
-    try {
-      if(scannedImage != null){
-        final ResponseType response = await NutritionDiaryRepository().addScannedMeal(body, scannedImage!);
-        if (response['status'] == 'success') {
-          AppSnackBar.showSnackbar(
-              type: SnackbarType.success, title: response['message'], context: context);
-          myNutritionController.fetchConsumedMealData();
-          myNutritionController.fetchDietSummaryData();
-          myNutritionController.fetchTodayDietSummaryData();
-          // Navigate back two screens (past confirmation and scanner)
-          // Get.close(2);
-          context.pop();
-          context.pop();
-        } else {
-          AppSnackBar.showSnackbar(
-              type: SnackbarType.warning, title: response['message'], context: context);
-        }
-      }
-    }
     // try {
-    //   XFile? imageToUpload;
-    //
-    //   if (scannedImage != null) {
-    //     // --- STEP 1: Compress the image before uploading ---
-    //     print("Compressing image...");
-    //     imageToUpload = await _compressImage(scannedImage!);
-    //   }
-    //
-    //   // --- STEP 2: Check if compression was successful ---
-    //   if (imageToUpload == null) {
-    //     AppSnackBar.showSnackbar(
-    //         type: SnackbarType.error, title: "Failed to process image.", context: context);
-    //     context.loaderOverlay.hide();
-    //     return;
-    //   }
-    //
-    //   // --- STEP 3: Use the COMPRESSED image for the API call ---
-    //   final ResponseType response = await NutritionDiaryRepository().addScannedMeal(body, imageToUpload);
-    //
-    //   if (response['status'] == 'success') {
-    //     AppSnackBar.showSnackbar(
-    //         type: SnackbarType.success, title: response['message'], context: context);
-    //     myNutritionController.fetchConsumedMealData();
-    //     myNutritionController.fetchDietSummaryData();
-    //     myNutritionController.fetchTodayDietSummaryData();
-    //     context.pop();
-    //     context.pop();
-    //   } else {
-    //     AppSnackBar.showSnackbar(
-    //         type: SnackbarType.warning, title: response['message'], context: context);
+    //   if(scannedImage != null){
+    //     final ResponseType response = await NutritionDiaryRepository().addScannedMeal(body, scannedImage!);
+    //     if (response['status'] == 'success') {
+    //       AppSnackBar.showSnackbar(
+    //           type: SnackbarType.success, title: response['message'], context: context);
+    //       myNutritionController.fetchConsumedMealData();
+    //       myNutritionController.fetchDietSummaryData();
+    //       myNutritionController.fetchTodayDietSummaryData();
+    //       // Navigate back two screens (past confirmation and scanner)
+    //       // Get.close(2);
+    //       context.pop();
+    //       context.pop();
+    //     } else {
+    //       AppSnackBar.showSnackbar(
+    //           type: SnackbarType.warning, title: response['message'], context: context);
+    //     }
     //   }
     // }
+    try {
+      XFile? imageToUpload;
+
+      if (scannedImage != null) {
+        // --- STEP 1: Compress the image before uploading ---
+        print("Compressing image...");
+        imageToUpload = await _compressImage(scannedImage!);
+      }
+
+      // --- STEP 2: Check if compression was successful ---
+      if (imageToUpload == null) {
+        AppSnackBar.showSnackbar(
+            type: SnackbarType.error, title: "Failed to process image.", context: context);
+        context.loaderOverlay.hide();
+        return;
+      }
+
+      // --- STEP 3: Use the COMPRESSED image for the API call ---
+      final ResponseType response = await NutritionDiaryRepository().addScannedMeal(body, imageToUpload);
+
+      if (response['status'] == 'success') {
+        AppSnackBar.showSnackbar(
+            type: SnackbarType.success, title: response['message'], context: context);
+        myNutritionController.fetchConsumedMealData();
+        myNutritionController.fetchDietSummaryData();
+        myNutritionController.fetchTodayDietSummaryData();
+        context.pop();
+        context.pop();
+      } else {
+        AppSnackBar.showSnackbar(
+            type: SnackbarType.warning, title: response['message'], context: context);
+      }
+    }
     catch (e) {
       AppSnackBar.showSnackbar(
           type: SnackbarType.error, title: "Failed to add meal.", context: context);

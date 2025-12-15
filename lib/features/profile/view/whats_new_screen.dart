@@ -1,0 +1,193 @@
+import 'package:desa/utils/components/buttons/customeElevatedButton.dart';
+import 'package:desa/utils/constants/app_sizer.dart';
+import 'package:desa/utils/resuableScreenStructure/resuable_screen_structure.dart';
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+
+class WhatsNewScreen extends StatelessWidget {
+  const WhatsNewScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    const primaryTextColor = Color(0xFF1E202C);
+    const secondaryTextColor = Color(0xFF6C6D75);
+    const buttonColor = Color(0xFF4A4E69);
+
+    return ReusableScreenStructure(
+      title: "What's New",
+      description: "Version: 1.0.7",
+      bodyContent: Column(
+        children: [
+          // _buildFeatureItem(
+          //   icon: Icons.calendar_view_month,
+          //   title: "Yearly Overview Calendar",
+          //   description:
+          //       "You can now visualize your streaks and see the days you reset the counter in a new, compact yearly calendar!",
+          //   iconColor: buttonColor,
+          //   textColor: primaryTextColor,
+          //   descriptionColor: secondaryTextColor,
+          // ),
+          // SizedBox(height: AppSizer.height * 0.03),
+          // _buildFeatureItem(
+          //   icon: Icons.settings_suggest,
+          //   title: "Optimized for iOS 18",
+          //   description:
+          //       "The app is now fully optimized for iOS 18 and its latest features.",
+          //   iconColor: buttonColor,
+          //   textColor: primaryTextColor,
+          //   descriptionColor: secondaryTextColor,
+          // ),
+          // SizedBox(height: AppSizer.height * 0.03),
+          _buildFeatureItem(
+            icon: Icons.auto_awesome,
+            title: "AI Meal Scan",
+            description:
+                "Instantly log your food by snapping a photo. Our new AI will identify your meal and add it directly to your daily consumed list!",
+            iconColor: buttonColor,
+            textColor: primaryTextColor,
+            descriptionColor: secondaryTextColor,
+          ),
+
+          // SizedBox(
+          //   height: AppSizer.height * 0.04,
+          // ),
+          // CustomeButton(
+          //   text: 'Continue',
+          //   onPressed: () => context.pop(),
+          //   horizontalPadding: AppSizer.width * 0.08,
+          // )
+        ],
+      ),
+    );
+  }
+
+  Widget _buildFeatureItem({
+    required IconData icon,
+    required String title,
+    required String description,
+    required Color iconColor,
+    required Color textColor,
+    required Color descriptionColor,
+  }) {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Icon(icon, size: 32, color: iconColor),
+        const SizedBox(width: 20),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                title,
+                style: TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                  color: textColor,
+                ),
+              ),
+              const SizedBox(height: 6),
+              Text(
+                description,
+                style: TextStyle(
+                  fontSize: 15,
+                  color: descriptionColor,
+                  height: 1.4,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+// SafeArea(
+// child: Padding(
+// padding: const EdgeInsets.symmetric(horizontal: 24.0),
+// child: Column(
+// crossAxisAlignment: CrossAxisAlignment.stretch,
+// children: [
+// const SizedBox(height: 60),
+// const Text(
+// "What's New",
+// textAlign: TextAlign.center,
+// style: TextStyle(
+// fontSize: 28,
+// fontWeight: FontWeight.bold,
+// color: primaryTextColor,
+// ),
+// ),
+// const SizedBox(height: 8),
+// const Text(
+// "Version: 1.1.2",
+// textAlign: TextAlign.center,
+// style: TextStyle(
+// fontSize: 16,
+// color: secondaryTextColor,
+// ),
+// ),
+// const SizedBox(height: 50),
+// _buildFeatureItem(
+// icon: Icons.calendar_view_month,
+// title: "Yearly Overview Calendar",
+// description:
+// "You can now visualize your streaks and see the days you reset the counter in a new, compact yearly calendar!",
+// iconColor: buttonColor,
+// textColor: primaryTextColor,
+// descriptionColor: secondaryTextColor,
+// ),
+// const SizedBox(height: 30),
+// _buildFeatureItem(
+// icon: Icons.settings_suggest,
+// title: "Optimized for iOS 18",
+// description:
+// "The app is now fully optimized for iOS 18 and its latest features.",
+// iconColor: buttonColor,
+// textColor: primaryTextColor,
+// descriptionColor: secondaryTextColor,
+// ),
+// const SizedBox(height: 30),
+// _buildFeatureItem(
+// icon: Icons.auto_awesome,
+// title: "Polished UI",
+// description:
+// "Enjoy a more refined and polished user interface for an even smoother and more enjoyable experience.",
+// iconColor: buttonColor,
+// textColor: primaryTextColor,
+// descriptionColor: secondaryTextColor,
+// ),
+// const Spacer(),
+// ElevatedButton(
+// onPressed: () {
+// Navigator.of(context).pop();
+// },
+// style: ElevatedButton.styleFrom(
+// backgroundColor: buttonColor,
+// foregroundColor: Colors.white,
+// padding: const EdgeInsets.symmetric(vertical: 18),
+// shape: RoundedRectangleBorder(
+// borderRadius: BorderRadius.circular(16),
+// ),
+// ),
+// child: const Row(
+// mainAxisAlignment: MainAxisAlignment.center,
+// children: [
+// Icon(Icons.check_circle_outline, size: 20),
+// SizedBox(width: 10),
+// Text(
+// "Continue",
+// style: TextStyle(
+// fontSize: 18,
+// fontWeight: FontWeight.bold,
+// ),
+// ),
+// ],
+// ),
+// ),
+// const SizedBox(height: 40),
+// ],
+// ),
+// ),
+// )

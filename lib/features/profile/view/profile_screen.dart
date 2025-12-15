@@ -1,6 +1,7 @@
 import 'package:desa/features/authentication/controllers/auth_controller.dart';
 import 'package:desa/features/home/controllers/home_controller.dart';
 import 'package:desa/features/profile/controllers/profile_controller.dart';
+import 'package:desa/features/profile/view/whats_new_screen.dart';
 import 'package:desa/utils/cards/image_title_card.dart';
 import 'package:desa/utils/components/buttons/customeElevatedButton.dart';
 import 'package:desa/utils/components/image/app_cache_image.dart';
@@ -472,6 +473,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               // context.push(AppRoutes.ABOUT_APP_SCREEN);
                             },
                             heading: 'pdf',
+                            svg: 'assets/profileIcons/about_appIcon.svg',
+                          ),
+                          ImageTitleCard(
+                            onTap: () {
+                              context.pushNamed(AppRoute.whatsNew.name);
+                            },
+                            heading: "What's New",
                             svg: 'assets/profileIcons/about_appIcon.svg',
                           ),
                           SizedBox(

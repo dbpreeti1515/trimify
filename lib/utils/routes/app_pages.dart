@@ -27,6 +27,7 @@ import 'package:desa/features/profile/view/profile_screen.dart';
 import 'package:desa/features/profile/view/subscription_screen.dart';
 import 'package:desa/features/profile/view/update_basic_information_screen.dart';
 import 'package:desa/features/profile/view/update_target_screen.dart';
+import 'package:desa/features/profile/view/whats_new_screen.dart';
 import 'package:desa/features/profile/view/whitelisting_category_screen.dart';
 import 'package:desa/features/progress/controllers/my_nutrition_diary_controller.dart';
 import 'package:desa/features/progress/view/screens/viewMoreScreen.dart';
@@ -128,6 +129,7 @@ enum AppRoute {
   privacyPolicy,
   termsAndCondation,
   aboutApp,
+  whatsNew,
   paymentHistory,
   subscriptionPlan,
   updateBasicInformation,
@@ -775,6 +777,14 @@ class AppGoRouter {
                     name: AppRoute.aboutApp.name,
                     pageBuilder: (context, state) => const NoTransitionPage(
                       child: AboutAppScreen(),
+                    ),
+                  ),
+                  // what's new
+                  GoRoute(
+                    path: AppRoutes.WHATS_NEW_SCREEN,
+                    name: AppRoute.whatsNew.name,
+                    pageBuilder: (context, state) => const NoTransitionPage(
+                      child: WhatsNewScreen(),
                     ),
                   ),
                   GoRoute(

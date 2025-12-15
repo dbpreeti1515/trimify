@@ -55,6 +55,7 @@ abstract class AppRoutes {
   static const SelectProgramScreen = '/select-program-screen';
   static const PAYMENT_HISTORY_SCREEN = '/payment-history-screen';
   static const SUBSCRIPTION_BUY_SCREEN = '/subscription-buy-screen';
+  static const WHATS_NEW_SCREEN = '/WhatsNewScreen';
 
   // -- Fitness
   static const fitnessCategoriesScreen = "/fitnessCategoriesScreen";

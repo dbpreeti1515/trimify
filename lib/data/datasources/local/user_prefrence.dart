@@ -93,6 +93,17 @@ class UserPreferences {
     await _storage.clearAll();
     setIsFirstTime(isFirstTime);
   }
+
+  // -- Set App Version
+  Future<void> setAppVersion(String version) async {
+    await _storage.writeData('app_version', version);
+    print("App Version Saved --> $version");
+  }
+
+  // -- Get App Version
+  Future<String> getAppVersion() async {
+    return _storage.readData<String>('app_version') ?? "";
+  }
 }
 
 // class UserPreferences {

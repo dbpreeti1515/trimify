@@ -149,6 +149,8 @@ class AppGoRouter {
       _createRoute(AppRoutes.ONBORDING_SCREEN, OnboardingScreenView()),
       _createRoute(AppRoutes.LOGIN_SCREEN,  LoginScreenView()),
       _createRoute(AppRoutes.GenderScreen, GenderScreen()),
+      // what's new
+      _createRoute(AppRoutes.WHATS_NEW_SCREEN, WhatsNewScreen()),
       // 👈 NEW ROUTE
       _createRoute(AppRoutes.NEW_ONBORDING_SCREEN, NewOnboardingScreen()),
       // <-- New Route
@@ -777,14 +779,6 @@ class AppGoRouter {
                     name: AppRoute.aboutApp.name,
                     pageBuilder: (context, state) => const NoTransitionPage(
                       child: AboutAppScreen(),
-                    ),
-                  ),
-                  // what's new
-                  GoRoute(
-                    path: AppRoutes.WHATS_NEW_SCREEN,
-                    name: AppRoute.whatsNew.name,
-                    pageBuilder: (context, state) => const NoTransitionPage(
-                      child: WhatsNewScreen(),
                     ),
                   ),
                   GoRoute(

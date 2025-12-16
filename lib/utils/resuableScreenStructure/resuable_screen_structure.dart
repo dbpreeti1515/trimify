@@ -114,6 +114,7 @@ class ReusableScreenStructure extends StatelessWidget {
   final String? bgSvg;
   final VoidCallback? onBack;
   final bool? isHeadingVisible;
+  final bool isBackButton;
   final double? horizontalPadding;
 
   const ReusableScreenStructure({
@@ -124,6 +125,7 @@ class ReusableScreenStructure extends StatelessWidget {
     this.appBar,
     this.onBack,
     this.isHeadingVisible,
+    this.isBackButton = true,
     this.bgSvg,
     this.horizontalPadding,
   });
@@ -155,13 +157,15 @@ class ReusableScreenStructure extends StatelessWidget {
           appBar: AppBar(
             backgroundColor: Colors.transparent,
             systemOverlayStyle: SystemUiOverlayStyle.dark,
-            leading: IconButton(
+            leading: isBackButton
+                ? IconButton(
               icon: Icon(
                 Icons.arrow_back_ios_new_sharp,
                 size: AppSizer.width * 0.05,
               ),
               onPressed: onBack ?? () => context.pop(),
-            ),
+            )
+            : null,
             elevation: 0,
           ),
           body: Column(

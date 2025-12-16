@@ -1,21 +1,26 @@
+import 'package:desa/features/authentication/controllers/auth_controller.dart';
 import 'package:desa/utils/components/buttons/customeElevatedButton.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
 import 'package:desa/utils/resuableScreenStructure/resuable_screen_structure.dart';
+import 'package:desa/utils/routes/app_pages.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 
 class WhatsNewScreen extends StatelessWidget {
-  const WhatsNewScreen({super.key});
+  WhatsNewScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     const primaryTextColor = Color(0xFF1E202C);
     const secondaryTextColor = Color(0xFF6C6D75);
     const buttonColor = Color(0xFF4A4E69);
+    final authController = Get.put(AuthController(context));
 
     return ReusableScreenStructure(
+      isBackButton: false,
       title: "What's New",
-      description: "Version: 1.0.7",
+      description: "Version: ${authController.currentAppVersion}", // "Version: 1.0.7",
       bodyContent: Column(
         children: [
           // _buildFeatureItem(
@@ -48,14 +53,14 @@ class WhatsNewScreen extends StatelessWidget {
             descriptionColor: secondaryTextColor,
           ),
 
-          // SizedBox(
-          //   height: AppSizer.height * 0.04,
-          // ),
-          // CustomeButton(
-          //   text: 'Continue',
-          //   onPressed: () => context.pop(),
-          //   horizontalPadding: AppSizer.width * 0.08,
-          // )
+          SizedBox(
+            height: AppSizer.height * 0.05,
+          ),
+          CustomeButton(
+            text: 'Continue',
+            onPressed: () => context.pushReplacement(AppRoutes.HOME),
+            horizontalPadding: AppSizer.width * 0.08,
+          )
         ],
       ),
     );

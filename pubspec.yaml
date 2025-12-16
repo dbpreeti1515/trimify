@@ -67,6 +67,7 @@ dependencies:
   # Chart
   fl_chart: ^0.63.0
   flutter_ruler_picker: ^1.0.4
+  package_info_plus: ^9.0.0
 
 #--------------- DEV DEPENDENCIES ------------------#
 dev_dependencies:

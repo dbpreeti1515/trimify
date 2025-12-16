@@ -8,6 +8,7 @@ abstract class AppRoutes {
   static const SPLASH_SCREEN = '/splash-screen';
   static const BOTTOM_NAVIGATION_BAR = '/bottom-navigation-bar';
   static const ONBORDING_SCREEN = '/onbording-screen';
+  static const WHATS_NEW_SCREEN = '/whats-new-screen';
   static const LOGIN_SCREEN = '/login-screen';
   static const FORGOT_PASSWORD_SCREEN = '/forgot-password-screen';
   static const NEW_ONBORDING_SCREEN = '/new-onbording-screen';
@@ -55,7 +56,6 @@ abstract class AppRoutes {
   static const SelectProgramScreen = '/select-program-screen';
   static const PAYMENT_HISTORY_SCREEN = '/payment-history-screen';
   static const SUBSCRIPTION_BUY_SCREEN = '/subscription-buy-screen';
-  static const WHATS_NEW_SCREEN = '/WhatsNewScreen';
 
   // -- Fitness
   static const fitnessCategoriesScreen = "/fitnessCategoriesScreen";

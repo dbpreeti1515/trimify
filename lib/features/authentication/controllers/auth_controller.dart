@@ -13,6 +13,7 @@ import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:go_router/go_router.dart';
 import 'package:loader_overlay/loader_overlay.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 
 import '../../../utils/components/snackbar/app_snackbar.dart';
 
@@ -45,6 +46,8 @@ class AuthController extends GetxController {
   RxBool isLogoutLoading = false.obs;
 
   RxBool isTNCAccepted = false.obs;
+
+  String currentAppVersion = '';
 
   // -- Getters
   User get user => _user.value;
@@ -88,6 +91,9 @@ class AuthController extends GetxController {
   Future<void> screenRedirect() async {
     final isAuth = await authentication();
     final isFirstTime = await prefs.getIsFirstTime();
+    final packageInfo = await PackageInfo.fromPlatform();
+    currentAppVersion = packageInfo.version;
+    print("CurrentAppVersion---------: $currentAppVersion");
     if (isAuth) {
       if (context.mounted) {
         // context.pushReplacement(AppRoutes.GenderScreen);
@@ -97,7 +103,14 @@ class AuthController extends GetxController {
         print(user);
         print("((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((");
         if (user.isPlanActive == true) {
-          context.pushReplacement(AppRoutes.HOME);
+          final lastSeenVersion = await prefs.getAppVersion();
+          print("LastSeenVersion------------: ${lastSeenVersion.toString()}");
+          if(lastSeenVersion.isEmpty || lastSeenVersion != currentAppVersion) {
+            prefs.setAppVersion(currentAppVersion);
+            context.go(AppRoutes.WHATS_NEW_SCREEN);
+          } else {
+            context.pushReplacement(AppRoutes.HOME);
+          }
         } else {
           context.go(AppRoutes.SUBSCRIPTION_BUY_SCREEN);
         }
@@ -105,9 +118,9 @@ class AuthController extends GetxController {
       }
     } else {
       // context.go(AppRoutes.SUBSCRIPTION_BUY_SCREEN);
-if(context.mounted) {
-  context.pushReplacement(AppRoutes.NEW_ONBORDING_SCREEN);
-}
+      if(context.mounted) {
+        context.pushReplacement(AppRoutes.NEW_ONBORDING_SCREEN);
+      }
       // if (isFirstTime) {
       //   if (context.mounted) {
       //     context.pushReplacement(AppRoutes.ONBORDING_SCREEN);
@@ -202,15 +215,22 @@ if(context.mounted) {
         await prefs.setDeviceToken(deviceToken ?? ""); // Save Device Token
         await prefs.setUserId(value['data']['id'].toString());
         if (user.isPlanActive == true) {
-          if (context.mounted) {
-            context.pushReplacement("/home");
-          }
-          if (context.mounted) {
-            AppSnackBar.showSnackbar(
-              context: context,
-              title: "Welcome Back!",
-              message: user.name ?? "Guest",
-            );
+          final lastSeenVersion = await prefs.getAppVersion();
+          print("LastSeenVersion------------: ${lastSeenVersion.toString()}");
+          if(lastSeenVersion.isEmpty || lastSeenVersion != currentAppVersion) {
+            prefs.setAppVersion(currentAppVersion);
+            context.go(AppRoutes.WHATS_NEW_SCREEN);
+          } else {
+            if (context.mounted) {
+              context.pushReplacement("/home");
+            }
+            if (context.mounted) {
+              AppSnackBar.showSnackbar(
+                context: context,
+                title: "Welcome Back!",
+                message: user.name ?? "Guest",
+              );
+            }
           }
         } else {
           context.go(AppRoutes.SUBSCRIPTION_BUY_SCREEN);

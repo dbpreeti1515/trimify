@@ -1,5 +1,6 @@
 import 'package:desa/features/authentication/controllers/auth_controller.dart';
 import 'package:desa/utils/components/buttons/customeElevatedButton.dart';
+import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
 import 'package:desa/utils/resuableScreenStructure/resuable_screen_structure.dart';
 import 'package:desa/utils/routes/app_pages.dart';
@@ -13,7 +14,6 @@ class WhatsNewScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     const primaryTextColor = Color(0xFF1E202C);
-    const secondaryTextColor = Color(0xFF6C6D75);
     const buttonColor = Color(0xFF4A4E69);
     final authController = Get.put(AuthController(context));
 
@@ -33,24 +33,24 @@ class WhatsNewScreen extends StatelessWidget {
           //   descriptionColor: secondaryTextColor,
           // ),
           // SizedBox(height: AppSizer.height * 0.03),
-          // _buildFeatureItem(
-          //   icon: Icons.settings_suggest,
-          //   title: "Optimized for iOS 18",
-          //   description:
-          //       "The app is now fully optimized for iOS 18 and its latest features.",
-          //   iconColor: buttonColor,
-          //   textColor: primaryTextColor,
-          //   descriptionColor: secondaryTextColor,
-          // ),
-          // SizedBox(height: AppSizer.height * 0.03),
+          _buildFeatureItem(
+            icon: Icons.bolt,
+            title: "Performance Boost",
+            description:
+                "Enjoy a faster, smoother, and more responsive experience throughout the app.",
+            iconColor: AppColor.primaryColor5,
+            textColor: AppColor.darkGreyColor,
+            descriptionColor: AppColor.greyTextColor,
+          ),
+          SizedBox(height: AppSizer.height * 0.03),
           _buildFeatureItem(
             icon: Icons.auto_awesome,
             title: "AI Meal Scan",
             description:
                 "Instantly log your food by snapping a photo. Our new AI will identify your meal and add it directly to your daily consumed list!",
-            iconColor: buttonColor,
-            textColor: primaryTextColor,
-            descriptionColor: secondaryTextColor,
+            iconColor: AppColor.primaryColor5,
+            textColor: AppColor.darkGreyColor,
+            descriptionColor: AppColor.greyTextColor,
           ),
 
           SizedBox(

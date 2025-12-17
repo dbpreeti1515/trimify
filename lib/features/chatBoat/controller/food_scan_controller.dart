@@ -188,7 +188,7 @@ class FoodScanController extends GetxController {
     MapSS body = {
       "quantity": selectedQuantity.value.trim(),  // "100", // You can add a text field for this on the confirmation screen if needed
       "meal_type": selectedMealType.value.trim(),
-      "servings": meal.servings, // numberOfServing.value.toString(),
+      "servings": numberOfServing.value.toString(),
       "Meal_title": meal.title,
       "Meal_Protien_In_gm": meal.protein,
       "Meal_Fats_In_gm": meal.fats,
@@ -216,6 +216,7 @@ class FoodScanController extends GetxController {
     //   }
     // }
     try {
+      print("Data Body : $body");
       XFile? imageToUpload;
 
       if (scannedImage != null) {

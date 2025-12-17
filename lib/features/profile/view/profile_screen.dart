@@ -475,13 +475,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             heading: 'pdf',
                             svg: 'assets/profileIcons/about_appIcon.svg',
                           ),
-                          // ImageTitleCard(
-                          //   onTap: () {
-                          //     context.pushNamed(AppRoute.whatsNew.name);
-                          //   },
-                          //   heading: "What's New",
-                          //   svg: 'assets/profileIcons/about_appIcon.svg',
-                          // ),
+                          ImageTitleCard(
+                            onTap: () {
+                              // context.pushNamed(AppRoute.whatsNew.name);
+                              Navigator.of(context).push(MaterialPageRoute(builder: (context) => WhatsNewScreen(),));
+                            },
+                            heading: "What's New",
+                            svg: 'assets/profileIcons/about_appIcon.svg',
+                          ),
                           SizedBox(
                             height: AppSizer.height * 0.02,
                           ),

@@ -13,8 +13,6 @@ class WhatsNewScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const primaryTextColor = Color(0xFF1E202C);
-    const buttonColor = Color(0xFF4A4E69);
     final authController = Get.put(AuthController(context));
 
     return ReusableScreenStructure(
@@ -33,21 +31,45 @@ class WhatsNewScreen extends StatelessWidget {
           //   descriptionColor: secondaryTextColor,
           // ),
           // SizedBox(height: AppSizer.height * 0.03),
-          _buildFeatureItem(
-            icon: Icons.bolt,
-            title: "Performance Boost",
-            description:
-                "Enjoy a faster, smoother, and more responsive experience throughout the app.",
-            iconColor: AppColor.primaryColor5,
-            textColor: AppColor.darkGreyColor,
-            descriptionColor: AppColor.greyTextColor,
-          ),
-          SizedBox(height: AppSizer.height * 0.03),
+          // _buildFeatureItem(
+          //   icon: Icons.bolt,
+          //   title: "Performance Boost",
+          //   description:
+          //       "Enjoy a faster, smoother, and more responsive experience throughout the app.",
+          //   iconColor: AppColor.primaryColor5,
+          //   textColor: AppColor.darkGreyColor,
+          //   descriptionColor: AppColor.greyTextColor,
+          // ),
+          // SizedBox(height: AppSizer.height * 0.03),
           _buildFeatureItem(
             icon: Icons.auto_awesome,
             title: "AI Meal Scan",
             description:
                 "Instantly log your food by snapping a photo. Our new AI will identify your meal and add it directly to your daily consumed list!",
+            iconColor: AppColor.primaryColor5,
+            textColor: AppColor.darkGreyColor,
+            descriptionColor: AppColor.greyTextColor,
+          ),
+
+          SizedBox(height: AppSizer.height * 0.03),
+
+          _buildFeatureItem(
+            icon: Icons.run_circle_outlined,
+            title: "Daily Step Tracking",
+            description:
+            "Stay active and monitor your progress with our new, integrated daily step counter.",
+            iconColor: AppColor.primaryColor5,
+            textColor: AppColor.darkGreyColor,
+            descriptionColor: AppColor.greyTextColor,
+          ),
+          SizedBox(height: AppSizer.height * 0.03),
+
+          // --- Feature 3: Smarter Food Search ---
+          _buildFeatureItem(
+            icon: Icons.manage_search,
+            title: "Smarter Food Search",
+            description:
+            "Finding the right food is now easier. Search results are neatly organized into 'Recipes' and 'Ingredients' for quicker logging.",
             iconColor: AppColor.primaryColor5,
             textColor: AppColor.darkGreyColor,
             descriptionColor: AppColor.greyTextColor,

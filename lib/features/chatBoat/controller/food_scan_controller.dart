@@ -182,9 +182,11 @@ class FoodScanController extends GetxController {
 
     context.loaderOverlay.show();
 
+    selectedQuantity.value = selectedQuantity.replaceAll(RegExp(r'\s|g'), '');
+
     final meal = scannedData.value!;
     MapSS body = {
-      "quantity": meal.quantity,  // "100", // You can add a text field for this on the confirmation screen if needed
+      "quantity": selectedQuantity.value.trim(),  // "100", // You can add a text field for this on the confirmation screen if needed
       "meal_type": selectedMealType.value.trim(),
       "servings": meal.servings, // numberOfServing.value.toString(),
       "Meal_title": meal.title,

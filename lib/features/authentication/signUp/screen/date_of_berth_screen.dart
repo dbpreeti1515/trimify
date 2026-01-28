@@ -38,72 +38,74 @@ class _DateOfBirthScreenState extends State<DateOfBirthScreen> {
           ),
         ),
       ),
-      body: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Padding(
-            padding: EdgeInsets.symmetric(horizontal: width * 0.05),
-            child: MyManropeText(
-              text: "What’s your date of birth?",
-              fontSize: width * 0.052,
-            ),
-          ),
-          SizedBox(height: media.size.height * 0.06),
-          SizedBox(
-            height: media.size.height * 0.3,
-            child: ScrollDatePicker(
-              selectedDate: _selectedDate,
-              locale: Locale('en'),
-              maximumDate: DateTime.now().subtract(Duration(days: 365 * 10)), // Set to 10 years ago
-              minimumDate: DateTime(1900),
-              onDateTimeChanged: (DateTime value) {
-                setState(() {
-                  _selectedDate = value;
-                  controller.selectDateOfBirth(value.toString());
-                });
-              },
-              options: DatePickerOptions(
-                backgroundColor: AppColor.cardBackGroundBlueColor,
-                diameterRatio: 0.8,
-                perspective: 0.0001,
-                isLoop: true,
+      body: SafeArea(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: width * 0.05),
+              child: MyManropeText(
+                text: "What’s your date of birth?",
+                fontSize: width * 0.052,
               ),
             ),
-          ),
-          Expanded(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.end,
-              children: [
-                SizedBox(height: media.size.height * 0.1),
-                Align(
-                  alignment: Alignment.bottomRight,
-                  child: Image.asset(
-                    "assets/signUpAssect/DOB/DOB.png",
-                    width: width * 0.5,
-                    height: height * 0.22,
-                  ),
+            SizedBox(height: media.size.height * 0.06),
+            SizedBox(
+              height: media.size.height * 0.3,
+              child: ScrollDatePicker(
+                selectedDate: _selectedDate,
+                locale: Locale('en'),
+                maximumDate: DateTime.now()
+                    .subtract(Duration(days: 365 * 10)), // Set to 10 years ago
+                minimumDate: DateTime(1900),
+                onDateTimeChanged: (DateTime value) {
+                  setState(() {
+                    _selectedDate = value;
+                    controller.selectDateOfBirth(value.toString());
+                  });
+                },
+                options: DatePickerOptions(
+                  backgroundColor: AppColor.cardBackGroundBlueColor,
+                  diameterRatio: 0.8,
+                  perspective: 0.0001,
+                  isLoop: true,
+                  
                 ),
-                SizedBox(height: media.size.height * 0.02),
-                Align(
-                  alignment: Alignment.bottomCenter,
-                  child: CustomeButton(
-                    text: "Next",
-                    onPressed: () {
-
-
-                      print(controller.selectedDateOfBirth.value);
-                      context.push(AppRoutes.HEIGHT_AND_WEIGHT_SCREEN);
-                    },
-                    horizontalPadding: width * 0.425,
-                  ),
-                ),
-                SizedBox(
-                  height: height * 0.025,
-                )
-              ],
+              ),
             ),
-          ),
-        ],
+            Expanded(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  SizedBox(height: media.size.height * 0.1),
+                  Align(
+                    alignment: Alignment.bottomRight,
+                    child: Image.asset(
+                      "assets/signUpAssect/DOB/DOB.png",
+                      width: width * 0.5,
+                      height: height * 0.22,
+                    ),
+                  ),
+                  SizedBox(height: media.size.height * 0.02),
+                  Align(
+                    alignment: Alignment.bottomCenter,
+                    child: CustomeButton(
+                      text: "Next",
+                      onPressed: () {
+                        print(controller.selectedDateOfBirth.value);
+                        context.push(AppRoutes.HEIGHT_AND_WEIGHT_SCREEN);
+                      },
+                      horizontalPadding: width * 0.425,
+                    ),
+                  ),
+                  SizedBox(
+                    height: height * 0.025,
+                  )
+                ],
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

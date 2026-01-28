@@ -10,6 +10,8 @@ import '../../../../../utils/components/snackbar/app_snackbar.dart'
     show AppSnackBar;
 import '../../../model/steps_model.dart';
 import '../../../repository/step_counter_repository.dart';
+import 'package:permission_handler/permission_handler.dart';
+
 class StepCounterWidgetController extends GetxController {
   RxInt steps = 0.obs;
   RxDouble progress = 0.0.obs;
@@ -29,7 +31,7 @@ class StepCounterWidgetController extends GetxController {
 
   String _getTodayKey() {
     final now = _testDate ?? DateTime.now();
-    return "${now.year}-${now.month}-${now.day}";
+    return "${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}";
   }
 
   @override
@@ -37,13 +39,39 @@ class StepCounterWidgetController extends GetxController {
     super.onInit();
     loadSavedTarget();
     loadSavedSteps();
-    initStepCounter();
-    initStatusStream(); // ✅ Added pedestrian status listener
+    // initStepCounter();
+    // initStatusStream(); // ✅ Added pedestrian status listener
+    requestPermission();
   }
 
   // =============================
   // 🎯 Target Steps
   // =============================
+
+  Future<void> requestPermission() async {
+    print("📍 [Step Counter] Requesting permissions...");
+    Map<Permission, PermissionStatus> statuses = await [
+      Permission.activityRecognition,
+      Permission.sensors,
+    ].request();
+
+    // Android 10+ requires Activity Recognition. Body Sensors is often optional for Pedometer.
+    if (statuses[Permission.activityRecognition]!.isGranted) {
+      print("✅ [Step Counter] Activity Recognition Permission Granted");
+      initStepCounter();
+      initStatusStream();
+    } else {
+      print("❌ [Step Counter] Activity Recognition Permission Denied");
+      if (statuses[Permission.activityRecognition]!.isPermanentlyDenied) {
+        openAppSettings();
+      }
+    }
+
+    if (statuses[Permission.sensors]!.isDenied) {
+      print(
+          "⚠️ [Step Counter] Body Sensors Permission Denied (This is usually okay for steps)");
+    }
+  }
 
   void loadSavedTarget() async {
     final todayKey = _getTodayKey();
@@ -81,7 +109,7 @@ class StepCounterWidgetController extends GetxController {
       isStepsLoading.value = true;
       MapSS queryParams = {"date": todayKey};
       final ResponseType response =
-      await StepCounterRepository().getStepsForDate(queryParams);
+          await StepCounterRepository().getStepsForDate(queryParams);
 
       if (response.isNotEmpty && response["status"] == "success") {
         final stepDataModel = StepDataModel.fromJson(response);
@@ -162,44 +190,99 @@ class StepCounterWidgetController extends GetxController {
 
   void initStepCounter() {
     _stepStream = Pedometer.stepCountStream;
-    int lastSentSteps = 0;
+    int? lastRawSteps;
+
+    print("📡 [Step Counter] Initializing Pedometer stream...");
 
     _stepStream.listen((StepCount event) {
       final todayKey = _getTodayKey();
-      final rawSteps = event.steps;
+      final currentRaw = event.steps;
 
-      int baseline = _baselineBox.get(todayKey) ?? -1;
-      int todaySteps = _stepsBox.get(todayKey, defaultValue: 0) ?? 0;
+      print("🦶 [Step Counter] Event Received! Raw Steps: $currentRaw");
 
-      if (baseline == -1) {
-        baseline = rawSteps;
-      } else {
-        int delta = rawSteps - baseline;
-        if (delta < 0) {
-          baseline = rawSteps;
-          delta = 0;
+      // First reading of this session
+      if (lastRawSteps == null) {
+        lastRawSteps = currentRaw;
+        print("🆕 [Step Counter] Session baseline set to: $currentRaw");
+
+        // If it's the first time today, also initialize baseline box
+        if (!_baselineBox.containsKey(todayKey)) {
+          _baselineBox.put(todayKey, currentRaw);
         }
-        baseline = rawSteps;
-        todaySteps += delta;
+        return;
       }
 
-      _baselineBox.put(todayKey, baseline);
-      _stepsBox.put(todayKey, todaySteps);
+      int delta = currentRaw - lastRawSteps!;
 
-      steps.value = todaySteps;
-      progress.value = todaySteps / targetSteps.value;
-
-      if (todaySteps - lastSentSteps >= 100) {
-        sendStepsToBackend(todaySteps);
-        lastSentSteps = todaySteps;
+      // Handle sensor resets (e.g., phone reboot)
+      if (delta < 0) {
+        print(
+            "🔄 [Step Counter] Sensor reset or negative delta detected. Resetting baseline.");
+        lastRawSteps = currentRaw;
+        return;
       }
 
-      print(
-          "✅ [Steps Updated] Today: $todaySteps | Baseline: $baseline | Raw: $rawSteps | Status: ${activityStatus.value}");
+      if (delta > 0) {
+        steps.value += delta;
+        _stepsBox.put(todayKey, steps.value);
+        progress.value =
+            (targetSteps.value > 0) ? steps.value / targetSteps.value : 0.0;
+
+        print(
+            "👣 [Step Counter] Increment: +$delta | Day Total: ${steps.value}");
+
+        // Sync with backend every few steps (simplified update logic)
+        sendStepsToBackend(steps.value);
+      }
+
+      lastRawSteps = currentRaw;
     }).onError((error) {
-      print("❌ [Step Counter Error] $error");
+      print("❌ [Step Counter Error] Stream Error: $error");
+      AppSnackBar.showToast(message: "Step Counter Error: $error");
     });
   }
+
+  // void initStepCounter() {
+  //   _stepStream = Pedometer.stepCountStream;
+  //   int lastSentSteps = 0;
+
+  //   _stepStream.listen((StepCount event) {
+  //     final todayKey = _getTodayKey();
+  //     final rawSteps = event.steps;
+
+  //     int baseline = _baselineBox.get(todayKey) ?? -1;
+  //     int todaySteps = _stepsBox.get(todayKey, defaultValue: 0) ?? 0;
+
+  //     if (baseline == -1) {
+  //       baseline = rawSteps;
+  //     } else {
+  //       int delta = rawSteps - baseline;
+  //       if (delta < 0) {
+  //         baseline = rawSteps;
+  //         delta = 0;
+  //       }
+  //       baseline = rawSteps;
+  //       todaySteps += delta;
+  //     }
+
+  //     _baselineBox.put(todayKey, baseline);
+  //     _stepsBox.put(todayKey, todaySteps);
+
+  //     steps.value = todaySteps;
+  //     progress.value = todaySteps / targetSteps.value;
+
+  //     if (todaySteps - lastSentSteps >= 100) {
+  //       sendStepsToBackend(todaySteps);
+  //       lastSentSteps = todaySteps;
+  //     }
+
+  //     print(
+  //         "✅ [Steps Updated] Today: $todaySteps | Baseline: $baseline | Raw: $rawSteps | Status: ${activityStatus.value}");
+  //   }).onError((error) {
+  //     print("❌ [Step Counter Error] $error");
+  //     // Check for specific error messages like "Step counter sensor not found"
+  //   });
+  // }
 
   // =============================
   // 🚶 Pedestrian Status

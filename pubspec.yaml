@@ -62,6 +62,10 @@ dependencies:
   screen_brightness: ^1.0.1
   loader_overlay: ^4.0.3
   fluttertoast: ^8.2.9
+  pedometer: ^4.1.1
+  hive: ^2.2.3
+  hive_flutter: ^1.1.0
+  permission_handler: ^12.0.1
   #fvp: ^0.28.0
 
   # Chart
@@ -77,12 +81,8 @@ dev_dependencies:
   flutter_launcher_icons: "^0.14.1"
   flutter_timezone: ^4.1.0
   scroll_date_picker: ^3.8.0  # Add this line
-  pedometer: ^4.1.1
-  hive: ^2.2.3
-  hive_flutter: ^1.1.0
   health: ^13.2.0
   url_launcher: ^6.3.2
-  permission_handler: ^12.0.1
 
 
 

@@ -300,7 +300,8 @@ class NutritionScreen extends StatelessWidget {
     NutritionController controller,
     double width,
     BuildContext context,
-  ) {
+  )
+  {
     return FadeTransition(
       opacity: controller.fadeAnimation,
       child: SingleChildScrollView(

@@ -22,6 +22,7 @@ class MyNutritionDiaryController extends GetxController
   var isSearchFocused = false.obs;
   var selectedMealType = 'Meal Type'.obs;
   ScrollController scrollController = ScrollController();
+  var selectedTab = 'recipes'.obs;
   RxString selectedQuantity = ''.obs;
   RxInt numberOfServing = 1.obs;
   RxBool isPaginationLoading = false.obs;
@@ -37,9 +38,14 @@ class MyNutritionDiaryController extends GetxController
   var isLoadingDietSummary = false.obs;
   var errorMessageDietSummary = ''.obs;
 
+  void onTabChanged(int index) {
+    selectedTab.value = index == 0 ? 'recipes' : 'ingredients';
+    fetchSearchMeal(searchController.text, selectedTab.value);
+  }
+
   void onSearchTap() {
     isSearchFocused.value = true;
-    fetchSearchMeal(searchController.text);
+    fetchSearchMeal(searchController.text, selectedTab.value);
   }
 
   void onSearchFocusLost(BuildContext context) {
@@ -53,12 +59,12 @@ class MyNutritionDiaryController extends GetxController
   var isLoadingSearch = false.obs;
   var errorMessageSearch = ''.obs;
 
-  Future<void> fetchSearchMeal(String meal) async {
+  Future<void> fetchSearchMeal(String meal, String selectedMealType) async {
     searchMealData.value = null;
     errorMessageSearch.value = ''; // Reset error message
     currentPage.value = 1;
     maxPages.value = 1;
-    MapSS query = {'meal': meal, "page": currentPage.toString()};
+    MapSS query = {'meal': meal, "page": currentPage.toString(), 'meal_type': selectedMealType};
     try {
       isLoadingSearch.value = true;
       final ResponseType response =
@@ -86,7 +92,8 @@ class MyNutritionDiaryController extends GetxController
 
       MapSS query = {
         'meal': searchController.text,
-        "page": (currentPage + 1).toString()
+        "page": (currentPage + 1).toString(),
+        'meal_type': selectedTab.toString()
       };
       final ResponseType response =
           await NutritionDiaryRepository().getSearchMeal(query);
@@ -142,6 +149,7 @@ class MyNutritionDiaryController extends GetxController
         String message = response['message']; // Get the message
 
         if (status == 'error') {
+          print("!!!!!!!!!!!");
           AppSnackBar.showSnackbar(
               type: SnackbarType.warning, title: message, context: context);
         } else if (status == 'success') {
@@ -344,6 +352,7 @@ class MyNutritionDiaryController extends GetxController
       consumedMealData.refresh();
       fetchDietSummaryData();
       // fetchConsumedMealData();
+      fetchTodayDietSummaryData();
 
       isDeleteMealMeal.value = false;
     } catch (e) {

@@ -7,13 +7,12 @@ import 'package:desa/utils/components/customeBottomSheet/custome_bottom_sheet.da
 import 'package:desa/utils/components/error_display/erroe_dispaly.dart';
 import 'package:desa/utils/components/expandableTextWidget/expandableTextWidget.dart';
 import 'package:desa/utils/components/image/app_cache_image.dart';
-import 'package:desa/utils/components/image/custome_network_image.dart';
 import 'package:desa/utils/components/text/app_text.dart';
 import 'package:desa/utils/components/warning_dispaly.dart';
 import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
-import 'package:desa/utils/extensions/extensions.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shimmer/shimmer.dart';
@@ -130,11 +129,55 @@ class FoodRecipesDetailScreen extends StatelessWidget {
                         SizedBox(height: height * 0.01),
                         const Divider(),
                         SizedBox(height: height * 0.01),
-                        MyManropeText(
-                          text: 'Nutritional Information (per serving)',
-                          color: AppColor.primaryColor2,
-                          fontSize: AppSizer.fontSize18,
-                        ),
+                        foodData.mealServing != null &&
+                                foodData.mealServing!.isNotEmpty
+                            ? Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  MyManropeText(
+                                    text: 'Nutritional Information',
+                                    color: AppColor.primaryColor2,
+                                    fontSize: width * 0.038,
+                                  ),
+                                  Container(
+                                    padding: EdgeInsets.symmetric(
+                                        vertical: height * 0.005,
+                                        horizontal: width * 0.02),
+                                    decoration: BoxDecoration(
+                                        color: AppColor.cardBackGroundBlueColor,
+                                        border: Border.all(
+                                            color: AppColor.primaryColor2),
+                                        borderRadius: BorderRadius.circular(
+                                            width * 0.02)),
+                                    child: Row(
+                                      children: [
+                                        SvgPicture.asset(
+                                          "assets/nutritionIcons/serving.svg",
+                                          width: width * 0.05,
+                                          height: height * 0.02,
+                                        ),
+                                        SizedBox(
+                                          width: width * 0.015,
+                                        ),
+                                        MyManropeText(
+                                          text: 'Serving(s): ',
+                                          color: AppColor.primaryColor1,
+                                          fontSize: width * 0.032,
+                                          fontWeight: FontWeight.w700,
+                                        ),
+                                        MyManropeText(
+                                          text: '${foodData.mealServing}',
+                                          color: AppColor.primaryColor1,
+                                          fontSize: width * 0.032,
+                                          fontWeight: FontWeight.w800,
+                                        ),
+                                      ],
+                                    ),
+                                  )
+                                ],
+                              )
+                            : SizedBox.shrink(),
                         SizedBox(height: height * 0.015),
                         GridView.builder(
                           physics: const NeverScrollableScrollPhysics(),
@@ -324,7 +367,7 @@ class FoodRecipesDetailScreen extends StatelessWidget {
       builder: (BuildContext context) {
         return AddMealBottomSheet(
           mealTypes: const ['Breakfast', 'Lunch', 'Dinner', 'Snacks'],
-          quantities: const ['50 g', '100 g', '150 g', '250 g'],
+          // quantities: const ['50 g', '100 g', '150 g', '250 g'],
           initialServings: 1,
           selectedMealType: mealType,
           onMealTypeSelected: (selectedMeal) {
@@ -341,9 +384,6 @@ class FoodRecipesDetailScreen extends StatelessWidget {
 
             controller.addMeal(mealId, contextt);
 
-            print(controller.selectedQuantity.value);
-            print(controller.numberOfServing.value);
-            print(controller.selectedMealType.value);
             context.pop();
           },
         );

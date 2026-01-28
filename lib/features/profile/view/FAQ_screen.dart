@@ -20,7 +20,8 @@ class FaqScreen extends StatelessWidget {
     return ReusableScreenStructure(
       title: 'Frequently Asked Questions',
       description: 'Quick answers to common questions.',
-      bodyContent: Obx(() {
+      bodyContent:
+      Obx(() {
         if (controller.isLoading.value) {
           return buildShimmer(context); // Show shimmer effect while loading
         }

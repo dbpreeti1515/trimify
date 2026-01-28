@@ -128,7 +128,6 @@ class WaterSummaryChart extends StatelessWidget {
     );
   }
 
-  // Helper method to generate Y-axis labels
   List<String> generateYAxisLabels(double maxY, double interval) {
     List<String> labels = [];
     for (double i = 0; i <= maxY; i += interval) {

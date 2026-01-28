@@ -1,3 +1,4 @@
+import 'package:desa/features/chatBoat/view/food_scanner_screen.dart';
 import 'package:desa/features/home/controllers/home_controller.dart';
 import 'package:desa/features/home/views/widgets/Info_card.dart';
 import 'package:desa/features/home/views/widgets/custome_listTile.dart';
@@ -5,6 +6,7 @@ import 'package:desa/features/home/views/widgets/dietSummeryList.dart';
 import 'package:desa/features/home/views/widgets/home_appbar.dart';
 import 'package:desa/features/home/views/widgets/home_quotes_section.dart';
 import 'package:desa/features/home/views/widgets/home_water_section.dart';
+import 'package:desa/utils/components/buttons/customeElevatedButton.dart';
 import 'package:desa/utils/components/container/customeContiner.dart';
 import 'package:desa/utils/components/error_display/erroe_dispaly.dart';
 import 'package:desa/utils/components/expandableTextWidget/expandableTextWidget.dart';
@@ -17,11 +19,14 @@ import 'package:desa/utils/extensions/extensions.dart';
 import 'package:desa/utils/loaders/loader/animated_loader.dart';
 import 'package:desa/utils/routes/app_pages.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shimmer/shimmer.dart';
 
 import '../../controllers/home_water_controller.dart';
+import '../../../stepCounter/widget/stepCounterWidget/view/step_counter_widget.dart';
+import '../widgets/step_counter.dart';
 
 class HomeView extends StatelessWidget {
   HomeView({super.key});
@@ -32,6 +37,7 @@ class HomeView extends StatelessWidget {
 
     final HomeController controller = Get.put(HomeController());
     controller.fetchSessionData();
+    controller.fetchExpireCardInformation();
     final size = MediaQuery.of(context).size;
     final height = size.height;
     final width = size.width;
@@ -41,6 +47,31 @@ class HomeView extends StatelessWidget {
       appBar: PreferredSize(
         preferredSize: Size.fromHeight(AppSizer.appBarHeight),
         child: const HomeAppBar(),
+      ),
+      floatingActionButton: FloatingActionButton(
+        shape: const CircleBorder(),
+        backgroundColor: AppColor.primaryColor2,
+        onPressed: () {
+          // context.push(AppRoutes.chatScreen);
+          context.push(AppRoutes.foodScannerScreen);
+          // Navigator.of(context).push(MaterialPageRoute(builder: (context) => FoodScannerScreen()));
+        },
+        child: Container(
+          padding: EdgeInsets.all(width * 0.029),
+          // space between white ring and button edge
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            border: Border.all(
+              color: Colors.white, // white ring
+              width: 1, // ring thickness
+            ),
+          ),
+          child: SvgPicture.asset(
+            "assets/homePageIcons/ai_image_scan.svg",
+            height: height * 0.03,
+            fit: BoxFit.contain,
+          ),
+        ),
       ),
       body: RefreshIndicator(
           color: AppColor.primaryColor1,
@@ -60,6 +91,105 @@ class HomeView extends StatelessWidget {
                     ),
                     physics: const BouncingScrollPhysics(),
                     children: [
+                      AnimatedSwitcher(
+                        duration: const Duration(milliseconds: 300),
+                        transitionBuilder:
+                            (Widget child, Animation<double> animation) {
+                          // Fade + slide transition example
+                          return FadeTransition(
+                            opacity: animation,
+                            child: SizeTransition(
+                              sizeFactor: animation,
+                              axisAlignment: -1.0,
+                              child: child,
+                            ),
+                          );
+                        },
+                        child: controller.isUpgradePlanCardVisible.value
+                            ? Container(
+                                decoration: BoxDecoration(
+                                  color: AppColor.cardBackGroundBlueColor,
+                                  borderRadius: BorderRadius.circular(
+                                    width * 0.02,
+                                  ),
+                                  border: Border.all(
+                                    color: AppColor.primaryColor2,
+                                  ),
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: AppColor.cardBackGroundBlueColor
+                                          .withOpacity(0.3),
+                                      spreadRadius: 2,
+                                      blurRadius: 5,
+                                      offset: const Offset(
+                                          0, 3), // changes position of shadow
+                                    ),
+                                  ],
+                                ),
+
+                                key: const ValueKey('upgradePlanCard'),
+                                // Important for AnimatedSwitcher
+                                child: Stack(
+                                  children: [
+                                    Padding(
+                                      padding: EdgeInsets.symmetric(
+                                        horizontal: width * 0.04,
+                                        vertical: height * 0.015,
+                                      ),
+                                      child: Column(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.center,
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          MyManropeText(
+                                            text:
+                                                "Your Fitness Plan Expires in ${controller.expireCardInfo.value?.data?.daysLeft} Days",
+                                            fontSize: AppSizer.fontSize16,
+                                            fontWeight: FontWeight.w800,
+                                            color: AppColor.cardOrange,
+                                          ),
+                                          SizedBox(height: height * 0.001),
+                                          MyManropeText(
+                                            text:
+                                                "Stay on track with your goals — renew your plan now!",
+                                            fontSize: AppSizer.fontSize12,
+                                            fontWeight: FontWeight.w600,
+                                          ),
+                                          SizedBox(height: height * 0.01),
+                                          CustomeButton(
+                                            text: "Renew Now",
+                                            onPressed: () {
+                                              context.goNamed(AppRoute
+                                                  .subscriptionPlan.name);
+                                            },
+                                            horizontalPadding: width * 0.1,
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                    Align(
+                                      alignment: Alignment.topRight,
+                                      child: IconButton(
+                                        onPressed: () {
+                                          controller.isUpgradePlanCardVisible
+                                              .value = false;
+                                        },
+                                        icon: const Icon(
+                                          Icons.close,
+                                          color: AppColor.greyTextColor,
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              )
+                            : const SizedBox.shrink(),
+                      ),
+                      SizedBox(
+                        height: height * 0.01,
+                      ),
+
                       const HomeQuotesSection(),
                       // _buildMotivationCard(width, height),
                       spacer,
@@ -69,6 +199,9 @@ class HomeView extends StatelessWidget {
                         const HomeWaterSection(),
                         spacer,
                       ],
+
+                      StepCounter(),
+                      spacer,
 
                       controller.showSessionCard.value
                           ? _buildExerciseRoutineCard(width, height, controller)

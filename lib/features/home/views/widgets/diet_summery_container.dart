@@ -28,7 +28,7 @@ class DietSummaryContainer extends StatelessWidget {
 
     return Container(
       width: width * 0.68,
-      height: height * 0.12,
+      height: height * 0.14,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(width * 0.025),
         border: Border(

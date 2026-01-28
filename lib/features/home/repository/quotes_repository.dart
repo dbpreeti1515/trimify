@@ -7,6 +7,8 @@ class QuotesRepository {
 
   Future<ResponseType> fetchQuotes() async {
     try {
+
+
       return await services.sendHttpRequest(
         url: AppUrls.getQutos,
         method: HttpMethod.get,

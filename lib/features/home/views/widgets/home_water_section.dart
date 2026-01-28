@@ -39,13 +39,12 @@ class HomeWaterSection extends StatelessWidget {
           () => Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              _buildSectionHeader(
+              buildSectionHeader(
                 AppStrings.waterMonitorTitle,
                 AppStrings.viewReport,
                 width,
                 () {
                   context.goNamed(AppRoute.waterMonitor.name);
-                  //context.push(AppRoutes.waterMonitorScreen);
                 },
               ),
               SizedBox(height: height * 0.007),
@@ -202,34 +201,36 @@ class HomeWaterSection extends StatelessWidget {
     );
   }
 
-  Widget _buildSectionHeader(
+
+}
+Widget buildSectionHeader(
     String title,
     String actionText,
     double width,
     VoidCallback ontap,
-  ) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        MyManropeText(
-          text: title,
-          fontWeight: FontWeight.w800,
-          fontSize: AppSizer.fontSize18,
-          height: 0,
-        ),
-        InkWell(
-          onTap: ontap,
-          child: Padding(
-            padding: const EdgeInsets.all(4),
-            child: MyManropeText(
-              text: actionText,
-              fontWeight: FontWeight.w800,
-              fontSize: AppSizer.fontSize11,
-              color: AppColor.primaryColor2,
-            ),
+    )
+{
+  return Row(
+    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+    children: [
+      MyManropeText(
+        text: title,
+        fontWeight: FontWeight.w800,
+        fontSize: AppSizer.fontSize18,
+        height: 0,
+      ),
+      InkWell(
+        onTap: ontap,
+        child: Padding(
+          padding: const EdgeInsets.all(4),
+          child: MyManropeText(
+            text: actionText,
+            fontWeight: FontWeight.w800,
+            fontSize: AppSizer.fontSize11,
+            color: AppColor.primaryColor2,
           ),
         ),
-      ],
-    );
-  }
+      ),
+    ],
+  );
 }

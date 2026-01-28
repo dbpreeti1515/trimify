@@ -53,6 +53,12 @@ class AppStrings {
   static const String weightMonitorSubHeading =
       "Keep a record of your weight changes and stay motivated towards your goals.";
 
+
+
+  static const String stepCounterHeading = "Step Counter";
+  static const String stepCounterSubHeading =
+      "Track Your daily steps and monitor your physical activity to stay active and meet your fitness Goal";
+
   // Nutrition Program Strings
   static const String nutritionProgramTitle = '8-week weight loss program';
   static const String introductionHeading = "Introduction";
@@ -85,6 +91,16 @@ class AppStrings {
   static const String noInternetTitle = "No Internet Connection";
   static const String noInternetSubTitle =
       "You are currently offline. Please check your internet connection and try again.";
+
+
+
+  static const String stepCounterTitle =
+      "Track Your steps"
+  ;
+  static const String stepCounterSubTitle =
+      "Monitor your daily steps"
+  ;
+
 }
 
 // class AppStrings {

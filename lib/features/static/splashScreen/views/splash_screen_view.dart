@@ -6,7 +6,6 @@ import 'package:flutter_svg/flutter_svg.dart';
 
 import 'package:get/get.dart';
 
-import '../controllers/splash_screen_controller.dart';
 
 class SplashScreenView extends StatefulWidget {
   const SplashScreenView({super.key});
@@ -33,7 +32,12 @@ class _SplashScreenViewState extends State<SplashScreenView> {
   @override
   Widget build(BuildContext context) {
     final width = MediaQuery.sizeOf(context).width;
-    Get.put(AuthController(context));
+    if (!Get.isRegistered<AuthController>()) {
+      Get.put(AuthController(context));
+    }
+
+
+
     Get.put(NetworkManager(context));
     return Scaffold(
       backgroundColor: AppColor.primaryColor3,
@@ -41,7 +45,7 @@ class _SplashScreenViewState extends State<SplashScreenView> {
         child: SizedBox(
           width: width * 0.35,
           height: width * 0.35,
-          child: SvgPicture.asset('assets/logo/app_icon_new.svg'),
+          child: SvgPicture.asset('assets/newOnboardingVideo/Trimify White.svg'),
         ),
       ),
     );

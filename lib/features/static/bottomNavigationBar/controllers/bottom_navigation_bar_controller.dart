@@ -29,7 +29,7 @@ class BottomNavigationBarController extends GetxController {
       key: ValueKey("ProgressCategoriesScreen"),
       child: Center(child: ProgressCategoriesScreen()),
     ),
-    const KeyedSubtree(
+     KeyedSubtree(
       key: ValueKey("ProfileScreen"),
       child: Center(child: ProfileScreen()),
     ),

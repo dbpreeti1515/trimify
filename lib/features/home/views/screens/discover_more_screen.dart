@@ -1,7 +1,6 @@
 import 'package:desa/features/home/controllers/discover_more_controller.dart';
 import 'package:desa/utils/components/dateFormater/date_formet.dart';
 import 'package:desa/utils/components/error_display/erroe_dispaly.dart';
-import 'package:desa/utils/components/expandableTextWidget/expandableTextWidget.dart';
 import 'package:desa/utils/components/headings/heading_subheading_widget.dart';
 import 'package:desa/utils/components/image/custome_network_image.dart';
 import 'package:desa/utils/components/text/app_text.dart';
@@ -15,9 +14,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shimmer/shimmer.dart';
-
 import '../../../../utils/components/appbar/transparent_appBar.dart';
-
 class DiscoverMoreScreen extends StatelessWidget {
   final String id;
 

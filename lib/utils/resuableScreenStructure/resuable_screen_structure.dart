@@ -114,6 +114,8 @@ class ReusableScreenStructure extends StatelessWidget {
   final String? bgSvg;
   final VoidCallback? onBack;
   final bool? isHeadingVisible;
+  final bool isBackButton;
+  final double? horizontalPadding;
 
   const ReusableScreenStructure({
     super.key,
@@ -123,13 +125,16 @@ class ReusableScreenStructure extends StatelessWidget {
     this.appBar,
     this.onBack,
     this.isHeadingVisible,
+    this.isBackButton = true,
     this.bgSvg,
+    this.horizontalPadding,
   });
 
   @override
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
+
     return Stack(
       children: [
         if (bgSvg != null)
@@ -152,49 +157,62 @@ class ReusableScreenStructure extends StatelessWidget {
           appBar: AppBar(
             backgroundColor: Colors.transparent,
             systemOverlayStyle: SystemUiOverlayStyle.dark,
-            leading: IconButton(
+            leading: isBackButton
+                ? IconButton(
               icon: Icon(
                 Icons.arrow_back_ios_new_sharp,
                 size: AppSizer.width * 0.05,
               ),
               onPressed: onBack ?? () => context.pop(),
-            ),
+            )
+            : null,
             elevation: 0,
           ),
-          body: Padding(
-            padding: EdgeInsets.symmetric(
-              horizontal: AppSizer.horizontal20,
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                SizedBox(height: AppSizer.height * 0.02),
-                // Space for AppBar
-                Visibility(
-                  visible: isHeadingVisible ?? true,
-                  child: MyManropeText(
-                    text: title.appCapitalize,
-                    fontSize: AppSizer.fontSize22,
-                    fontWeight: FontWeight.w900,
-                    maxLines: 2,
-                  ),
+          body: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Padding(
+                padding: EdgeInsets.symmetric(
+                  horizontal: AppSizer.horizontal20,
                 ),
-                SizedBox(height: AppSizer.height * 0.01),
-                if (description != null)
-                  MyManropeText(
-                    text: description!,
-                    color: AppColor.greyTextColor,
-                    fontWeight: FontWeight.w600,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    SizedBox(height: AppSizer.height * 0.02),
+                    // Space for AppBar
+                    Visibility(
+                      visible: isHeadingVisible ?? true,
+                      child: MyManropeText(
+                        text: title.appCapitalize,
+                        fontSize: AppSizer.fontSize22,
+                        fontWeight: FontWeight.w900,
+                        maxLines: 2,
+                      ),
+                    ),
+                    SizedBox(height: AppSizer.height * 0.01),
+                    if (description != null)
+                      MyManropeText(
+                        text: description!,
+                        color: AppColor.greyTextColor,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    if (description != null)
+                      SizedBox(height: AppSizer.height * 0.025),
+
+                    // Your scrollable content
+                  ],
+                ),
+              ),
+              Expanded(
+                child: Padding(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: horizontalPadding ?? AppSizer.horizontal20,
                   ),
-                if (description != null)
-                  SizedBox(height: AppSizer.height * 0.025),
-                Expanded(
                   child: SingleChildScrollView(child: bodyContent),
                 ),
-                SizedBox(height: AppSizer.height * 0.025),
-                // Your scrollable content
-              ],
-            ),
+              ),
+              SizedBox(height: AppSizer.height * 0.025),
+            ],
           ),
         ),
         // Content

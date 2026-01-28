@@ -8,13 +8,21 @@ import 'package:desa/features/progress/controllers/my_nutrition_diary_controller
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 
+import '../../stepCounter/widget/stepCounterWidget/controller/stepCounter_widget_controller.dart'
+    show StepCounterWidgetController;
+import '../model/expire_card_model.dart' show ExpireCardModel;
+
 class HomeController extends GetxController {
   static HomeController get instance => Get.find();
+
+  StepCounterWidgetController stepCounterWidgetController =
+      Get.put(StepCounterWidgetController());
 
   @override
   void onInit() {
     fetchBlogsCategoryList();
     fetchSessionData();
+    fetchExpireCardInformation();
     super.onInit();
   }
 
@@ -38,6 +46,7 @@ class HomeController extends GetxController {
   var isExpanded = false.obs; // Observable to track expanded state
   var selectedIndex = (-1).obs;
   RxBool viewLessForGridView = true.obs;
+  RxBool isUpgradePlanCardVisible = false.obs;
 
   // -- Helper Functions
   void updateSelectedIndex(int index) {
@@ -52,10 +61,13 @@ class HomeController extends GetxController {
     isLoadingAnimation.value = true;
     showSessionCard.value = true;
     showBlogsCard.value = true;
+    fetchExpireCardInformation();
     final qController = QuotesController.instance;
     final nController = Get.put(MyNutritionDiaryController());
+    // stepCounterWidgetController.getSteps();
     final wController = HomeWaterController.intance;
     await qController.fetchQuotes();
+
     isLoadingAnimation.value = false;
     nController.fetchTodayDietSummaryData();
     wController.fetchWaterGoal();
@@ -102,6 +114,33 @@ class HomeController extends GetxController {
       isLoadingSession.value = false;
       errorMessageSession.value = '${e.toString()}  Please try again later.';
       print('Error fetching FAQs: $e');
+    }
+  }
+
+  var expireCardInfo = Rxn<ExpireCardModel>();
+  var errorMessageExpireCard = ''.obs;
+  var isLoadingExpireCard = false.obs;
+
+  Future<void> fetchExpireCardInformation() async {
+    try {
+      expireCardInfo.value = null; // Reset card info
+      errorMessageExpireCard.value = ''; // Reset error message
+      isLoadingExpireCard.value = true;
+
+      final ResponseType response =
+          await HomeRepository().getExpirePlanCardData();
+
+      if (response.isNotEmpty) {
+        expireCardInfo.value = ExpireCardModel.fromJson(response);
+        isUpgradePlanCardVisible.value =
+            expireCardInfo.value?.data?.isCardVisible ?? false; // Show the card
+      }
+      isLoadingExpireCard.value = false;
+    } catch (e) {
+      isLoadingExpireCard.value = false;
+
+      errorMessageExpireCard.value = '${e.toString()} Please try again later.';
+      print('Error fetching expire card info: $e');
     }
   }
 }

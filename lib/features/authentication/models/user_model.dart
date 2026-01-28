@@ -36,6 +36,7 @@ class UserModel {
 
 class User {
   int? id;
+  int? subadminId;
   String? name;
   String? email;
   String? weight;
@@ -45,8 +46,8 @@ class User {
   String? mobileNumber;
   String? profileImage;
   bool? notificationStatus;
-  int? subadminId;
   String? createdAt;
+  bool? isPlanActive;
 
   User({
     this.id,
@@ -61,22 +62,91 @@ class User {
     this.notificationStatus,
     this.subadminId,
     this.createdAt,
+    this.isPlanActive,
   });
 
   User.fromJson(Map<String, dynamic> json) {
-    id = json['id'];
-    name = json['name'];
-    email = json['email'];
-    weight = json['weight'];
-    height = json['height'];
-    gender = json['gender'];
-    dob = json['dob'];
-    mobileNumber = json['mobile_number'];
-    profileImage = json['profile_image'];
-    notificationStatus = json['notification_status'];
-    subadminId = json['subadmin_id'];
-    createdAt = json['created_date'];
+    try {
+      id = json['id'];
+    } catch (e) {
+      print('Error parsing id: $e');
+    }
+    try {
+      name = json['name'];
+    } catch (e) {
+      print('Error parsing name: $e');
+    }
+    try {
+      email = json['email'];
+    } catch (e) {
+      print('Error parsing email: $e');
+    }
+    try {
+      weight = json['weight'];
+    } catch (e) {
+      print('Error parsing weight: $e');
+    }
+    try {
+      height = json['height'];
+    } catch (e) {
+      print('Error parsing height: $e');
+    }
+    try {
+      gender = json['gender'];
+    } catch (e) {
+      print('Error parsing gender: $e');
+    }
+    try {
+      dob = json['dob'];
+    } catch (e) {
+      print('Error parsing dob: $e');
+    }
+    try {
+      mobileNumber = json['mobile_number'];
+    } catch (e) {
+      print('Error parsing mobile_number: $e');
+    }
+    try {
+      profileImage = json['profile_image'];
+    } catch (e) {
+      print('Error parsing profile_image: $e');
+    }
+    try {
+      notificationStatus = json['notification_status'];
+    } catch (e) {
+      print('Error parsing notification_status: $e');
+    }
+    try {
+      subadminId = json['subadmin_id'];
+    } catch (e) {
+      print('Error parsing subadmin_id: $e');
+    }
+    try {
+      createdAt = json['created_date'];
+    } catch (e) {
+      print('Error parsing created_date: $e');
+    }
+    try {
+      isPlanActive = json['isPlanActive'];
+    } catch (e) {
+      print('Error parsing isPlanActive: $e');
+    }
   }
+  // User.fromJson(Map<String, dynamic> json) {
+  //   id = json['id'];
+  //   name = json['name'];
+  //   email = json['email'];
+  //   weight = json['weight'];
+  //   height = json['height'];
+  //   gender = json['gender'];
+  //   dob = json['dob'];
+  //   mobileNumber = json['mobile_number'];
+  //   profileImage = json['profile_image'];
+  //   notificationStatus = json['notification_status'];
+  //   subadminId = json['subadmin_id'];
+  //   createdAt = json['created_date'];
+  //   isPlanActive = json['isPlanActive'];
+  // }
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
@@ -92,6 +162,7 @@ class User {
     data['notification_status'] = notificationStatus;
     data['subadmin_id'] = subadminId;
     data['created_date'] = createdAt;
+    data['isPlanActive'] = isPlanActive;
     return data;
   }
 

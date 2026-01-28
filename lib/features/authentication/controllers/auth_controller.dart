@@ -1,5 +1,6 @@
 import 'package:desa/data/datasources/local/user_prefrence.dart';
 import 'package:desa/data/notificationSection/NotificationService.dart';
+import 'package:desa/data/services/setTimeZone.dart';
 import 'package:desa/features/authentication/models/user_model.dart';
 import 'package:desa/features/authentication/repositories/auth_repo.dart';
 import 'package:desa/features/static/bottomNavigationBar/controllers/bottom_navigation_bar_controller.dart';
@@ -12,6 +13,7 @@ import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:go_router/go_router.dart';
 import 'package:loader_overlay/loader_overlay.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 
 import '../../../utils/components/snackbar/app_snackbar.dart';
 
@@ -19,6 +21,7 @@ class AuthController extends GetxController {
   static AuthController get instance => Get.find();
 
   BuildContext context;
+
   AuthController(this.context);
 
   @override
@@ -38,12 +41,13 @@ class AuthController extends GetxController {
 
   final emailController = TextEditingController(text: "");
   final passwordController = TextEditingController(text: "");
-  final formkey = GlobalKey<FormState>();
 
   RxBool isSignInLoading = false.obs;
   RxBool isLogoutLoading = false.obs;
 
   RxBool isTNCAccepted = false.obs;
+
+  String currentAppVersion = '';
 
   // -- Getters
   User get user => _user.value;
@@ -54,6 +58,8 @@ class AuthController extends GetxController {
   }
 
   void setUser(User u) {
+    print(u);
+    print("^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^");
     _user.value = u;
     _user.refresh();
   }
@@ -85,21 +91,45 @@ class AuthController extends GetxController {
   Future<void> screenRedirect() async {
     final isAuth = await authentication();
     final isFirstTime = await prefs.getIsFirstTime();
+    final packageInfo = await PackageInfo.fromPlatform();
+    currentAppVersion = packageInfo.version;
+    print("CurrentAppVersion---------: $currentAppVersion");
     if (isAuth) {
       if (context.mounted) {
-        context.pushReplacement("/home");
-        //    context.pushReplacement(AppRoutes.BOTTOM_NAVIGATION_BAR);
+        // context.pushReplacement(AppRoutes.GenderScreen);
+        // context.pushReplacement("/home");
+        SetTimeZone().sendCurrentTimezone(context);
+
+        print(user);
+        print("((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((");
+        if (user.isPlanActive == true) {
+          final lastSeenVersion = await prefs.getAppVersion();
+          print("LastSeenVersion------------: ${lastSeenVersion.toString()}");
+          if(lastSeenVersion.isEmpty || lastSeenVersion != currentAppVersion) {
+            prefs.setAppVersion(currentAppVersion);
+            context.go(AppRoutes.WHATS_NEW_SCREEN);
+          } else {
+            context.pushReplacement(AppRoutes.HOME);
+          }
+        } else {
+          context.go(AppRoutes.SUBSCRIPTION_BUY_SCREEN);
+        }
         // context.pushReplacement(AppRoutes.LOGIN_SCREEN);
       }
     } else {
-      if (isFirstTime) {
-        if (context.mounted) {
-          context.pushReplacement(AppRoutes.ONBORDING_SCREEN);
-        }
-      } else {
-        if (context.mounted) context.pushReplacement(AppRoutes.LOGIN_SCREEN);
-        // context.pushReplacement(AppRoutes.BOTTOM_NAVIGATION_BAR);
+      // context.go(AppRoutes.SUBSCRIPTION_BUY_SCREEN);
+      if(context.mounted) {
+        context.pushReplacement(AppRoutes.NEW_ONBORDING_SCREEN);
       }
+      // if (isFirstTime) {
+      //   if (context.mounted) {
+      //     context.pushReplacement(AppRoutes.ONBORDING_SCREEN);
+      //   }
+      // } else {
+      //
+      //   if (context.mounted) context.pushReplacement(AppRoutes.LOGIN_SCREEN);
+      //   // context.pushReplacement(AppRoutes.BOTTOM_NAVIGATION_BAR);
+      // }
     }
   }
 
@@ -113,6 +143,8 @@ class AuthController extends GetxController {
         ("Token Verified 🔥🔥🔥🔥🔥").log("Auth-Auth_Controller");
         ("User: $value").log("User Data"); // Print User Data
         prefs.printToken();
+
+        print(value['data']);
         setUser(User.fromJson(value['data'])); // Set User Data
         return true;
       }).onError((error, stackTrace) {
@@ -125,16 +157,47 @@ class AuthController extends GetxController {
     }
   }
 
+  // Future<void> sendCurrentTimezone(BuildContext context) async {
+  //   try {
+  //     final now = DateTime.now();
+  //     final timezone = now.timeZoneName;
+  //
+  //     print(timezone);
+  //     final body = {
+  //       "timezone": timezone, // e.g., Asia/Kolkata or IST
+  //     };
+  //
+  //     // -- Call your API endpoint here
+  //     final  response = await _authRepo.setTimeZone(body); // Create this method in your repo
+  //
+  //     print(response);
+  //
+  //     print("^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^");
+  //     if (context.mounted) {
+  //       AppSnackBar.showSnackbar(
+  //         context: context,
+  //         title: "Timezone Sent",
+  //         message: timezone,
+  //       );
+  //     }
+  //   } catch (error, stackTrace) {
+  //     if (context.mounted) {
+  //       AppSnackBar.showSnackbar(
+  //         type: SnackbarType.error,
+  //         context: context,
+  //         title: "Timezone Error",
+  //         message: error.toString(),
+  //       );
+  //     }
+  //     onErrorHandler(error, stackTrace);
+  //   } finally {}
+  // }
+
   // --------------------- Sign In ------------------------------
   Future<void> signIn(BuildContext context) async {
     String? deviceToken = await NotificationService().getToken();
 
     try {
-      // -- Form Validation
-      if (!formkey.currentState!.validate()) {
-        return;
-      }
-
       // -- Start Overlay Loading
       context.loaderOverlay.show();
 
@@ -151,18 +214,29 @@ class AuthController extends GetxController {
         await prefs.setToken(value['token']); // Save Token
         await prefs.setDeviceToken(deviceToken ?? ""); // Save Device Token
         await prefs.setUserId(value['data']['id'].toString());
+        if (user.isPlanActive == true) {
+          final lastSeenVersion = await prefs.getAppVersion();
+          print("LastSeenVersion------------: ${lastSeenVersion.toString()}");
+          if(lastSeenVersion.isEmpty || lastSeenVersion != currentAppVersion) {
+            prefs.setAppVersion(currentAppVersion);
+            context.go(AppRoutes.WHATS_NEW_SCREEN);
+          } else {
+            if (context.mounted) {
+              context.pushReplacement("/home");
+            }
+            if (context.mounted) {
+              AppSnackBar.showSnackbar(
+                context: context,
+                title: "Welcome Back!",
+                message: user.name ?? "Guest",
+              );
+            }
+          }
+        } else {
+          context.go(AppRoutes.SUBSCRIPTION_BUY_SCREEN);
+        }
       });
-
-      if (context.mounted) {
-        context.pushReplacement("/home");
-      }
-      if (context.mounted) {
-        AppSnackBar.showSnackbar(
-          context: context,
-          title: "Welcome Back!",
-          message: user.name ?? "Guest",
-        );
-      }
+      SetTimeZone().sendCurrentTimezone(context);
       clearControllers();
     } catch (error, stackTrace) {
       if (context.mounted) {
@@ -200,8 +274,8 @@ class AuthController extends GetxController {
       if (Get.isRegistered<BottomNavigationBarController>()) {
         Get.delete<BottomNavigationBarController>();
       }
-
-      if (context.mounted) context.pushReplacement(AppRoutes.LOGIN_SCREEN);
+      if (context.mounted)
+        context.pushReplacement(AppRoutes.NEW_ONBORDING_SCREEN);
     } catch (error, stackTrace) {
       printError(info: "Catch Error: $error");
       onErrorHandler(error, stackTrace);

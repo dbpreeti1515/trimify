@@ -1,10 +1,12 @@
 import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/utils/validators/validators.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class MyTextFeild extends StatefulWidget {
   final TextEditingController? controller;
+  final TextEditingController? confirmPasswordController;
   final String hintText;
   final Color? hintTextColor;
   final Color? fillColor;
@@ -38,6 +40,7 @@ class MyTextFeild extends StatefulWidget {
       this.keyboardType,
       this.typingEnabled,
       this.prefix,
+      this.confirmPasswordController,
       this.heightFormat});
 
   @override
@@ -69,6 +72,12 @@ class _MyTextFeildState extends State<MyTextFeild> {
             cursorColor: AppColor.primaryColor1,
             maxLines: widget.maxLines ?? 1,
             obscureText: isPasswordField ? observeTextField : false,
+            inputFormatters: widget.validator == "Phone"
+                ? [
+                    FilteringTextInputFormatter.digitsOnly, // Only numbers
+                    LengthLimitingTextInputFormatter(10), // Limit to 10 digits
+                  ]
+                : [],
             decoration: InputDecoration(
               suffixIcon: isPasswordField
                   ? IconButton(
@@ -89,7 +98,7 @@ class _MyTextFeildState extends State<MyTextFeild> {
               floatingLabelBehavior: FloatingLabelBehavior.never,
               hintText: widget.hintText,
               hintStyle: GoogleFonts.manrope(
-                color: AppColor.primaryColor1,
+                color: AppColor.primaryColor1.withAlpha(100),
                 fontSize: width * 0.03,
                 fontWeight: FontWeight.w700,
               ),
@@ -140,6 +149,11 @@ class _MyTextFeildState extends State<MyTextFeild> {
                   return 'Password must be at least 6 characters long';
                 }
                 return null;
+              } else if (widget.validator == "ConfirmPassword") {
+                // Confirm password validation in the same structure as password
+                if (value == null || value.isEmpty) {
+                  return 'Please confirm your password';
+                }
               } else if (widget.validator == "Height") {
                 print('Height validation');
                 print(widget.controller?.text);
@@ -178,30 +192,76 @@ class _MyTextFeildState extends State<MyTextFeild> {
                 if (!phoneRegExp.hasMatch(value!)) {
                   return 'Please enter a valid phone number';
                 }
-              } else if (widget.validator == "Name") {
-                // Updated regex to allow letters, numbers, underscores, and spaces
-                // final usernameRegExp = RegExp(r'^[a-zA-Z0-9_ ]+$');
-                print(widget.validator);
-                // final usernameRegExp = RegExp(r'^[a-zA-Z0-9_]+$');
-
-                final usernameRegExp = RegExp(r'^[a-zA-Z]+( [a-zA-Z]+)*$');
-
-                print("(((((((+++++++++++++++++)))))))");
-                print(inputText.isEmpty);
-                if (inputText.trim().isEmpty) {
+              }
+              else if (widget.validator == "Name") {
+                if (value == null || value.trim().isEmpty) {
                   return 'Name cannot be empty';
                 }
-                print(widget.controller!.text.isEmpty);
-                print(value);
-                if (!usernameRegExp.hasMatch(value!) ||
-                    inputText.trim().isEmpty) {
-                  return 'Only letters and a single space between words are allowed';
+                final trimmedValue = value.trim();
+                final nameRegExp = RegExp(r'^[a-zA-Z]+(?: [a-zA-Z]+)*$');
+                if (!nameRegExp.hasMatch(trimmedValue)) {
+                  return 'Only letters and single spaces between words are allowed';
                 }
                 return null;
-              } else if (widget.validator == "ConfirmPassword") {
+              }
+
+              // else if (widget.validator == "Name") {
+              //   // Updated regex to allow letters, numbers, underscores, and spaces
+              //   // final usernameRegExp = RegExp(r'^[a-zA-Z0-9_ ]+$');
+              //   print(widget.validator);
+              //   // final usernameRegExp = RegExp(r'^[a-zA-Z0-9_]+$');
+              //
+              //   final usernameRegExp = RegExp(r'^[a-zA-Z]+( [a-zA-Z]+)*$');
+              //
+              //   print("(((((((+++++++++++++++++)))))))");
+              //   print(inputText.isEmpty);
+              //   if (inputText.trim().isEmpty) {
+              //     return 'Name cannot be empty';
+              //   }
+              //   print(widget.controller!.text.isEmpty);
+              //   print(value);
+              //   if (!usernameRegExp.hasMatch(value!) ||
+              //       inputText.trim().isEmpty) {
+              //     return 'Only letters and a single space between words are allowed';
+              //   }
+              //   return null;
+              // }
+              else if (widget.validator == "LastName") {
+                if (value == null || value.trim().isEmpty) {
+                  return 'Last Name cannot be empty';
+                }
+                final trimmedValue = value.trim();
+                final nameRegExp = RegExp(r'^[a-zA-Z]+(?: [a-zA-Z]+)*$');
+                if (!nameRegExp.hasMatch(trimmedValue)) {
+                  return 'Only letters and single spaces between words are allowed';
+                }
+                return null;
+                // // Updated regex to allow letters, numbers, underscores, and spaces
+                // // final usernameRegExp = RegExp(r'^[a-zA-Z0-9_ ]+$');
+                // print(widget.validator);
+                // // final usernameRegExp = RegExp(r'^[a-zA-Z0-9_]+$');
+                //
+                // final usernameRegExp = RegExp(r'^[a-zA-Z]+( [a-zA-Z]+)*$');
+                //
+                // print("(((((((+++++++++++++++++)))))))");
+                // print(inputText.isEmpty);
+                // if (inputText.trim().isEmpty) {
+                //   return 'Last name cannot be empty';
+                // }
+                // print(widget.controller!.text.isEmpty);
+                // print(value);
+                // if (!usernameRegExp.hasMatch(value!) ||
+                //     inputText.trim().isEmpty) {
+                //   return 'Only letters and a single space between words are allowed';
+                // }
+                // return null;
+              } else if (widget.validator == "ConfirmPassword1") {
+                print("(((((((+++++++++++++++++)))))))");
+                print(value);
+                print(widget.confirmPasswordController?.text);
                 return Validator.validateConfirmPassword(
                   value: value,
-                  valController: widget.controller!.text,
+                  valController: widget.confirmPasswordController?.text ?? '',
                 );
               }
               // else if (widget.validator == "Name") {
@@ -224,7 +284,7 @@ class _MyTextFeildState extends State<MyTextFeild> {
                 //   ));
                 // });
                 return 'Please enter the Value';
-              } else if (inputText.trim().isEmpty) {
+              } else if (value.trim().isEmpty) {
                 return 'Filed Cannot be empty or only contain spaces ';
               }
             },

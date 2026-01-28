@@ -12,12 +12,18 @@ class AppUrls {
   // -- Auth
   static Uri auth = setUrls("/api/authenticate");
   static Uri login = setUrls("/api/login");
+  static Uri signUp = setUrls("/api/signup");
   static Uri forgotPassword = setUrls("/api/forgot-password");
   static Uri verifyOtp = setUrls("/api/auth/verify-otp");
   static Uri resetPassword = setUrls("/api/reset-password");
   static Uri logout = setUrls("/api/logout");
   static Uri changePassword = setUrls("/api/change-password");
   static Uri refreshToken = setUrls("/api/refresh-token");
+  static Uri setTimeZone = setUrls("/api/set-timezone");
+  static Uri getSubscription = setUrls("/api/packages");
+  static Uri getSubscriptionPlanForUser = setUrls("/api/subscription-plan");
+  static Uri fetchAllPrograms = setUrls("/api/all-programs");
+  static Uri addTransaction = setUrls("/api/transaction");
 
   // -- Home
   static Uri getBanners = setUrls("/api/get-banners");
@@ -35,9 +41,11 @@ class AppUrls {
   // -- Home
   static Uri getBlogCategory = setUrls("/api/blog-categories");
   static Uri getBlogCategoryListByID = setUrls("/api/blog/");
+  static Uri getExpirePlanCardData = setUrls("/api/notify-subscription");
   static Uri getSingleBlogById = setUrls("/api/single-blog/");
   static Uri getSessionData = setUrls("/api/fitzone-sessions-dashboard");
   static Uri getNotification = setUrls("/api/notifications");
+  static Uri getPrompt = setUrls("/api/prompt");
 
   // -- nutrition
   static Uri getNutationAllPrograms = setUrls("/api/programs");
@@ -56,6 +64,13 @@ class AppUrls {
   // -- Profile
   static Uri getFAQ = setUrls("/api/faqs");
   static Uri getPages = setUrls("/api/pages");
+  static Uri getPaymentHistory = setUrls("/api/transaction");
+  static Uri getNewUser = setUrls("/api/get-user-new");
+  static Uri updateTargetWeight = setUrls("/api/target-weight-update");
+  static Uri updateCurrentWeightAndHeight =
+      setUrls("/api/weight-height-update");
+  static Uri updateUserInfo = setUrls("/api/basic-info-update");
+  static Uri whiteListingCategory = setUrls("/api/whitelisting-category");
 
   // nutrition_diary
   static Uri searchMealFromProgress = setUrls("/api/meal-search");
@@ -64,6 +79,7 @@ class AppUrls {
   static Uri getDietSummaryData = setUrls("/api/diet-summary");
   static Uri deleteConsumedMeal = setUrls("/api/delete-consumed-food/");
   static Uri editMeal = setUrls("/api/update-consumed-food/");
+  static Uri addScannedMeal = setUrls("/api/scan-add-consumed-food");
 
   // -- Water
   static Uri waterGoal = setUrls("/api/water-goal");
@@ -75,6 +91,11 @@ class AppUrls {
   static Uri recordWeight = setUrls("/api/add-weight");
   static Uri weightWeekSummary = setUrls("/api/weight-tracking");
   static Uri weightSummaryGraph = setUrls("/api/weight-tracking-graph");
+
+  //steps
+  static Uri getSteps = setUrls("/api/steps");
+  static Uri addSteps = setUrls("/api/add-steps");
+  static Uri getGraphData = setUrls("/api/steps-graph");
 
   // -- Notification
   static Uri notificationToggle = setUrls("/api/notification-status");

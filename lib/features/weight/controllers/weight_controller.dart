@@ -1,10 +1,14 @@
 import 'package:desa/data/datasources/remote/api_call_handler.dart';
+import 'package:desa/data/datasources/remote/network_api_service.dart';
+import 'package:desa/data/services/setTimeZone.dart';
+import 'package:desa/features/authentication/repositories/auth_repo.dart';
 import 'package:desa/features/water/controllers/water_intake_controller.dart';
 import 'package:desa/features/water/controllers/water_intake_graph_controller.dart';
 import 'package:desa/features/weight/controllers/weight_graph_controller.dart';
 import 'package:desa/features/weight/models/weight_today_List_model.dart';
 import 'package:desa/features/weight/repositories/weight_repository.dart';
 import 'package:desa/utils/components/snackbar/app_snackbar.dart';
+import 'package:desa/utils/constants/enum.dart';
 import 'package:desa/utils/extensions/extensions.dart';
 import 'package:desa/utils/helper/flutter_ruler_picker.dart';
 import 'package:flutter/material.dart';
@@ -13,6 +17,7 @@ import 'package:get/get.dart';
 
 class WeightController extends GetxController {
   static WeightController get intance => Get.find();
+
   // -- Variables
   final _repo = WeightRepository();
   final apiCallHandler = ApiCallHandler();
@@ -56,7 +61,6 @@ class WeightController extends GetxController {
     _waterGoal.value = WeightDataListModel();
     _weightRecordErrorMessage.value = "";
   }
-
 
   double previousValue = 0.0; // Store the last valid value
 
@@ -126,14 +130,18 @@ class WeightController extends GetxController {
         AppSnackBar.showToast(message: "Invalid Selection");
         return;
       }
-
+      SetTimeZone().sendCurrentTimezone(context);
       // -- Build Body
       final body = {"weight": currentValue.value.toString(), "unit": "kg"};
+
+      // MapSS quary = {"createdDate": DateTime.now().toIso8601String()};
 
       // -- Main API Handler
       await apiCallHandler.apiHandler(
         context: context,
-        apiCall: () => _repo.recordWeight(body),
+        apiCall: () => _repo.recordWeight(
+          body,
+        ),
         onSuccess: (result) => setWeightRecord(result),
         errorMessage: _weightRecordErrorMessage,
         isLoading: _isRecordingWeight,
@@ -145,4 +153,7 @@ class WeightController extends GetxController {
       "Error $e StackTrace $s".log();
     }
   }
+
+  final _authRepo = AuthRepo();
+
 }

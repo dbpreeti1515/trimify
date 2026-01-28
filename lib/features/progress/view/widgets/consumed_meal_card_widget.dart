@@ -198,7 +198,7 @@ class ConsumedMealCardWidget extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         Container(
-          width: width * 0.012,
+          width: width * 0.007,
           height: height * .025,
           margin: const EdgeInsets.only(right: 6),
           decoration: BoxDecoration(

@@ -39,6 +39,7 @@ class MyNutritionDiaryScreen extends StatelessWidget {
     }
 
     return Scaffold(
+
       appBar: const TransparentAppBar(),
       body: RefreshIndicator(
         onRefresh: refreshData,
@@ -164,12 +165,27 @@ class MyNutritionSearchScreen extends StatefulWidget {
       _MyNutritionSearchScreenState();
 }
 
-class _MyNutritionSearchScreenState extends State<MyNutritionSearchScreen> {
+class _MyNutritionSearchScreenState extends State<MyNutritionSearchScreen>
+    with SingleTickerProviderStateMixin {
+  late TabController _tabController;
+
   @override
   void initState() {
+    super.initState();
     final controller = MyNutritionDiaryController.instance;
     controller.onSearchTap();
-    super.initState();
+    _tabController = TabController(length: 2, vsync: this);
+    _tabController.addListener(() {
+      if (_tabController.indexIsChanging) {
+        controller.onTabChanged(_tabController.index);
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _tabController.dispose();
+    super.dispose();
   }
 
   @override
@@ -199,7 +215,8 @@ class _MyNutritionSearchScreenState extends State<MyNutritionSearchScreen> {
                   hintText: "Search products...",
                   controller: controller.searchController,
                   onChange: (value) {
-                    controller.fetchSearchMeal(value);
+                    controller.fetchSearchMeal(
+                        value, controller.selectedTab.value);
                   },
                   prifix: Padding(
                     padding: EdgeInsets.symmetric(
@@ -219,10 +236,37 @@ class _MyNutritionSearchScreenState extends State<MyNutritionSearchScreen> {
                       size: width * 0.05,
                     ),
                     onPressed: () => controller.searchController.clear(),
-                  )
+                  )),
+            ),
+            SizedBox(height: height * 0.01),
+            // TabBar
+            Container(
+              height: AppSizer.height * 0.045,
+              margin: EdgeInsets.symmetric(horizontal: AppSizer.horizontal20),
+              decoration: BoxDecoration(
+                color: AppColor.primaryColor1.withOpacity(0.1),
+                borderRadius: BorderRadius.circular(width * 0.02),
+              ),
+              child: TabBar(
+                controller: _tabController,
+                indicator: BoxDecoration(
+                  color: AppColor.primaryColor1,
+                  borderRadius: BorderRadius.circular(width * 0.02),
+                ),
+                labelColor: Colors.white,
+                unselectedLabelColor: AppColor.primaryColor1,
+                indicatorSize: TabBarIndicatorSize.tab,
+                labelStyle: TextStyle(
+                  fontSize: AppSizer.fontSize14
+                ),
+                tabs: const [
+                  Tab(text: 'Recipes'),
+                  Tab(text: 'Ingredients'),
+                ],
+                dividerColor: Colors.transparent,
               ),
             ),
-            SizedBox(height: height * 0.02),
+            SizedBox(height: height * 0.01),
             const Expanded(
               child: Scrollbar(
                 child: SingleChildScrollView(
@@ -247,7 +291,7 @@ class BuildSearchResults extends StatelessWidget {
     final width = MediaQuery.sizeOf(context).width;
     final controller = MyNutritionDiaryController.instance;
     return Obx(
-      () {
+          () {
         if (controller.isLoadingSearch.value) {
           // Display shimmer while loading
           return _buildShimmerList(height);
@@ -256,45 +300,46 @@ class BuildSearchResults extends StatelessWidget {
           return ErrorDisplay(
             errorMessage: controller.errorMessageSearch.value,
             onTap: () => controller.fetchSearchMeal(
-                controller.searchController.text), // Retry logic
+                controller.searchController.text,
+                controller.selectedTab.value), // Retry logic
           );
         } else if (controller.searchMealData.value?.data?.isEmpty ?? true) {
           // Display a "no data" message if the list is empty
           return Center(
               child: SizedBox(
-            width: AppSizer.width,
-            height: AppSizer.height * 0.65,
-            child: Column(
-              mainAxisSize: MainAxisSize.max,
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                SvgPicture.asset(
-                  'assets/nutritionIcons/searchMealIcon.svg',
-                  width: AppSizer.width * 0.12,
-                ),
-                SizedBox(height: AppSizer.height * 0.01),
-                MyManropeText(
-                  text: 'No Meals Found!',
-                  fontWeight: FontWeight.w800,
-                  fontSize: AppSizer.fontSize18,
-                  color: AppColor.primaryColor1,
-                ),
-                SizedBox(height: AppSizer.height * 0.005),
-                SizedBox(
-                  width: AppSizer.width * 0.7,
-                  child: MyManropeText(
-                    text:
+                width: AppSizer.width,
+                height: AppSizer.height * 0.65,
+                child: Column(
+                  mainAxisSize: MainAxisSize.max,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    SvgPicture.asset(
+                      'assets/nutritionIcons/searchMealIcon.svg',
+                      width: AppSizer.width * 0.12,
+                    ),
+                    SizedBox(height: AppSizer.height * 0.01),
+                    MyManropeText(
+                      text: 'No Meals Found!',
+                      fontWeight: FontWeight.w800,
+                      fontSize: AppSizer.fontSize18,
+                      color: AppColor.primaryColor1,
+                    ),
+                    SizedBox(height: AppSizer.height * 0.005),
+                    SizedBox(
+                      width: AppSizer.width * 0.7,
+                      child: MyManropeText(
+                        text:
                         'Try searching for a different meal or adjust your filters.',
-                    textAlign: TextAlign.center,
-                    fontSize: AppSizer.fontSize12,
-                    fontWeight: FontWeight.w500,
-                    color: AppColor.greyTextColor,
-                  ),
+                        textAlign: TextAlign.center,
+                        fontSize: AppSizer.fontSize12,
+                        fontWeight: FontWeight.w500,
+                        color: AppColor.greyTextColor,
+                      ),
+                    ),
+                  ],
                 ),
-              ],
-            ),
-          ));
+              ));
         } else {
           return Column(
             children: [
@@ -368,16 +413,16 @@ class BuildSearchResults extends StatelessWidget {
   }
 
   void showAddMealBottomSheet(
-    BuildContext contextt,
-    MyNutritionDiaryController controller,
-    String mealId,
-  ) {
+      BuildContext contextt,
+      MyNutritionDiaryController controller,
+      String mealId,
+      ) {
     showModalBottomSheet(
       context: contextt,
       backgroundColor: Colors.white,
       shape: RoundedRectangleBorder(
         borderRadius:
-            BorderRadius.vertical(top: Radius.circular(AppSizer.width * 0.05)),
+        BorderRadius.vertical(top: Radius.circular(AppSizer.width * 0.05)),
       ),
       builder: (BuildContext context) {
         return AddMealBottomSheet(
@@ -394,6 +439,7 @@ class BuildSearchResults extends StatelessWidget {
             controller.numberOfServing.value = newServings;
           },
           onTap: () {
+            print("111111");
             controller.addMeal(mealId, contextt);
             context.pop();
           },

@@ -4,6 +4,7 @@ import 'package:desa/features/nutrition/repository/nutration_repository.dart';
 import 'package:desa/utils/components/snackbar/app_snackbar.dart';
 import 'package:get/get.dart';
 class DietMealPlanController extends GetxController {
+
   var dietMealPlanListData = Rx<DietMeaLModel?>(null);
   var isLoading = false.obs;
   var errorMessage = ''.obs;
@@ -27,4 +28,5 @@ class DietMealPlanController extends GetxController {
       print('Error fetching FAQs: $e');
     }
   }
+
 }

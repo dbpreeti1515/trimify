@@ -30,19 +30,21 @@ class Data {
   String? mealProtienInGm;
   String? mealFatsInGm;
   String? mealCarbsInGm;
+  String? mealServing;
   List<Ingredients>? ingredients;
   List<Instructions>? instructions;
 
   Data(
       {this.mealTitle,
-        this.mealDescription,
-        this.mealImageUrl,
-        this.mealCaloriesInGm,
-        this.mealProtienInGm,
-        this.mealFatsInGm,
-        this.mealCarbsInGm,
-        this.ingredients,
-        this.instructions});
+      this.mealDescription,
+      this.mealImageUrl,
+      this.mealCaloriesInGm,
+      this.mealProtienInGm,
+      this.mealFatsInGm,
+      this.mealCarbsInGm,
+      this.ingredients,
+      this.mealServing,
+      this.instructions});
 
   Data.fromJson(Map<String, dynamic> json) {
     mealTitle = json['Meal_title'];
@@ -52,6 +54,7 @@ class Data {
     mealProtienInGm = json['Meal_Protien_In_gm'];
     mealFatsInGm = json['Meal_Fats_In_gm'];
     mealCarbsInGm = json['Meal_Carbs_In_gm'];
+    mealServing = json['Meal_serving'];
     if (json['ingredients'] != null) {
       ingredients = <Ingredients>[];
       json['ingredients'].forEach((v) {
@@ -75,6 +78,7 @@ class Data {
     data['Meal_Protien_In_gm'] = this.mealProtienInGm;
     data['Meal_Fats_In_gm'] = this.mealFatsInGm;
     data['Meal_Carbs_In_gm'] = this.mealCarbsInGm;
+    data['Meal_serving'] = this.mealServing;
     if (this.ingredients != null) {
       data['ingredients'] = this.ingredients!.map((v) => v.toJson()).toList();
     }

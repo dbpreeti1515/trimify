@@ -12,7 +12,9 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 
 class LoginScreenView extends StatelessWidget {
-  const LoginScreenView({super.key});
+  LoginScreenView({super.key});
+
+  final formKey = GlobalKey<FormState>();
 
   @override
   Widget build(BuildContext context) {
@@ -23,56 +25,79 @@ class LoginScreenView extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: AppColor.appBackgroundColor,
-      body: Column(
-        children: [
-          Padding(
-            padding: EdgeInsets.symmetric(
-              vertical: AppSizer.vertical10,
-              horizontal: AppSizer.horizontal20,
-            ),
-            child: Column(
-              children: [
-                SizedBox(height: height * 0.075),
-                _buildHeaderText(width),
-                SizedBox(height: height * 0.04),
-                Form(
-                  key: controller.formkey,
-                  child: Column(
-                    children: [
-                      MyTextFeild(
-                        controller: controller.emailController,
-                        hintText: 'Enter Email',
-                        validator: 'Email',
-                      ),
-                      const SizedBox(height: 20),
-                      MyTextFeild(
-                        controller: controller.passwordController,
-                        hintText: 'Enter Password',
-                        validator: 'Password',
-                      ),
-                    ],
-                  ),
-                ),
-                SizedBox(height: height * 0.015),
-                const ForgotPasswordWidget(),
-                SizedBox(height: height * 0.01),
-                CustomeButton(
-                  text: 'Login',
-                  onPressed: () => controller.signIn(context),
-                ),
-                SizedBox(height: height * 0.02),
-                // Spacing before terms and conditions
-                _buildTermsAndConditionsText(context),
-              ],
-            ),
+      appBar: AppBar(
+        toolbarHeight: height * 0.03,
+        backgroundColor: AppColor.appBackgroundColor,
+        leading: IconButton(
+          onPressed: () {
+            Navigator.pop(context);
+          },
+          icon: Icon(
+            Icons.arrow_back_ios,
+            color: AppColor.primaryColor1,
+            size: width * 0.05,
           ),
-          Image.asset(
-            'assets/onbordingScreen/Login.png',
-            width: width,
-            // height: height * 0.34,
-            fit: BoxFit.fill,
+        ),
+      ),
+      body: SingleChildScrollView(
+        child: SizedBox(
+          height: height * 0.922,
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: [
+              Padding(
+                padding: EdgeInsets.symmetric(
+                  horizontal: AppSizer.horizontal20,
+                  vertical: AppSizer.vertical5,
+                ),
+                child: Column(
+                  children: [
+                    // SizedBox(height: height * 0.075),
+                    _buildHeaderText(width),
+                    SizedBox(height: height * 0.04),
+                    Form(
+                      key: formKey,
+                      child: Column(
+                        children: [
+                          MyTextFeild(
+                            controller: controller.emailController,
+                            hintText: 'Enter Email',
+                            validator: 'Email',
+                          ),
+                          const SizedBox(height: 20),
+                          MyTextFeild(
+                            controller: controller.passwordController,
+                            hintText: 'Enter Password',
+                            validator: 'Password',
+                          ),
+                        ],
+                      ),
+                    ),
+                    SizedBox(height: height * 0.015),
+                    const ForgotPasswordWidget(),
+                    SizedBox(height: height * 0.01),
+                    CustomeButton(
+                        text: 'Login',
+                        onPressed: () {
+                          if (formKey.currentState!.validate()) {
+                            controller.signIn(context);
+                          }
+                        }),
+                    SizedBox(height: height * 0.02),
+                    // Spacing before terms and conditions
+                    _buildTermsAndConditionsText(context),
+                  ],
+                ),
+              ),
+              Image.asset(
+                'assets/onbordingScreen/Login.png',
+                width: width,
+                height: height * 0.38,
+                fit: BoxFit.fill,
+              ),
+            ],
           ),
-        ],
+        ),
       ),
     );
   }

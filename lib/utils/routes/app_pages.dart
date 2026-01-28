@@ -1,9 +1,34 @@
+import 'package:desa/features/authentication/signUp/screen/are_you_vegetarian_screen.dart';
+import 'package:desa/features/authentication/signUp/screen/current_body_shape_screen.dart';
+import 'package:desa/features/authentication/signUp/screen/daily_activety_level_screen.dart';
+import 'package:desa/features/authentication/signUp/screen/date_of_berth_screen.dart';
+import 'package:desa/features/authentication/signUp/screen/deisred_body_shape.dart';
+import 'package:desa/features/authentication/signUp/screen/fitness_level_screen.dart';
+import 'package:desa/features/authentication/signUp/screen/fluid_restrictions_screen.dart';
+import 'package:desa/features/authentication/signUp/screen/gender_screen.dart';
+import 'package:desa/features/authentication/signUp/screen/height_and_weight_screen.dart';
+import 'package:desa/features/authentication/signUp/screen/ideal_weight_question_screen.dart';
+import 'package:desa/features/authentication/signUp/screen/meal_goal_section_screen.dart';
+import 'package:desa/features/authentication/signUp/screen/personal_details_screen.dart';
+import 'package:desa/features/authentication/signUp/screen/select_program_screen.dart';
+import 'package:desa/features/authentication/signUp/screen/subscription_screen.dart';
+import 'package:desa/features/authentication/signUp/screen/target_weight_screen.dart';
+import 'package:desa/features/chatBoat/view/chat_screen.dart';
+import 'package:desa/features/chatBoat/view/food_scanner_screen.dart';
+import 'package:desa/features/chatBoat/view/meal_confirmation_screen.dart';
 import 'package:desa/features/home/views/screens/home_discover_view_more.dart';
 import 'package:desa/features/home/views/screens/home_view.dart';
 import 'package:desa/features/home/views/screens/single_blog_by_id_screen.dart';
 import 'package:desa/features/nutrition/view/nutrition_screen.dart';
 import 'package:desa/features/profile/view/about_app.dart';
+import 'package:desa/features/profile/view/edit_current_weight_height_screen.dart';
+import 'package:desa/features/profile/view/payment_history_screen.dart';
 import 'package:desa/features/profile/view/profile_screen.dart';
+import 'package:desa/features/profile/view/subscription_screen.dart';
+import 'package:desa/features/profile/view/update_basic_information_screen.dart';
+import 'package:desa/features/profile/view/update_target_screen.dart';
+import 'package:desa/features/profile/view/whats_new_screen.dart';
+import 'package:desa/features/profile/view/whitelisting_category_screen.dart';
 import 'package:desa/features/progress/controllers/my_nutrition_diary_controller.dart';
 import 'package:desa/features/progress/view/screens/viewMoreScreen.dart';
 import 'package:desa/features/static/bottomNavigationBar/views/bottom_navigation_bar_view.dart';
@@ -23,6 +48,7 @@ import 'package:desa/features/profile/view/privacy_policy_screen.dart';
 import 'package:desa/features/profile/view/terms_and_condation_screen.dart';
 import 'package:desa/features/progress/view/screens/my_nutrition_diary_screen.dart';
 import 'package:desa/features/progress/view/screens/progress_categories_screen.dart';
+import 'package:desa/features/static/newOnbordingScreen/view/new_onboarding_screen.dart';
 import 'package:desa/features/water/view/screens/water_monitor_screen.dart';
 
 import 'package:desa/features/nutrition/view/approve_non_approve_food_Screen.dart';
@@ -45,6 +71,7 @@ import '../../features/authentication/view/screens/login_screen_view.dart';
 import '../../features/home/views/screens/home_fitness_section_view_more.dart';
 import '../../features/static/onbordingScreen/views/screen/onbording_screen_view.dart';
 import '../../features/static/splashScreen/views/splash_screen_view.dart';
+import '../../features/stepCounter/view/step_counter_screen.dart';
 
 part 'app_routes.dart';
 
@@ -90,6 +117,7 @@ enum AppRoute {
   recipeScreen,
   waterMonitor,
   weightMonitor,
+  stepCounterScreen,
 
   // -- Profile
   profile,
@@ -101,6 +129,15 @@ enum AppRoute {
   privacyPolicy,
   termsAndCondation,
   aboutApp,
+  whatsNew,
+  paymentHistory,
+  subscriptionPlan,
+  updateBasicInformation,
+  updateTargetWeight,
+
+  editCurrentWeightHeight,
+  whiteListingScreen,
+  chatScreen,
 }
 
 class AppGoRouter {
@@ -110,7 +147,43 @@ class AppGoRouter {
       // ** Auth
       _createRoute('/', const SplashScreenView()),
       _createRoute(AppRoutes.ONBORDING_SCREEN, OnboardingScreenView()),
-      _createRoute(AppRoutes.LOGIN_SCREEN, const LoginScreenView()),
+      _createRoute(AppRoutes.LOGIN_SCREEN,  LoginScreenView()),
+      _createRoute(AppRoutes.GenderScreen, GenderScreen()),
+      // what's new
+      _createRoute(AppRoutes.WHATS_NEW_SCREEN, WhatsNewScreen()),
+      // 👈 NEW ROUTE
+      _createRoute(AppRoutes.NEW_ONBORDING_SCREEN, NewOnboardingScreen()),
+      // <-- New Route
+      _createRoute(AppRoutes.DATE_OF_BIRTH_SCREEN, DateOfBirthScreen()),
+      // <-- New Route
+      _createRoute(AppRoutes.HEIGHT_AND_WEIGHT_SCREEN, HeightAndWeightScreen()),
+      _createRoute(AppRoutes.TARGETED_WEIGHT_SCREEN, TargetWeightScreen()),
+      _createRoute(AppRoutes.MEAL_GOAL_SECTION_SCREEN, MealGoalSectionScreen()),
+      _createRoute(
+          AppRoutes.CURRENT_BODY_SHAPE_SCREEN, CurrentBodyShapeScreen()),
+      _createRoute(
+          AppRoutes.DESIRED_BODY_SHAPE_SCREEN, DesiredBodyShapeScreen()),
+      _createRoute(
+          AppRoutes.IDEAL_WEIGHT_QUESTION_SCREEN, IdealWeightQuestionScreen()),
+      _createRoute(
+          AppRoutes.FLUID_RESTRICTIONS_SCREEN, FluidRestrictionsScreen()),
+      _createRoute(
+          AppRoutes.ARE_YOU_VEGETARIAN_SCREEN, AreYouVegetarianScreen()),
+      _createRoute(AppRoutes.FITNESS_LEVEL_SCREEN, FitnessLevelScreen()),
+      _createRoute(
+          AppRoutes.DAILY_ACTIVITY_LEVEL_SCREEN, DailyActivityLevelScreen()),
+      _createRoute(AppRoutes.PERSONAL_DETAILS_SCREEN, PersonalDetailsScreen()),
+      _createRoute(AppRoutes.SUBSCRIPTION_BUY_SCREEN, SubscriptionBuyScreen()),
+      _createRoute(
+          AppRoutes.FORGOT_PASSWORD_SCREEN, ForgotPasswordScreenView()),
+      _createRoute(
+          AppRoutes.TERMS_AND_CONDITION_SCREEN, TermsAndConditionScreen()),
+      _createRoute(AppRoutes.PRIVACY_POLICY_SCREEN, PrivacyPolicyScreen()),
+      _createRoute(AppRoutes.SelectProgramScreen, SelectProgramScreen()),
+      _createRoute(AppRoutes.chatScreen, ChatScreen()),
+      _createRoute(AppRoutes.foodScannerScreen, FoodScannerScreen()),
+      _createRoute(AppRoutes.mealConfirmationSCreen, MealConfirmationScreen()),
+
       // _createRoute(
       //     AppRoutes.BOTTOM_NAVIGATION_BAR, const BottomNavigationBarView()),
 
@@ -120,13 +193,14 @@ class AppGoRouter {
         ),
         branches: [
           // -- HOME
+
           StatefulShellBranch(
             navigatorKey: _homeNavigatorKey,
             routes: [
               GoRoute(
                 path: '/home',
                 name: AppRoute.home.name,
-                pageBuilder: (context, state) =>  NoTransitionPage(
+                pageBuilder: (context, state) => NoTransitionPage(
                   child: HomeView(),
                 ),
                 routes: [
@@ -184,7 +258,7 @@ class AppGoRouter {
                     pageBuilder: (context, state) => const NoTransitionPage(
                       child: HomeFitnessSectionMore(),
                     ),
-                  )
+                  ),
                 ],
               ),
             ],
@@ -507,6 +581,13 @@ class AppGoRouter {
                       child: WeightMonitorScreen(),
                     ),
                   ),
+                  GoRoute(
+                    path: AppRoutes.stepCounterScreen,
+                    name: AppRoute.stepCounterScreen.name,
+                    pageBuilder: (context, state) => NoTransitionPage(
+                      child: StepCounterScreen(),
+                    ),
+                  ),
                 ],
               ),
             ],
@@ -518,28 +599,137 @@ class AppGoRouter {
               GoRoute(
                 path: '/profile',
                 name: AppRoute.profile.name,
-                pageBuilder: (context, state) => const NoTransitionPage(
+                pageBuilder: (context, state) =>  NoTransitionPage(
                   child: ProfileScreen(),
                 ),
                 routes: [
                   // change password
                   GoRoute(
-                      path: AppRoutes.CHANGE_PASSWORD_SCREEN,
-                      name: AppRoute.changePassword.name,
-                      pageBuilder: (context, state) => const NoTransitionPage(
-                            child: ChangePasswordScreen(),
-                          ),
-                      routes: [
-                        // - forget password
-                        GoRoute(
-                          path: AppRoutes.FORGOT_PASSWORD_SCREEN,
-                          name: AppRoute.forgotPassword.name,
-                          pageBuilder: (context, state) =>
-                              const NoTransitionPage(
-                            child: ForgotPasswordScreenView(),
-                          ),
-                        )
-                      ]),
+                    path: AppRoutes.CHANGE_PASSWORD_SCREEN,
+                    name: AppRoute.changePassword.name,
+                    pageBuilder: (context, state) => const NoTransitionPage(
+                      child: ChangePasswordScreen(),
+                    ),
+                    // routes: [
+                    //   // - forget password
+                    //   // GoRoute(
+                    //   //   path: AppRoutes.FORGOT_PASSWORD_SCREEN,
+                    //   //   name: AppRoute.forgotPassword.name,
+                    //   //   pageBuilder: (context, state) =>
+                    //   //       const NoTransitionPage(
+                    //   //     child: ForgotPasswordScreenView(),
+                    //   //   ),
+                    //   // )
+                    // ]
+                  ),
+                  GoRoute(
+                    path: AppRoutes.updateTargetWeightScreen,
+                    name: AppRoute.updateTargetWeight.name,
+                    pageBuilder: (context, state) {
+                      final args = state.extra as Map<String, dynamic>?;
+
+                      return NoTransitionPage(
+                        child: UpdateTargetWeightScreen(
+                          weightTargetUnit: args?['weightTargetUnit'] ?? '',
+                          targetWeight: args?['targetWeight'] ?? '',
+                        ),
+                      );
+                    },
+                  ),
+
+                  // GoRoute(
+                  //   path: AppRoutes.updateTargetWeightScreen,
+                  //   name: AppRoute.updateTargetWeight.name,
+                  //   pageBuilder: (context, state) => NoTransitionPage(
+                  //     child: UpdateTargetWeightScreen(),
+                  //   ),
+                  // ),
+                  // GoRoute(
+                  //   path: AppRoutes.editCurrentHeightAndWeight,
+                  //   name: AppRoute.editCurrentWeightHeight.name,
+                  //   pageBuilder: (context, state) => NoTransitionPage(
+                  //     child: EditCurrentWeightHeightScreen(),
+                  //   ),
+                  //
+                  // ),
+                  GoRoute(
+                    path: AppRoutes.editCurrentHeightAndWeight,
+                    name: AppRoute.editCurrentWeightHeight.name,
+                    pageBuilder: (context, state) {
+                      final args = state.extra as Map<String, dynamic>?;
+
+                      return NoTransitionPage(
+                        child: EditCurrentWeightHeightScreen(
+                          currentWeightUnit: args?['currentWeightUnit'] ?? '',
+                          currentHeightUnit: args?['currentHeightUnit'] ?? '',
+                          currentHeight: args?['currentHeight'] ?? '',
+                          currentWeight: args?['currentWeight'] ?? '',
+                        ),
+                      );
+                    },
+                  ),
+
+                  GoRoute(
+                    path: AppRoutes.UpdateBasicInformationScreen,
+                    name: AppRoute.updateBasicInformation.name,
+                    pageBuilder: (context, state) {
+                      final args = state.extra as Map<String, dynamic>?;
+
+                      return NoTransitionPage(
+                        child: UpdateBasicInformationScreen(
+                          firstName: args?['firstName'] ?? '',
+                          lastName: args?['lastName'] ?? '',
+                          phone: args?['phone'] ?? '',
+                          gender: args?['gender'] ?? '',
+                        ),
+                      );
+                    },
+                  ),
+
+                  // GoRoute(
+                  //   path: AppRoutes.UpdateBasicInformationScreen,
+                  //   name: AppRoute.updateBasicInformation.name,
+                  //   pageBuilder: (context, state) => NoTransitionPage(
+                  //     child: UpdateBasicInformationScreen(),
+                  //   ),
+                  //
+                  // ),
+                  GoRoute(
+                    path: AppRoutes.SUBASCRIPTION_SCREEN,
+                    name: AppRoute.subscriptionPlan.name,
+                    pageBuilder: (context, state) => NoTransitionPage(
+                      child: SubscriptionScreen(),
+                    ),
+                    // routes: [
+                    //   // - forget password
+                    //   // GoRoute(
+                    //   //   path: AppRoutes.FORGOT_PASSWORD_SCREEN,
+                    //   //   name: AppRoute.forgotPassword.name,
+                    //   //   pageBuilder: (context, state) =>
+                    //   //       const NoTransitionPage(
+                    //   //     child: ForgotPasswordScreenView(),
+                    //   //   ),
+                    //   // )
+                    // ]
+                  ),
+                  GoRoute(
+                    path: AppRoutes.PAYMENT_HISTORY_SCREEN,
+                    name: AppRoute.paymentHistory.name,
+                    pageBuilder: (context, state) => const NoTransitionPage(
+                      child: PaymentHistoryScreen(),
+                    ),
+                    // routes: [
+                    //   // - forget password
+                    //   // GoRoute(
+                    //   //   path: AppRoutes.FORGOT_PASSWORD_SCREEN,
+                    //   //   name: AppRoute.forgotPassword.name,
+                    //   //   pageBuilder: (context, state) =>
+                    //   //       const NoTransitionPage(
+                    //   //     child: ForgotPasswordScreenView(),
+                    //   //   ),
+                    //   // )
+                    // ]
+                  ),
 
                   // notification settting
                   GoRoute(
@@ -589,6 +779,13 @@ class AppGoRouter {
                     name: AppRoute.aboutApp.name,
                     pageBuilder: (context, state) => const NoTransitionPage(
                       child: AboutAppScreen(),
+                    ),
+                  ),
+                  GoRoute(
+                    path: AppRoutes.whiteListingScreen,
+                    name: AppRoute.whiteListingScreen.name,
+                    pageBuilder: (context, state) => const NoTransitionPage(
+                      child: WhitelistingCategoryScreen(),
                     ),
                   )
                 ],

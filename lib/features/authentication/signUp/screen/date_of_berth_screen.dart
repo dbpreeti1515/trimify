@@ -14,11 +14,23 @@ class DateOfBirthScreen extends StatefulWidget {
 }
 
 class _DateOfBirthScreenState extends State<DateOfBirthScreen> {
-  DateTime _selectedDate = DateTime.now().subtract(Duration(days: 365 * 10));
+  // DateTime _selectedDate = DateTime.now().subtract(Duration(days: 365 * 10));
+  late DateTime _selectedDate;
   final controller = Get.find<SignUpController>();
 
   @override
+  void initState() {
+    super.initState();
+    final maxYear = DateTime.now().year - 10;
+    _selectedDate = DateTime(maxYear, 1, 1); // Start from Jan of that year
+  }
+
+  // final controller = Get.find<SignUpController>();
+
+  @override
   Widget build(BuildContext context) {
+    final maxYear = DateTime.now().year - 10;
+
     final media = MediaQuery.of(context);
     final width = media.size.width;
     final height = media.size.height;
@@ -55,8 +67,10 @@ class _DateOfBirthScreenState extends State<DateOfBirthScreen> {
               child: ScrollDatePicker(
                 selectedDate: _selectedDate,
                 locale: Locale('en'),
-                maximumDate: DateTime.now()
-                    .subtract(Duration(days: 365 * 10)), // Set to 10 years ago
+                maximumDate:
+                    DateTime(maxYear, 12, 31), // End of the 10-years-ago year
+                // maximumDate: DateTime.now()
+                //     .subtract(Duration(days: 365 * 10)), // Set to 10 years ago
                 minimumDate: DateTime(1900),
                 onDateTimeChanged: (DateTime value) {
                   setState(() {
@@ -68,8 +82,7 @@ class _DateOfBirthScreenState extends State<DateOfBirthScreen> {
                   backgroundColor: AppColor.cardBackGroundBlueColor,
                   diameterRatio: 0.8,
                   perspective: 0.0001,
-                  isLoop: true,
-                  
+                  isLoop: false,
                 ),
               ),
             ),

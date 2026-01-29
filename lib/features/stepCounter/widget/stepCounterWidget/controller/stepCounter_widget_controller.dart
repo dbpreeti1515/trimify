@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:flutter/material.dart';
 
 import 'package:get/get.dart';
 // import 'package:path_provider/path_provider.dart' as path_provider;
@@ -12,7 +13,8 @@ import '../../../model/steps_model.dart';
 import '../../../repository/step_counter_repository.dart';
 import 'package:permission_handler/permission_handler.dart';
 
-class StepCounterWidgetController extends GetxController {
+class StepCounterWidgetController extends GetxController
+    with WidgetsBindingObserver {
   RxInt steps = 0.obs;
   RxDouble progress = 0.0.obs;
   RxInt targetSteps = 6000.obs;
@@ -37,6 +39,7 @@ class StepCounterWidgetController extends GetxController {
   @override
   void onInit() {
     super.onInit();
+    WidgetsBinding.instance.addObserver(this);
     loadSavedTarget();
     loadSavedSteps();
     // initStepCounter();
@@ -44,33 +47,92 @@ class StepCounterWidgetController extends GetxController {
     requestPermission();
   }
 
+  @override
+  void onClose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.onClose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      print("🔄 [Step Counter] App resumed, re-checking permissions...");
+      requestPermission();
+    }
+  }
+
+  RxBool isPermissionDenied = false.obs;
+  bool _isRequestingPermission = false;
+  bool _isFirstCheck = true; // Flag to allow the first auto-request
+
   // =============================
   // 🎯 Target Steps
   // =============================
 
-  Future<void> requestPermission() async {
-    print("📍 [Step Counter] Requesting permissions...");
-    Map<Permission, PermissionStatus> statuses = await [
-      Permission.activityRecognition,
-      Permission.sensors,
-    ].request();
+  Future<void> requestPermission({bool isManual = false}) async {
+    if (_isRequestingPermission) return;
+    _isRequestingPermission = true;
 
-    // Android 10+ requires Activity Recognition. Body Sensors is often optional for Pedometer.
-    if (statuses[Permission.activityRecognition]!.isGranted) {
-      print("✅ [Step Counter] Activity Recognition Permission Granted");
-      initStepCounter();
-      initStatusStream();
-    } else {
-      print("❌ [Step Counter] Activity Recognition Permission Denied");
-      if (statuses[Permission.activityRecognition]!.isPermanentlyDenied) {
-        openAppSettings();
+    try {
+      print("📍 [Step Counter] Checking permissions (Manual: $isManual)...");
+
+      // Check current status
+      PermissionStatus status = await Permission.activityRecognition.status;
+
+      if (status.isGranted) {
+        print("✅ [Step Counter] Permission already granted");
+        isPermissionDenied.value = false;
+        initStepCounter();
+        initStatusStream();
+        return;
       }
-    }
 
-    if (statuses[Permission.sensors]!.isDenied) {
-      print(
-          "⚠️ [Step Counter] Body Sensors Permission Denied (This is usually okay for steps)");
+      // If we are here, permission is NOT granted
+      isPermissionDenied.value = true;
+
+      if (status.isPermanentlyDenied) {
+        print("❌ [Step Counter] Permission permanently denied");
+        if (isManual) {
+          openAppSettings();
+        }
+        return;
+      }
+
+      // 🛑 CRITICAL: If it's an automatic check (not manual), and it's already denied,
+      // do NOT show the popup again UNLESS it's the first time the app is opening.
+      // This stops the "repeatedly" loop on resumed, but allows the first-time prompt.
+      if (!isManual && !_isFirstCheck) {
+        print(
+            "ℹ️ [Step Counter] Status is Denied. Skipping auto-prompt to prevent loop.");
+        return;
+      }
+
+      // Mark first check as done
+      _isFirstCheck = false;
+
+      // Only show system request dialog for Physical Activity
+      print("📡 [Step Counter] Requesting Physical Activity Permission...");
+      PermissionStatus result = await Permission.activityRecognition.request();
+
+      if (result.isGranted) {
+        print("✅ [Step Counter] Permission Granted after request");
+        isPermissionDenied.value = false;
+        initStepCounter();
+        initStatusStream();
+      } else {
+        print("❌ [Step Counter] Permission Denied after request");
+        isPermissionDenied.value = true;
+        if (result.isPermanentlyDenied && isManual) {
+          openAppSettings();
+        }
+      }
+    } finally {
+      _isRequestingPermission = false;
     }
+  }
+
+  void openSettings() {
+    openAppSettings();
   }
 
   void loadSavedTarget() async {

@@ -20,6 +20,60 @@ class StepCounterWidget extends StatelessWidget {
     var height = MediaQuery.of(context).size.height;
 // controller.clearAllData();
     return Obx(() {
+      if (controller.isPermissionDenied.value) {
+        return Center(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              SizedBox(height: height * 0.03),
+              Icon(
+                Icons.directions_walk_outlined,
+                size: width * 0.15,
+                color: Colors.grey,
+              ),
+              SizedBox(height: height * 0.02),
+              MyManropeText(
+                text: "Motion detector permission is disabled",
+                fontSize: width * 0.04,
+                fontWeight: FontWeight.w800,
+                color: Colors.black,
+              ),
+              SizedBox(height: height * 0.01),
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: width * 0.1),
+                child: MyManropeText(
+                  text:
+                      "To track your steps accurately, please enable activity recognition permission.",
+                  fontSize: width * 0.025,
+                  textAlign: TextAlign.center,
+                  color: AppColor.greyTextColor,
+                ),
+              ),
+              SizedBox(height: height * 0.03),
+              ElevatedButton(
+                onPressed: () {
+                  controller.requestPermission(isManual: true);
+                },
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.blue,
+                  padding: EdgeInsets.symmetric(
+                      horizontal: width * 0.1, vertical: height * 0.015),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                ),
+                child: MyManropeText(
+                  text: "Enable Permission",
+                  color: Colors.white,
+                  fontSize: width * 0.035,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ],
+          ),
+        );
+      }
+
       // Reactive rebuild whenever steps or progress change
       final int steps = controller.steps.value;
       final int targetSteps = controller.targetSteps.value;
@@ -186,6 +240,7 @@ class StepCounterWidget extends StatelessWidget {
     });
   }
 }
+
 String capitalize(String s) {
   if (s.isEmpty) return s;
   return s[0].toUpperCase() + s.substring(1);

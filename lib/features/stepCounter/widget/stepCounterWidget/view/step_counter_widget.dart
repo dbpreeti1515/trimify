@@ -33,7 +33,7 @@ class StepCounterWidget extends StatelessWidget {
               ),
               SizedBox(height: height * 0.02),
               MyManropeText(
-                text: "Motion detector permission is disabled",
+                text: "Permission Required",
                 fontSize: width * 0.04,
                 fontWeight: FontWeight.w800,
                 color: Colors.black,
@@ -42,9 +42,10 @@ class StepCounterWidget extends StatelessWidget {
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: width * 0.1),
                 child: MyManropeText(
-                  text:
-                      "To track your steps accurately, please enable activity recognition permission.",
-                  fontSize: width * 0.025,
+                  text: Theme.of(context).platform == TargetPlatform.iOS
+                      ? "To track steps, please enable access in the Health App:\n\nOpen Health App > Sharing > Apps > Omaid > Turn On All."
+                      : "To track your steps accurately, please enable activity recognition permission.",
+                  fontSize: width * 0.03,
                   textAlign: TextAlign.center,
                   color: AppColor.greyTextColor,
                 ),
@@ -52,6 +53,9 @@ class StepCounterWidget extends StatelessWidget {
               SizedBox(height: height * 0.03),
               ElevatedButton(
                 onPressed: () {
+                  // For iOS, open settings might not help directly if it's HealthKit,
+                  // but we can try opening settings as a fallback.
+                  // Or we can try to re-request if not permanently denied.
                   controller.requestPermission(isManual: true);
                 },
                 style: ElevatedButton.styleFrom(
@@ -63,7 +67,9 @@ class StepCounterWidget extends StatelessWidget {
                   ),
                 ),
                 child: MyManropeText(
-                  text: "Enable Permission",
+                  text: Theme.of(context).platform == TargetPlatform.iOS
+                      ? "Open Settings" // Still useful to check
+                      : "Enable Permission",
                   color: Colors.white,
                   fontSize: width * 0.035,
                   fontWeight: FontWeight.bold,

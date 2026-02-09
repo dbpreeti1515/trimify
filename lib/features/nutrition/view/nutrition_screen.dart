@@ -18,6 +18,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shimmer/shimmer.dart';
+
 class NutritionScreen extends StatelessWidget {
   const NutritionScreen({super.key});
   @override
@@ -50,6 +51,7 @@ class NutritionScreen extends StatelessWidget {
           ],
         ));
   }
+
   Widget _buildBackButton(NutritionController controller, double width) {
     return Obx(
       () => Padding(
@@ -70,6 +72,7 @@ class NutritionScreen extends StatelessWidget {
       ),
     );
   }
+
   Widget _buildHeadingSection(NutritionController controller) {
     return Obx(
       () => Padding(
@@ -96,6 +99,7 @@ class NutritionScreen extends StatelessWidget {
       ),
     );
   }
+
   Widget _buildSearchField(NutritionController controller, double width) {
     return SizedBox(
       height: AppSizer.height * 0.066,
@@ -175,6 +179,7 @@ class NutritionScreen extends StatelessWidget {
       ),
     );
   }
+
   Widget _buildMainContent(
     NutritionController controller,
     double width,
@@ -186,91 +191,111 @@ class NutritionScreen extends StatelessWidget {
           : _buildGridContent(controller, width, context),
     );
   }
+
   Widget _buildSearchResults(NutritionController controller) {
     return Obx(
       () => Padding(
         padding: EdgeInsets.symmetric(horizontal: AppSizer.horizontal15),
-        child: controller.isLoadingSearch.value
-            // Show shimmer effect while loading
-            ? _buildShimmerList()
-            // Show error message if there's an error
-            : controller.errorMessageSearch.value.isNotEmpty
-                ? ErrorDisplay(
-                    errorMessage: controller.errorMessageSearch.value,
-                    onTap: () {
-                      controller
-                          .fetchSearchMeal(controller.searchController.text);
-                    },
-                  )
-                // Show warning message if no data available
-                : controller.searchMealData.value?.data?.isEmpty ?? true
-                    ? SizedBox(
-                        width: AppSizer.width,
-                        height: AppSizer.height * 0.65,
-                        child: Column(
-                          mainAxisSize: MainAxisSize.max,
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: [
-                            SvgPicture.asset(
-                              'assets/nutritionIcons/searchMealIcon.svg',
-                              width: AppSizer.width * 0.12,
-                            ),
-                            SizedBox(
-                              height: AppSizer.height *
-                                  0.01, // Increased spacing between the icon and text
-                            ),
-                            MyManropeText(
-                              text: 'No Meals Found!',
-                              fontWeight: FontWeight.w800,
-                              fontSize: AppSizer.fontSize18,
-                              color: AppColor.primaryColor1,
-                            ),
-                            SizedBox(
-                              height: AppSizer.height * 0.005,
-                            ),
-                            SizedBox(
-                              width: AppSizer.width * 0.7,
-                              child: MyManropeText(
-                                  text:
-                                      'Try searching for a different meal or adjust your filters.',
-                                  textAlign: TextAlign.center,
-                                  fontSize: AppSizer.fontSize12,
-                                  fontWeight: FontWeight.w500,
-                                  color: AppColor.primaryColor1),
-                            ),
-                          ],
-                        ),
-                      )
-                    : ListView.builder(
-                        shrinkWrap: true,
-                        physics: const NeverScrollableScrollPhysics(),
-                        itemCount:
-                            controller.searchMealData.value?.data?.length ?? 0,
-                        itemBuilder: (context, index) {
-                          final meal =
-                              controller.searchMealData.value!.data![index];
-                          return ImageTitleSubtitleCard(
-                            onTap: () {
-                              // controller.isSearchFocused.value = false;
-                              context.pushNamed(
-                                AppRoute.mealRecipe.name,
-                                extra: {'id': meal.id.toString()},
-                              );
-
-                              // controller.isSearchFocused.value = true;
-                              // context.push(AppRoutes.FOOD_RECIPES_DETAIL_SCREEN,
-                              //     extra: {'id': meal.id.toString()});
-                              // Handle item tap
-                            },
-                            heading: meal.mealName!.appCapitalize,
-                            subHeading: "${meal.mealName?.appCapitalize} kcal",
-                          );
+        child: Column(
+          children: [
+            Wrap(
+              spacing: 8,
+              children: controller.suggestions.map((text) {
+                return ActionChip(
+                  label: Text(text),
+                  onPressed: () {
+                    controller.searchController.text = text;
+                  },
+                );
+              }).toList(),
+            ),
+            SizedBox(height: AppSizer.height * 0.02),
+            controller.isLoadingSearch.value
+                // Show shimmer effect while loading
+                ? _buildShimmerList()
+                // Show error message if there's an error
+                : controller.errorMessageSearch.value.isNotEmpty
+                    ? ErrorDisplay(
+                        errorMessage: controller.errorMessageSearch.value,
+                        onTap: () {
+                          controller.fetchSearchMeal(
+                              controller.searchController.text);
                         },
-                      ),
+                      )
+                    // Show warning message if no data available
+                    : controller.searchMealData.value?.data?.isEmpty ?? true
+                        ? SizedBox(
+                            width: AppSizer.width,
+                            height: AppSizer.height * 0.65,
+                            child: Column(
+                              mainAxisSize: MainAxisSize.max,
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              children: [
+                                SvgPicture.asset(
+                                  'assets/nutritionIcons/searchMealIcon.svg',
+                                  width: AppSizer.width * 0.12,
+                                ),
+                                SizedBox(
+                                  height: AppSizer.height *
+                                      0.01, // Increased spacing between the icon and text
+                                ),
+                                MyManropeText(
+                                  text: 'No Meals Found!',
+                                  fontWeight: FontWeight.w800,
+                                  fontSize: AppSizer.fontSize18,
+                                  color: AppColor.primaryColor1,
+                                ),
+                                SizedBox(
+                                  height: AppSizer.height * 0.005,
+                                ),
+                                SizedBox(
+                                  width: AppSizer.width * 0.7,
+                                  child: MyManropeText(
+                                      text:
+                                          'Try searching for a different meal or adjust your filters.',
+                                      textAlign: TextAlign.center,
+                                      fontSize: AppSizer.fontSize12,
+                                      fontWeight: FontWeight.w500,
+                                      color: AppColor.primaryColor1),
+                                ),
+                              ],
+                            ),
+                          )
+                        : ListView.builder(
+                            shrinkWrap: true,
+                            physics: const NeverScrollableScrollPhysics(),
+                            itemCount:
+                                controller.searchMealData.value?.data?.length ??
+                                    0,
+                            itemBuilder: (context, index) {
+                              final meal =
+                                  controller.searchMealData.value!.data![index];
+                              return ImageTitleSubtitleCard(
+                                onTap: () {
+                                  // controller.isSearchFocused.value = false;
+                                  context.pushNamed(
+                                    AppRoute.mealRecipe.name,
+                                    extra: {'id': meal.id.toString()},
+                                  );
+
+                                  // controller.isSearchFocused.value = true;
+                                  // context.push(AppRoutes.FOOD_RECIPES_DETAIL_SCREEN,
+                                  //     extra: {'id': meal.id.toString()});
+                                  // Handle item tap
+                                },
+                                heading: meal.mealName!.appCapitalize,
+                                subHeading:
+                                    "${meal.mealName?.appCapitalize} kcal",
+                              );
+                            },
+                          ),
+          ],
+        ),
       ),
     );
   }
+
   Widget _buildShimmerList() {
     return ListView.builder(
       physics: const NeverScrollableScrollPhysics(),
@@ -296,12 +321,12 @@ class NutritionScreen extends StatelessWidget {
       },
     );
   }
+
   Widget _buildGridContent(
     NutritionController controller,
     double width,
     BuildContext context,
-  )
-  {
+  ) {
     return FadeTransition(
       opacity: controller.fadeAnimation,
       child: SingleChildScrollView(
@@ -320,6 +345,7 @@ class NutritionScreen extends StatelessWidget {
       ),
     );
   }
+
   Widget _buildGridInfoCards(double width, double height, BuildContext context,
       NutritionController controller) {
     return Obx(() {

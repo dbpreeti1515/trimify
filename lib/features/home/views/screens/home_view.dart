@@ -1,4 +1,4 @@
-import 'package:desa/features/chatBoat/view/food_scanner_screen.dart';
+
 import 'package:desa/features/home/controllers/home_controller.dart';
 import 'package:desa/features/home/views/widgets/Info_card.dart';
 import 'package:desa/features/home/views/widgets/custome_listTile.dart';
@@ -8,10 +8,8 @@ import 'package:desa/features/home/views/widgets/home_quotes_section.dart';
 import 'package:desa/features/home/views/widgets/home_water_section.dart';
 import 'package:desa/utils/components/buttons/customeElevatedButton.dart';
 import 'package:desa/utils/components/container/customeContiner.dart';
-import 'package:desa/utils/components/error_display/erroe_dispaly.dart';
 import 'package:desa/utils/components/expandableTextWidget/expandableTextWidget.dart';
 import 'package:desa/utils/components/text/app_text.dart';
-import 'package:desa/utils/components/warning_dispaly.dart';
 import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
 import 'package:desa/utils/constants/app_strings.dart';
@@ -23,9 +21,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shimmer/shimmer.dart';
-
 import '../../controllers/home_water_controller.dart';
-import '../../../stepCounter/widget/stepCounterWidget/view/step_counter_widget.dart';
 import '../widgets/step_counter.dart';
 
 class HomeView extends StatelessWidget {

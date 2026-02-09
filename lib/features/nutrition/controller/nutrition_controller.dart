@@ -13,6 +13,16 @@ class NutritionController extends GetxController
   late Animation<double> fadeAnimation;
   late Animation<double> positionAnimation;
 
+    final List<String> suggestions = [
+    'Apple',
+    'Banana',
+    'Mango',
+    'Orange',
+    'Grapes',
+    'Pineapple',
+  ];
+
+
   @override
   void onInit() {
     super.onInit();

@@ -1,7 +1,6 @@
 import 'package:desa/features/nutrition/controller/food_detail_controller.dart';
 import 'package:desa/utils/components/appbar/transparent_appBar.dart';
 import 'package:desa/utils/components/error_display/erroe_dispaly.dart';
-import 'package:desa/utils/components/text/app_text.dart';
 import 'package:desa/utils/components/warning_dispaly.dart';
 import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
@@ -9,7 +8,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shimmer/shimmer.dart';
 import 'widget/food_detail_widget.dart';
-import 'package:desa/features/nutrition/controller/food_detail_controller.dart';
 
 class FoodDetailScreen extends StatelessWidget {
   final bool isApproved;

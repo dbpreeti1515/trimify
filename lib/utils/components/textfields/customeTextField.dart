@@ -55,8 +55,8 @@ class _MyTextFeildState extends State<MyTextFeild> {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
     String inputText = widget.controller!.text;
-    final isPasswordField =
-        widget.validator == 'Password' || widget.validator == 'ConfirmPassword';
+    final isPasswordField = widget.validator == 'Password' ||
+        widget.validator == 'ConfirmPassword1';
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -192,8 +192,7 @@ class _MyTextFeildState extends State<MyTextFeild> {
                 if (!phoneRegExp.hasMatch(value!)) {
                   return 'Please enter a valid phone number';
                 }
-              }
-              else if (widget.validator == "Name") {
+              } else if (widget.validator == "Name") {
                 if (value == null || value.trim().isEmpty) {
                   return 'Name cannot be empty';
                 }

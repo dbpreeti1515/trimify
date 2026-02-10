@@ -2,7 +2,6 @@ import 'package:desa/features/nutrition/controller/food_list_plan_controller.dar
 import 'package:desa/features/nutrition/models/food_list_plan_model.dart';
 import 'package:desa/utils/cards/Image_title_subtitle_card.dart';
 import 'package:desa/utils/components/appbar/transparent_appBar.dart';
-import 'package:desa/utils/components/container/disclaimer_container.dart';
 import 'package:desa/utils/components/error_display/erroe_dispaly.dart';
 import 'package:desa/utils/components/expandableTextWidget/expandableTextWidget.dart';
 import 'package:desa/utils/components/text/app_text.dart';

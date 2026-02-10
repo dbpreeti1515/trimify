@@ -136,8 +136,10 @@ class NutritionScreen extends StatelessWidget {
                       height: AppSizer.height * 0.025,
                     ),
                   ),
-                  onChange: (value) {
+                  keyboardType: TextInputType.text,
+                  onSubmit: (value) {
                     controller.fetchSearchMeal(value);
+                    controller.addFoodSuggestion(value);
                   },
                   suffix: Obx(() {
                     return Row(
@@ -147,6 +149,7 @@ class NutritionScreen extends StatelessWidget {
                           GestureDetector(
                             onTap: () {
                               controller.searchController.clear();
+                              controller.suggestions.clear();
                             },
                             child: Icon(
                               Icons.clear,
@@ -192,23 +195,84 @@ class NutritionScreen extends StatelessWidget {
     );
   }
 
+  Widget _buildSuggestionList(NutritionController controller) {
+    return Obx(() {
+      if (controller.suggestions.isEmpty) {
+        return const SizedBox();
+      }
+
+      return Container(
+        height: 40,
+        width: AppSizer.width,
+        // decoration: BoxDecoration(
+        //   color: Colors.white,
+        //   borderRadius: BorderRadius.circular(AppSizer.width * 0.05),
+        // ),
+        child: ListView.builder(
+          scrollDirection: Axis.horizontal,
+          padding: EdgeInsets.symmetric(horizontal: AppSizer.width * 0.02),
+          shrinkWrap: true,
+          itemCount: controller.suggestions.length,
+          itemBuilder: (context, index) {
+            final suggestion = controller.suggestions[index];
+            return Row(
+              children: [
+                Container(
+                  padding:
+                      EdgeInsets.symmetric(horizontal: AppSizer.width * 0.02),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(AppSizer.width * 0.02),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.grey.withOpacity(0.2),
+                        spreadRadius: 2,
+                        blurRadius: 5,
+                        offset: const Offset(0, 2),
+                      ),
+                    ],
+                  ),
+                  child: Row(
+                    children: [
+                      GestureDetector(
+                          onTap: () {
+                            controller.searchController.text =
+                                suggestion.title ?? '';
+                            controller.fetchSearchMeal(
+                                controller.searchController.text);
+                            controller.addFoodSuggestion(
+                                controller.searchController.text);
+                          },
+                          child: Text(suggestion.title ?? '')),
+                      GestureDetector(
+                        onTap: () {
+                          controller.deleteFoodSuggestion(suggestion.id ?? 0);
+                        },
+                        child: Icon(
+                          Icons.close,
+                          size: AppSizer.width * 0.04,
+                          color: Colors.red,
+                        ),
+                      )
+                    ],
+                  ),
+                ),
+                SizedBox(width: AppSizer.width * 0.02),
+              ],
+            );
+          },
+        ),
+      );
+    });
+  }
+
   Widget _buildSearchResults(NutritionController controller) {
     return Obx(
       () => Padding(
         padding: EdgeInsets.symmetric(horizontal: AppSizer.horizontal15),
         child: Column(
           children: [
-            Wrap(
-              spacing: 8,
-              children: controller.suggestions.map((text) {
-                return ActionChip(
-                  label: Text(text),
-                  onPressed: () {
-                    controller.searchController.text = text;
-                  },
-                );
-              }).toList(),
-            ),
+            _buildSuggestionList(controller),
             SizedBox(height: AppSizer.height * 0.02),
             controller.isLoadingSearch.value
                 // Show shimmer effect while loading

@@ -19,6 +19,7 @@ class MySearchTextFeild extends StatelessWidget {
   final TextInputType? keyboardType;
   final String? validator;
 
+
   const MySearchTextFeild({
     super.key,
     this.controller,
@@ -79,6 +80,8 @@ class MySearchTextFeild extends StatelessWidget {
         style: TextStyle(fontSize: width * 0.03, color: AppColor.primaryColor1),
         autocorrect: true,
         enableSuggestions: true,
+        onFieldSubmitted: onSubmit,
+        textInputAction: TextInputAction.search,
         decoration: InputDecoration(
           suffixIconConstraints: BoxConstraints(
             minHeight: height * 0.055,
@@ -117,7 +120,7 @@ class MySearchTextFeild extends StatelessWidget {
           focusColor: Colors.white,
         ),
         focusNode: focusNode,
-        onFieldSubmitted: onSubmit,
+    
       ),
     );
   }

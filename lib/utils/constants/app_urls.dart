@@ -24,6 +24,8 @@ class AppUrls {
   static Uri getSubscriptionPlanForUser = setUrls("/api/subscription-plan");
   static Uri fetchAllPrograms = setUrls("/api/all-programs");
   static Uri addTransaction = setUrls("/api/transaction");
+  static Uri getFoodSuggestion = setUrls("/api/get-food-suggestion");
+  static Uri deleteFoodSuggestion = setUrls("/api/delete-food-suggestion/");
 
   // -- Home
   static Uri getBanners = setUrls("/api/get-banners");
@@ -56,6 +58,7 @@ class AppUrls {
   static Uri getWeakDietMealData = setUrls("/api/diet-plan-days/");
   static Uri getFoodListPlanData = setUrls("/api/diet-plan-meals/");
   static Uri searchMealFromNutration = setUrls("/api/meal_search");
+  static Uri addFoodSuggestion = setUrls("/api/food-suggestion");
   static Uri getFoodDetailData = setUrls("/api/chart/");
   static Uri getRecipesFoodDetail = setUrls("/api/meal/");
   static Uri getIntroductionFromNutrition =

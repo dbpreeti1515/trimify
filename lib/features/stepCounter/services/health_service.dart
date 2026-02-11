@@ -13,13 +13,11 @@ class HealthService {
   /// Listing STEPS twice to explicitly request READ and WRITE separately
   static const List<HealthDataType> _dataTypes = [
     HealthDataType.STEPS,
-    HealthDataType.STEPS,
   ];
 
-  /// Permissions: Explicitly separate Read and Write to force iOS UI to show both sections
+  /// Permissions: Use READ_WRITE for simplicity and to cover both needs
   static final List<HealthDataAccess> _permissions = [
-    HealthDataAccess.READ,
-    HealthDataAccess.WRITE,
+    HealthDataAccess.READ_WRITE,
   ];
 
   /// Configure Health Connect (Android Only)

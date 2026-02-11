@@ -18,6 +18,7 @@ class StepCounterWidgetController extends GetxController
   RxInt steps = 0.obs;
   RxDouble progress = 0.0.obs;
   RxInt targetSteps = 6000.obs;
+  RxBool isRefreshing = false.obs;
 
   Timer? _timer;
   final HealthService _healthService = HealthService();
@@ -43,7 +44,24 @@ class StepCounterWidgetController extends GetxController
     loadSavedTarget();
     loadSavedSteps();
 
-    requestPermission();
+    // Perform a silent check on startup instead of auto-requesting
+    _initialPermissionCheck();
+  }
+
+  Future<void> _initialPermissionCheck() async {
+    print("📍 [Step Counter] Initial silent permission check...");
+    bool granted = await _healthService.checkPermissionsStatus();
+    if (granted) {
+      print("✅ [Step Counter] Permissions already granted. Initializing...");
+      isPermissionDenied.value = false;
+      initStepCounter();
+    } else {
+      print("⚠️ [Step Counter] Permissions not yet granted. Waiting for user.");
+      // We don't force a popup immediately on screen load if we can avoid it,
+      // or we can call requestPermission(isManual: false) if that's the desired UX.
+      // Given the user report, let's just mark it as denied/not-granted to show UI.
+      isPermissionDenied.value = true;
+    }
   }
 
   @override
@@ -63,17 +81,17 @@ class StepCounterWidgetController extends GetxController
 
       if (currentlyGranted) {
         print("✅ [Step Counter] Permissions found on resume! Syncing...");
-        isPermissionDenied.value = false;
+        if (isPermissionDenied.value) {
+          isPermissionDenied.value = false;
+          initStepCounter(); // Start polling if it wasn't running
+        }
         _syncSteps();
       } else {
-        print(
-            "⚠️ [Step Counter] Permissions still missing on resume. Staying in denied state.");
-        // We do NOT request here, so no loop.
-        // UI remains with "Enable" button.
-        if (isPermissionDenied.value == false) {
-          // Edge case: If we thought we had them but now don't (revoked in settings)
-          isPermissionDenied.value = true;
-        }
+        print("⚠️ [Step Counter] Permissions still missing on resume.");
+        // We stay in whatever state we were. If the user revoked it,
+        // they'll see the permission screen when they try to interact or on next load.
+        // Avoid aggressively flipping isPermissionDenied.value = true here
+        // to prevent UI flickering if the check is momentarily flaky.
       }
     }
   }
@@ -260,6 +278,20 @@ class StepCounterWidgetController extends GetxController
   /// local = HealthKit/Connect
   /// server = Backend
   /// display = MAX(local, server)
+  Future<void> refreshSteps() async {
+    if (isRefreshing.value) return;
+    isRefreshing.value = true;
+    try {
+      print("🔄 [Step Counter] Manual refresh started...");
+      await _syncSteps();
+      AppSnackBar.showToast(message: "Steps updated");
+    } catch (e) {
+      print("❌ [Step Counter] Manual refresh failed: $e");
+    } finally {
+      isRefreshing.value = false;
+    }
+  }
+
   Future<void> _syncSteps() async {
     print("\n🔄 [Sync] ========= START SYNC =========");
     try {

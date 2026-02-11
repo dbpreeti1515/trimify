@@ -87,52 +87,99 @@ class StepCounterWidget extends StatelessWidget {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Container(
-            margin: EdgeInsets.symmetric(horizontal: width * 0.01),
-            // color: Colors.red,
-            width: width,
-            child: Obx(() {
-              String status = controller.activityStatus.value;
-              return Column(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  if (status == "walking")
-                    SizedBox(
-                      height: height * 0.05,
-                      child: Lottie.asset(
-                        "assets/step_counter/walk (1).json",
-                        repeat: true,
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // Right side: Refresh Button
+              Obx(() {
+                return AnimatedSwitcher(
+                  duration: const Duration(milliseconds: 500),
+                  transitionBuilder:
+                      (Widget child, Animation<double> animation) {
+                    final rotate = Tween(begin: 0.0, end: 1.0).animate(
+                      CurvedAnimation(
+                        parent: animation,
+                        curve: Curves.easeInOutBack,
                       ),
-                    )
-                  else if (status == "running")
-                    SizedBox(
-                      height: height * 0.05,
-                      child: Lottie.asset(
-                        "assets/step_counter/run.json",
-                        height: height * 0.05,
-                        repeat: true,
+                    );
+                    final scale = Tween(begin: 0.5, end: 1.0).animate(
+                      CurvedAnimation(
+                        parent: animation,
+                        curve: Curves.easeInOutBack,
                       ),
-                    )
-                  else
-                    SizedBox(
-                      height: height * 0.05,
-                      width: width * 0.1,
-                      child: Padding(
-                        padding: EdgeInsets.all(width * 0.01),
+                    );
+                    return RotationTransition(
+                      turns: rotate,
+                      child: ScaleTransition(scale: scale, child: child),
+                    );
+                  },
+                  child: controller.isRefreshing.value
+                      ? Container(
+                          key: const ValueKey('loading'),
+                          padding: EdgeInsets.all(width * 0.02),
+                          width: width * 0.1,
+                          height: width * 0.1,
+                          child: const CircularProgressIndicator(
+                            strokeWidth: 2,
+                            valueColor:
+                                AlwaysStoppedAnimation<Color>(Colors.blue),
+                          ),
+                        )
+                      : IconButton(
+                          key: const ValueKey('refresh'),
+                          onPressed: () => controller.refreshSteps(),
+                          icon: Icon(
+                            Icons.refresh,
+                            color: Colors.blue,
+                            size: width * 0.07,
+                          ),
+                        ),
+                );
+              }),
+
+              // Left side: Status
+              Obx(() {
+                String status = controller.activityStatus.value;
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    if (status == "walking")
+                      SizedBox(
+                        height: height * 0.04,
+                        child: Lottie.asset(
+                          "assets/step_counter/walk (1).json",
+                          repeat: true,
+                        ),
+                      )
+                    else if (status == "running")
+                      SizedBox(
+                        height: height * 0.04,
+                        child: Lottie.asset(
+                          "assets/step_counter/run.json",
+                          repeat: true,
+                        ),
+                      )
+                    else
+                      Padding(
+                        padding: EdgeInsets.only(left: width * 0.02),
                         child: SvgPicture.asset(
                           "assets/step_counter/walk.svg",
-                          // height: height*0.035,
+                          height: height * 0.03,
                         ),
                       ),
+                    Padding(
+                      padding: EdgeInsets.only(left: width * 0.02),
+                      child: MyManropeText(
+                        text: capitalize(status),
+                        fontSize: width * 0.025,
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
-                  SizedBox(height: height * 0.0),
-                  MyManropeText(
-                    text: capitalize(status),
-                    fontSize: width * 0.025,
-                  ),
-                ],
-              );
-            }),
+                  ],
+                );
+              }),
+            ],
           ),
           Padding(
             padding: EdgeInsets.only(top: height * 0.02),

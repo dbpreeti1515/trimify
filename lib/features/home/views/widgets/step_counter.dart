@@ -1,8 +1,7 @@
-import 'package:desa/features/home/controllers/home_controller.dart';
 import 'package:desa/utils/components/text/app_text.dart';
 import 'package:desa/utils/constants/app_colors.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
+
 import 'package:go_router/go_router.dart';
 
 import '../../../../utils/constants/app_sizer.dart' show AppSizer;
@@ -19,7 +18,7 @@ class StepCounter extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     var width = MediaQuery.of(context).size.width;
-    var height = MediaQuery.of(context).size.height;
+    // var height = MediaQuery.of(context).size.height;
 
     return Container(
       padding: const EdgeInsets.all(16),

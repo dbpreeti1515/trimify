@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 import 'package:flutter/material.dart';
 
 import 'package:get/get.dart';
@@ -115,7 +116,38 @@ class StepCounterWidgetController extends GetxController
       print(
           "📍 [Step Counter] Checking Health permissions... Manual: $isManual");
 
-      // Unified request using HealthService
+      // 1. Android Specific: Request Physical Activity Permission first
+      if (Platform.isAndroid) {
+        print(
+            "🤖 [Step Counter] Requesting Activity Recognition permission...");
+        PermissionStatus status =
+            await Permission.activityRecognition.request();
+        print("🤖 [Step Counter] Activity Recognition status: $status");
+
+        if (status.isDenied || status.isPermanentlyDenied) {
+          print("❌ [Step Counter] Activity Recognition Denied.");
+          isPermissionDenied.value = true;
+          if (isManual && status.isPermanentlyDenied) {
+            openAppSettings();
+          }
+          return;
+        }
+
+        // Check Health Connect availability
+        bool hcAvailable =
+            await _healthService.checkHealthConnectAvailability();
+        if (!hcAvailable) {
+          print("⚠️ [Step Counter] Health Connect not available/installed.");
+          // We can show a snackbar or helpful message here if manual
+          if (isManual) {
+            AppSnackBar.showToast(
+                message:
+                    "Please install and set up Health Connect for Google Fit integration.");
+          }
+        }
+      }
+
+      // 2. Unified request using HealthService (Platform Auth)
       bool authorized = await _healthService.requestPermissions();
       print("📍 [Step Counter] requestPermissions result: $authorized");
 

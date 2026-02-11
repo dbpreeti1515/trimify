@@ -25,10 +25,21 @@ class HealthService {
   Future<bool> checkHealthConnectAvailability() async {
     if (Platform.isAndroid) {
       try {
-        // For Health package v10+ it handles this internaly mostly,
-        // but we can check if Health Connect is installed.
-        // The plugin prompt will guide them if not installed.
-        return true;
+        // Check if Health Connect is available on the device
+        HealthConnectSdkStatus? status =
+            await _health.getHealthConnectSdkStatus();
+        print("🤖 [HealthService] Health Connect SDK Status: $status");
+
+        if (status == HealthConnectSdkStatus.sdkAvailable) {
+          return true;
+        } else if (status == HealthConnectSdkStatus.sdkUnavailable) {
+          print(
+              "❌ [HealthService] Health Connect is unavailable on this device.");
+        } else if (status ==
+            HealthConnectSdkStatus.sdkUnavailableProviderUpdateRequired) {
+          print("⚠️ [HealthService] Health Connect needs an update.");
+        }
+        return false;
       } catch (e) {
         print("Health Connect check failed: $e");
         return false;
@@ -43,7 +54,13 @@ class HealthService {
     try {
       if (Platform.isAndroid) {
         print(
-            "🤖 [HealthService] Detected Android. Checking Health Connect...");
+            "🤖 [HealthService] Detected Android. Proactively checking Health Connect...");
+        bool hcAvailable = await checkHealthConnectAvailability();
+        if (!hcAvailable) {
+          print(
+              "⚠️ [HealthService] Health Connect not available. Steps might stay 0.");
+          // We still try to request, but it might fail or show native prompts
+        }
       } else if (Platform.isIOS) {
         print("🍎 [HealthService] Detected iOS.");
       }
@@ -71,6 +88,8 @@ class HealthService {
   /// Returns true if ALREADY granted. Does not request.
   Future<bool> checkPermissionsStatus() async {
     try {
+      // On some Android devices, hasPermissions returns false if Health Connect is not configured
+      // even if permissions were technically granted before.
       bool? hasPerms = await _health.hasPermissions(
         _dataTypes,
         permissions: _permissions,
@@ -110,22 +129,25 @@ class HealthService {
   Future<int> getTodaySteps() async {
     print("🔍 [HealthService] Fetching today's steps from platform...");
     try {
-      print("🔍 [HealthService] hasPermissions check...");
+      // 1. Check Permissions
       bool? hasPerms = await _health.hasPermissions(
         _dataTypes,
         permissions: _permissions,
       );
       print("🔍 [HealthService] hasPermissions result: $hasPerms");
 
-      // On Android, hasPermissions might return false if one differs.
-      // iOS returns null if not determined.
-
       if (hasPerms == false) {
-        // Double check logic for debugging
-        print(
-            "⚠️ [HealthService] Permissions check failed. Checking list logic...");
-        // For now, return 0, but relying on controller to re-request if needed.
+        print("⚠️ [HealthService] Permissions check failed. Steps will be 0.");
         return 0;
+      }
+
+      // 2. Platform Specific Availability (Android)
+      if (Platform.isAndroid) {
+        bool hcAvailable = await checkHealthConnectAvailability();
+        if (!hcAvailable) {
+          print("⚠️ [HealthService] Health Connect unavailable. Returning 0.");
+          return 0;
+        }
       }
 
       final now = DateTime.now();
@@ -133,21 +155,37 @@ class HealthService {
 
       print("🔍 [HealthService] Query Interval: $midnight to $now");
 
+      // Use the plugin's built-in step aggregator
       int? steps = await _health.getTotalStepsInInterval(midnight, now);
-      print("🦶 [HealthService] Raw Steps Fetched: ${steps ?? 'null (0)'}");
+      print(
+          "🦶 [HealthService] Platform Aggregated Steps: ${steps ?? 'null (0)'}");
 
-      // DEBUG: If steps are 0, try fetching raw data points to see if ANYTHING is visible
+      // 3. Fallback/Verification: Fetch raw data if aggregated is 0/null
+      // This helps debug if the issue is with aggregation or visibility
       if (steps == 0 || steps == null) {
         print(
-            "🔍 [HealthService] Steps are 0. Debugging with getHealthDataFromTypes...");
+            "🔍 [HealthService] Found 0 steps. Verifying with raw data fetch...");
         List<HealthDataPoint> data = await _health.getHealthDataFromTypes(
             startTime: midnight, endTime: now, types: _dataTypes);
-        print("🔍 [HealthService] Found ${data.length} raw data points.");
+
+        print("🔍 [HealthService] Raw data point count: ${data.length}");
         if (data.isNotEmpty) {
-          print("First point: ${data.first}");
+          // If we have raw points but 0 aggregated, it might be a deduplication or source issue
+          // Sum them up manually for comparison in logs
+          double sum = 0;
+          for (var p in data) {
+            if (p.value is NumericHealthValue) {
+              sum += (p.value as NumericHealthValue).numericValue;
+            }
+          }
+          print("🔍 [HealthService] Manual sum of raw points: $sum");
+          // We stick to the platform's 'getTotalStepsInInterval' for accuracy (deduplication)
+          // but we print the sum to help the developer see if data exists at all.
         } else {
-          print(
-              "⚠️ [HealthService] NO raw data points found either. Check 'Sharing' in Health App.");
+          if (Platform.isAndroid) {
+            print(
+                "💡 [Android Tip] Ensure Google Fit is syncing to Health Connect.");
+          }
         }
       }
 

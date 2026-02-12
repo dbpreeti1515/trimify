@@ -1,9 +1,5 @@
-import Flutter
-import UIKit
-import UserNotifications
-import FirebaseCore
-import FirebaseMessaging
 import Firebase
+import CoreMotion
 
 
 @main

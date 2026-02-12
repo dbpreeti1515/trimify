@@ -13,6 +13,7 @@ import '../../../../../utils/components/snackbar/app_snackbar.dart'
 import '../../../model/steps_model.dart';
 import '../../../repository/step_counter_repository.dart';
 import 'package:permission_handler/permission_handler.dart';
+import 'package:flutter_activity_recognition/flutter_activity_recognition.dart';
 
 class StepCounterWidgetController extends GetxController
     with WidgetsBindingObserver {
@@ -23,6 +24,7 @@ class StepCounterWidgetController extends GetxController
 
   Timer? _timer;
   final HealthService _healthService = HealthService();
+  StreamSubscription? _activitySubscription;
 
   // 🚶 Activity status ("walking", "running", "stopped")
   RxString activityStatus = "Stopped".obs;
@@ -30,6 +32,10 @@ class StepCounterWidgetController extends GetxController
   final Box<int> _stepsBox = Hive.box<int>('dailySteps');
   final Box<int> _baselineBox = Hive.box<int>('baselineSteps');
   final Box<int> _targetBox = Hive.box<int>('targetSteps');
+
+  // 🕒 Last known step count to calculate delta for activity detection
+  // (Removing since activity is now handled by activity_recognition_flutter)
+  // int _lastSyncSteps = 0;
 
   DateTime? _testDate;
 
@@ -69,6 +75,7 @@ class StepCounterWidgetController extends GetxController
   void onClose() {
     WidgetsBinding.instance.removeObserver(this);
     _timer?.cancel();
+    _activitySubscription?.cancel();
     super.onClose();
   }
 
@@ -300,6 +307,27 @@ class StepCounterWidgetController extends GetxController
     _timer = Timer.periodic(const Duration(seconds: 10), (timer) {
       _syncSteps();
     });
+
+    // Activity Recognition Subscription
+    _activitySubscription?.cancel();
+    _activitySubscription = _healthService.activityStream.listen((activity) {
+      print(
+          "🏃 [Activity] Type: ${activity.type}, Confidence: ${activity.confidence}");
+
+      switch (activity.type) {
+        case ActivityType.WALKING:
+          activityStatus.value = "walking";
+          break;
+        case ActivityType.RUNNING:
+          activityStatus.value = "running";
+          break;
+        default:
+          activityStatus.value = "stopped";
+          break;
+      }
+
+      print("🏃 [Activity] Mapped to: ${activityStatus.value}");
+    });
   }
 
   /// High Water Mark Sync Logic
@@ -373,10 +401,25 @@ class StepCounterWidgetController extends GetxController
       } else {
         print("✅ [Sync] ACTION: In Sync ($localSteps). No action needed.");
       }
+
+      // Update baseline for next check
+      // _lastSyncSteps = displaySteps;
     } catch (e) {
       print("❌ [Sync Error] $e");
     }
     print("🔄 [Sync] ========= END SYNC =========\n");
+  }
+
+  /// 🧪 Simulation Helper: Manually set activity status for testing UI
+  void simulateActivity(String type) {
+    print("🧪 [Simulation] Setting activity status to: $type");
+    activityStatus.value = type.toLowerCase();
+    // Stop the polling timer temporarily so it doesn't overwrite the simulation immediately
+    _timer?.cancel();
+    // Restart after 30 seconds
+    Future.delayed(const Duration(seconds: 30), () {
+      if (!isClosed) initStepCounter();
+    });
   }
 
   // =============================

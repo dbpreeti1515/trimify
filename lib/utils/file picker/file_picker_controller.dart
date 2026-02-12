@@ -2,9 +2,6 @@ import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 
-import '../components/snackbar/app_snackbar.dart';
-import '../helper/check_permission.dart';
-
 class FilePickerController extends GetxController {
   static FilePickerController get instance => Get.find();
   final ImagePicker _picker = ImagePicker();

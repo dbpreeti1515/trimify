@@ -1,5 +1,6 @@
 import 'package:health/health.dart';
 import 'dart:io';
+import 'package:flutter_activity_recognition/flutter_activity_recognition.dart';
 
 class HealthService {
   static final HealthService _instance = HealthService._internal();
@@ -7,6 +8,8 @@ class HealthService {
   HealthService._internal();
 
   final Health _health = Health();
+  final FlutterActivityRecognition _activityRecognition =
+      FlutterActivityRecognition.instance;
 
   /// Types of data we want to fetch
   /// Types of data we want to fetch
@@ -72,10 +75,16 @@ class HealthService {
 
       print("🔍 [HealthService] requestAuthorization returned: $authorized");
 
-      if (!authorized) {
-        print("❌ [HealthService] Permissions Denied by user/OS.");
+      if (authorized) {
+        print("✅ [HealthService] Health Permissions Granted");
+
+        // Also check/request Activity Recognition permissions
+        final activityStatus = await _activityRecognition.checkPermission();
+        if (activityStatus == ActivityPermission.DENIED) {
+          await _activityRecognition.requestPermission();
+        }
       } else {
-        print("✅ [HealthService] Permissions Granted");
+        print("❌ [HealthService] Permissions Denied by user/OS.");
       }
       return authorized;
     } catch (e) {
@@ -218,4 +227,7 @@ class HealthService {
       return false;
     }
   }
+
+  /// Stream of user activity updates
+  Stream<Activity> get activityStream => _activityRecognition.activityStream;
 }

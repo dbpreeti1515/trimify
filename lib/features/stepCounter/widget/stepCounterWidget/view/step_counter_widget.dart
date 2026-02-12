@@ -138,47 +138,47 @@ class StepCounterWidget extends StatelessWidget {
                 );
               }),
 
-              // // Left side: Status
-              // Obx(() {
-              //   String status = controller.activityStatus.value;
-              //   return Column(
-              //     crossAxisAlignment: CrossAxisAlignment.start,
-              //     children: [
-              //       if (status == "walking")
-              //         SizedBox(
-              //           height: height * 0.04,
-              //           child: Lottie.asset(
-              //             "assets/step_counter/walk (1).json",
-              //             repeat: true,
-              //           ),
-              //         )
-              //       else if (status == "running")
-              //         SizedBox(
-              //           height: height * 0.04,
-              //           child: Lottie.asset(
-              //             "assets/step_counter/run.json",
-              //             repeat: true,
-              //           ),
-              //         )
-              //       else
-              //         Padding(
-              //           padding: EdgeInsets.only(left: width * 0.02),
-              //           child: SvgPicture.asset(
-              //             "assets/step_counter/walk.svg",
-              //             height: height * 0.03,
-              //           ),
-              //         ),
-              //       Padding(
-              //         padding: EdgeInsets.only(left: width * 0.02),
-              //         child: MyManropeText(
-              //           text: capitalize(status),
-              //           fontSize: width * 0.025,
-              //           fontWeight: FontWeight.w600,
-              //         ),
-              //       ),
-              //     ],
-              //   );
-              // }),
+              // Left side: Status
+              Obx(() {
+                String status = controller.activityStatus.value;
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    if (status == "walking")
+                      SizedBox(
+                        height: height * 0.04,
+                        child: Lottie.asset(
+                          "assets/step_counter/walk (1).json",
+                          repeat: true,
+                        ),
+                      )
+                    else if (status == "running")
+                      SizedBox(
+                        height: height * 0.04,
+                        child: Lottie.asset(
+                          "assets/step_counter/run.json",
+                          repeat: true,
+                        ),
+                      )
+                    else
+                      Padding(
+                        padding: EdgeInsets.only(left: width * 0.02),
+                        child: SvgPicture.asset(
+                          "assets/step_counter/walk.svg",
+                          height: height * 0.03,
+                        ),
+                      ),
+                    Padding(
+                      padding: EdgeInsets.only(left: width * 0.02),
+                      child: MyManropeText(
+                        text: capitalize(status),
+                        fontSize: width * 0.025,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ],
+                );
+              }),
             ],
           ),
           Padding(

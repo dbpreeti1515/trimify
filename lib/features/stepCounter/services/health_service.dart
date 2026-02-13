@@ -230,4 +230,46 @@ class HealthService {
 
   /// Stream of user activity updates
   Stream<Activity> get activityStream => _activityRecognition.activityStream;
+
+  /// Fetch total steps for a specific interval (aggregated by platform)
+  Future<int> getIntervalSteps(DateTime startTime, DateTime endTime) async {
+    try {
+      bool? hasPerms = await _health.hasPermissions(
+        _dataTypes,
+        permissions: _permissions,
+      );
+      if (hasPerms == false) return 0;
+
+      int? steps = await _health.getTotalStepsInInterval(startTime, endTime);
+      return steps ?? 0;
+    } catch (e) {
+      print("❌ [HealthService] Error fetching interval steps: $e");
+      return 0;
+    }
+  }
+
+  /// Fetch raw steps data points for a given interval
+  Future<List<HealthDataPoint>> getStepsIntervalData(
+      DateTime startTime, DateTime endTime) async {
+    print("🔍 [HealthService] Fetching steps from $startTime to $endTime...");
+    try {
+      bool? hasPerms = await _health.hasPermissions(
+        _dataTypes,
+        permissions: _permissions,
+      );
+
+      if (hasPerms == false) {
+        print("⚠️ [HealthService] Permissions check failed.");
+        return [];
+      }
+
+      List<HealthDataPoint> data = await _health.getHealthDataFromTypes(
+          startTime: startTime, endTime: endTime, types: _dataTypes);
+
+      return data;
+    } catch (e) {
+      print("❌ [HealthService] Error fetching interval steps: $e");
+      return [];
+    }
+  }
 }

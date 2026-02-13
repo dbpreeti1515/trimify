@@ -72,6 +72,7 @@ import '../../features/home/views/screens/home_fitness_section_view_more.dart';
 import '../../features/static/onbordingScreen/views/screen/onbording_screen_view.dart';
 import '../../features/static/splashScreen/views/splash_screen_view.dart';
 import '../../features/stepCounter/view/step_counter_screen.dart';
+import '../../features/stepCounter/view/step_history_screen.dart';
 
 part 'app_routes.dart';
 
@@ -138,6 +139,7 @@ enum AppRoute {
   editCurrentWeightHeight,
   whiteListingScreen,
   chatScreen,
+  stepHistoryScreen,
 }
 
 class AppGoRouter {
@@ -147,7 +149,7 @@ class AppGoRouter {
       // ** Auth
       _createRoute('/', const SplashScreenView()),
       _createRoute(AppRoutes.ONBORDING_SCREEN, OnboardingScreenView()),
-      _createRoute(AppRoutes.LOGIN_SCREEN,  LoginScreenView()),
+      _createRoute(AppRoutes.LOGIN_SCREEN, LoginScreenView()),
       _createRoute(AppRoutes.GenderScreen, GenderScreen()),
       // what's new
       _createRoute(AppRoutes.WHATS_NEW_SCREEN, WhatsNewScreen()),
@@ -588,6 +590,13 @@ class AppGoRouter {
                       child: StepCounterScreen(),
                     ),
                   ),
+                  GoRoute(
+                    path: AppRoutes.stepHistoryScreen,
+                    name: AppRoute.stepHistoryScreen.name,
+                    pageBuilder: (context, state) => NoTransitionPage(
+                      child: StepHistoryScreen(),
+                    ),
+                  ),
                 ],
               ),
             ],
@@ -599,7 +608,7 @@ class AppGoRouter {
               GoRoute(
                 path: '/profile',
                 name: AppRoute.profile.name,
-                pageBuilder: (context, state) =>  NoTransitionPage(
+                pageBuilder: (context, state) => NoTransitionPage(
                   child: ProfileScreen(),
                 ),
                 routes: [

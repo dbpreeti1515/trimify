@@ -80,8 +80,11 @@ class HealthService {
 
         // Also check/request Activity Recognition permissions
         final activityStatus = await _activityRecognition.checkPermission();
-        if (activityStatus == ActivityPermission.DENIED) {
+        if (activityStatus == ActivityPermission.PERMANENTLY_DENIED ||
+            activityStatus == ActivityPermission.DENIED) {
           await _activityRecognition.requestPermission();
+        } else {
+          print("✅ [HealthService] Activity Recognition Permissions Granted");
         }
       } else {
         print("❌ [HealthService] Permissions Denied by user/OS.");

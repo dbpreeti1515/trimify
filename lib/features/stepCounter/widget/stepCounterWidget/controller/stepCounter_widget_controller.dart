@@ -1,9 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 import 'package:flutter/material.dart';
-
 import 'package:get/get.dart';
-// import 'package:path_provider/path_provider.dart' as path_provider;
 import '../../../services/health_service.dart';
 import 'package:hive/hive.dart';
 import '../../../../../data/datasources/remote/network_api_service.dart'
@@ -53,6 +51,7 @@ class StepCounterWidgetController extends GetxController
 
     // Perform a silent check on startup instead of auto-requesting
     _initialPermissionCheck();
+    requestPermission(isManual: false);
   }
 
   Future<void> _initialPermissionCheck() async {
@@ -340,6 +339,21 @@ class StepCounterWidgetController extends GetxController
   /// display = MAX(local, server)
   Future<void> refreshSteps() async {
     if (isRefreshing.value) return;
+
+    // 1. Check if permissions are already granted
+
+    bool granted = await _healthService.checkPermissionsStatus();
+
+    if (!granted) {
+      print(
+          "⚠️ [Step Counter] Permissions missing, requesting before refresh...");
+      // requestPermission(isManual: true) will prompt the user and
+      // automatically start the sync if they grant access.
+      await requestPermission(isManual: true);
+      return;
+    }
+
+    // 2. If already granted, perform the manual refresh
     isRefreshing.value = true;
     try {
       print("🔄 [Step Counter] Manual refresh started...");

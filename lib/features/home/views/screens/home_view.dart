@@ -1,4 +1,3 @@
-
 import 'package:desa/features/home/controllers/home_controller.dart';
 import 'package:desa/features/home/views/widgets/Info_card.dart';
 import 'package:desa/features/home/views/widgets/custome_listTile.dart';
@@ -249,6 +248,17 @@ class HomeView extends StatelessWidget {
             ),
             SizedBox(height: height * 0.03),
             DietSummaryList(),
+            SizedBox(height: height * 0.01),
+            const Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                MyManropeText(text: "Next Meal: "),
+                MyManropeText(
+                  text: "Lunch At 1 Pm",
+                  color: Colors.grey,
+                ),
+              ],
+            )
           ],
         ),
       ),

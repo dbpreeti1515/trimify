@@ -232,29 +232,32 @@ class NutritionScreen extends StatelessWidget {
                       ),
                     ],
                   ),
-                  child: Row(
-                    children: [
-                      GestureDetector(
+                  child: Padding(
+                    padding: const EdgeInsets.all(4.0),
+                    child: Row(
+                      children: [
+                        GestureDetector(
+                            onTap: () {
+                              controller.searchController.text =
+                                  suggestion.title ?? '';
+                              controller.fetchSearchMeal(
+                                  controller.searchController.text);
+                              controller.addFoodSuggestion(
+                                  controller.searchController.text);
+                            },
+                            child: Text(suggestion.title ?? '')),
+                        GestureDetector(
                           onTap: () {
-                            controller.searchController.text =
-                                suggestion.title ?? '';
-                            controller.fetchSearchMeal(
-                                controller.searchController.text);
-                            controller.addFoodSuggestion(
-                                controller.searchController.text);
+                            controller.deleteFoodSuggestion(suggestion.id ?? 0);
                           },
-                          child: Text(suggestion.title ?? '')),
-                      GestureDetector(
-                        onTap: () {
-                          controller.deleteFoodSuggestion(suggestion.id ?? 0);
-                        },
-                        child: Icon(
-                          Icons.close,
-                          size: AppSizer.width * 0.04,
-                          color: Colors.red,
-                        ),
-                      )
-                    ],
+                          child: Icon(
+                            Icons.close,
+                            size: AppSizer.width * 0.04,
+                            color: Colors.red,
+                          ),
+                        )
+                      ],
+                    ),
                   ),
                 ),
                 SizedBox(width: AppSizer.width * 0.02),

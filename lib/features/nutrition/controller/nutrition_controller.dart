@@ -133,7 +133,7 @@ class NutritionController extends GetxController
   }
 
   Future<void> getFoodSuggestion() async {
-    searchMealData.value = null; // Reset FAQ data
+  //  searchMealData.value = null; // Reset FAQ data
     errorMessageSearch.value = ''; // Reset error message
     print(searchController.text);
     print(")))))))))))))))))))))))))))))");

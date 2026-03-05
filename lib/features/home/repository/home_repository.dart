@@ -66,10 +66,22 @@ class HomeRepository {
       throw e;
     }
   }
+
   Future<ResponseType> getPrompt() async {
     try {
       return await services.sendHttpRequestTrilok(
         url: AppUrls.getPrompt,
+        method: HttpMethod.get,
+      );
+    } catch (e) {
+      throw e;
+    }
+  }
+
+  Future<ResponseType> getMealReminder() async {
+    try {
+      return await services.sendHttpRequest(
+        url: AppUrls.mealReminder,
         method: HttpMethod.get,
       );
     } catch (e) {

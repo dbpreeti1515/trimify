@@ -29,7 +29,6 @@ class HomeView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final waterGoalController = Get.put(HomeWaterController(context));
-
     final HomeController controller = Get.put(HomeController());
     controller.fetchSessionData();
     controller.fetchExpireCardInformation();
@@ -188,7 +187,7 @@ class HomeView extends StatelessWidget {
                       const HomeQuotesSection(),
                       // _buildMotivationCard(width, height),
                       spacer,
-                      _buildDietSummaryCard(width, height, context),
+                      _buildDietSummaryCard(width, height, context, controller),
                       spacer,
                       if (waterGoalController.waterGoalErrorMessage == "") ...[
                         const HomeWaterSection(),
@@ -221,6 +220,7 @@ class HomeView extends StatelessWidget {
     double width,
     double height,
     BuildContext context,
+    HomeController controller,
   ) {
     return CustomContainer(
       child: Padding(
@@ -249,16 +249,23 @@ class HomeView extends StatelessWidget {
             SizedBox(height: height * 0.03),
             DietSummaryList(),
             SizedBox(height: height * 0.01),
-            const Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                MyManropeText(text: "Next Meal: "),
-                MyManropeText(
-                  text: "Lunch At 1 Pm",
-                  color: Colors.grey,
-                ),
-              ],
-            )
+            Obx(() {
+              final nextMeal =
+                  controller.mealReminderData.value?.data?.nextMeal;
+              if (nextMeal == null || nextMeal.isEmpty) {
+                return const SizedBox.shrink();
+              }
+              return Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const MyManropeText(text: "Next Meal: "),
+                  MyManropeText(
+                    text: nextMeal,
+                    color: Colors.grey,
+                  ),
+                ],
+              );
+            }),
           ],
         ),
       ),

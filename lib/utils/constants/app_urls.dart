@@ -30,6 +30,7 @@ class AppUrls {
   // -- Home
   static Uri getBanners = setUrls("/api/get-banners");
   static Uri getDashboardData = setUrls("/api/get-dashboard-data");
+  static Uri mealReminder = setUrls("/api/meal-reminder");
 
   // -- Fitness
   static Uri fitnessCategories = setUrls("/api/fitzone-categories");

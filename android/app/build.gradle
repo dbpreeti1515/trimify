@@ -42,8 +42,8 @@ android {
         targetSdk = flutter.targetSdkVersion
 
         // Set versionCode and versionName explicitly here
-        versionCode = 12// Set your desired version code here
-        versionName = "1.1.0"  // Set your desired version name here
+        versionCode = 13// Set your desired version code here
+        versionName = "1.1.1"  // Set your desired version name here
     }
 
     signingConfigs {

@@ -142,8 +142,8 @@ class NotificationService {
   }
 
   Future<String?> getToken() async {
-    //String? token = await _firebaseMessaging.getToken();
-    String? token = "k";
+    String? token = await _firebaseMessaging.getToken();
+    // String? token = "k";
     print("FCM Token: $token");
     return token;
   }

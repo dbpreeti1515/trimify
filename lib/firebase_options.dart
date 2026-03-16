@@ -17,10 +17,7 @@ import 'package:flutter/foundation.dart'
 class DefaultFirebaseOptions {
   static FirebaseOptions get currentPlatform {
     if (kIsWeb) {
-      throw UnsupportedError(
-        'DefaultFirebaseOptions have not been configured for web - '
-        'you can reconfigure this by running the FlutterFire CLI again.',
-      );
+      return web;
     }
     switch (defaultTargetPlatform) {
       case TargetPlatform.android:
@@ -47,28 +44,39 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyARPtUka-NQnHc1tyMvTKFP-cWBDjN5oYg',
-    appId: '1:914412184506:android:33058513371fe0d00cf383',
-    messagingSenderId: '914412184506',
-    projectId: 'trimify-14787',
-    storageBucket: 'trimify-14787.firebasestorage.app',
+    apiKey: 'AIzaSyB__HVES5Z8Z65DPJCE_z3zwHLWqUbG7i8',
+    appId: '1:422767787126:android:77bdbd8c85a5d812ad7357',
+    messagingSenderId: '422767787126',
+    projectId: 'trimify-75df4',
+    storageBucket: 'trimify-75df4.firebasestorage.app',
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyDc6-RRi5qystfDjWrEw8TQAX05_vazzTo',
-    appId: '1:914412184506:ios:59887156888a8f990cf383',
-    messagingSenderId: '914412184506',
-    projectId: 'trimify-14787',
-    storageBucket: 'trimify-14787.firebasestorage.app',
-    iosBundleId: 'com.trimifyFitness.trimify',
+    apiKey: 'AIzaSyAQ__s_5a6p-xZK6xO5XMu8QyReKCtF_zM',
+    appId: '1:422767787126:ios:fafe84b0862fc3f0ad7357',
+    messagingSenderId: '422767787126',
+    projectId: 'trimify-75df4',
+    storageBucket: 'trimify-75df4.firebasestorage.app',
+    iosBundleId: 'com.dbtechRajat.trimify',
   );
 
   static const FirebaseOptions macos = FirebaseOptions(
-    apiKey: 'AIzaSyDc6-RRi5qystfDjWrEw8TQAX05_vazzTo',
-    appId: '1:914412184506:ios:c2e791823e51dfcf0cf383',
-    messagingSenderId: '914412184506',
-    projectId: 'trimify-14787',
-    storageBucket: 'trimify-14787.firebasestorage.app',
+    apiKey: 'AIzaSyAQ__s_5a6p-xZK6xO5XMu8QyReKCtF_zM',
+    appId: '1:422767787126:ios:724976194d4d64fdad7357',
+    messagingSenderId: '422767787126',
+    projectId: 'trimify-75df4',
+    storageBucket: 'trimify-75df4.firebasestorage.app',
     iosBundleId: 'com.desaconsulting.desa',
   );
+
+  static const FirebaseOptions web = FirebaseOptions(
+    apiKey: 'AIzaSyBAGrp3zyuXbjExq1x5Cf9uE1gXku4IYNs',
+    appId: '1:422767787126:web:786c9234c574812cad7357',
+    messagingSenderId: '422767787126',
+    projectId: 'trimify-75df4',
+    authDomain: 'trimify-75df4.firebaseapp.com',
+    storageBucket: 'trimify-75df4.firebasestorage.app',
+    measurementId: 'G-0S1CW5E3K5',
+  );
+
 }

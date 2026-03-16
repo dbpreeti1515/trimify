@@ -477,8 +477,9 @@ class NutritionScreen extends StatelessWidget {
           itemBuilder: (context, index) {
             final program =
                 controller.nutritionAllProgramData.value!.data![index];
+            final isExpired = program.programStatus?.toLowerCase() == 'expired';
             return InkWell(
-              onTap: () {
+              onTap: isExpired ? null : () {
                 context.pushNamed(
                   AppRoute.programDetail.name,
                   extra: {'id': program.id.toString()},
@@ -493,10 +494,12 @@ class NutritionScreen extends StatelessWidget {
                 // );
                 // context.push(AppRoutes.NUTRITION_PROGRAM_SCREEN,extra: 'id': cont);
               },
-              child: Container(
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(AppSizer.width * 0.025),
-                ),
+              child: Opacity(
+                opacity: isExpired ? 0.5 : 1.0,
+                child: Container(
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(AppSizer.width * 0.025),
+                  ),
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(AppSizer.width * 0.025),
                   child: Stack(
@@ -546,8 +549,9 @@ class NutritionScreen extends StatelessWidget {
                   ),
                 ),
               ),
-            );
-          },
+            ),
+          );
+        },
         );
       }
     });

@@ -1,9 +1,8 @@
 import 'dart:async';
+import 'dart:io';
 import 'package:flutter/material.dart';
-
 import 'package:get/get.dart';
-// import 'package:path_provider/path_provider.dart' as path_provider;
-import 'package:pedometer/pedometer.dart';
+import '../../../services/health_service.dart';
 import 'package:hive/hive.dart';
 import '../../../../../data/datasources/remote/network_api_service.dart'
     show ResponseType, MapSS;
@@ -12,15 +11,18 @@ import '../../../../../utils/components/snackbar/app_snackbar.dart'
 import '../../../model/steps_model.dart';
 import '../../../repository/step_counter_repository.dart';
 import 'package:permission_handler/permission_handler.dart';
+import 'package:flutter_activity_recognition/flutter_activity_recognition.dart';
 
 class StepCounterWidgetController extends GetxController
     with WidgetsBindingObserver {
   RxInt steps = 0.obs;
   RxDouble progress = 0.0.obs;
   RxInt targetSteps = 6000.obs;
+  RxBool isRefreshing = false.obs;
 
-  late Stream<StepCount> _stepStream;
-  late Stream<PedestrianStatus> _statusStream;
+  Timer? _timer;
+  final HealthService _healthService = HealthService();
+  StreamSubscription? _activitySubscription;
 
   // 🚶 Activity status ("walking", "running", "stopped")
   RxString activityStatus = "Stopped".obs;
@@ -28,6 +30,10 @@ class StepCounterWidgetController extends GetxController
   final Box<int> _stepsBox = Hive.box<int>('dailySteps');
   final Box<int> _baselineBox = Hive.box<int>('baselineSteps');
   final Box<int> _targetBox = Hive.box<int>('targetSteps');
+
+  // 🕒 Last known step count to calculate delta for activity detection
+  // (Removing since activity is now handled by activity_recognition_flutter)
+  // int _lastSyncSteps = 0;
 
   DateTime? _testDate;
 
@@ -42,90 +48,129 @@ class StepCounterWidgetController extends GetxController
     WidgetsBinding.instance.addObserver(this);
     loadSavedTarget();
     loadSavedSteps();
-    // initStepCounter();
-    // initStatusStream(); // ✅ Added pedestrian status listener
-    requestPermission();
+
+    // Perform a silent check on startup instead of auto-requesting
+    _initialPermissionCheck();
+    requestPermission(isManual: false);
+  }
+
+  Future<void> _initialPermissionCheck() async {
+    print("📍 [Step Counter] Initial silent permission check...");
+    bool granted = await _healthService.checkPermissionsStatus();
+    if (granted) {
+      print("✅ [Step Counter] Permissions already granted. Initializing...");
+      isPermissionDenied.value = false;
+      initStepCounter();
+    } else {
+      print("⚠️ [Step Counter] Permissions not yet granted. Waiting for user.");
+      // We don't force a popup immediately on screen load if we can avoid it,
+      // or we can call requestPermission(isManual: false) if that's the desired UX.
+      // Given the user report, let's just mark it as denied/not-granted to show UI.
+      isPermissionDenied.value = true;
+    }
   }
 
   @override
   void onClose() {
     WidgetsBinding.instance.removeObserver(this);
+    _timer?.cancel();
+    _activitySubscription?.cancel();
     super.onClose();
   }
 
   @override
-  void didChangeAppLifecycleState(AppLifecycleState state) {
+  void didChangeAppLifecycleState(AppLifecycleState state) async {
     if (state == AppLifecycleState.resumed) {
-      print("🔄 [Step Counter] App resumed, re-checking permissions...");
-      requestPermission();
+      print("🔄 [Step Counter] App resumed. Re-checking permission status...");
+
+      // Silent check - updates UI if user granted permissions in Settings
+      bool currentlyGranted = await _healthService.checkPermissionsStatus();
+
+      if (currentlyGranted) {
+        print("✅ [Step Counter] Permissions found on resume! Syncing...");
+        if (isPermissionDenied.value) {
+          isPermissionDenied.value = false;
+          initStepCounter(); // Start polling if it wasn't running
+        }
+        _syncSteps();
+      } else {
+        print("⚠️ [Step Counter] Permissions still missing on resume.");
+        // We stay in whatever state we were. If the user revoked it,
+        // they'll see the permission screen when they try to interact or on next load.
+        // Avoid aggressively flipping isPermissionDenied.value = true here
+        // to prevent UI flickering if the check is momentarily flaky.
+      }
     }
   }
 
   RxBool isPermissionDenied = false.obs;
   bool _isRequestingPermission = false;
-  bool _isFirstCheck = true; // Flag to allow the first auto-request
+  // bool _isFirstCheck = true; // Flag to allow the first auto-request
 
   // =============================
   // 🎯 Target Steps
   // =============================
 
   Future<void> requestPermission({bool isManual = false}) async {
-    if (_isRequestingPermission) return;
+    if (_isRequestingPermission) {
+      print("⚠️ [Step Counter] Already requesting permissions. Ignoring call.");
+      return;
+    }
     _isRequestingPermission = true;
 
     try {
-      print("📍 [Step Counter] Checking permissions (Manual: $isManual)...");
+      print(
+          "📍 [Step Counter] Checking Health permissions... Manual: $isManual");
 
-      // Check current status
-      PermissionStatus status = await Permission.activityRecognition.status;
-
-      if (status.isGranted) {
-        print("✅ [Step Counter] Permission already granted");
-        isPermissionDenied.value = false;
-        initStepCounter();
-        initStatusStream();
-        return;
-      }
-
-      // If we are here, permission is NOT granted
-      isPermissionDenied.value = true;
-
-      if (status.isPermanentlyDenied) {
-        print("❌ [Step Counter] Permission permanently denied");
-        if (isManual) {
-          openAppSettings();
-        }
-        return;
-      }
-
-      // 🛑 CRITICAL: If it's an automatic check (not manual), and it's already denied,
-      // do NOT show the popup again UNLESS it's the first time the app is opening.
-      // This stops the "repeatedly" loop on resumed, but allows the first-time prompt.
-      if (!isManual && !_isFirstCheck) {
+      // 1. Android Specific: Request Physical Activity Permission first
+      if (Platform.isAndroid) {
         print(
-            "ℹ️ [Step Counter] Status is Denied. Skipping auto-prompt to prevent loop.");
-        return;
+            "🤖 [Step Counter] Requesting Activity Recognition permission...");
+        PermissionStatus status =
+            await Permission.activityRecognition.request();
+        print("🤖 [Step Counter] Activity Recognition status: $status");
+
+        if (status.isDenied || status.isPermanentlyDenied) {
+          print("❌ [Step Counter] Activity Recognition Denied.");
+          isPermissionDenied.value = true;
+          if (isManual && status.isPermanentlyDenied) {
+            openAppSettings();
+          }
+          return;
+        }
+
+        // Check Health Connect availability
+        bool hcAvailable =
+            await _healthService.checkHealthConnectAvailability();
+        if (!hcAvailable) {
+          print("⚠️ [Step Counter] Health Connect not available/installed.");
+          // We can show a snackbar or helpful message here if manual
+          if (isManual) {
+            AppSnackBar.showToast(
+                message:
+                    "Please install and set up Health Connect for Google Fit integration.");
+          }
+        }
       }
 
-      // Mark first check as done
-      _isFirstCheck = false;
+      // 2. Unified request using HealthService (Platform Auth)
+      bool authorized = await _healthService.requestPermissions();
+      print("📍 [Step Counter] requestPermissions result: $authorized");
 
-      // Only show system request dialog for Physical Activity
-      print("📡 [Step Counter] Requesting Physical Activity Permission...");
-      PermissionStatus result = await Permission.activityRecognition.request();
-
-      if (result.isGranted) {
-        print("✅ [Step Counter] Permission Granted after request");
+      if (authorized) {
+        print("✅ [Step Counter] Health Permissions Granted (UI Updated)");
         isPermissionDenied.value = false;
         initStepCounter();
-        initStatusStream();
       } else {
-        print("❌ [Step Counter] Permission Denied after request");
+        print("❌ [Step Counter] Health Permissions Denied (UI Updated)");
         isPermissionDenied.value = true;
-        if (result.isPermanentlyDenied && isManual) {
+        if (isManual) {
+          print("⚠️ [Step Counter] Manual request denied. Opening settings...");
           openAppSettings();
         }
       }
+    } catch (e) {
+      print("❌ [Step Counter] Error in requestPermission: $e");
     } finally {
       _isRequestingPermission = false;
     }
@@ -251,114 +296,143 @@ class StepCounterWidgetController extends GetxController
   }
 
   void initStepCounter() {
-    _stepStream = Pedometer.stepCountStream;
-    int? lastRawSteps;
+    print("📡 [Step Counter] Initializing Polling System...");
 
-    print("📡 [Step Counter] Initializing Pedometer stream...");
+    // Immediate sync
+    _syncSteps();
 
-    _stepStream.listen((StepCount event) {
-      final todayKey = _getTodayKey();
-      final currentRaw = event.steps;
+    // Periodic sync every 10 seconds while app is open
+    _timer?.cancel();
+    _timer = Timer.periodic(const Duration(seconds: 10), (timer) {
+      _syncSteps();
+    });
 
-      print("🦶 [Step Counter] Event Received! Raw Steps: $currentRaw");
+    // Activity Recognition Subscription
+    _activitySubscription?.cancel();
+    _activitySubscription = _healthService.activityStream.listen((activity) {
+      print(
+          "🏃 [Activity] Type: ${activity.type}, Confidence: ${activity.confidence}");
 
-      // First reading of this session
-      if (lastRawSteps == null) {
-        lastRawSteps = currentRaw;
-        print("🆕 [Step Counter] Session baseline set to: $currentRaw");
-
-        // If it's the first time today, also initialize baseline box
-        if (!_baselineBox.containsKey(todayKey)) {
-          _baselineBox.put(todayKey, currentRaw);
-        }
-        return;
+      switch (activity.type) {
+        case ActivityType.WALKING:
+          activityStatus.value = "walking";
+          break;
+        case ActivityType.RUNNING:
+          activityStatus.value = "running";
+          break;
+        default:
+          activityStatus.value = "stopped";
+          break;
       }
 
-      int delta = currentRaw - lastRawSteps!;
-
-      // Handle sensor resets (e.g., phone reboot)
-      if (delta < 0) {
-        print(
-            "🔄 [Step Counter] Sensor reset or negative delta detected. Resetting baseline.");
-        lastRawSteps = currentRaw;
-        return;
-      }
-
-      if (delta > 0) {
-        steps.value += delta;
-        _stepsBox.put(todayKey, steps.value);
-        progress.value =
-            (targetSteps.value > 0) ? steps.value / targetSteps.value : 0.0;
-
-        print(
-            "👣 [Step Counter] Increment: +$delta | Day Total: ${steps.value}");
-
-        // Sync with backend every few steps (simplified update logic)
-        sendStepsToBackend(steps.value);
-      }
-
-      lastRawSteps = currentRaw;
-    }).onError((error) {
-      print("❌ [Step Counter Error] Stream Error: $error");
-      AppSnackBar.showToast(message: "Step Counter Error: $error");
+      print("🏃 [Activity] Mapped to: ${activityStatus.value}");
     });
   }
 
-  // void initStepCounter() {
-  //   _stepStream = Pedometer.stepCountStream;
-  //   int lastSentSteps = 0;
+  /// High Water Mark Sync Logic
+  /// local = HealthKit/Connect
+  /// server = Backend
+  /// display = MAX(local, server)
+  /// High Water Mark Sync Logic
+  /// local = HealthKit/Connect
+  /// server = Backend
+  /// display = MAX(local, server)
+  Future<void> refreshSteps() async {
+    if (isRefreshing.value) return;
 
-  //   _stepStream.listen((StepCount event) {
-  //     final todayKey = _getTodayKey();
-  //     final rawSteps = event.steps;
+    // 1. Check if permissions are already granted
 
-  //     int baseline = _baselineBox.get(todayKey) ?? -1;
-  //     int todaySteps = _stepsBox.get(todayKey, defaultValue: 0) ?? 0;
+    bool granted = await _healthService.checkPermissionsStatus();
 
-  //     if (baseline == -1) {
-  //       baseline = rawSteps;
-  //     } else {
-  //       int delta = rawSteps - baseline;
-  //       if (delta < 0) {
-  //         baseline = rawSteps;
-  //         delta = 0;
-  //       }
-  //       baseline = rawSteps;
-  //       todaySteps += delta;
-  //     }
+    if (!granted) {
+      print(
+          "⚠️ [Step Counter] Permissions missing, requesting before refresh...");
+      // requestPermission(isManual: true) will prompt the user and
+      // automatically start the sync if they grant access.
+      await requestPermission(isManual: true);
+      return;
+    }
 
-  //     _baselineBox.put(todayKey, baseline);
-  //     _stepsBox.put(todayKey, todaySteps);
+    // 2. If already granted, perform the manual refresh
+    isRefreshing.value = true;
+    try {
+      print("🔄 [Step Counter] Manual refresh started...");
+      await _syncSteps();
+      AppSnackBar.showToast(message: "Steps updated");
+    } catch (e) {
+      print("❌ [Step Counter] Manual refresh failed: $e");
+    } finally {
+      isRefreshing.value = false;
+    }
+  }
 
-  //     steps.value = todaySteps;
-  //     progress.value = todaySteps / targetSteps.value;
+  Future<void> _syncSteps() async {
+    print("\n🔄 [Sync] ========= START SYNC =========");
+    try {
+      final todayKey = _getTodayKey();
 
-  //     if (todaySteps - lastSentSteps >= 100) {
-  //       sendStepsToBackend(todaySteps);
-  //       lastSentSteps = todaySteps;
-  //     }
+      // 1. Fetch Local Steps (HealthKit / Health Connect)
+      print("🔍 [Sync] calling HealthService.getTodaySteps()...");
+      int localSteps = await _healthService.getTodaySteps();
+      print("🔍 [Sync] Local Steps (Platform): $localSteps");
 
-  //     print(
-  //         "✅ [Steps Updated] Today: $todaySteps | Baseline: $baseline | Raw: $rawSteps | Status: ${activityStatus.value}");
-  //   }).onError((error) {
-  //     print("❌ [Step Counter Error] $error");
-  //     // Check for specific error messages like "Step counter sensor not found"
-  //   });
-  // }
+      // 2. Fetch Server Steps (Optimistic - use last known if fetch fails/slow?)
+      // Actually, we should fetch fresh to be accurate, but let's use the box value first
+      // to update UI instantly, then fetch backend in background?
+      // For now, let's look at `loadSavedSteps` logic.
+      int serverSteps = _stepsBox.get(todayKey) ?? 0;
+      print("🔍 [Sync] Server/Cached Steps (Hive): $serverSteps");
 
-  // =============================
-  // 🚶 Pedestrian Status
-  // =============================
+      // Decide "Display Steps" (High Water Mark)
+      int displaySteps = (localSteps > serverSteps) ? localSteps : serverSteps;
+      print(
+          "🧮 [Sync] Max Wins Logic: MAX($localSteps, $serverSteps) = $displaySteps");
 
-  void initStatusStream() {
-    _statusStream = Pedometer.pedestrianStatusStream;
+      steps.value = displaySteps;
+      progress.value =
+          (targetSteps.value > 0) ? displaySteps / targetSteps.value : 0.0;
 
-    _statusStream.listen((PedestrianStatus event) {
-      activityStatus.value = event.status; // "walking", "running", "stopped"
-      print("🚶 Status: ${event.status}");
-    }).onError((error) {
-      print("❌ [Status Error] $error");
-      activityStatus.value = "Error";
+      // 3. Logic: If Local > Server, Push to Backend
+      if (localSteps > serverSteps) {
+        print(
+            "🚀 [Sync] ACTION: Local > Server. Pushing $localSteps to Backend...");
+        await sendStepsToBackend(localSteps);
+        // Update local cache of server steps
+        _stepsBox.put(todayKey, localSteps);
+        print("💾 [Sync] Updated Hive Cache to $localSteps");
+      } else if (serverSteps > localSteps) {
+        print("ℹ️ [Sync] ACTION: Server > Local. Keeping Server value on UI.");
+        // If Server > Local, it means we have data from another device.
+        // We just display it (done above).
+        // Optionally, fetch fresh from backend to be sure cache isn't stale.
+        // Maybe do this less frequently.
+        if (DateTime.now().second % 30 == 0) {
+          // simplified throttling
+          print(
+              "🌐 [Sync] Throttled check: Fetching fresh data from backend...");
+          fetchStepsFromBackendForToday(todayKey);
+        }
+      } else {
+        print("✅ [Sync] ACTION: In Sync ($localSteps). No action needed.");
+      }
+
+      // Update baseline for next check
+      // _lastSyncSteps = displaySteps;
+    } catch (e) {
+      print("❌ [Sync Error] $e");
+    }
+    print("🔄 [Sync] ========= END SYNC =========\n");
+  }
+
+  /// 🧪 Simulation Helper: Manually set activity status for testing UI
+  void simulateActivity(String type) {
+    print("🧪 [Simulation] Setting activity status to: $type");
+    activityStatus.value = type.toLowerCase();
+    // Stop the polling timer temporarily so it doesn't overwrite the simulation immediately
+    _timer?.cancel();
+    // Restart after 30 seconds
+    Future.delayed(const Duration(seconds: 30), () {
+      if (!isClosed) initStepCounter();
     });
   }
 
@@ -406,751 +480,3 @@ class StepCounterWidgetController extends GetxController
     print("🔄 Reset to real current day");
   }
 }
-
-// class StepCounterWidgetController extends GetxController {
-//   RxInt steps = 0.obs;
-//   RxDouble progress = 0.0.obs;
-//   RxInt targetSteps = 6000.obs; // Start with 6000 dynamically
-//
-//   late Stream<StepCount> _stepStream;
-//   RxString activityStatus = "Stopped".obs; // "Walking", "Running", "Stopped"
-//
-//
-//   List x  = [];
-//   List y = [];
-//   final Box<int> _stepsBox = Hive.box<int>('dailySteps');
-//   final Box<int> _baselineBox = Hive.box<int>('baselineSteps');
-//   final Box<int> _targetBox = Hive.box<int>('targetSteps'); // Store current target
-//
-//   DateTime? _testDate;
-//
-//   String _getTodayKey() {
-//
-//     // x.assignAll(items)
-//     final now = _testDate ?? DateTime.now();
-//     return "${now.year}-${now.month}-${now.day}";
-//   }
-//
-//   @override
-//   void onInit() {
-//     super.onInit();
-//     loadSavedTarget();
-//     loadSavedSteps();
-//     initStepCounter();
-//   }
-//
-//   void loadSavedTarget() async{
-//
-//     final todayKey = _getTodayKey();
-//     try
-//     {
-//       int? targetStep = _targetBox.get("currentTarget");
-//       if ( targetStep == null) {
-//         print("🌐 [loadSavedSteps] No local data, fetching from backend for $targetStep...");
-//         await fetchStepsFromBackendForToday(todayKey);
-//
-//       } else {
-//         targetSteps.value = targetStep;
-//       }
-//
-//     }catch(e){
-//       print(e);
-//     }
-//
-//
-//     // final savedTarget = _targetBox.get('currentTarget', defaultValue: 6000);
-//     // targetSteps.value = savedTarget!;
-//     // print("🎯 [Target Loaded] Current target: ${targetSteps.value}");
-//   }
-//
-//   void saveTarget(int newTarget) {
-//     targetSteps.value = newTarget;
-//     _targetBox.put('currentTarget', newTarget);
-//     print("📈 [Target Updated] New target: $newTarget");
-//   }
-//
-// // Inside StepCounterWidgetController
-//
-//   var todayStepsFromBackend = Rx<StepData?>(null);
-//   var isStepsLoading = false.obs;
-//   var stepsErrorMessage = ''.obs;
-//
-//   Future<int> fetchStepsFromBackendForToday(String todayKey) async {
-//     print(todayKey);
-//     print("!!!!!!!!!!!!");
-//     stepsErrorMessage.value = '';
-//     todayStepsFromBackend.value = null;
-//     try {
-//       isStepsLoading.value = true;
-//       MapSS queryParams = {"date": todayKey};
-//       final ResponseType response =
-//           await StepCounterRepository().getStepsForDate(queryParams);
-//       if (response.isNotEmpty && response["status"] == "success") {
-//         final stepDataModel = StepDataModel.fromJson(response);
-//         todayStepsFromBackend.value = stepDataModel.data;
-//         if (stepDataModel.data != null) {
-//           _stepsBox.put(todayKey, stepDataModel.data!.steps);
-//           print("✅ [Backend] Steps fetched: ${stepDataModel.data!.steps}");
-//
-//           targetSteps.value = int.parse(stepDataModel.data?.targetSteps??"6000");
-//
-//           return stepDataModel.data!.steps; // ✅ Must return int
-//         }
-//       } else {
-//         AppSnackBar.showToast(message: response["message"]);
-//       }
-//
-//       return 0; // ✅ Return 0 if no steps
-//     } catch (e) {
-//       stepsErrorMessage.value = '${e.toString()} Please try again later.';
-//       print('❌ [Backend Error] Failed to fetch steps: $e');
-//       return 0; // ✅ Return 0 on error
-//     } finally {
-//       isStepsLoading.value = false;
-//     }
-//   }
-//
-//   void loadSavedSteps() async {
-//     final todayKey = _getTodayKey();
-//
-//
-//     // final savedTarget = _targetBox.get('currentTarget');
-//     // targetSteps.value = savedTarget!;
-//     // print("🎯 [Target Loaded] Current target: ${targetSteps.value}");
-//
-//
-//     // Try to get steps from Hive first
-//     int? savedSteps = _stepsBox.get(todayKey);
-//
-//     if (savedSteps == null) {
-//       // No data in Hive, try to load from backend
-//       print("🌐 [loadSavedSteps] No local data, fetching from backend for $todayKey...");
-//       savedSteps = await fetchStepsFromBackendForToday(todayKey);
-//
-//       // If backend returns null, assign 0
-//       savedSteps ??= 0;
-//
-//       // Save it to Hive
-//       _stepsBox.put(todayKey, savedSteps);
-//       print(
-//           "💾 [loadSavedSteps] Saved steps from backend: $savedSteps for $todayKey");
-//     } else {
-//       print("📦 [loadSavedSteps] Found local data: $savedSteps for $todayKey");
-//     }
-//
-//     steps.value = savedSteps;
-//     progress.value = savedSteps / targetSteps.value;
-//
-//     // Send the steps to backend (optional, maybe to sync)
-//     sendStepsToBackend(savedSteps);
-//
-//     // Cleanup old data
-//     _cleanupOldData();
-//   }
-//
-//   Future<void> sendStepsToBackend(int todaySteps) async {
-//     try {
-//       print("🌐 [Backend] Sending $todaySteps steps...");
-//
-//       MapSS body = {
-//         "steps": todaySteps.toString(),
-//         "date": _getTodayKey(),
-//         "targetSteps": targetSteps.value.toString()
-//       };
-//       final response = await StepCounterRepository().sendSteps(body);
-//
-//       if (response["status"] == "success") {
-//         print("✅ [Backend] Successfully sent $todaySteps steps");
-//
-//         // 🔼 Auto-increase target steps if reached
-//         if (todaySteps >= targetSteps.value) {
-//           final newTarget = (targetSteps.value * 1.4).toInt(); // 40% increase
-//           saveTarget(newTarget);
-//         }
-//       } else {
-//         print("⚠️ [Backend] Failed to send steps: ${response["message"]}");
-//       }
-//       // print("🌐 [Backend] Sending $todaySteps steps...");
-//       // await Future.delayed(const Duration(milliseconds: 500));
-//       // print("✅ [Backend] Successfully sent $todaySteps steps");
-//       //
-//       // // Check if target reached and increase it
-//       // if (todaySteps >= targetSteps.value) {
-//       //   final newTarget = (targetSteps.value * 1.4).toInt(); // increase 40%
-//       //   saveTarget(newTarget);
-//       // }
-//     } catch (e) {
-//       print("❌ [Backend Error] $e");
-//     }
-//   }
-//
-//   void initStepCounter() {
-//     _stepStream = Pedometer.stepCountStream;
-//     int lastSentSteps = 0;
-//
-//     _stepStream.listen((StepCount event) {
-//       final todayKey = _getTodayKey();
-//       final rawSteps = event.steps;
-//
-//       int baseline = _baselineBox.get(todayKey) ?? -1;
-//       int todaySteps = _stepsBox.get(todayKey, defaultValue: 0) ?? 0;
-//
-//       if (baseline == -1) {
-//         baseline = rawSteps;
-//       } else {
-//         int delta = rawSteps - baseline;
-//         if (delta < 0) {
-//           baseline = rawSteps;
-//           delta = 0;
-//         }
-//         baseline = rawSteps;
-//         todaySteps += delta;
-//       }
-//
-//       _baselineBox.put(todayKey, baseline);
-//       _stepsBox.put(todayKey, todaySteps);
-//
-//       _cleanupOldData();
-//
-//       if (todaySteps - lastSentSteps >= 100) {
-//         sendStepsToBackend(todaySteps);
-//         lastSentSteps = todaySteps;
-//       }
-//
-//       steps.value = todaySteps;
-//       progress.value = todaySteps / targetSteps.value;
-//
-//       print(
-//           "✅ [Steps Updated] Today: $todaySteps | Baseline: $baseline | Raw: $rawSteps | Target: ${targetSteps.value}");
-//     }).onError((error) {
-//       print("❌ [Step Counter Error] $error");
-//     });
-//   }
-//
-//   void _cleanupOldData() {
-//     final allKeys = _stepsBox.keys.cast<String>().toList();
-//     allKeys.sort((a, b) => a.compareTo(b));
-//
-//     if (allKeys.length > 5) {
-//       final keysToRemove = allKeys.sublist(0, allKeys.length - 5);
-//       for (var key in keysToRemove) {
-//         _stepsBox.delete(key);
-//         _baselineBox.delete(key);
-//         print("🗑️ [Cleanup] Removed old data for $key");
-//       }
-//     }
-//   }
-//
-//   void clearAllData() {
-//     try {
-//       _stepsBox.clear();
-//       _baselineBox.clear();
-//       _targetBox.clear(); // ✅ clear target box also
-//
-//       steps.value = 0;
-//       progress.value = 0.0;
-//
-//       saveTarget(6000); // ✅ reset target to initial
-//
-//       print("🗑️ [clearAllData] All steps, baseline, and target data cleared");
-//     } catch (e) {
-//       print("❌ [clearAllData Error] $e");
-//     }
-//   }
-//
-//
-//   void simulateNextDay() {
-//     _testDate = (_testDate ?? DateTime.now()).add(const Duration(days: 1));
-//     print("⏭️ [simulateNextDay] New simulated day: ${_getTodayKey()}");
-//     loadSavedSteps();
-//   }
-//
-//   void resetSimulation() {
-//     _testDate = null;
-//     loadSavedSteps();
-//     print("🔄 [resetSimulation] Simulation reset to real current day");
-//   }
-// }
-
-// class StepCounterWidgetController extends GetxController {
-//   RxInt steps = 0.obs;
-//   RxDouble progress = 0.0.obs;
-//
-//   final int targetSteps = 12500;
-//
-//   late Stream<StepCount> _stepStream;
-//
-//   final Box<int> _stepsBox = Hive.box<int>('dailySteps');
-//   final Box<int> _baselineBox = Hive.box<int>('baselineSteps');
-//
-//   DateTime? _testDate;
-//
-//   String _getTodayKey() {
-//     final now = _testDate ?? DateTime.now();
-//     return "${now.year}-${now.month}-${now.day}";
-//   }
-//
-//   @override
-//   void onInit() {
-//     super.onInit();
-//     loadSavedSteps();
-//     initStepCounter();
-//   }
-//
-//   void loadSavedSteps() {
-//     final todayKey = _getTodayKey();
-//
-//     // Load saved steps (if any)
-//     final savedSteps = _stepsBox.get(todayKey, defaultValue: 0) ?? 0;
-//     steps.value = savedSteps;
-//     progress.value = savedSteps / targetSteps;
-//     sendStepsToBackend(savedSteps);
-//     _cleanupOldData();
-//
-//     print("📦 [loadSavedSteps] Loaded steps: $savedSteps for $todayKey");
-//   }
-//
-//   Future<void> sendStepsToBackend(int todaySteps) async {
-//     try {
-//       // Replace this with your real API call
-//       print("🌐 [Backend] Sending $todaySteps steps...");
-//       await Future.delayed(const Duration(milliseconds: 500));
-//       print("✅ [Backend] Successfully sent $todaySteps steps");
-//     } catch (e) {
-//       print("❌ [Backend Error] $e");
-//     }
-//   }
-//
-//   void initStepCounter() {
-//     _stepStream = Pedometer.stepCountStream;
-//     int lastSentSteps = 0;
-//
-//     _stepStream.listen((StepCount event) {
-//       final todayKey = _getTodayKey();
-//       final rawSteps = event.steps;
-//
-//       int baseline = _baselineBox.get(todayKey) ?? -1;
-//       int todaySteps = _stepsBox.get(todayKey, defaultValue: 0) ?? 0;
-//
-//       if (baseline == -1) {
-//         // First event today
-//         print("🆕 [Baseline Init] baseline=$rawSteps");
-//         baseline = rawSteps;
-//       } else {
-//         int delta = rawSteps - baseline;
-//
-//         if (delta < 0) {
-//           // Sensor reset
-//           print("⚠️ [Sensor Reset] Resetting baseline to $rawSteps");
-//           baseline = rawSteps;
-//           delta = 0;
-//         }
-//         print(
-//             "🧮 [Calc] raw=$rawSteps | baseline(before)=${_baselineBox.get(todayKey)} | delta=$delta | todaySteps(before)=${_stepsBox.get(todayKey)}");
-//
-//         // ✅ Update baseline BEFORE saving
-//         baseline = rawSteps;
-//         todaySteps += delta;
-//       }
-//
-//       // Save both
-//       _baselineBox.put(todayKey, baseline);
-//       _stepsBox.put(todayKey, todaySteps);
-//
-//       if (todaySteps - lastSentSteps >= 100) {
-//         print("📤 Sending steps to backend: $todaySteps (lastSent=$lastSentSteps)");
-//         sendStepsToBackend(todaySteps);
-//         lastSentSteps = todaySteps; // ✅ Update lastSentSteps to current total
-//       }
-//
-//
-//       steps.value = todaySteps;
-//       progress.value = todaySteps / targetSteps;
-//
-//       print(
-//           "✅ [Steps Updated] Today: $todaySteps | Baseline: $baseline | Raw: $rawSteps");
-//     }).onError((error) {
-//       print("❌ [Step Counter Error] $error");
-//     });
-//   }
-//
-//   void stopTracking() {
-//     print("🛑 [stopTracking] Step tracking stopped (stream can't be paused)");
-//   }
-//
-//
-//   void _cleanupOldData() {
-//     // Get all stored dates, sort them
-//     final allKeys = _stepsBox.keys.cast<String>().toList();
-//     allKeys.sort((a, b) => a.compareTo(b)); // Oldest first
-//
-//     // Keep only last 5 keys
-//     if (allKeys.length > 5) {
-//       final keysToRemove = allKeys.sublist(0, allKeys.length - 5);
-//       for (var key in keysToRemove) {
-//         _stepsBox.delete(key);
-//         _baselineBox.delete(key);
-//         print("🗑️ [Cleanup] Removed old data for $key");
-//       }
-//     }
-//   }
-//   void clearAllData() {
-//     _stepsBox.clear();
-//     _baselineBox.clear();
-//     steps.value = 0;
-//     progress.value = 0.0;
-//     print("🗑️ [clearAllData] All steps and baseline data cleared");
-//   }
-//
-//   void simulateNextDay() {
-//     _testDate = (_testDate ?? DateTime.now()).add(const Duration(days: 1));
-//     print("⏭️ [simulateNextDay] New simulated day: ${_getTodayKey()}");
-//     loadSavedSteps();
-//   }
-//
-//   void resetSimulation() {
-//     _testDate = null;
-//     loadSavedSteps();
-//     print("🔄 [resetSimulation] Simulation reset to real current day");
-//   }
-// }
-
-// class StepCounterWidgetController extends GetxController {
-//   RxInt steps = 0.obs;
-//   RxDouble progress = 0.0.obs;
-//   RxBool isTracking = true.obs; // ✅ Play/Pause state (observable)
-//
-//   final int targetSteps = 12500;
-//   late Stream<StepCount> _stepStream;
-//   StreamSubscription<StepCount>? _stepSubscription; // ✅ To pause/resume stream
-//
-//   final Box<int> _stepsBox = Hive.box<int>('dailySteps');
-//   final Box<int> _baselineBox = Hive.box<int>('baselineSteps');
-//   final Box _settingsBox = Hive.box('settingsBox'); // ✅ For play/pause state storage
-//
-//   DateTime? _testDate;
-//   int lastSentSteps = 0; // ✅ Keep track of last sent steps
-//
-//   String _getTodayKey() {
-//     final now = _testDate ?? DateTime.now();
-//     return "${now.year}-${now.month}-${now.day}";
-//   }
-//
-//
-//   void togglePlayPause() {
-//     if (isTracking.value) {
-//       pauseTracking();
-//     } else {
-//       playTracking();
-//     }
-//   }
-//
-//   @override
-//   void onInit() {
-//     super.onInit();
-//     loadSavedSteps();
-//     loadTrackingState();
-//     if (isTracking.value) initStepCounter(); // ✅ Start listening only if tracking is ON
-//   }
-//
-//   void loadSavedSteps() {
-//     final todayKey = _getTodayKey();
-//
-//     final savedSteps = _stepsBox.get(todayKey, defaultValue: 0) ?? 0;
-//     steps.value = savedSteps;
-//     progress.value = savedSteps / targetSteps;
-//
-//     print("📦 [loadSavedSteps] Loaded steps: $savedSteps for $todayKey");
-//   }
-//
-//   void loadTrackingState() {
-//     final todayKey = _getTodayKey();
-//     final savedDate = _settingsBox.get('trackingDate', defaultValue: todayKey);
-//
-//     if (savedDate != todayKey) {
-//       // New day → reset play/pause to default (paused)
-//       isTracking.value = false;
-//       _settingsBox.put('trackingDate', todayKey);
-//       _settingsBox.put('isTracking', false);
-//       print("⏸️ [Tracking Reset] New day detected → reset to paused");
-//     } else {
-//       isTracking.value = _settingsBox.get('isTracking', defaultValue: false);
-//       print("🔄 [Tracking State] Restored state: ${isTracking.value}");
-//     }
-//   }
-//
-//   Future<void> sendStepsToBackend(int todaySteps) async {
-//     try {
-//       print("🌐 [Backend] Sending $todaySteps steps...");
-//       await Future.delayed(const Duration(milliseconds: 500));
-//       print("✅ [Backend] Successfully sent $todaySteps steps");
-//     } catch (e) {
-//       print("❌ [Backend Error] $e");
-//     }
-//   }
-//
-//   void initStepCounter() {
-//     _stepStream = Pedometer.stepCountStream;
-//
-//     // ✅ Make sure we don't duplicate listeners
-//     _stepSubscription?.cancel();
-//
-//     _stepSubscription = _stepStream.listen(
-//           (StepCount event) {
-//         final todayKey = _getTodayKey();
-//         final rawSteps = event.steps;
-//
-//         int baseline = _baselineBox.get(todayKey) ?? -1;
-//         int todaySteps = _stepsBox.get(todayKey, defaultValue: 0) ?? 0;
-//
-//         if (baseline == -1) {
-//           print("🆕 [Baseline Init] baseline=$rawSteps");
-//           baseline = rawSteps;
-//         } else {
-//           int delta = rawSteps - baseline;
-//           if (delta < 0) {
-//             print("⚠️ [Sensor Reset] Resetting baseline to $rawSteps");
-//             baseline = rawSteps;
-//             delta = 0;
-//           }
-//
-//           if (isTracking.value) {
-//             todaySteps += delta;
-//             baseline = rawSteps; // ✅ Update baseline only when tracking
-//           } else {
-//             print("⏸️ [Paused] Skipping delta. Baseline stays at $baseline");
-//             // baseline remains unchanged while paused
-//           }
-//         }
-//
-//         _baselineBox.put(todayKey, baseline);
-//         _stepsBox.put(todayKey, todaySteps);
-//
-//         // Send to backend every 100 steps
-//         if (todaySteps - lastSentSteps >= 100) {
-//           print("📤 Sending steps to backend: $todaySteps (lastSent=$lastSentSteps)");
-//           sendStepsToBackend(todaySteps);
-//           lastSentSteps = todaySteps;
-//         }
-//
-//         steps.value = todaySteps;
-//         progress.value = todaySteps / targetSteps;
-//
-//         print("✅ [Steps Updated] Today: $todaySteps | Baseline: $baseline | Raw: $rawSteps");
-//       },
-//       onError: (error) {
-//         print("❌ [Step Counter Error] $error");
-//       },
-//     );
-//
-//   }
-//
-//   void playTracking() {
-//     if (!isTracking.value) {
-//       print("▶️ [Tracking Started]");
-//       isTracking.value = true;
-//       _settingsBox.put('isTracking', true);
-//       initStepCounter();
-//     }
-//   }
-//
-//   void pauseTracking() {
-//     if (isTracking.value) {
-//       print("⏸️ [Tracking Paused]");
-//       isTracking.value = false;
-//       _settingsBox.put('isTracking', false);
-//       _stepSubscription?.cancel(); // ✅ Stop listening
-//     }
-//   }
-//
-//   void clearAllData() {
-//     _stepsBox.clear();
-//     _baselineBox.clear();
-//     steps.value = 0;
-//     progress.value = 0.0;
-//     lastSentSteps = 0;
-//     print("🗑️ [clearAllData] All steps and baseline data cleared");
-//   }
-//
-//   void simulateNextDay() {
-//     _testDate = (_testDate ?? DateTime.now()).add(const Duration(days: 1));
-//     print("⏭️ [simulateNextDay] New simulated day: ${_getTodayKey()}");
-//     loadSavedSteps();
-//   }
-//
-//   void resetSimulation() {
-//     _testDate = null;
-//     loadSavedSteps();
-//     print("🔄 [resetSimulation] Simulation reset to real current day");
-//   }
-// }
-
-//imp
-// class StepCounterWidgetController extends GetxController {
-//   // Observable variables for UI updates
-//   RxInt steps = 0.obs;
-//   RxDouble progress = 0.0.obs;
-//
-//   // The daily step goal
-//   final int targetSteps = 12500;
-//
-//   // Stream subscription to the step counter
-//   late Stream<StepCount> _stepStream;
-//
-//   // Hive boxes for persistent data storage
-//   final Box<int> _stepsBox = Hive.box<int>('dailySteps');
-//   final Box<int> _baselineBox = Hive.box<int>('baselineSteps');
-//
-//   // A helper variable for a simulated date for testing purposes
-//   DateTime? _testDate;
-//
-//   // Get the unique key for the current day (or simulated day)
-//   String _getTodayKey() {
-//     final now = _testDate ?? DateTime.now();
-//     final key = "${now.year}-${now.month}-${now.day}";
-//     print("📅 [_getTodayKey] Today Key: $key (Simulated? ${_testDate != null})");
-//     return key;
-//   }
-//
-//   @override
-//   void onInit() {
-//     super.onInit();
-//     print("🔄 [onInit] Controller initialized");
-//     loadSavedSteps();
-//     initStepCounter();
-//   }
-//
-//   // Loads the steps saved in Hive for the current day
-//   void loadSavedSteps() {
-//     final todayKey = _getTodayKey();
-//     final savedSteps = _stepsBox.get(todayKey, defaultValue: 0) ?? 0;
-//
-//     print("📦 [loadSavedSteps] Loaded steps for $todayKey: $savedSteps");
-//
-//     steps.value = savedSteps;
-//     progress.value = savedSteps / targetSteps;
-//
-//     print("📊 [loadSavedSteps] Progress updated: ${progress.value}");
-//   }
-//
-//   void initStepCounter() {
-//     print("🚶 [initStepCounter] Initializing step counter stream...");
-//     _stepStream = Pedometer.stepCountStream;
-//
-//     _stepStream.listen((StepCount event) {
-//       final todayKey = _getTodayKey();
-//       print("📥 [Step Event] Raw sensor steps: ${event.steps} for $todayKey");
-//
-//       if (!_baselineBox.containsKey(todayKey)) {
-//         print("🆕 [Baseline] No baseline found for $todayKey. Setting baseline = ${event.steps}");
-//         _baselineBox.put(todayKey, event.steps);
-//       }else{
-//
-//       }
-//
-//
-//       final baseline = _baselineBox.get(todayKey) ?? 0;
-//       print("📏 [Baseline] Baseline for $todayKey: $baseline");
-//
-//       int todaySteps = event.steps - baseline;
-//       if (todaySteps < 0) {
-//         print("⚠️ [Step Calculation] Negative steps detected, resetting to 0");
-//         todaySteps = 0;
-//       }
-//
-//       steps.value = todaySteps;
-//       progress.value = todaySteps / targetSteps;
-//
-//       print("✅ [Steps Updated] Today steps: $todaySteps | Progress: ${progress.value}");
-//
-//       _stepsBox.put(todayKey, todaySteps);
-//       print("💾 [Hive Save] Steps for $todayKey saved successfully");
-//
-//     }).onError((error) {
-//       print("❌ [Step Counter Error] $error");
-//     });
-//   }
-//
-//   void stopTracking() {
-//     print("🛑 [stopTracking] Step tracking stopped (no stream pause available)");
-//   }
-//
-//   void clearAllData() {
-//     _stepsBox.clear();
-//     _baselineBox.clear();
-//     steps.value = 0;
-//     progress.value = 0.0;
-//     print("🗑️ [clearAllData] All steps and baseline data cleared");
-//   }
-//
-//   void simulateNextDay() {
-//     _testDate = (_testDate ?? DateTime.now()).add(const Duration(days: 1));
-//     print("⏭️ [simulateNextDay] Simulated next day: ${_getTodayKey()}");
-//     loadSavedSteps();
-//   }
-//
-//   void resetSimulation() {
-//     print("🔄 [resetSimulation] Resetting to real current day");
-//     _testDate = null;
-//     loadSavedSteps();
-//   }
-// }
-
-// class StepCounterWidgetController extends GetxController {
-//   RxInt steps = 0.obs;
-//   RxDouble progress = 0.0.obs;
-//   final int targetSteps = 12500;
-//   late Stream<StepCount> _stepStream;
-//
-//   final Box<int> _stepsBox = Hive.box<int>('stepsBox');
-//
-//   @override
-//   void onInit() {
-//     super.onInit();
-//     loadSavedSteps();
-//     initStepCounter();
-//   }
-//
-//   void loadSavedSteps() {
-//     final todayKey = _getTodayKey();
-//     steps.value = _stepsBox.get(todayKey, defaultValue: 0) ?? 0;
-//     progress.value = steps.value / targetSteps;
-//   }
-//
-//   void initStepCounter() {
-//     _stepStream = Pedometer.stepCountStream;
-//     _stepStream.listen((StepCount event) {
-//       final todayKey = _getTodayKey();
-//       int stepCount = event.steps; // cumulative since boot
-//       print("Step counter: $stepCount");
-//       steps.value = stepCount;
-//       progress.value = stepCount / targetSteps;
-//       _stepsBox.put(todayKey, stepCount); // store locally
-//     }).onError((error) {
-//       print("Step counter error: $error");
-//     });
-//   }
-//
-//   String _getTodayKey() {
-//     final now = DateTime.now();
-//     return "${now.year}-${now.month}-${now.day}";
-//   }
-// }
-
-// import 'package:get/get.dart';
-//
-// class StepCounterWidgetController extends GetxController {
-//   RxInt steps = 2123.obs;
-//
-//
-//   Future<void> getSteps() async {
-//   print("!!!!!!!!Steps!");
-//   }
-//
-//   @override
-//   void onInit() {
-//     super.onInit();
-//     getSteps();
-//   }
-//
-// }

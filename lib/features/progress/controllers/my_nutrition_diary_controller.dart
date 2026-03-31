@@ -22,6 +22,7 @@ class MyNutritionDiaryController extends GetxController
   var isSearchFocused = false.obs;
   var selectedMealType = 'Meal Type'.obs;
   ScrollController scrollController = ScrollController();
+  ScrollController searchScrollController = ScrollController();
   var selectedTab = 'recipes'.obs;
   RxString selectedQuantity = ''.obs;
   RxInt numberOfServing = 1.obs;
@@ -64,7 +65,11 @@ class MyNutritionDiaryController extends GetxController
     errorMessageSearch.value = ''; // Reset error message
     currentPage.value = 1;
     maxPages.value = 1;
-    MapSS query = {'meal': meal, "page": currentPage.toString(), 'meal_type': selectedMealType};
+    MapSS query = {
+      'meal': meal,
+      "page": currentPage.toString(),
+      'meal_type': selectedMealType
+    };
     try {
       isLoadingSearch.value = true;
       final ResponseType response =
@@ -93,7 +98,7 @@ class MyNutritionDiaryController extends GetxController
       MapSS query = {
         'meal': searchController.text,
         "page": (currentPage + 1).toString(),
-        'meal_type': selectedTab.toString()
+        'meal_type': selectedTab.value
       };
       final ResponseType response =
           await NutritionDiaryRepository().getSearchMeal(query);
@@ -362,10 +367,14 @@ class MyNutritionDiaryController extends GetxController
       print('Error fetching FAQs: $e');
     }
   }
+
+  @override
+  void onClose() {
+    scrollController.dispose();
+    searchScrollController.dispose();
+    super.onClose();
+  }
 }
-
-
-
 
 // ---------------- Search Bar Animation Code Working Properly ----------------------
 // import 'package:desa/data/datasources/remote/network_api_service.dart';

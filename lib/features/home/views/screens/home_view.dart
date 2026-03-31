@@ -1,4 +1,3 @@
-import 'package:desa/features/chatBoat/view/food_scanner_screen.dart';
 import 'package:desa/features/home/controllers/home_controller.dart';
 import 'package:desa/features/home/views/widgets/Info_card.dart';
 import 'package:desa/features/home/views/widgets/custome_listTile.dart';
@@ -8,10 +7,8 @@ import 'package:desa/features/home/views/widgets/home_quotes_section.dart';
 import 'package:desa/features/home/views/widgets/home_water_section.dart';
 import 'package:desa/utils/components/buttons/customeElevatedButton.dart';
 import 'package:desa/utils/components/container/customeContiner.dart';
-import 'package:desa/utils/components/error_display/erroe_dispaly.dart';
 import 'package:desa/utils/components/expandableTextWidget/expandableTextWidget.dart';
 import 'package:desa/utils/components/text/app_text.dart';
-import 'package:desa/utils/components/warning_dispaly.dart';
 import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
 import 'package:desa/utils/constants/app_strings.dart';
@@ -23,9 +20,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shimmer/shimmer.dart';
-
 import '../../controllers/home_water_controller.dart';
-import '../../../stepCounter/widget/stepCounterWidget/view/step_counter_widget.dart';
 import '../widgets/step_counter.dart';
 
 class HomeView extends StatelessWidget {
@@ -34,7 +29,6 @@ class HomeView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final waterGoalController = Get.put(HomeWaterController(context));
-
     final HomeController controller = Get.put(HomeController());
     controller.fetchSessionData();
     controller.fetchExpireCardInformation();
@@ -193,7 +187,7 @@ class HomeView extends StatelessWidget {
                       const HomeQuotesSection(),
                       // _buildMotivationCard(width, height),
                       spacer,
-                      _buildDietSummaryCard(width, height, context),
+                      _buildDietSummaryCard(width, height, context, controller),
                       spacer,
                       if (waterGoalController.waterGoalErrorMessage == "") ...[
                         const HomeWaterSection(),
@@ -226,6 +220,7 @@ class HomeView extends StatelessWidget {
     double width,
     double height,
     BuildContext context,
+    HomeController controller,
   ) {
     return CustomContainer(
       child: Padding(
@@ -253,6 +248,24 @@ class HomeView extends StatelessWidget {
             ),
             SizedBox(height: height * 0.03),
             DietSummaryList(),
+            SizedBox(height: height * 0.01),
+            Obx(() {
+              final nextMeal =
+                  controller.mealReminderData.value?.data?.nextMeal;
+              if (nextMeal == null || nextMeal.isEmpty) {
+                return const SizedBox.shrink();
+              }
+              return Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const MyManropeText(text: "Meal Reminder: "),
+                  MyManropeText(
+                    text: nextMeal,
+                    color: Colors.grey,
+                  ),
+                ],
+              );
+            }),
           ],
         ),
       ),

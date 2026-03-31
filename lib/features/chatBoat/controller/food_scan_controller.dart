@@ -33,7 +33,7 @@ class FoodScanController extends GetxController {
   XFile? scannedImage;
 
   final String _modelUrl =
-      'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent';
+      'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent';
 
   final String _systemPrompt =
       "Analyze the food in the image. Your response MUST ONLY be a valid JSON object. Do not include any other text, greetings, or markdown. The JSON object must contain these exact keys with string values: 'is_food', 'title', 'calories', 'protein', 'fats', 'carbs', 'no_of_servings', 'quantity_gm'. Example: {\"is_food\": \"true\", \"title\": \"Chicken Salad\", \"calories\": \"350\", \"protein\": \"30\", \"fats\": \"15\", \"carbs\": \"25\", \"no_of_servings\": \"1\", \"quantity_gm\": \"100\"}";
@@ -70,7 +70,9 @@ class FoodScanController extends GetxController {
             "role": "user",
             "parts": [
               // The picked image data is placed right here for the API to process.
-              {"inlineData": {"mimeType": "image/jpeg", "data": base64Image}},
+              {
+                "inlineData": {"mimeType": "image/jpeg", "data": base64Image}
+              },
               {"text": "Analyze this food."}
             ]
           }
@@ -92,11 +94,11 @@ class FoodScanController extends GetxController {
       if (response.statusCode == 200) {
         final data = jsonDecode(response.body);
         final String botResponseText =
-        data['candidates'][0]['content']['parts'][0]['text'];
+            data['candidates'][0]['content']['parts'][0]['text'];
         final Map<String, dynamic> mealJson = json.decode(botResponseText);
         scannedData.value = ScannedMealData.fromJson(mealJson);
 
-        if(scannedData.value!.isFood){
+        if (scannedData.value!.isFood) {
           saveData();
           // context.pushNamed(AppRoutes.mealConfirmationSCreen);
           Navigator.of(context).push(MaterialPageRoute(
@@ -107,11 +109,21 @@ class FoodScanController extends GetxController {
         }
       } else {
         errorMessage.value = "Error from API: ${response.statusCode}";
-        Get.snackbar("Error", "Could not analyze the image. Please try again.");
+        AppSnackBar.showSnackbar(
+          context: context,
+          title: "Error",
+          message: "Could not analyze the image. Please try again.",
+          type: SnackbarType.error,
+        );
       }
     } catch (e) {
       errorMessage.value = "An error occurred: $e";
-      Get.snackbar("Error", "An unexpected error occurred. Please check your connection.");
+      AppSnackBar.showSnackbar(
+        context: context,
+        title: "Error",
+        message: "An unexpected error occurred. Please check your connection.",
+        type: SnackbarType.error,
+      );
       print("Error in scanImageAndGetData: $e");
     } finally {
       isLoading.value = false;
@@ -146,17 +158,19 @@ class FoodScanController extends GetxController {
     final tempDir = await getTemporaryDirectory();
     final originalPath = file.path;
 
-
-    final fileExtension = p.extension(originalPath); // Get file extension (e.g., .jpg)
+    final fileExtension =
+        p.extension(originalPath); // Get file extension (e.g., .jpg)
 
     // 2. Create a new target path in the temp directory
-    final targetPath = p.join(tempDir.path, "${DateTime.now().millisecondsSinceEpoch}_compressed$fileExtension");
+    final targetPath = p.join(tempDir.path,
+        "${DateTime.now().millisecondsSinceEpoch}_compressed$fileExtension");
 
     // 3. Compress the file and get the new XFile
     final compressedFile = await FlutterImageCompress.compressAndGetFile(
       originalPath,
       targetPath,
-      quality: 70, // Adjust quality (0-100). Lower quality means smaller size. 70 is a good balance.
+      quality:
+          70, // Adjust quality (0-100). Lower quality means smaller size. 70 is a good balance.
     );
 
     if (compressedFile != null) {
@@ -186,7 +200,8 @@ class FoodScanController extends GetxController {
 
     final meal = scannedData.value!;
     MapSS body = {
-      "quantity": selectedQuantity.value.trim(),  // "100", // You can add a text field for this on the confirmation screen if needed
+      "quantity": selectedQuantity.value
+          .trim(), // "100", // You can add a text field for this on the confirmation screen if needed
       "meal_type": selectedMealType.value.trim(),
       "servings": numberOfServing.value.toString(),
       "Meal_title": meal.title,
@@ -228,17 +243,22 @@ class FoodScanController extends GetxController {
       // --- STEP 2: Check if compression was successful ---
       if (imageToUpload == null) {
         AppSnackBar.showSnackbar(
-            type: SnackbarType.error, title: "Failed to process image.", context: context);
+            type: SnackbarType.error,
+            title: "Failed to process image.",
+            context: context);
         context.loaderOverlay.hide();
         return;
       }
 
       // --- STEP 3: Use the COMPRESSED image for the API call ---
-      final ResponseType response = await NutritionDiaryRepository().addScannedMeal(body, imageToUpload);
+      final ResponseType response =
+          await NutritionDiaryRepository().addScannedMeal(body, imageToUpload);
 
       if (response['status'] == 'success') {
         AppSnackBar.showSnackbar(
-            type: SnackbarType.success, title: response['message'], context: context);
+            type: SnackbarType.success,
+            title: response['message'],
+            context: context);
         myNutritionController.fetchConsumedMealData();
         myNutritionController.fetchDietSummaryData();
         myNutritionController.fetchTodayDietSummaryData();
@@ -246,12 +266,15 @@ class FoodScanController extends GetxController {
         context.pop();
       } else {
         AppSnackBar.showSnackbar(
-            type: SnackbarType.warning, title: response['message'], context: context);
+            type: SnackbarType.warning,
+            title: response['message'],
+            context: context);
       }
-    }
-    catch (e) {
+    } catch (e) {
       AppSnackBar.showSnackbar(
-          type: SnackbarType.error, title: "Failed to add meal.", context: context);
+          type: SnackbarType.error,
+          title: "Failed to add meal.",
+          context: context);
     } finally {
       context.loaderOverlay.hide();
     }
@@ -262,7 +285,8 @@ class FoodScanController extends GetxController {
 ///
 /// [context] is the BuildContext from which to show the sheet.
 /// [onSearch] is a callback for when the user taps "Search & Log Food".
-void showNoFoodDetectedBottomSheet(BuildContext context, {VoidCallback? onSearch}) {
+void showNoFoodDetectedBottomSheet(BuildContext context,
+    {VoidCallback? onSearch}) {
   showModalBottomSheet(
     context: context,
     backgroundColor: AppColor.white, // Dark gray background
@@ -304,7 +328,8 @@ void showNoFoodDetectedBottomSheet(BuildContext context, {VoidCallback? onSearch
                     child: Container(
                       padding: const EdgeInsets.all(2),
                       decoration: const BoxDecoration(
-                        color: Color(0xFF2E2E2E), // Match background to create a cutout effect
+                        color: Color(
+                            0xFF2E2E2E), // Match background to create a cutout effect
                         shape: BoxShape.circle,
                       ),
                       child: const Icon(
@@ -351,13 +376,17 @@ void showNoFoodDetectedBottomSheet(BuildContext context, {VoidCallback? onSearch
                   Navigator.pop(context);
                 },
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColor.primaryColor2, // Blue color from image
+                  backgroundColor:
+                      AppColor.primaryColor2, // Blue color from image
                   padding: const EdgeInsets.symmetric(vertical: 16),
                   shape: const StadiumBorder(),
                 ),
                 child: const Text(
                   "Take a Picture Again",
-                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.white),
+                  style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.white),
                 ),
               ),
             ),

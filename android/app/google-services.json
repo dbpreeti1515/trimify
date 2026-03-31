@@ -1,32 +1,13 @@
 {
   "project_info": {
-    "project_number": "914412184506",
-    "project_id": "trimify-14787",
-    "storage_bucket": "trimify-14787.firebasestorage.app"
+    "project_number": "422767787126",
+    "project_id": "trimify-75df4",
+    "storage_bucket": "trimify-75df4.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:914412184506:android:6e327f937ada87a50cf383",
-        "android_client_info": {
-          "package_name": "com.dbtechRajat.trimify"
-        }
-      },
-      "oauth_client": [],
-      "api_key": [
-        {
-          "current_key": "AIzaSyARPtUka-NQnHc1tyMvTKFP-cWBDjN5oYg"
-        }
-      ],
-      "services": {
-        "appinvite_service": {
-          "other_platform_oauth_client": []
-        }
-      }
-    },
-    {
-      "client_info": {
-        "mobilesdk_app_id": "1:914412184506:android:33058513371fe0d00cf383",
+        "mobilesdk_app_id": "1:422767787126:android:77bdbd8c85a5d812ad7357",
         "android_client_info": {
           "package_name": "com.trimifyFitness.trimify"
         }
@@ -34,7 +15,7 @@
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyARPtUka-NQnHc1tyMvTKFP-cWBDjN5oYg"
+          "current_key": "AIzaSyB__HVES5Z8Z65DPJCE_z3zwHLWqUbG7i8"
         }
       ],
       "services": {

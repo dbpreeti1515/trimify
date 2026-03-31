@@ -31,13 +31,15 @@ class Data {
   int? id;
   String? heading;
   String? image;
+  String? programStatus;
 
-  Data({this.id, this.heading, this.image});
+  Data({this.id, this.heading, this.image, this.programStatus});
 
   Data.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     heading = json['heading'];
     image = json['image'];
+    programStatus = json['status'];
   }
 
   Map<String, dynamic> toJson() {
@@ -45,6 +47,7 @@ class Data {
     data['id'] = this.id;
     data['heading'] = this.heading;
     data['image'] = this.image;
+    data['status'] = this.programStatus;
     return data;
   }
 }

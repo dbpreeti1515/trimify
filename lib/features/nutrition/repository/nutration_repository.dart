@@ -113,4 +113,38 @@ class NutritionRepository {
       rethrow;
     }
   }
+
+  Future<ResponseType> addFoodSuggestion(MapSS body) async {
+    try {
+      return await services.sendHttpRequestTrilok(
+          url: AppUrls.addFoodSuggestion, method: HttpMethod.post, body: body);
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  Future<ResponseType> getFoodSuggestion() async {
+    try {
+      return await services.sendHttpRequestTrilok(
+          url: AppUrls.getFoodSuggestion, method: HttpMethod.get);
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  Future<ResponseType> deleteFoodSuggestion(int id) async {
+    print("id: $id");
+    try {
+      final url = "${AppUrls.deleteFoodSuggestion}$id";
+      print("url: $url");
+      final ResponseType response = await services.sendHttpRequestTrilok(
+        url: Uri.parse(url),
+        method: HttpMethod.delete,
+      );
+      print("response delete suggestion: $response");
+      return response;
+    } catch (e) {
+      rethrow;
+    }
+  }
 }

@@ -25,10 +25,10 @@ abstract class AppRoutes {
   static const DAILY_ACTIVITY_LEVEL_SCREEN = '/daily-activity-level-screen';
   static const PERSONAL_DETAILS_SCREEN = '/personal-details-screen';
   static const SUBASCRIPTION_SCREEN = '/subscription-screen';
-  static const UpdateBasicInformationScreen = '/update-basic-information-screen';
+  static const UpdateBasicInformationScreen =
+      '/update-basic-information-screen';
   static const updateTargetWeightScreen = '/update-target-weight-screen';
   static const editCurrentHeightAndWeight = '/edit-current-height-and-weight';
-
 
   static const NUTRITION_PROGRAM_SCREEN = '/nutrition-program-screen';
   static const approveNonApproveFood = '/approve-non-approve-food-screen';
@@ -78,4 +78,5 @@ abstract class AppRoutes {
   static const chatScreen = '/chatScreen';
   static const foodScannerScreen = '/foodScannerScreen';
   static const mealConfirmationSCreen = '/mealConfirmationScreen';
+  static const stepHistoryScreen = '/stepHistoryScreen';
 }

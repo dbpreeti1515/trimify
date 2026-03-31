@@ -70,6 +70,7 @@ class PersonalDetailsScreen extends StatelessWidget {
                           controller: controller.emailController,
                           hintText: 'Enter your email',
                           validator: 'Email',
+                          keyboardType: TextInputType.emailAddress,
                         ),
                         SizedBox(height: height * 0.02),
                         MyTextFeild(
@@ -77,12 +78,14 @@ class PersonalDetailsScreen extends StatelessWidget {
                           hintText: 'Phone number',
                           validator: 'Phone',
                           keyboardType: TextInputType.phone,
+
                         ),
                         SizedBox(height: height * 0.02),
                         MyTextFeild(
                           controller: controller.passwordController,
                           hintText: 'Password',
                           validator: 'Password',
+                          keyboardType: TextInputType.visiblePassword,
                         ),
                         SizedBox(height: height * 0.02),
                         MyTextFeild(
@@ -91,6 +94,7 @@ class PersonalDetailsScreen extends StatelessWidget {
                           validator: 'ConfirmPassword1',
                           confirmPasswordController:
                               controller.passwordController,
+                              keyboardType: TextInputType.visiblePassword,
                         ),
                       ],
                     ),

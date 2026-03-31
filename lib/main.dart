@@ -43,16 +43,12 @@ void main() async {
     DeviceOrientation.portraitUp,
     DeviceOrientation.portraitDown,
   ]).then((_) {
-
     runApp(const MyApp());
   });
 }
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
-
-
-
 
   @override
   Widget build(BuildContext context) {
@@ -71,7 +67,7 @@ class MyApp extends StatelessWidget {
         );
       },
       child: MaterialApp.router(
-        title: "Desa",
+        title: "Fitness",
         debugShowCheckedModeBanner: false,
         theme: ThemeData(
           colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFFFAFAFA)),

@@ -2,6 +2,7 @@ import 'package:desa/data/datasources/remote/network_api_service.dart';
 import 'package:desa/features/home/controllers/home_water_controller.dart';
 import 'package:desa/features/home/controllers/quotes_controller.dart';
 import 'package:desa/features/home/model/blog_categpry_lsit_model.dart';
+import 'package:desa/features/home/model/meal_reminder_model.dart';
 import 'package:desa/features/home/model/session_model.dart';
 import 'package:desa/features/home/repository/home_repository.dart';
 import 'package:desa/features/progress/controllers/my_nutrition_diary_controller.dart';
@@ -23,6 +24,7 @@ class HomeController extends GetxController {
     fetchBlogsCategoryList();
     fetchSessionData();
     fetchExpireCardInformation();
+    fetchMealReminder();
     super.onInit();
   }
 
@@ -41,6 +43,7 @@ class HomeController extends GetxController {
   var isLoadingAnimation = false.obs;
   var errorMessage = ''.obs;
   var sessionData = Rx<SessionModel?>(null);
+  var mealReminderData = Rx<MealReminderModel?>(null);
   var isLoadingSession = false.obs;
   var errorMessageSession = ''.obs;
   var isExpanded = false.obs; // Observable to track expanded state
@@ -73,6 +76,7 @@ class HomeController extends GetxController {
     wController.fetchWaterGoal();
     fetchSessionData();
     fetchBlogsCategoryList();
+    fetchMealReminder();
   }
 
   // ---- API Functions
@@ -141,6 +145,19 @@ class HomeController extends GetxController {
 
       errorMessageExpireCard.value = '${e.toString()} Please try again later.';
       print('Error fetching expire card info: $e');
+    }
+  }
+
+  Future<void> fetchMealReminder() async {
+    try {
+      mealReminderData.value = null;
+      final ResponseType response = await HomeRepository().getMealReminder();
+
+      if (response.isNotEmpty) {
+        mealReminderData.value = MealReminderModel.fromJson(response);
+      }
+    } catch (e) {
+      print('Error fetching meal reminder: $e');
     }
   }
 }

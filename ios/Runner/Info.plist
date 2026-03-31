@@ -19,25 +19,23 @@
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
-	<string>1.0.7</string>
-	<key>CFBundleSignature</key>
-	<string>????</string>
+	<string>1.0.8</string>
 	<key>CFBundleVersion</key>
-	<string>1</string>
+	<string>7</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSCameraUsageDescription</key>
+	<string>Scan your card to add it automatically</string>
 	<key>NSHealthShareUsageDescription</key>
 	<string>This app uses Health data to read your daily steps and show your progress.</string>
 	<key>NSHealthUpdateUsageDescription</key>
 	<string>This app writes step data to Apple Health to keep your records up-to-date.</string>
-	<key>NSMotionUsageDescription</key>
-	<string>This app uses your motion and fitness data to track your steps and show progress.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>This app requires access to the microphone for recording audio during workouts or sessions.</string>
+	<key>NSMotionUsageDescription</key>
+	<string>This app uses your motion and fitness data to track your steps and show progress.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>This app requires access to your photo library to upload and manage photos.</string>
-	<key>NSCameraUsageDescription</key>
-	<string>Scan your card to add it automatically</string>
 	<key>UIAppFonts</key>
 	<array>
 		<string>PushNotificationFont.ttf</string>
@@ -59,8 +57,6 @@
 	</array>
 	<key>UISupportedInterfaceOrientations</key>
 	<array>
-		<string>UIInterfaceOrientationLandscapeLeft</string>
-		<string>UIInterfaceOrientationLandscapeRight</string>
 		<string>UIInterfaceOrientationPortrait</string>
 	</array>
 	<key>UISupportedInterfaceOrientations~ipad</key>

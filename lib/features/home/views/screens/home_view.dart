@@ -258,7 +258,7 @@ class HomeView extends StatelessWidget {
               return Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const MyManropeText(text: "Next Meal: "),
+                  const MyManropeText(text: "Meal Reminder: "),
                   MyManropeText(
                     text: nextMeal,
                     color: Colors.grey,

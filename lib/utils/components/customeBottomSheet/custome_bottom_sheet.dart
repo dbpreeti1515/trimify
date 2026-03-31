@@ -69,18 +69,23 @@ class _AddMealBottomSheetState extends State<AddMealBottomSheet> {
     double height = MediaQuery.of(context).size.height;
 
     return Padding(
-      padding: const EdgeInsets.all(16.0),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          // Meal Type Selection
-          MyManropeText(
-            text: 'Meal Type:',
-            color: AppColor.primaryColor2,
-            fontWeight: FontWeight.w700,
-            fontSize: AppSizer.fontSize14,
-          ),
+      padding: EdgeInsets.only(
+        bottom: MediaQuery.of(context).viewInsets.bottom,
+      ),
+      child: SingleChildScrollView(
+        child: Padding(
+          padding: const EdgeInsets.all(16.0),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // Meal Type Selection
+              MyManropeText(
+                text: 'Meal Type:',
+                color: AppColor.primaryColor2,
+                fontWeight: FontWeight.w700,
+                fontSize: AppSizer.fontSize14,
+              ),
 
           SizedBox(height: height * 0.02),
           Wrap(
@@ -339,15 +344,17 @@ class _AddMealBottomSheetState extends State<AddMealBottomSheet> {
 
           SizedBox(height: height * 0.02),
 
-          // Add Meal Button
-          Center(
-            child: CustomeButton(
-              text: 'Add Meal',
-              onPressed: widget.onTap,
-              horizontalPadding: width * 0.35,
-            ),
+              // Add Meal Button
+              Center(
+                child: CustomeButton(
+                  text: 'Add Meal',
+                  onPressed: widget.onTap,
+                  horizontalPadding: width * 0.35,
+                ),
+              ),
+            ],
           ),
-        ],
+        ),
       ),
     );
   }

@@ -54,6 +54,8 @@ dependencies:
   camera: ^0.10.5+9
   flutter_image_compress: ^2.4.0
 
+  #  env file package
+  flutter_dotenv: ^6.0.0
 
   # Video Player
   video_player: ^2.9.2
@@ -123,6 +125,7 @@ flutter:
     - assets/signUpAssect/Male shapes/
     - assets/signUpAssect/MaleGoalSelection/
     - assets/step_counter/
+    - .env
   #--------------- LOCAL FONTS ------------------#
 # fonts:
 #   - family: Schyler

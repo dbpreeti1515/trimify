@@ -3,11 +3,11 @@ import 'package:desa/data/notificationSection/NotificationService.dart';
 import 'package:desa/features/authentication/signUp/controller/sign_up_controller.dart';
 import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/utils/constants/app_sizer.dart';
-import 'package:desa/utils/constants/stripe_keys.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_stripe/flutter_stripe.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
@@ -30,7 +30,9 @@ Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp();
-  Stripe.publishableKey = stripePublishableKey; // Replace with your actual key
+  print("Loading .env file...");
+  await dotenv.load();
+  Stripe.publishableKey = dotenv.env['STRIPE_PUBLISHABLE_KEY']!; // Replace with your actual key
   await Stripe.instance.applySettings();
   await Hive.initFlutter();
   await Hive.openBox<int>('dailySteps');

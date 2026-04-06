@@ -11,6 +11,7 @@ import 'package:desa/utils/constants/app_colors.dart';
 import 'package:desa/utils/constants/enum.dart';
 import 'package:desa/utils/routes/app_pages.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
@@ -23,7 +24,7 @@ import '../view/meal_confirmation_screen.dart'; // We will create this next
 class FoodScanController extends GetxController {
   final myNutritionController = Get.put(MyNutritionDiaryController());
 
-  String GEMINI_API_KEY = "AIzaSyBToYe6pQMOh8ugFK5P3umrLrfTqBcJF8k";
+  String GEMINI_API_KEY = dotenv.env['GEMINI_API_KEY']!;
 
   final RxBool isLoading = false.obs;
   RxInt selectedMealOption = 0.obs;

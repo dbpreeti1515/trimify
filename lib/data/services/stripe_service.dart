@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'package:desa/features/authentication/repositories/auth_repo.dart';
-import 'package:desa/utils/constants/stripe_keys.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_stripe/flutter_stripe.dart';
 import 'package:http/http.dart' as http;
 
@@ -18,11 +18,14 @@ class StripePaymentService {
 
   final AuthRepo authRepo = AuthRepo();
 
+
+
   // Create payment intent on Stripe server
   Future<Map<String, dynamic>> createPaymentIntent({
     required String amount,
     required String currency,
   }) async {
+    String stripeSecretKey = dotenv.env['STRIPE_SECRET_KEY']!;
     final body = {
       'amount': calculateAmount(amount),
       'currency': currency,

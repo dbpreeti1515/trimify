@@ -34,7 +34,7 @@ class FoodScanController extends GetxController {
   XFile? scannedImage;
 
   final String _modelUrl =
-      'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent';
+      'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite-preview:generateContent';
 
   final String _systemPrompt =
       "Analyze the food in the image. Your response MUST ONLY be a valid JSON object. Do not include any other text, greetings, or markdown. The JSON object must contain these exact keys with string values: 'is_food', 'title', 'calories', 'protein', 'fats', 'carbs', 'no_of_servings', 'quantity_gm'. Example: {\"is_food\": \"true\", \"title\": \"Chicken Salad\", \"calories\": \"350\", \"protein\": \"30\", \"fats\": \"15\", \"carbs\": \"25\", \"no_of_servings\": \"1\", \"quantity_gm\": \"100\"}";
@@ -86,18 +86,27 @@ class FoodScanController extends GetxController {
       };
 
       // --- STEP 7: Send the request with the image to the Gemini API ---
+      print("Gemini API Request Payload: ${json.encode(payload)}");
       final response = await http.post(
         Uri.parse('$_modelUrl?key=$GEMINI_API_KEY'),
         headers: {'Content-Type': 'application/json'},
         body: json.encode(payload),
       );
 
+      print("Gemini API Response Status: ${response.statusCode}");
+      print("Gemini API Response Body: ${response.body}");
+
       if (response.statusCode == 200) {
         final data = jsonDecode(response.body);
         final String botResponseText =
             data['candidates'][0]['content']['parts'][0]['text'];
+        print("Gemini Extracted Text: $botResponseText");
+
         final Map<String, dynamic> mealJson = json.decode(botResponseText);
+        print("Gemini Parsed JSON: $mealJson");
+
         scannedData.value = ScannedMealData.fromJson(mealJson);
+        print("ScannedMealData parsed: ${scannedData.value}");
 
         if (scannedData.value!.isFood) {
           saveData();
@@ -109,11 +118,23 @@ class FoodScanController extends GetxController {
           showNoFoodDetectedBottomSheet(context);
         }
       } else {
-        errorMessage.value = "Error from API: ${response.statusCode}";
+        print("Error from API: ${response.statusCode}");
+        String displayError = "Could not analyze the image. Please try again.";
+        
+        try {
+          final errorData = jsonDecode(response.body);
+          if (errorData['error'] != null && errorData['error']['message'] != null) {
+            displayError = errorData['error']['message'];
+          }
+        } catch (e) {
+          print("Error parsing error response: $e");
+        }
+
+        errorMessage.value = "Error: $displayError";
         AppSnackBar.showSnackbar(
           context: context,
-          title: "Error",
-          message: "Could not analyze the image. Please try again.",
+          title: "API Error",
+          message: displayError,
           type: SnackbarType.error,
         );
       }
@@ -211,6 +232,7 @@ class FoodScanController extends GetxController {
       "Meal_Carbs_In_gm": meal.carbs,
       "Meal_Calories_In_gm": meal.calories,
     };
+    print("Add Scanned Meal Body: $body");
 
     // try {
     //   if(scannedImage != null){

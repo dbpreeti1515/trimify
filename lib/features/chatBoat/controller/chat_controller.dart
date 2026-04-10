@@ -12,11 +12,12 @@ import 'package:http/http.dart' as http;
 import 'package:image_picker/image_picker.dart';
 import '../../home/repository/home_repository.dart';
 import '../model/chat_model.dart';
-import '../model/promt_data_model.dart'; // PromptModel
+import 'package:desa/features/chatBoat/model/promt_data_model.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart'; // PromptModel
 
 
 class ChatController extends GetxController {
-  String GEMINI_API_KEY = "AIzaSyBToYe6pQMOh8ugFK5P3umrLrfTqBcJF8k";  //AIzaSyCditqBZq8D7j9A_2tqmZXjz1ZhyWNLiWE
+  String GEMINI_API_KEY = dotenv.env['GEMINI_API_KEY']!;
 
   final RxList<Message> messages = <Message>[].obs;
   final RxBool isLoading = false.obs;
@@ -83,7 +84,7 @@ class ChatController extends GetxController {
 
   // Gemini model endpoint
   final String _modelUrl =
-      'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent';
+      'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-pro-preview:generateContent';
 
   @override
   void onInit() {
@@ -296,6 +297,7 @@ class ChatController extends GetxController {
     };
 
     try {
+      print("Chat Gemini Request Payload: ${json.encode(payload)}");
       final response = await http
           .post(
             Uri.parse('$_modelUrl?key=$GEMINI_API_KEY'),
@@ -303,6 +305,8 @@ class ChatController extends GetxController {
             body: json.encode(payload),
           )
           .timeout(const Duration(seconds: 40));
+      print("Chat Gemini Response Status: ${response.statusCode}");
+      print("Chat Gemini Response Body: ${response.body}");
       if (response.statusCode == 200) {
         final data = jsonDecode(response.body);
         final String botResponse =
@@ -312,10 +316,20 @@ class ChatController extends GetxController {
         _addBotMessage(botResponse);
       } else {
         // ❌ API error
+        String displayError = "Something went wrong. Please try again.";
+        try {
+          final errorData = jsonDecode(response.body);
+          if (errorData['error'] != null && errorData['error']['message'] != null) {
+            displayError = errorData['error']['message'];
+          }
+        } catch (e) {
+          print("Error parsing error response: $e");
+        }
+
         AppSnackBar.showToast(
-          message: "⚠️ Something went wrong. Please try again.",
+          message: "⚠️ $displayError",
         );
-        debugPrint("API Error ${response.statusCode}: ${response.body}");
+        debugPrint("API Error ${response.statusCode}: $displayError");
       }
     } on TimeoutException {
       AppSnackBar.showToast(

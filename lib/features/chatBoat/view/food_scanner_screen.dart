@@ -18,6 +18,7 @@ class FoodScannerScreen extends StatefulWidget {
   _FoodScannerScreenState createState() => _FoodScannerScreenState();
 }
 
+
 class _FoodScannerScreenState extends State<FoodScannerScreen> {
   // --- Find the ChatController instance using GetX
   final ChatController chatController = Get.put(ChatController());
@@ -81,6 +82,7 @@ class _FoodScannerScreenState extends State<FoodScannerScreen> {
       // await _processImage(image);
       context.loaderOverlay.show();
       controller.scannedImage = image;
+      print('Gallery Image Picked: ${image.path}');
       // controller.scannedImage = File(image.path);
       await controller.scanImageAndGetData(File(image.path), context);
     }
@@ -93,6 +95,7 @@ class _FoodScannerScreenState extends State<FoodScannerScreen> {
       final XFile image = await _cameraController!.takePicture();
       // await _processImage(image);
       controller.scannedImage = image;
+      print('Camera Picture Taken: ${image.path}');
       // controller.scannedImage = File(image.path);
       await controller.scanImageAndGetData(File(image.path), context);
     } catch (e) {

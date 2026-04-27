@@ -25,24 +25,22 @@ class MyNutritionDietSummarySection extends StatelessWidget {
 
     // Default to the current date
 
+    
     Future<void> selectDate(BuildContext context) async {
-      final String? startDateString =
-          controller.dietSummaryData.value?.data?.date;
-      DateTime firstDate = DateTime(2000); // Default value
+      // Always allow dates from year 2000 up to today
+      final DateTime firstDate = DateTime(2000);
+      
+      final DateTime now = DateTime.now();
+      final DateTime lastDate = DateTime(now.year, now.month, now.day);
 
-      if (startDateString != null) {
-        // Convert the `date` string to a DateTime object
-        firstDate = DateTime.parse(startDateString);
-      }
-
-      DateTime currentSelectedDate =
+      final DateTime currentSelectedDate =
           DateTime.parse(controller.selectedDate.value);
 
       final DateTime? pickedDate = await showAppDatePicker(
         context: context,
         initialDate: currentSelectedDate,
         firstDate: firstDate,
-        lastDate: DateTime.now(),
+        lastDate: lastDate,
         switchToInputEntryModeIcon: Icon(
           Icons.edit,
           color: AppColor.white,

@@ -22,6 +22,7 @@ class NutritionProgramScreen extends StatelessWidget {
     final controller = Get.put(NutritionProgramController());
     Future.microtask(() => controller.fetchNutritionPrograms(id));
     return Obx(() {
+
       return ReusableScreenStructure(
         title: controller.isLoading.value
             ? ""

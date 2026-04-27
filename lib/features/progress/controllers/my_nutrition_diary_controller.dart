@@ -255,6 +255,8 @@ class MyNutritionDiaryController extends GetxController
       final ResponseType response =
           await NutritionDiaryRepository().getDietSummaryData(body);
       if (response.isNotEmpty) {
+        print(response);
+        print("444242");
         dietSummaryData.value = DietSummaryModel.fromJson(response);
         if (dietSummaryData.value!.status == 'success' &&
             dietSummaryData.value!.data != null) {
